@@ -1,0 +1,832 @@
+[
+ {
+  "kind": "agent",
+  "name": "accessibility-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ai-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "analytics-engineer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "art-director",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "audio-director",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "community-manager",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "creative-director",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "devops-engineer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "economy-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "engine-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "game-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "gameplay-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "level-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "lead-programmer",
+  "score": 90.0,
+  "failed": [
+   "must: validat|checks? (the |whose |that |reach|range|turn|sender)|rejects?"
+  ]
+ },
+ {
+  "kind": "agent",
+  "name": "live-ops-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "localization-lead",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "narrative-director",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "network-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "performance-analyst",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "producer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "prototyper",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "qa-lead",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "qa-tester",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "release-manager",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "security-engineer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "sound-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "systems-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "technical-artist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "technical-director",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "tools-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ui-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ux-designer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "world-builder",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "writer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unity-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unity-ui-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unity-shader-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unity-addressables-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unity-dots-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "rigging-animation-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "physics-programmer",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "godot-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "godot-gdscript-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "godot-csharp-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "godot-gdextension-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "godot-shader-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "unreal-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ue-blueprint-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ue-gas-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ue-replication-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "agent",
+  "name": "ue-umg-specialist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "project-index",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "unity-rig-animation",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "mirror-netcode",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "host-check-authoring",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "unity-editor-mcp",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "unity-yaml-merge",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "project-docs-update",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "steam-integration",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "scene-placement-audit",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "version-tags",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "mp-local-test",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "minigame-authoring",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "unity-vfx-game-feel",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "design-system",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "map-systems",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "design-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "review-all-gdds",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "consistency-check",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "propagate-design-change",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "quick-design",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "content-audit",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "brainstorm",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "balance-check",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "scope-check",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "prototype",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "vertical-slice",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "create-epics",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "create-stories",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "story-readiness",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "story-done",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "dev-story",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "estimate",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "gate-check",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "start",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "help",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "onboard",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "adopt",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "project-stage-detect",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "reverse-document",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "qa-plan",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "smoke-check",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "regression-suite",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "soak-test",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "test-evidence-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "test-flakiness",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "test-helpers",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "test-setup",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-qa",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "bug-report",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "bug-triage",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "playtest-report",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "code-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "architecture-decision",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "architecture-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "create-architecture",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "create-control-manifest",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "tech-debt",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "security-audit",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "perf-profile",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-polish",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "sprint-plan",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "sprint-status",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "milestone-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "retrospective",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "changelog",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "patch-notes",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "release-checklist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "launch-checklist",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "hotfix",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "day-one-patch",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-release",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-live-ops",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "art-bible",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "asset-spec",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "asset-audit",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-audio",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-ui",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "ux-design",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "ux-review",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-level",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-narrative",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "team-combat",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "localize",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "setup-engine",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "settings",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "skill-test",
+  "score": 100.0,
+  "failed": []
+ },
+ {
+  "kind": "skill",
+  "name": "skill-improve",
+  "score": 100.0,
+  "failed": []
+ }
+]

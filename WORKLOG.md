@@ -124,3 +124,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed by the user in the Inspector: `Assets/Environment/Underwater/World/Env_Underwater_VolFx.asset › PixelationVol` scale 0.98 → 0.99, component active on → off. `Assets/Settings/SampleSceneProfile.asset` gained a `PixelationVol` (no overrides, scale 1, so it does nothing).
 - Changed by Claude Code to match: `Editor/UnderwaterWorldBuilder.cs` `PixelationScale` 0.98 → 0.99 and new `PixelationOn = false` (a rebuild keeps it off); MAIN_GDD.md and CURRENT_STATE.md say pixelation is currently off.
 - Status: committed (Keep pixelation off as set in the Editor)
+
+### 2026-11-28 02:57 (UTC+3) — SefaSelim (Claude Code) — branch underwater-environment — PS1 hazmat sailor character (discarded)
+- Asked: model the supplied hazmat/gas-mask Soviet sailor reference in Blender as a PS1-style game character, show it before putting it in Unity.
+- Tried: a bpy build script (low-poly parts, 128 px point-filtered palette texture, 21-bone Humanoid rig, A-pose, 1,814 tris) exported to `Assets/Models/Characters/Sailor_Hazmat.fbx` with `T_Sailor_Hazmat.png` and `M_Sailor_Hazmat.mat`; the avatar imported valid and human. Blender MCP's background mode could not find Blender (`BLENDER_PATH` not set), so the same script ran through the Blender command line.
+- Outcome: the user did not like it; `Assets/Models/Characters/` (model, texture, material, .blend and the build script) was deleted. Never placed in a scene.
+- Status: discarded

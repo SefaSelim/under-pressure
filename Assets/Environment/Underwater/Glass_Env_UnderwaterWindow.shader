@@ -60,8 +60,9 @@ Shader "UnderPressure/Glass_Env_UnderwaterWindow"
             static const float2 kWaveDirA = float2(0.83, 0.56);
             static const float2 kWaveDirB = float2(-0.41, 0.91);
             static const float kWaveRateB = 1.37;
-            // Time is wrapped to keep sin() arguments small in long sessions (period long enough not to notice).
-            static const float kTimeWrap = 3600.0;
+            // The displaced sample must be at least this far behind the glass, so a frame flush with the glass
+            // does not flicker at its edge.
+            static const float kRejectBias = 0.02;
 
             struct Attributes
             {
@@ -75,6 +76,7 @@ Shader "UnderPressure/Glass_Env_UnderwaterWindow"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS   : TEXCOORD1;
+                float3 positionOS : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -86,24 +88,33 @@ Shader "UnderPressure/Glass_Env_UnderwaterWindow"
                 o.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                o.positionOS = input.positionOS.xyz;
                 return o;
+            }
+
+            // Linear eye depth of the scene at a screen UV, for perspective and orthographic cameras.
+            float SceneEyeDepth(float2 uv)
+            {
+                float raw = SampleSceneDepth(uv);
+                return unity_OrthoParams.w == 1.0 ? LinearDepthToEyeDepth(raw) : LinearEyeDepth(raw, _ZBufferParams);
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float t = fmod(_Time.y, kTimeWrap);
+                float t = _Time.y;
                 float2 screenUV = GetNormalizedScreenSpaceUV(i.positionCS);
 
                 // How far the scene behind the glass is: wobble only what lies well beyond it.
-                float glassEye = LinearEyeDepth(i.positionCS.z, _ZBufferParams);
-                float sceneEye = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
+                // Eye depths work for perspective and orthographic cameras.
+                float glassEye = -TransformWorldToView(i.positionWS).z;
+                float sceneEye = SceneEyeDepth(screenUV);
                 float behind = sceneEye - glassEye;
-                float wobbleMask = smoothstep(_WobbleNear, _WobbleFar, behind);
+                float wobbleMask = smoothstep(_WobbleNear, max(_WobbleFar, _WobbleNear + 0.01), behind);
 
-                // Two crossing sine waves anchored to the glass surface (world space), so the wobble
-                // does not slide when the head turns.
-                float2 p = i.positionWS.xy * _WobbleScale + i.positionWS.z * _WobbleScale * 0.5;
+                // Two crossing sine waves anchored to the glass itself (object space), so the pattern neither
+                // slides when the head turns nor streams across the glass when the submarine moves.
+                float2 p = i.positionOS.xy * _WobbleScale + i.positionOS.z * _WobbleScale * 0.5;
                 float wa = sin(dot(p, kWaveDirA) + t * _WobbleSpeed);
                 float wb = sin(dot(p, kWaveDirB) * kWaveRateB - t * _WobbleSpeed * kWaveRateB);
                 float2 offset = float2(wa + wb, wa - wb) * 0.5 * _WobbleAmount * wobbleMask;
@@ -111,8 +122,8 @@ Shader "UnderPressure/Glass_Env_UnderwaterWindow"
                 // Do not pull in pixels that are in front of the glass (the helm, a hand): keep the
                 // offset only if the displaced sample is still behind the glass.
                 float2 uv2 = screenUV + offset;
-                float sceneEye2 = LinearEyeDepth(SampleSceneDepth(uv2), _ZBufferParams);
-                uv2 = sceneEye2 > glassEye ? uv2 : screenUV;
+                float sceneEye2 = SceneEyeDepth(uv2);
+                uv2 = sceneEye2 > glassEye + kRejectBias ? uv2 : screenUV;
 
                 half3 col = SampleSceneColor(uv2);
 

@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 01:35 (UTC+3)
+**Son güncelleme:** 2026-11-28 02:05 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -23,7 +23,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Su canlıdır ama oyunu etkilemez: denizaltının çevresinde dolaşan ve gövdeden kaçınan küçük gümüşi balık sürüleri, uzun döngülerle ağır ağır yüzen birkaç büyük balık ve soluk camgöbeği ışıkla nabız gibi parlayan denizanaları vardır. Bunlar yalnızca görseldir; çarpışmaz, ağ üzerinden eşlenmez.
 
-🟡 Ekranda çok hafif film greni ve yalnızca kenarlarda belli belirsiz bir renk kayması vardır (1980'ler optiği hissi); kabinin okunurluğunu bozan bükme efektleri kullanılmaz.
+🟡 Ekranda çok hafif film greni, hafif bir pikselleşme (göstergeler ve kitap okunur kalır) ve yalnızca kenarlarda belli belirsiz bir renk kayması vardır (1980'ler optiği ve low-poly görünüm hissi); kabinin okunurluğunu bozan bükme efektleri kullanılmaz.
 
 🟡 Ön cam yansıma yapmaz; dümenci dışarıyı doğrudan görür. Camın ardındaki su hafifçe dalgalanır ve ışığı yavaşça değişir. Pruvanın önünde sürekli süzülen, yavaşça batan küçük deniz karı parçacıkları vardır; denizaltı ilerledikçe aralarından geçer. Yakındaki nesneler (dümen, eller) dalgalanmaz.
 
@@ -41,3 +41,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-27 23:30 (UTC+3) — SefaSelim (Claude Code) — Su altı ortamı kaydedildi: koyu mor-bordo derin su, yukarıda soluk yüzey ışığı ve kayan dalga lekeleri, 8–50 m görüş sisi. Camın dışındaki camgöbeği su rengi yerine bu ortam geçti.
 - 2026-11-28 00:46 (UTC+3) — SefaSelim (Claude Code) — Ön camın yansıması kaldırıldı; camın ardındaki suya hafif dalgalanma, yavaş ışık değişimi ve pruvanın önüne deniz karı parçacıkları eklendi.
 - 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararıyla su PLAN.md'deki koyu mavi-yeşile döndü (mor-bordonun yerine); sis 12–70 m. Başlangıç kanyonu, deniz tabanı, pruva projektörleri, kabarcıklar, balık sürüleri, büyük balıklar, denizanaları ve hafif VolFx gren/renk kayması eklendi (yalnızca çevre, oyun kuralı yok).
+- 2026-11-28 02:05 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı isteğiyle ekrana hafif pikselleşme eklendi.

@@ -113,3 +113,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed (via `Editor/UnderwaterWorldBuilder.cs` constants, rebuilt): `M_Env_UnderwaterSky` deep/horizon/shallow/glow ×≈0.33 (linear 0.0013/0.010/0.012, 0.002/0.016/0.0195, 0.0033/0.031/0.038, 0.0065/0.036/0.039); `SampleScene › Lighting › fog colour` 0.070/0.237/0.258 → 0.026/0.128/0.141 (gamma); `M_Env_UnderwaterWindow` breath colour 0.03/0.16/0.17 → 0.012/0.055/0.06, breath strength 0.9 → 0.35 (this teal haze over the whole window was the main brightener); `M_Env_MarineSnow` base colour 0.80/0.95/0.95 → 0.55/0.70/0.72; `M_Env_Rock/Seabed/Fish/FishLarge/Jellyfish` ambient top 0.10/0.36/0.38 → 0.05/0.18/0.20, bottom 0.02/0.06/0.065 → 0.012/0.035/0.04. `Editor/UnderwaterWindowBuilder.cs` window defaults updated to the same teal so a re-run does not bring the old purple back. Cabin unchanged.
 - Checks: helm capture, window area average 15/51/55 → 8/30/33; canyon walls, jellyfish and bubbles still readable.
 - Status: committed (Darken underwater atmosphere)
+
+### 2026-11-28 02:05 (UTC+3) — SefaSelim (Claude Code) — branch underwater-environment — Light pixelation
+- Asked: add a light pixelation.
+- Changed: `Assets/Environment/Underwater/World/Env_Underwater_VolFx.asset` (rebuilt by `Editor/UnderwaterWorldBuilder.cs`) + VolFx `PixelationVol`: scale 0.98 (≈317 square-pixel rows, resolution-independent), roundness 0, grid 1 (no gaps). Constant `PixelationScale` in the builder (0.95 ≈ 249 rows, 0.99 ≈ 341, 1 = off). Applies to the whole Game view, cabin included.
+- Checks: compile 0 errors; helm capture: gauges, wheel and the canyon still readable, small labels softer.
+- Status: committed (Add light VolFx pixelation)

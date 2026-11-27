@@ -39,10 +39,10 @@ Material:
     - _RippleSpeed: 0.04
     - _ShaftCount: 13
     - _ShaftSpeed: 0.02
-    - _ShaftStrength: 0.15
+    - _ShaftStrength: 0.6
     m_Colors:
     - _DeepColor: {r: 0.08, g: 0, b: 0.01, a: 1}
-    - _GlowColor: {r: 0.06, g: 0.02, b: 0.11, a: 1}
+    - _GlowColor: {r: 0.075, g: 0.025, b: 0.13, a: 1}
     - _GlowDir: {r: 0.15, g: 1, b: 0.25, a: 0}
     - _HorizonColor: {r: 0.082, g: 0, b: 0.028, a: 1}
     - _ShallowColor: {r: 0.075, g: 0.008, b: 0.125, a: 1}

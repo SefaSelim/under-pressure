@@ -36,7 +36,10 @@ namespace UnderPressure.EditorTools
         static readonly Color WindowHaze = new Color(0.012f, 0.055f, 0.06f);   // window "breathing" tint (gamma)
         const float WindowHazeStrength = 0.35f;
         // VolFx Pixelation scale: 0.98 ≈ 317 pixel rows (0.95 ≈ 249, 0.99 ≈ 341, 1 = off).
-        const float PixelationScale = 0.98f;
+        // The user set 0.99 and switched the component off in the Inspector (2026-11-28); kept here so a rebuild
+        // does not override that. Set PixelationOn = true to bring it back.
+        const float PixelationScale = 0.99f;
+        const bool PixelationOn = false;
         const float FogStart = 12f, FogEnd = 70f, FarClip = 90f;
 
         // ---------- canyon layout (level-designer pass, 2026-11-28): name, type, centre, size w×h×d, yaw, rough ----------
@@ -309,6 +312,7 @@ namespace UnderPressure.EditorTools
             pix.m_Scale.Override(PixelationScale);
             pix.m_Roundness.Override(0f);
             pix.m_Grid.Override(1f);
+            pix.active = PixelationOn;
             foreach (var c in prof.components) { c.name = c.GetType().Name; AssetDatabase.AddObjectToAsset(c, prof); }
             EditorUtility.SetDirty(prof);
             return prof;

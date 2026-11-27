@@ -119,3 +119,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `Assets/Environment/Underwater/World/Env_Underwater_VolFx.asset` (rebuilt by `Editor/UnderwaterWorldBuilder.cs`) + VolFx `PixelationVol`: scale 0.98 (≈317 square-pixel rows, resolution-independent), roundness 0, grid 1 (no gaps). Constant `PixelationScale` in the builder (0.95 ≈ 249 rows, 0.99 ≈ 341, 1 = off). Applies to the whole Game view, cabin included.
 - Checks: compile 0 errors; helm capture: gauges, wheel and the canyon still readable, small labels softer.
 - Status: committed (Add light VolFx pixelation)
+
+### 2026-11-28 02:20 (UTC+3) — SefaSelim (Unity Editor, manual) + Claude Code — branch underwater-environment — Pixelation switched off
+- Changed by the user in the Inspector: `Assets/Environment/Underwater/World/Env_Underwater_VolFx.asset › PixelationVol` scale 0.98 → 0.99, component active on → off. `Assets/Settings/SampleSceneProfile.asset` gained a `PixelationVol` (no overrides, scale 1, so it does nothing).
+- Changed by Claude Code to match: `Editor/UnderwaterWorldBuilder.cs` `PixelationScale` 0.98 → 0.99 and new `PixelationOn = false` (a rebuild keeps it off); MAIN_GDD.md and CURRENT_STATE.md say pixelation is currently off.
+- Status: committed (Keep pixelation off as set in the Editor)

@@ -4,3 +4,6 @@ The user's design decisions, in the order they were made. Add new decisions at t
 
 - 2026-11-27 — The pilot sees rock formations through the forward glass and incoming torpedoes on an analog display. During the two-person oxygen repair, the submarine coasts on its last heading and depth.
 - 2026-11-27 — The supplied image establishes the low-poly 1980s industrial cabin. Deliver a complete submarine in the Unity Models folder with individually editable fittings, controls and station assemblies, plus the Blender source.
+- 2026-11-27 — The Blender Cycles cabin render (`Source~/Previews/Kabin.png`) is the visual target for the in-game cabin lighting: warm soft practicals with soft shadows, warm bounce fill, a dark teal underwater view through the forward glass.
+- 2026-11-27 — The underwater environment follows the user's two dark purple/maroon reference frames: realistic and very dark, never flat black; looking up shows faint surface light with moving ripple patches. This replaces the teal water colour from the Blender render.
+- 2026-11-28 — The forward glass must not reflect or block the view; looking out must clearly read as underwater (gentle wobble and movement in the water outside).

@@ -1,0 +1,26 @@
+{
+    "name": "ScreenFx.Samples",
+    "rootNamespace": "",
+    "references": [
+        "ScreenFx",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "CINEMACHINE_INSTALLED"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "1.0",
+            "define": "CINEMACHINE_INSTALLED"
+        }
+    ],
+    "noEngineReferences": false
+}

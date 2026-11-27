@@ -27,11 +27,14 @@ namespace UnderPressure.EditorTools
         const string LitShader = "UnderPressure/Lit_Env_Underwater";
 
         // ---------- water colours (linear values written as gamma colours where Unity expects them) ----------
-        static readonly Color DeepColor = new Color(0.004f, 0.030f, 0.036f);
-        static readonly Color HorizonColor = new Color(0.006f, 0.050f, 0.060f);
-        static readonly Color ShallowColor = new Color(0.010f, 0.095f, 0.115f);
-        static readonly Color GlowColor = new Color(0.020f, 0.110f, 0.120f);
-        static readonly Color FogColor = new Color(0.006f, 0.046f, 0.054f);
+        // Darkened (×0.5, then ×0.65) on 2026-11-28 after the first in-game look was too bright.
+        static readonly Color DeepColor = new Color(0.0013f, 0.0100f, 0.0120f);
+        static readonly Color HorizonColor = new Color(0.0020f, 0.0160f, 0.0195f);
+        static readonly Color ShallowColor = new Color(0.0033f, 0.0310f, 0.0380f);
+        static readonly Color GlowColor = new Color(0.0065f, 0.0360f, 0.0390f);
+        static readonly Color FogColor = new Color(0.0020f, 0.0150f, 0.0175f);
+        static readonly Color WindowHaze = new Color(0.012f, 0.055f, 0.06f);   // window "breathing" tint (gamma)
+        const float WindowHazeStrength = 0.35f;
         const float FogStart = 12f, FogEnd = 70f, FarClip = 90f;
 
         // ---------- canyon layout (level-designer pass, 2026-11-28): name, type, centre, size w×h×d, yaw, rough ----------
@@ -195,9 +198,9 @@ namespace UnderPressure.EditorTools
                 EditorUtility.SetDirty(sky);
             }
             var window = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_UnderwaterWindow.mat");
-            if (window != null) { window.SetColor("_BreathColor", new Color(0.03f, 0.16f, 0.17f)); EditorUtility.SetDirty(window); }
+            if (window != null) { window.SetColor("_BreathColor", WindowHaze); window.SetFloat("_BreathStrength", WindowHazeStrength); EditorUtility.SetDirty(window); }
             var snow = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_MarineSnow.mat");
-            if (snow != null) { snow.SetColor("_BaseColor", new Color(0.80f, 0.95f, 0.95f)); EditorUtility.SetDirty(snow); }
+            if (snow != null) { snow.SetColor("_BaseColor", new Color(0.55f, 0.70f, 0.72f)); EditorUtility.SetDirty(snow); }
 
             RenderSettings.fogColor = FogColor.gamma;
             RenderSettings.fogMode = FogMode.Linear;
@@ -328,8 +331,8 @@ namespace UnderPressure.EditorTools
             if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); }
             m.shader = sh;
             m.SetColor("_BaseColor", baseColor);
-            m.SetColor("_AmbientTop", new Color(0.10f, 0.36f, 0.38f));
-            m.SetColor("_AmbientBottom", new Color(0.02f, 0.06f, 0.065f));
+            m.SetColor("_AmbientTop", new Color(0.05f, 0.18f, 0.20f));
+            m.SetColor("_AmbientBottom", new Color(0.012f, 0.035f, 0.04f));
             m.SetFloat("_AmbientStrength", 1f);
             setup?.Invoke(m);
             EditorUtility.SetDirty(m);

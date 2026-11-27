@@ -205,8 +205,8 @@ namespace UnderPressure.EditorTools
             if (mat == null) { mat = new Material(sh); AssetDatabase.CreateAsset(mat, WindowMatPath); }
             mat.shader = sh;
             mat.SetFloat("_WobbleAmount", 0.008f);
-            mat.SetColor("_BreathColor", new Color(0.14f, 0.05f, 0.20f, 1f));
-            mat.SetFloat("_BreathStrength", 0.9f);
+            mat.SetColor("_BreathColor", new Color(0.012f, 0.055f, 0.06f, 1f));   // dark blue-green water (matches UnderwaterWorldBuilder)
+            mat.SetFloat("_BreathStrength", 0.35f);
             mat.renderQueue = -1;                      // use the shader queue (Transparent-499)
             EditorUtility.SetDirty(mat);
             return mat;

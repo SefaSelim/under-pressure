@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 00:46 (UTC+3)
+**Son güncelleme:** 2026-11-28 01:35 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -15,7 +15,15 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Kabin ışığı Blender kabin renderını görsel hedef alır: tavandaki üç lambadan aşağı düşen sıcak, yumuşak ışık ve yumuşak gölgeler; tavana ve duvarlara sekmiş sıcak dolgu; kıçtaki sonar masasının arkasından hafif sıcak dolgu; ön camdan içeri sızan soğuk, camgöbeği su ışığı. Camın dışı gökyüzü değil, derin sudur.
 
-🟡 Su altı ortamı çok karanlıktır ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk mor ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah, koyu bordo bir derinliğe döner. Dışarıdaki her şey yaklaşık 8 metreden sonra bu koyu suya karışmaya başlar ve 50 metrede tamamen kaybolur. Kabinin içi bu sisten etkilenmez.
+🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez.
+
+🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer. Rota, sürüş ve geçit kuralları henüz yoktur; bu yalnızca çevredir.
+
+🟡 Pruvada dışarıdaki suya bakan iki projektör ve geniş, zayıf bir dolgu ışığı vardır; dümenci önündeki kaya yüzlerini bu ışıkta görür. Pruvanın altından ve kıçtan arada bir kabarcık öbekleri yükselir.
+
+🟡 Su canlıdır ama oyunu etkilemez: denizaltının çevresinde dolaşan ve gövdeden kaçınan küçük gümüşi balık sürüleri, uzun döngülerle ağır ağır yüzen birkaç büyük balık ve soluk camgöbeği ışıkla nabız gibi parlayan denizanaları vardır. Bunlar yalnızca görseldir; çarpışmaz, ağ üzerinden eşlenmez.
+
+🟡 Ekranda çok hafif film greni ve yalnızca kenarlarda belli belirsiz bir renk kayması vardır (1980'ler optiği hissi); kabinin okunurluğunu bozan bükme efektleri kullanılmaz.
 
 🟡 Ön cam yansıma yapmaz; dümenci dışarıyı doğrudan görür. Camın ardındaki su hafifçe dalgalanır ve ışığı yavaşça değişir. Pruvanın önünde sürekli süzülen, yavaşça batan küçük deniz karı parçacıkları vardır; denizaltı ilerledikçe aralarından geçer. Yakındaki nesneler (dümen, eller) dalgalanmaz.
 
@@ -32,3 +40,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-27 23:17 (UTC+3) — SefaSelim (Claude Code) — Kabin ışığının Blender renderına (Kabin.png) göre ayarlanması ve camın dışının koyu su rengi olması kaydedildi.
 - 2026-11-27 23:30 (UTC+3) — SefaSelim (Claude Code) — Su altı ortamı kaydedildi: koyu mor-bordo derin su, yukarıda soluk yüzey ışığı ve kayan dalga lekeleri, 8–50 m görüş sisi. Camın dışındaki camgöbeği su rengi yerine bu ortam geçti.
 - 2026-11-28 00:46 (UTC+3) — SefaSelim (Claude Code) — Ön camın yansıması kaldırıldı; camın ardındaki suya hafif dalgalanma, yavaş ışık değişimi ve pruvanın önüne deniz karı parçacıkları eklendi.
+- 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararıyla su PLAN.md'deki koyu mavi-yeşile döndü (mor-bordonun yerine); sis 12–70 m. Başlangıç kanyonu, deniz tabanı, pruva projektörleri, kabarcıklar, balık sürüleri, büyük balıklar, denizanaları ve hafif VolFx gren/renk kayması eklendi (yalnızca çevre, oyun kuralı yok).

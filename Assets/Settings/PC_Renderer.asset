@@ -1518,7 +1518,7 @@ MonoBehaviour:
   _event: 550
   _format:
     enabled: 1
-    value: 0
+    value: 9
   _mask:
     enabled: 0
     value:

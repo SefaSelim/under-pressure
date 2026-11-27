@@ -29,3 +29,14 @@ What is actually implemented today. Update it when an implementation is finished
 - `UnderPressure_Submarine.prefab › Outside_Water` holds `Marine_Snow_Fine` (75/s, 10–16 s, 3–7 cm) and `Marine_Snow_Motes` (10/s, 14–22 s, 14–32 cm): world-space, slowly sinking, noise-drifting specks in an 18 × 10 × 22 m box ahead of the bow, additive `M_Env_MarineSnow` with the generated soft dot `T_Env_SoftDot.png`. Rebuild everything with *Tools › Under Pressure › Build Underwater Window* (`Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs`).
 - Sky material: light shafts 0.15 → 0.6, glow colour slightly stronger, so level views show slow movement.
 - Not checked: Play Mode, the moving wobble (stills only), Scene view (it has no opaque texture, so the glass may look black there).
+
+## 2026-11-28 — Living underwater surroundings (environment only)
+
+- Water is dark blue-green again: sky material, fog (linear 12–70 m, colour ≈ 0.07/0.24/0.26 gamma), window breath and marine-snow tints; Main Camera far clip 90 m.
+- `Assets/Environment/Underwater/World/Env_UnderwaterWorld.prefab` (scene root at the origin): 42 procedural low-poly rock pieces in `Canyon_Walls`, `Opening`, `Shelf`, `Boulders`, `Silhouettes` plus `Seabed/SB_Main` (90 × 190 m, trench from z 60 to 80 down to y −12), all from the level-designer layout around the submarine at the origin (bow +Z). Nearest rock is 3.74 m from the hull bounds; all 12 boulders rest on the seabed; no colliders anywhere in the environment. `Life`: 4 `FishSchool` (24–40 fish), `Cruisers` (3 large fish), `Jellyfish` (9), all draw-only (`Graphics.RenderMesh*`), avoid a hull capsule, run in edit mode too. `Env_Underwater_Volume`: global Volume (priority 5) with VolFx Grain 0.12 @ 24 fps and Chromatic radial 0.012.
+- `Env_SubExterior.prefab` (scene root, `FollowTarget` → submarine root): `Searchlight_Port` (soft shadows) / `Searchlight_Starboard` spots (46°, 22, 40 m), `Bow_Wide_Fill` (130°, 4, 16 m), three bubble emitters (bow port/starboard, aft). The submarine prefab itself is untouched.
+- `Lit_Env_Underwater.shader` lights all of this with its own water ambient instead of the warm cabin Trilight; `_WIGGLE` (fish swim) and `_PULSE` (jellyfish) keywords.
+- `PC_Renderer.asset` VolFx feature colour format ARGB32 → DefaultHDR (URP bloom/tonemap after VolFx get unclamped colour).
+- Rebuild everything with *Tools › Under Pressure › Build Underwater World* (`Editor/UnderwaterWorldBuilder.cs`).
+- Not verified: sea-life motion in Play Mode (the Editor was unfocused so frames did not advance); performance numbers.
+- Known: the submarine exterior is still lit by the warm cabin ambient when seen from outside.

@@ -15,11 +15,11 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.078, g: 0, b: 0.014, a: 1}
+  m_FogColor: {r: 0.07016476, g: 0.23746115, b: 0.25766778, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 8
-  m_LinearFogEnd: 50
+  m_LinearFogStart: 12
+  m_LinearFogEnd: 70
   m_AmbientSkyColor: {r: 0.28, g: 0.27, b: 0.22, a: 1}
   m_AmbientEquatorColor: {r: 0.38, g: 0.36, b: 0.27, a: 1}
   m_AmbientGroundColor: {r: 0.48, g: 0.43, b: 0.31, a: 1}
@@ -176,6 +176,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
+--- !u!1001 &306373388
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2889493024306275312, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5551178632276925155, guid: c9e223a928f302445a6e400204271368, type: 3}
+      propertyPath: m_Name
+      value: Env_UnderwaterWorld
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c9e223a928f302445a6e400204271368, type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,7 +292,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.05
-  far clip plane: 70
+  far clip plane: 90
   field of view: 62.6
   orthographic: 0
   orthographic size: 5
@@ -440,6 +497,63 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &702466088
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5726483312376527198, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_Name
+      value: Env_SubExterior
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8341009180630113748, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a93643f37d6838a41b4716ca6ef67c44, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,3 +611,5 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 303491388}
+  - {fileID: 306373388}
+  - {fileID: 702466088}

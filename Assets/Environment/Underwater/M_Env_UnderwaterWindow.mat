@@ -34,7 +34,7 @@ Material:
     - _WobbleScale: 3
     - _WobbleSpeed: 0.6
     m_Colors:
-    - _BreathColor: {r: 0.14, g: 0.05, b: 0.2, a: 1}
+    - _BreathColor: {r: 0.03, g: 0.16, b: 0.17, a: 1}
     - _Tint: {r: 0.92, g: 0.95, b: 0.96999997, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

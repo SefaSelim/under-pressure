@@ -1,0 +1,63 @@
+// Shared helpers for the ambient sea life (visual only, client-local, no colliders, no networking).
+using UnityEngine;
+
+namespace UnderPressure.Environment
+{
+    public static class SeaLifeUtil
+    {
+        // The submarine hull approximated as a capsule in the submarine's local space (bow +Z).
+        // Hull renderer bounds are about x ±3.5, y -1.6..6.5 (sail), z -9.9..6.3; life keeps a margin.
+        static readonly Vector3 HullA = new Vector3(0f, 1.6f, -10.5f);
+        static readonly Vector3 HullB = new Vector3(0f, 1.6f, 7.0f);
+        const float HullRadius = 5.0f;
+
+        static Transform s_Hull;
+
+        // The submarine is found by name so the life does not need a reference into the submarine prefab.
+        public static Transform FindHull(Transform assigned)
+        {
+            if (assigned != null) return assigned;
+            if (s_Hull == null) s_Hull = FindRoot("UnderPressure_Submarine");
+            return s_Hull;
+        }
+
+        // Finds a scene ROOT object by name. The submarine prefab contains a child with the same name
+        // (the imported model), so a plain GameObject.Find can return that rotated child instead.
+        public static Transform FindRoot(string name)
+        {
+            for (int s = 0; s < UnityEngine.SceneManagement.SceneManager.sceneCount; s++)
+            {
+                var scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(s);
+                if (!scene.isLoaded) continue;
+                foreach (var root in scene.GetRootGameObjects())
+                    if (root.name == name) return root.transform;
+            }
+            var go = GameObject.Find(name);
+            return go != null ? go.transform : null;
+        }
+
+        // Push vector away from the hull capsule (zero when clear). strength grows inside the margin.
+        public static Vector3 HullPush(Transform hull, Vector3 worldPos, float margin)
+        {
+            if (hull == null) return Vector3.zero;
+            Vector3 a = hull.TransformPoint(HullA), b = hull.TransformPoint(HullB);
+            Vector3 ab = b - a;
+            float t = Mathf.Clamp01(Vector3.Dot(worldPos - a, ab) / ab.sqrMagnitude);
+            Vector3 closest = a + ab * t;
+            Vector3 away = worldPos - closest;
+            float d = away.magnitude;
+            float limit = HullRadius + margin;
+            if (d >= limit || d < 1e-4f) return Vector3.zero;
+            return away / d * ((limit - d) / margin);
+        }
+
+        // Time step that also works in edit mode (where Time.deltaTime is not meaningful).
+        public static float Step(ref double lastTime)
+        {
+            double now = Application.isPlaying ? Time.timeAsDouble : Time.realtimeSinceStartupAsDouble;
+            float dt = lastTime <= 0 ? 0f : (float)(now - lastTime);
+            lastTime = now;
+            return Mathf.Clamp(dt, 0f, 0.1f);
+        }
+    }
+}

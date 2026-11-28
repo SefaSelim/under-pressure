@@ -41,6 +41,9 @@ namespace UnderPressure.Tutorial
             public Puzzle puzzle;
             [Tooltip("Spotlights on while this lesson runs (the rest of the cabin stays dark).")]
             public Spot[] spots = new Spot[0];
+            [Tooltip("Objects the crew must use in this lesson; they get a softly blinking white outline. Scene object " +
+                     "names, '*' matches any text (Keyboard_Key_*_Pivot).")]
+            public string[] outlines = new string[0];
             [Tooltip("Ids of the opening line and the three hints (each harsher and more explicit).")]
             public string intro;
             public string[] hints = new string[3];
@@ -91,6 +94,20 @@ namespace UnderPressure.Tutorial
             [Tooltip("The lesson during which this light stays on.")]
             public Puzzle litIn;
         }
+        [Header("Outlines (what to use now)")]
+        public Color outlineColor = Color.white;
+        [Tooltip("Outline width, pixels.")]
+        [Range(0f, 10f)] public float outlineWidth = 6f;
+        [Tooltip("One blink (bright, dim, bright), seconds.")]
+        public float blinkPeriod = 1.2f;
+        [Tooltip("Outline opacity at the dim point of the blink.")]
+        [Range(0f, 1f)] public float blinkMin = 0.2f;
+
+        [Header("Skip")]
+        [Tooltip("Seconds the skip key (Tab) must be held to skip the tutorial for everyone.")]
+        public float skipHoldSeconds = 2f;
+        public string skipHint = "TAB BASILI TUT  ·  EĞİTİMİ ATLA";
+
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;
         public float spotAngle = 42f;

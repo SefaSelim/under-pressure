@@ -421,11 +421,19 @@ namespace UnderPressure.Intro
             built.Add(go);
             go.transform.position = medalPos;
             medal = go.transform;
-            var mf = go.AddComponent<MeshFilter>();
-            mf.sharedMesh = MedalMesh(config.medalRadius, config.medalRadius * config.medalThickness, 128);
-            var mr = go.AddComponent<MeshRenderer>();
-            mr.sharedMaterials = new[] { config.medalFront, config.medalBack != null ? config.medalBack : config.medalFront };
-            mr.shadowCastingMode = ShadowCastingMode.Off;
+            if (config.medalModel != null)
+            {
+                var model = Instantiate(config.medalModel, medal, false);
+                model.transform.localScale *= config.medalRadius;
+            }
+            else
+            {
+                var mf = go.AddComponent<MeshFilter>();
+                mf.sharedMesh = MedalMesh(config.medalRadius, config.medalRadius * config.medalThickness, 128);
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterials = new[] { config.medalFront, config.medalBack != null ? config.medalBack : config.medalFront };
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+            }
 
             // A metal coin on black reflects black: give it a dark room with one soft light strip to mirror.
             var cube = SoftboxCubemap(64);
@@ -466,7 +474,7 @@ namespace UnderPressure.Intro
         void UpdateMedal(float t, float len)
         {
             // Lights rise out of the black; the coin turns once and settles face-on, where the glint and ping land.
-            float lights = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 2.2f, t));
+            float lights = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 1.15f, t));
             keyLight.intensity = config.keyIntensity * (keyLight.transform.position - medalPos).sqrMagnitude * lights;
             rimLight.intensity = config.rimIntensity * (rimLight.transform.position - medalPos).sqrMagnitude * Mathf.Max(lights, 0.0f);
             float turn = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / 4.8f), 3f);
@@ -551,6 +559,9 @@ namespace UnderPressure.Intro
         {
             var cube = new Cubemap(size, TextureFormat.RGBAHalf, false);
             var px = new Color[size * size];
+            Vector3 stripDir = new Vector3(-0.45f, 0.75f, -0.5f).normalized;
+            Vector3 stripWidth = Vector3.Cross(Vector3.up, stripDir).normalized;
+            Vector3 rimDir = new Vector3(0.6f, 0.2f, 0.75f).normalized;
             foreach (CubemapFace face in Enum.GetValues(typeof(CubemapFace)))
             {
                 if (face == CubemapFace.Unknown)
@@ -560,9 +571,10 @@ namespace UnderPressure.Intro
                     {
                         Vector3 d = FaceDir(face, (x + 0.5f) / size * 2f - 1f, (y + 0.5f) / size * 2f - 1f).normalized;
                         // Strip centred up and to the upper left of the camera side.
-                        Vector3 stripDir = new Vector3(-0.45f, 0.75f, -0.5f).normalized;
-                        float k = Mathf.Pow(Mathf.Max(0f, Vector3.Dot(d, stripDir)), 18f) * 2.5f;
-                        float rim = Mathf.Pow(Mathf.Max(0f, Vector3.Dot(d, new Vector3(0.6f, 0.2f, 0.75f).normalized)), 10f) * 0.6f;
+                        float crossStrip = Vector3.Dot(d, stripWidth);
+                        float k = Mathf.Pow(Mathf.Max(0f, Vector3.Dot(d, stripDir)), 5f)
+                            * Mathf.Exp(-40f * crossStrip * crossStrip) * 2.5f;
+                        float rim = Mathf.Pow(Mathf.Max(0f, Vector3.Dot(d, rimDir)), 10f) * 0.6f;
                         float v = 0.05f + k;
                         px[y * size + x] = new Color(v + rim * 0.55f, v + rim * 0.68f, v + rim, 1f);
                     }

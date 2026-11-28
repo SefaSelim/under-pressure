@@ -46,6 +46,14 @@ def finish_gear():
             welt(side+' ankle binding',[(x+.051*cos(k*pi/12),.003+.061*sin(k*pi/12),z+.009*cos(k*pi/12+.5)) for k in range(25)],.0044,'Lining',side+'LowerLeg')
         for j in (-1,1):
             welt(side+' heel reinforced edge',[(x+j*.041,.060,.047),(x+j*.039,.065,.084),(x+j*.034,.057,.122),(x+j*.027,.056,.156)],.0024,'Lining',side+'Foot')
-        for j in range(3):
-            yy=-.060+.021*j
-            welt(side+' glove back pintuck',[(s*.469,yy,.806),(s*.476,yy-.001,.821),(s*.472,yy-.002,.844)],.0018,'Lining',side+'Hand')
+    # Turn the hand from edge-on at the wrist to a relaxed three-quarter palm.
+    for obj in parts:
+        if 'glove' not in obj.name.lower():continue
+        side=1 if obj.name.startswith('Left') else -1
+        pivot=Vector((side*.432,-.036,.870))
+        for vertex in obj.data.vertices:
+            rel=vertex.co-pivot
+            blend=max(0.,min(1.,-rel.z/.076))
+            angle=side*.64*blend*blend*(3-2*blend)
+            vertex.co=pivot+Vector((rel.x*cos(angle)-rel.y*sin(angle),rel.x*sin(angle)+rel.y*cos(angle),rel.z))
+        obj.data.update()

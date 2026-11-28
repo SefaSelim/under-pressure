@@ -46,8 +46,9 @@ namespace UnderPressure.Intro
         readonly System.Random rng = new System.Random(417);
 
         // Map
-        readonly List<RectTransform> routeDots = new List<RectTransform>();
-        readonly List<RectTransform> projDots = new List<RectTransform>();
+        readonly List<RectTransform> confirmedTrack = new List<RectTransform>();
+        readonly List<RectTransform> forecastTrack = new List<RectTransform>();
+        RectTransform traceTip;
         RectTransform contactRing, crosshair;
         CanvasGroup callout;
         Vector2 contactPos, crossStart;
@@ -80,7 +81,7 @@ namespace UnderPressure.Intro
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(W, H);
-            scaler.matchWidthOrHeight = 1f;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
             // A fixed 1920×1080 frame in the middle; wider screens get black sides from the screens' own backgrounds.
             var frameGo = new GameObject("Frame", typeof(RectTransform));
@@ -228,11 +229,10 @@ namespace UnderPressure.Intro
         {
             Reveal(mapTyped, t);
             float route = Mathf.InverseLerp(0.8f, 4.2f, t);
-            for (int i = 0; i < routeDots.Count; i++)
-                routeDots[i].gameObject.SetActive(i < Mathf.RoundToInt(route * routeDots.Count));
-            float proj = Mathf.InverseLerp(4.6f, 5.8f, t);
-            for (int i = 0; i < projDots.Count; i++)
-                projDots[i].gameObject.SetActive(i < Mathf.RoundToInt(proj * projDots.Count) && Mathf.Repeat(t * 2f, 1f) < 0.8f);
+            Vector2 tip = RevealTrack(confirmedTrack, route);
+            traceTip.anchoredPosition = tip;
+            traceTip.gameObject.SetActive(t >= 0.8f && t < 4.2f);
+            RevealTrack(forecastTrack, Mathf.InverseLerp(4.6f, 5.8f, t));
             bool atContact = t > 4.2f;
             contactRing.gameObject.SetActive(atContact);
             if (atContact)
@@ -408,26 +408,30 @@ namespace UnderPressure.Intro
             Tag(p, "LIVE", new Rect(1760, 1004, 100, 44), 34);
             Line(p, new Vector2(60, 990), new Vector2(1860, 990), 2f, cfg.phosphorDim);
 
-            Color grid = cfg.phosphorDim * new Color(1, 1, 1, 0.28f);
-            for (float lon = -80f; lon <= 50f; lon += 10f)
-                Line(p, Geo(lon, Lat0), Geo(lon, Lat1), 1f, grid);
-            for (float lat = 30f; lat <= 80f; lat += 10f)
-                Line(p, Geo(Lon0, lat), Geo(Lon1, lat), 1f, grid);
+            if (cfg.atlanticChart != null)
+                Raw(p, "Atlantic chart", MapRect, Color.white).texture = cfg.atlanticChart;
+            else
+            {
+                Color grid = cfg.phosphorDim * new Color(1, 1, 1, 0.28f);
+                for (float lon = -80f; lon <= 50f; lon += 10f)
+                    Line(p, Geo(lon, Lat0), Geo(lon, Lat1), 1f, grid);
+                for (float lat = 30f; lat <= 80f; lat += 10f)
+                    Line(p, Geo(Lon0, lat), Geo(Lon1, lat), 1f, grid);
+                foreach (var c in Coasts)
+                    for (int i = 0; i + 3 < c.Length; i += 2)
+                        Line(p, Geo((float)c[i], (float)c[i + 1]), Geo((float)c[i + 2], (float)c[i + 3]), 2f, cfg.phosphorDim);
+            }
             Frame(p, MapRect, cfg.phosphorDim);
-            foreach (var c in Coasts)
-                for (int i = 0; i + 3 < c.Length; i += 2)
-                    Line(p, Geo((float)c[i], (float)c[i + 1]), Geo((float)c[i + 2], (float)c[i + 3]), 2f, cfg.phosphorDim);
-
-            Dots(p, Route, 10f, 5f, cfg.phosphor, routeDots);
-            Dots(p, Projected, 22f, 4f, cfg.phosphorDim, projDots);
-            foreach (var d in routeDots) d.gameObject.SetActive(false);
-            foreach (var d in projDots) d.gameObject.SetActive(false);
+            BuildTrack(p, Route, false, confirmedTrack);
+            BuildTrack(p, Projected, true, forecastTrack);
+            traceTip = Raw(p, "Trace head", new Rect(0, 0, 8, 8), cfg.phosphor).rectTransform;
+            traceTip.pivot = Vector2.one * 0.5f;
 
             Vector2 norfolk = Geo(-76.3f, 36.9f);
             Vector2 murmansk = Geo(33.4f, 69.1f);
             contactPos = Geo(-8f, 63f);
             Raw(p, "Norfolk", new Rect(norfolk.x - 6, norfolk.y - 6, 12, 12), cfg.phosphor);
-            Text(p, cfg.screenFont, "NORFOLK, VA", new Rect(norfolk.x + 14, norfolk.y - 16, 260, 32), 28, TextAlignmentOptions.Left, cfg.phosphor);
+            Text(p, cfg.screenFont, "NORFOLK, VA", new Rect(norfolk.x + 14, norfolk.y - 36, 260, 32), 28, TextAlignmentOptions.Left, cfg.phosphor);
             Raw(p, "Murmansk", new Rect(murmansk.x - 6, murmansk.y - 6, 12, 12), cfg.phosphorDim);
             Text(p, cfg.screenFont, "SEVEROMORSK", new Rect(murmansk.x - 120, murmansk.y + 14, 240, 32), 28, TextAlignmentOptions.Center, cfg.phosphorDim);
             Text(p, cfg.screenFont, "GIUK GAP", new Rect(contactPos.x - 60, contactPos.y - 60, 200, 30), 26, TextAlignmentOptions.Left, cfg.phosphorDim);
@@ -458,31 +462,50 @@ namespace UnderPressure.Intro
             callout = calloutGo.AddComponent<CanvasGroup>();
             callout.alpha = 0f;
             var cp = (RectTransform)calloutGo.transform;
-            float cx = contactPos.x - 520, cy = contactPos.y - 300;
+            float cx = contactPos.x - 520, cy = contactPos.y + 64;
             Raw(cp, "Back", new Rect(cx, cy, 460, 200), cfg.screenBackground * new Color(1, 1, 1, 0.92f));
             Frame(cp, new Rect(cx, cy, 460, 200), cfg.phosphor);
             Tag(cp, "LAST CONTACT", new Rect(cx + 16, cy + 140, 260, 44), 36);
             Text(cp, cfg.screenFont, "HEADING  045  /  12 KTS\nDEPTH    UNKNOWN\nDEST.    SOVIET WATERS", new Rect(cx + 18, cy + 18, 430, 112), 30,
                 TextAlignmentOptions.TopLeft, cfg.phosphor);
-            Line(cp, new Vector2(cx + 460, cy + 100), contactPos + new Vector2(-40, -20), 2f, cfg.phosphor);
+            Line(cp, new Vector2(cx + 460, cy + 100), contactPos + new Vector2(-40, 20), 2f, cfg.phosphor);
 
             AddTyped(mapTyped, Text(p, cfg.screenFont, "A> TRACE LAST CONTACT  ...  MATCH FOUND", new Rect(60, 60, 1200, 50), 40,
                 TextAlignmentOptions.Left, cfg.phosphor), 0.2f, 30f);
         }
 
-        void Dots(RectTransform p, float[] pts, float spacing, float size, Color c, List<RectTransform> into)
+        void BuildTrack(RectTransform parent, float[] coordinates, bool dashed, List<RectTransform> segments)
         {
-            for (int i = 0; i + 3 < pts.Length; i += 2)
+            for (int i = 0; i + 3 < coordinates.Length; i += 2)
             {
-                Vector2 a = Geo(pts[i], pts[i + 1]), b = Geo(pts[i + 2], pts[i + 3]);
-                float len = Vector2.Distance(a, b);
-                int n = Mathf.Max(1, Mathf.RoundToInt(len / spacing));
-                for (int k = 0; k < n; k++)
+                Vector2 a = Geo(coordinates[i], coordinates[i + 1]);
+                Vector2 b = Geo(coordinates[i + 2], coordinates[i + 3]);
+                float distance = Vector2.Distance(a, b);
+                int count = Mathf.Max(1, Mathf.RoundToInt(distance / (dashed ? 26f : 8f)));
+                for (int j = 0; j < count; j++)
                 {
-                    Vector2 q = Vector2.Lerp(a, b, k / (float)n);
-                    into.Add(Raw(p, "Dot", new Rect(q.x - size / 2, q.y - size / 2, size, size), c).rectTransform);
+                    Vector2 start = Vector2.Lerp(a, b, j / (float)count);
+                    Vector2 end = Vector2.Lerp(a, b, (j + (dashed ? 0.58f : 1f)) / count);
+                    var segment = Line(parent, start, end, dashed ? 2f : 3f, dashed ? cfg.phosphorDim : cfg.phosphor);
+                    segment.localScale = new Vector3(0f, 1f, 1f);
+                    segments.Add(segment);
                 }
             }
+        }
+
+        static Vector2 RevealTrack(List<RectTransform> segments, float progress)
+        {
+            float cursor = progress * segments.Count;
+            Vector2 tip = segments[0].anchoredPosition;
+            for (int i = 0; i < segments.Count; i++)
+            {
+                RectTransform segment = segments[i];
+                float visible = Mathf.Clamp01(cursor - i);
+                segment.localScale = new Vector3(visible, 1f, 1f);
+                if (visible > 0f)
+                    tip = segment.anchoredPosition + (Vector2)(segment.localRotation * Vector3.right) * (segment.sizeDelta.x * visible);
+            }
+            return tip;
         }
 
         // ------------------------------------------------------------------ sonar
@@ -666,7 +689,7 @@ namespace UnderPressure.Intro
             Line(p, new Vector2(r.xMin, r.yMax), new Vector2(r.xMin, r.yMin), 2f, c);
         }
 
-        void Line(RectTransform p, Vector2 a, Vector2 b, float width, Color c)
+        RectTransform Line(RectTransform p, Vector2 a, Vector2 b, float width, Color c)
         {
             var img = Raw(p, "Line", new Rect(0, 0, 1, 1), c);
             var rt = img.rectTransform;
@@ -675,6 +698,7 @@ namespace UnderPressure.Intro
             Vector2 d = b - a;
             rt.sizeDelta = new Vector2(d.magnitude + width * 0.5f, width);
             rt.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            return rt;
         }
 
         static void Place(RectTransform rt, Rect r)

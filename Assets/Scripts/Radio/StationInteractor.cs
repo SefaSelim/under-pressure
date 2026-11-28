@@ -25,10 +25,6 @@ namespace UnderPressure.Radio
         float dragAccum;
         float wheelAccum;
 
-        Texture2D dotTex;
-        Texture2D ringTex;
-        GUIStyle labelStyle;
-        GUIStyle hintStyle;
 
         void Awake()
         {
@@ -278,7 +274,7 @@ namespace UnderPressure.Radio
             flashUntil = 0f;
         }
 
-        /// <summary>Shows a short warning under the crosshair of the local player for a few seconds.</summary>
+        /// <summary>Shows a short red warning above the crosshair of the local player for a few seconds (the hint is no longer shown).</summary>
         public static void Flash(string text, string hint, float seconds)
         {
             flashText = text;
@@ -286,59 +282,10 @@ namespace UnderPressure.Radio
             flashUntil = Time.time + Mathf.Max(0.1f, seconds);
         }
 
-        // ------------------------------------------------------------ crosshair and hints
+        // ------------------------------------------------------------ crosshair and label
 
-        void OnGUI()
-        {
-            if (!IsLocal || Cursor.lockState != CursorLockMode.Locked || InviteOverlay.IsOpen || motor.stationLocked)
-                return;
-            EnsureGui();
-            float cx = Screen.width * 0.5f, cy = Screen.height * 0.5f;
-            float scale = Mathf.Max(1f, Screen.height / 1080f);
-
-            if (Time.time < flashUntil && !string.IsNullOrEmpty(flashText))
-            {
-                // Warnings win over the labels; red, larger, with a soft shake-free fade at the end.
-                float a = Mathf.Clamp01((flashUntil - Time.time) / 0.4f);
-                var warn = new GUIStyle(labelStyle) { fontSize = Mathf.RoundToInt(26 * scale) };
-                warn.normal.textColor = new Color(1f, 0.25f, 0.18f, a);
-                ShadowLabel(new Rect(cx - 260f * scale, cy + 18f * scale, 520f * scale, 36f * scale), flashText, warn, scale);
-                if (!string.IsNullOrEmpty(flashHint))
-                {
-                    var wh = new GUIStyle(hintStyle) { fontSize = Mathf.RoundToInt(14 * scale) };
-                    wh.normal.textColor = new Color(1f, 0.8f, 0.75f, 0.85f * a);
-                    ShadowLabel(new Rect(cx - 260f * scale, cy + 54f * scale, 520f * scale, 24f * scale), flashHint, wh, scale);
-                }
-                return;
-            }
-
-            if (dragTarget is Object dto && dto != null)
-            {
-                labelStyle.fontSize = Mathf.RoundToInt(15 * scale);
-                ShadowLabel(new Rect(cx - 220f * scale, cy + 16f * scale, 440f * scale, 26f * scale), dragTarget.Label, labelStyle, scale);
-                hintStyle.fontSize = Mathf.RoundToInt(12 * scale);
-                string dl = dragTarget.DragLabel;
-                if (!string.IsNullOrEmpty(dl))
-                    ShadowLabel(new Rect(cx - 220f * scale, cy + 38f * scale, 440f * scale, 22f * scale), dl, hintStyle, scale);
-                return;
-            }
-
-            StationControl shown = dragging != null ? dragging : hovered;
-            bool targetShown = shown == null && aimTarget is Object ao && ao != null;
-            if (shown != null || targetShown)
-            {
-                labelStyle.fontSize = Mathf.RoundToInt(15 * scale);
-                string text = shown != null ? LabelFor(shown) : aimTarget.Label;
-                ShadowLabel(new Rect(cx - 220f * scale, cy + 16f * scale, 440f * scale, 26f * scale), text, labelStyle, scale);
-                hintStyle.fontSize = Mathf.RoundToInt(12 * scale);
-                string hint = shown != null ? HintFor(shown) : aimTarget.Hint;
-                if (!string.IsNullOrEmpty(hint))
-                    ShadowLabel(new Rect(cx - 220f * scale, cy + 38f * scale, 440f * scale, 22f * scale), hint, hintStyle, scale);
-            }
-        }
-
-        // The crosshair itself is the shared one (CrosshairHUD: ink dot, hand icon on something to grab; merge
-        // decision 2026-11-28): over a control of ours, or while holding one, it shows the hand icon.
+        // The crosshair itself is the shared one (CrosshairHUD: it turns yellow on something to use; merge
+        // decision 2026-11-28): over a control of ours, or while holding one, it is yellow and the name sits above it.
         void LateUpdate()
         {
             if (!IsLocal)
@@ -354,19 +301,36 @@ namespace UnderPressure.Radio
                           || (aimTarget is Object ao && ao != null);
             bool shown = Cursor.lockState == CursorLockMode.Locked && !InviteOverlay.IsOpen && !motor.stationLocked;
             hud.SetStationHand(aiming && shown, dragging != null && shown);   // a knob held and turned: double arrow
+            Color color = GreenLabel;
+            hud.SetLabel(shown ? CurrentLabel(out color) : null, color);
+        }
+
+        static readonly Color GreenLabel = new Color(0.75f, 1f, 0.8f, 1f);
+        static readonly Color WarnLabel = new Color(1f, 0.25f, 0.18f, 1f);
+
+        /// <summary>
+        /// The one line shown above the crosshair (MAIN_GDD: the name of what is under it; no instruction lines):
+        /// a warning while one is up, else the dragged item's name, else the control or target's name.
+        /// </summary>
+        string CurrentLabel(out Color color)
+        {
+            color = GreenLabel;
+            if (Time.time < flashUntil && !string.IsNullOrEmpty(flashText))
+            {
+                color = WarnLabel;
+                return flashText;
+            }
+            if (dragTarget is Object dto && dto != null)
+                return dragTarget.Label;
+            StationControl c = dragging != null ? dragging : hovered;
+            if (c != null)
+                return LabelFor(c);
+            if (aimTarget is Object ao && ao != null)
+                return aimTarget.Label;
+            return null;
         }
 
         UnderPressure.UI.CrosshairHUD hud;
-
-        /// <summary>Text with a soft dark drop shadow so it reads on the pale cabin paint.</summary>
-        static void ShadowLabel(Rect r, string text, GUIStyle style, float scale)
-        {
-            Color keep = style.normal.textColor;
-            style.normal.textColor = new Color(0f, 0f, 0f, 0.7f * keep.a);
-            GUI.Label(new Rect(r.x + 1.5f * scale, r.y + 1.5f * scale, r.width, r.height), text, style);
-            style.normal.textColor = keep;
-            GUI.Label(r, text, style);
-        }
 
         static string LabelFor(StationControl c)
         {
@@ -381,53 +345,6 @@ namespace UnderPressure.Radio
                 case StationControlKind.Enter: return "GİR";
                 default: return c.label;
             }
-        }
-
-        static string HintFor(StationControl c)
-        {
-            if (c.Station != null && !c.Station.Powered)
-                return "elektrik yok";
-            if (c.IsKnob)
-                return "tekerlek: çevir  ·  Shift: hızlı  ·  sol tık basılı sürükle";
-            return null;
-        }
-
-        void EnsureGui()
-        {
-            if (dotTex == null)
-                dotTex = MakeCircle(16, 0f);
-            if (ringTex == null)
-                ringTex = MakeCircle(64, 0.78f);
-            if (labelStyle == null)
-            {
-                labelStyle = new GUIStyle(GUI.skin.label)
-                {
-                    alignment = TextAnchor.UpperCenter,
-                    fontStyle = FontStyle.Bold,
-                    normal = { textColor = new Color(0.75f, 1f, 0.8f, 1f) },
-                };
-                hintStyle = new GUIStyle(labelStyle)
-                {
-                    fontStyle = FontStyle.Normal,
-                    normal = { textColor = new Color(1f, 1f, 1f, 0.75f) },
-                };
-            }
-        }
-
-        static Texture2D MakeCircle(int size, float innerRatio)
-        {
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            float r = size * 0.5f;
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(r, r)) / r;
-                float outer = Mathf.Clamp01((1f - d) * size * 0.25f);
-                float inner = innerRatio <= 0f ? 1f : Mathf.Clamp01((d - innerRatio) * size * 0.25f);
-                tex.SetPixel(x, y, new Color(1f, 1f, 1f, outer * inner));
-            }
-            tex.Apply();
-            return tex;
         }
     }
 }

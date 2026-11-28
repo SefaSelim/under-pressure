@@ -42,6 +42,16 @@ namespace UnderPressure.Tutorial
         /// <summary>Set once it has run (or was skipped) this session.</summary>
         [SyncVar] public bool finished;
 
+        /// <summary>
+        /// Set when the tutorial ends or is skipped; a restart (the scene reloads after the oxygen burst) does not
+        /// play it again until the game is launched again (MAIN_GDD › Başlangıç eğitimi). Server side.
+        /// </summary>
+        public static bool PlayedThisLaunch;
+
+        // Domain reload is off: a new Play session is a new launch.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => PlayedThisLaunch = false;
+
         /// <summary>Raised on every peer when a line starts: index into <see cref="TutorialConfig.lines"/>.</summary>
         public event System.Action<int> LineStarted;
         /// <summary>Raised on every peer when the signal is cut (the end).</summary>
@@ -69,7 +79,7 @@ namespace UnderPressure.Tutorial
             fuse = FindAnyObjectByType<PowerFuseStation>();
             wire = FindAnyObjectByType<WireCabinetStation>();
             oxygen = FindAnyObjectByType<OxygenStation>();
-            if (config == null || !config.playTutorial || finished)
+            if (config == null || !config.playTutorial || finished || PlayedThisLaunch)
             {
                 finished = true;
                 phase = Phase.Done;
@@ -265,6 +275,7 @@ namespace UnderPressure.Tutorial
             phase = Phase.Done;
             finished = true;
             active = false;
+            PlayedThisLaunch = true;
             ReleaseHolds();
             RpcEnd();
             Debug.Log("[Tutorial] finished: the crew is on its own.");
@@ -280,13 +291,48 @@ namespace UnderPressure.Tutorial
 
         SubmarineDrive drive;
 
-        /// <summary>Developer: skip the tutorial now (lights back, events on their timers).</summary>
+        /// <summary>
+        /// Skip the tutorial now (lights back, events on their timers, the submarine moves). A fault the lesson forced
+        /// is put right first, so the crew is not left with a dead cabin it did not cause.
+        /// </summary>
         [Server]
         public void ServerSkip()
         {
             if (phase == Phase.Done) return;
+            Debug.Log("[Tutorial] skipped.");
+            if (active) RepairForcedFaults();
             step = StepCount;
             End();
+        }
+
+        /// <summary>
+        /// Any player held the skip key (MAIN_GDD: herkes atlayabilir). Scene object, so no authority; the sender
+        /// must be a connected player (null is the host's own call).
+        /// </summary>
+        [Command(requiresAuthority = false)]
+        public void CmdSkip(NetworkConnectionToClient sender = null)
+        {
+            if (sender != null && sender.identity == null) return;
+            ServerSkip();
+        }
+
+        void RepairForcedFaults()
+        {
+            // While the tutorial runs the stations' own timers are held, so any fault now is one a lesson forced.
+            if (wire != null && wire.FaultActive)
+                for (int c = 0; c < WireSolution.Count && wire.FaultActive; c++)
+                {
+                    int socket = wire.ServerCorrectSocket(c);
+                    if (socket >= 0) wire.ServerInsert(c, socket);
+                }
+            if (fuse != null && !fuse.Powered && FuseCode.TryParse(fuse.ServerCode, out FuseCode code))
+            {
+                fuse.ServerSetDoor(true);
+                fuse.ServerFlip(code.Index);
+                fuse.ServerSetDoor(false);
+            }
+            if (oxygen != null && !oxygen.Venting && oxygen.Pressure > config.oxygenHoldPressure)
+                oxygen.ServerSetPressure(config.oxygenHoldPressure);
         }
 
         [ClientRpc]

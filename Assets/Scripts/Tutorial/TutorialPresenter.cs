@@ -2,6 +2,7 @@ using TMPro;
 using UnderPressure.Power;
 using UnderPressure.Wire;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace UnderPressure.Tutorial
@@ -11,6 +12,8 @@ namespace UnderPressure.Tutorial
     /// power-cut look of <see cref="ShipPower"/>, dark but not black) while it runs, a warm spotlight from the ceiling
     /// falls on the puzzle being taught (none during the opening), the radio speaks each line (with a
     /// Turkish subtitle at the bottom of the screen), and at the end the radio cuts out and the lights come back.
+    /// The things the crew must use in the current lesson blink with a soft white outline (QuickOutline), and any
+    /// player can hold Tab to skip the tutorial for everyone.
     /// </summary>
     /// <remarks>
     /// Reads the director's SyncVars and events only; no gameplay. The fuse lesson's real power cut and repair also
@@ -53,6 +56,7 @@ namespace UnderPressure.Tutorial
                 director.Ended -= OnEnded;
             }
             if (canvas != null) Destroy(canvas.gameObject);
+            ClearOutlines();
         }
 
         void Start()
@@ -118,6 +122,7 @@ namespace UnderPressure.Tutorial
         void OnEnded()
         {
             ended = true;
+            ClearOutlines();
             if (radio != null && config != null) radio.Cut(config.cutoffClip);
             subtitleUntil = 0f;
             Invoke(nameof(LightsBack), 1.6f);
@@ -158,8 +163,11 @@ namespace UnderPressure.Tutorial
             {
                 shownStep = director.step;
                 PickTargets();
+                PickOutlines();
                 spotLevel = 0f;
             }
+            UpdateOutlines(on);
+            UpdateSkip();
             float want = on && targets.Count > 0 ? 1f : 0f;
             spotLevel = Mathf.MoveTowards(spotLevel, want, Time.deltaTime * (want > spotLevel ? 1.2f : 2f));
             for (int i = 0; i < spots.Count; i++)
@@ -210,6 +218,139 @@ namespace UnderPressure.Tutorial
             }
         }
 
+        // ------------------------------------------------------------------ outlines (what to use now)
+
+        readonly System.Collections.Generic.List<Outline> outlines = new System.Collections.Generic.List<Outline>();
+
+        void PickOutlines()
+        {
+            ClearOutlines();
+            TutorialConfig.Step s = director.CurrentStep;
+            if (director.step < 0 || s == null || s.outlines == null || s.outlines.Length == 0)
+                return;
+            var seen = new System.Collections.Generic.HashSet<GameObject>();
+            Transform[] all = FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (string pattern in s.outlines)
+            {
+                if (string.IsNullOrEmpty(pattern)) continue;
+                int found = 0;
+                foreach (Transform t in all)
+                {
+                    if (t == null || !Matches(t.name, pattern) || !seen.Add(t.gameObject)) continue;
+                    if (t.GetComponentInChildren<Renderer>() == null) continue;
+                    Outline o = t.gameObject.AddComponent<Outline>();
+                    o.OutlineMode = Outline.Mode.OutlineVisible;
+                    o.OutlineWidth = config.outlineWidth;
+                    o.OutlineColor = config.outlineColor;
+                    outlines.Add(o);
+                    found++;
+                }
+                if (found == 0) Debug.LogWarning("[Tutorial] outline target not found: " + pattern);
+            }
+        }
+
+        void ClearOutlines()
+        {
+            foreach (Outline o in outlines)
+                if (o != null) Destroy(o);
+            outlines.Clear();
+        }
+
+        void UpdateOutlines(bool on)
+        {
+            if (outlines.Count == 0)
+                return;
+            if (!on) { ClearOutlines(); return; }
+            // A soft pulse (bright, dim, bright) rather than a hard on/off, so it draws the eye without flicker.
+            float period = Mathf.Max(0.2f, config.blinkPeriod);
+            float k = 0.5f + 0.5f * Mathf.Cos(Time.time * Mathf.PI * 2f / period);
+            Color c = config.outlineColor;
+            c.a *= Mathf.Lerp(config.blinkMin, 1f, k * k * (3f - 2f * k));
+            foreach (Outline o in outlines)
+                if (o != null && o.OutlineColor != c)
+                    o.OutlineColor = c;
+        }
+
+        /// <summary>Name match with '*' as any text.</summary>
+        static bool Matches(string name, string pattern)
+        {
+            if (pattern.IndexOf('*') < 0) return name == pattern;
+            string rx = "^" + System.Text.RegularExpressions.Regex.Escape(pattern).Replace("\\*", ".*") + "$";
+            return System.Text.RegularExpressions.Regex.IsMatch(name, rx);
+        }
+
+        // ------------------------------------------------------------------ skip (hold Tab)
+
+        TextMeshProUGUI skipText;
+        Image skipFill;
+        float skipHeld;
+        bool skipSent;
+
+        void UpdateSkip()
+        {
+            bool can = !director.finished && !ended && !skipSent;
+            bool focused = Application.isFocused && !UnderPressure.Multiplayer.InviteOverlay.IsOpen;
+            Keyboard kb = Keyboard.current;
+            bool held = can && focused && kb != null && kb.tabKey.isPressed;
+            skipHeld = held ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
+            float need = Mathf.Max(0.1f, config.skipHoldSeconds);
+            if (held && skipHeld >= need)
+            {
+                skipSent = true;
+                if (Mirror.NetworkClient.active) director.CmdSkip();
+            }
+            if (skipText != null)
+            {
+                float a = can ? (held ? 1f : 0.55f) : 0f;
+                skipText.alpha = Mathf.MoveTowards(skipText.alpha, a, Time.unscaledDeltaTime * 4f);
+                if (skipFill != null)
+                {
+                    skipFill.fillAmount = Mathf.Clamp01(skipHeld / need);
+                    Color fc = skipFill.color;
+                    fc.a = skipText.alpha;
+                    skipFill.color = fc;
+                }
+            }
+        }
+
+        void BuildSkipHint()
+        {
+            var tgo = new GameObject("SkipHint", typeof(RectTransform));
+            tgo.transform.SetParent(canvas.transform, false);
+            skipText = tgo.AddComponent<TextMeshProUGUI>();
+            if (config.subtitleFont != null) skipText.font = config.subtitleFont;
+            skipText.fontSize = 22f;
+            skipText.color = config.subtitleColor;
+            skipText.alignment = TextAlignmentOptions.TopRight;
+            skipText.textWrappingMode = TextWrappingModes.NoWrap;
+            skipText.raycastTarget = false;
+            skipText.outlineWidth = 0.18f;
+            skipText.outlineColor = new Color32(0, 0, 0, 220);
+            skipText.text = config.skipHint;
+            skipText.alpha = 0f;
+            var rt = skipText.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-40f, -32f);
+            rt.sizeDelta = new Vector2(700f, 34f);
+
+            // Thin bar under the hint that fills while Tab is held.
+            var bgo = new GameObject("SkipFill", typeof(RectTransform));
+            bgo.transform.SetParent(tgo.transform, false);
+            skipFill = bgo.AddComponent<Image>();
+            skipFill.raycastTarget = false;
+            skipFill.color = config.subtitleColor;
+            skipFill.type = Image.Type.Filled;
+            skipFill.fillMethod = Image.FillMethod.Horizontal;
+            skipFill.fillOrigin = (int)Image.OriginHorizontal.Right;
+            skipFill.fillAmount = 0f;
+            var brt = skipFill.rectTransform;
+            brt.anchorMin = new Vector2(0.4f, 0f);
+            brt.anchorMax = new Vector2(1f, 0f);
+            brt.pivot = new Vector2(1f, 1f);
+            brt.anchoredPosition = new Vector2(0f, -4f);
+            brt.sizeDelta = new Vector2(0f, 3f);
+        }
+
         void BuildSubtitles()
         {
             if (config == null || !config.subtitles)
@@ -240,6 +381,7 @@ namespace UnderPressure.Tutorial
             rt.pivot = new Vector2(0.5f, 0f);
             rt.anchoredPosition = new Vector2(0f, 40f);
             rt.sizeDelta = new Vector2(1400f, 160f);
+            BuildSkipHint();   // on the same canvas
         }
     }
 }

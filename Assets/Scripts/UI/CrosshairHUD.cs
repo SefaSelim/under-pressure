@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,33 +6,46 @@ namespace UnderPressure.UI
 {
     /// <summary>
     /// Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the
-    /// centre; while it is on something that can be grabbed the dot is replaced by a yellow fist icon, faded
-    /// when someone else holds it; a short prompt line for other uses). Created at runtime by
-    /// PlayerAvatar for the local player only; purely local.
+    /// centre that turns yellow while it is on something that can be used, faded yellow when someone else holds
+    /// it; a double arrow while a knob is turned; the thing's name grows up out of the crosshair and sits above it).
+    /// Created at runtime by PlayerAvatar for the local player only; purely local.
     /// </summary>
     public sealed class CrosshairHUD : MonoBehaviour
     {
         const string CrosshairResource = "UI/T_Crosshair_Marker";
-        const string HandResource = "UI/T_Icon_Hand";
+        const string DragResource = "UI/T_Icon_DragArrows";
 
         [Tooltip("Crosshair size at 1080p, pixels (scales with screen height).")]
         public float crosshairSize = 80f;
-        public Color promptColor = new Color(0.95f, 0.93f, 0.86f, 0.92f);
-        [Tooltip("Hand icon size at 1080p, pixels (it takes the crosshair dot's place).")]
-        public float handSize = 40f;
         [Tooltip("Adjusting icon size at 1080p, pixels (double arrow shown while a knob is held and turned).")]
         public float dragIconSize = 42f;
-        [Tooltip("Hand icon tint (the texture is already yellow with darker-yellow finger lines; white keeps it as drawn).")]
-        public Color handColor = Color.white;
-        [Tooltip("Hand icon opacity when the thing is held by someone else.")]
-        public float handBusyAlpha = 0.35f;
+        [Tooltip("Crosshair colour when nothing usable is under it.")]
+        public Color idleColor = Color.white;
+        [Tooltip("Crosshair colour while it is on something usable (the old hand icon's yellow).")]
+        public Color interactColor = new Color(1f, 206f / 255f, 48f / 255f, 1f);
+        [Tooltip("Crosshair opacity when the thing is held by someone else.")]
+        public float busyAlpha = 0.35f;
+        [Tooltip("Crosshair scale punch when it turns yellow.")]
+        public float interactPunch = 0.15f;
+
+        [Header("Label above the crosshair")]
+        public Color labelColor = new Color(0.75f, 1f, 0.8f, 1f);
+        public int labelFontSize = 22;
+        [Tooltip("Label rest height above the crosshair centre at 1080p, pixels.")]
+        public float labelHeight = 58f;
+        [Tooltip("Seconds the label takes to grow up out of the crosshair.")]
+        public float labelInTime = 0.24f;
+        [Tooltip("Seconds the label takes to fade out.")]
+        public float labelOutTime = 0.1f;
 
         RawImage crosshair;
-        RawImage hand;
         RawImage dragIcon;
-        const string DragResource = "UI/T_Icon_DragArrows";
-        Text prompt;
+        Text label;
+        CanvasGroup labelGroup;
+        Sequence labelTween;
+        string labelText = string.Empty;
         bool crosshairWanted = true;
+        bool wasInteractive;
 
         public static CrosshairHUD Create()
         {
@@ -56,52 +70,53 @@ namespace UnderPressure.UI
             crosshair = ch.AddComponent<RawImage>();
             crosshair.texture = Resources.Load<Texture2D>(CrosshairResource);
             crosshair.raycastTarget = false;
+            crosshair.color = idleColor;
             var rt = crosshair.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(crosshairSize, crosshairSize);
             rt.anchoredPosition = Vector2.zero;
-
-            var hg = new GameObject("HandIcon", typeof(RectTransform));
-            hg.transform.SetParent(transform, false);
-            hand = hg.AddComponent<RawImage>();
-            hand.texture = Resources.Load<Texture2D>(HandResource);
-            hand.raycastTarget = false;
-            hand.color = handColor;
-            var hrt = hand.rectTransform;
-            hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f);
-            hrt.sizeDelta = new Vector2(handSize, handSize);
-            hrt.anchoredPosition = Vector2.zero;   // in the dot's place
-            hand.enabled = false;
 
             var dg = new GameObject("DragIcon", typeof(RectTransform));
             dg.transform.SetParent(transform, false);
             dragIcon = dg.AddComponent<RawImage>();
             dragIcon.texture = Resources.Load<Texture2D>(DragResource);
             dragIcon.raycastTarget = false;
+            dragIcon.color = interactColor;
             var drt = dragIcon.rectTransform;
             drt.anchorMin = drt.anchorMax = drt.pivot = new Vector2(0.5f, 0.5f);
             drt.sizeDelta = new Vector2(dragIconSize, dragIconSize);
             drt.anchoredPosition = Vector2.zero;
             dragIcon.enabled = false;
 
-            var pr = new GameObject("Prompt", typeof(RectTransform));
-            pr.transform.SetParent(transform, false);
-            prompt = pr.AddComponent<Text>();
-            prompt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            prompt.fontSize = 26;
-            prompt.fontStyle = FontStyle.Bold;
-            prompt.alignment = TextAnchor.UpperCenter;
-            prompt.color = promptColor;
-            prompt.raycastTarget = false;
-            var shadow = pr.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0f, 0f, 0f, 0.55f);
-            shadow.effectDistance = new Vector2(2f, -2f);
-            var prt = prompt.rectTransform;
-            prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
-            prt.pivot = new Vector2(0.5f, 1f);
-            prt.sizeDelta = new Vector2(600f, 40f);
-            prt.anchoredPosition = new Vector2(0f, -crosshairSize * 0.75f);
-            prompt.text = string.Empty;
+            var lg = new GameObject("Label", typeof(RectTransform));
+            lg.transform.SetParent(transform, false);
+            labelGroup = lg.AddComponent<CanvasGroup>();
+            labelGroup.alpha = 0f;
+            labelGroup.blocksRaycasts = false;
+            labelGroup.interactable = false;
+            label = lg.AddComponent<Text>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = labelFontSize;
+            label.fontStyle = FontStyle.Bold;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.color = labelColor;
+            label.raycastTarget = false;
+            var shadow = lg.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.7f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            var lrt = label.rectTransform;
+            lrt.anchorMin = lrt.anchorMax = new Vector2(0.5f, 0.5f);
+            lrt.pivot = new Vector2(0.5f, 0f);   // grows upward from its bottom edge
+            lrt.sizeDelta = new Vector2(900f, 34f);
+            lrt.anchoredPosition = new Vector2(0f, labelHeight);
+            label.text = string.Empty;
+        }
+
+        void OnDestroy()
+        {
+            labelTween?.Kill();
+            if (crosshair != null) crosshair.rectTransform.DOKill();
         }
 
         public void SetCrosshairVisible(bool visible)
@@ -112,59 +127,126 @@ namespace UnderPressure.UI
 
         void RefreshCrosshair()
         {
-            bool show = crosshairWanted && (hand == null || !hand.enabled) && (dragIcon == null || !dragIcon.enabled);
+            bool show = crosshairWanted && (dragIcon == null || !dragIcon.enabled);
             if (crosshair != null && crosshair.enabled != show)
                 crosshair.enabled = show;
         }
 
-        /// <summary>Shows the hand icon in place of the crosshair dot (something can be grabbed);
+        /// <summary>The helm: the crosshair turns yellow on the wheel or a lever;
         /// <paramref name="available"/> false draws it faded (someone else holds it).</summary>
         public void SetHandIcon(bool visible, bool available = true)
         {
             helmHand = visible;
             helmAvailable = available;
-            ApplyHand();
+            ApplyInteract();
         }
 
         /// <summary>
-        /// The ship's stations (radio and sonar, fuse panel, wire cabinet, oxygen pumps) ask for the same hand icon
-        /// while a control of theirs is under the crosshair or held; their own labels and warnings stay theirs.
+        /// The ship's stations (radio and sonar, fuse panel, wire cabinet, oxygen pumps, periscope) turn the crosshair
+        /// yellow while a control of theirs is under it or held; <paramref name="adjusting"/> shows the double arrow.
         /// </summary>
         public void SetStationHand(bool visible, bool adjusting = false)
         {
             stationHand = visible;
             stationAdjusting = adjusting;
-            ApplyHand();
+            ApplyInteract();
         }
 
         bool helmHand, helmAvailable = true, stationHand, stationAdjusting;
 
-        void ApplyHand()
+        void ApplyInteract()
         {
-            if (hand == null)
+            if (crosshair == null)
                 return;
-            // A radio knob held and turned shows the double arrow instead of the hand.
             bool adjusting = stationAdjusting && dragIcon != null;
-            bool visible = (helmHand || stationHand) && !adjusting;
-            if (hand.enabled != visible)
-                hand.enabled = visible;
             if (dragIcon != null && dragIcon.enabled != adjusting)
                 dragIcon.enabled = adjusting;
             RefreshCrosshair();
-            float a = helmHand && !helmAvailable && !stationHand ? handBusyAlpha : 1f;
-            var want = new Color(handColor.r, handColor.g, handColor.b, handColor.a * a);
-            if (hand.color != want)
-                hand.color = want;
+
+            bool interactive = helmHand || stationHand;
+            Color want = idleColor;
+            if (interactive)
+            {
+                float a = helmHand && !helmAvailable && !stationHand ? busyAlpha : 1f;
+                want = new Color(interactColor.r, interactColor.g, interactColor.b, interactColor.a * a);
+            }
+            if (crosshair.color != want)
+                crosshair.color = want;
+
+            if (interactive && !wasInteractive && interactPunch > 0f)
+            {
+                RectTransform rt = crosshair.rectTransform;
+                rt.DOKill(true);
+                rt.localScale = Vector3.one;
+                rt.DOPunchScale(Vector3.one * interactPunch, 0.18f, 1, 0f).SetUpdate(true);
+            }
+            wasInteractive = interactive;
         }
 
-        /// <summary>Shows a short prompt under the crosshair; null or empty hides it.</summary>
-        public void SetPrompt(string text)
+        /// <summary>
+        /// The name of what is under the crosshair, shown above it. A new text grows up out of the crosshair
+        /// (small to full size); null or empty fades it out. Every crosshair label goes through here.
+        /// </summary>
+        public void SetLabel(string text, Color? color = null)
         {
-            if (prompt == null)
+            if (label == null)
                 return;
             string t = text ?? string.Empty;
-            if (prompt.text != t)
-                prompt.text = t;
+            Color c = color ?? labelColor;
+            if (label.color != c)
+                label.color = c;
+            if (t == labelText)
+                return;
+
+            bool wasEmpty = labelText.Length == 0;
+            bool sameThing = !wasEmpty && t.Length > 0 && Head(t) == Head(labelText);
+            labelText = t;
+            if (sameThing && labelGroup.alpha > 0.5f)
+            {
+                // Same control, new value (a knob's number while it turns): just the text, no animation.
+                label.text = t;
+                return;
+            }
+            labelTween?.Kill();
+            RectTransform rt = label.rectTransform;
+
+            if (t.Length == 0)
+            {
+                labelTween = DOTween.Sequence().SetUpdate(true)
+                    .Join(labelGroup.DOFade(0f, labelOutTime))
+                    .OnComplete(() => label.text = string.Empty);
+                return;
+            }
+
+            label.text = t;
+            if (!wasEmpty && labelGroup.alpha > 0.5f)
+            {
+                // Switching straight from one thing to another: a short pop in place.
+                rt.anchoredPosition = new Vector2(0f, labelHeight);
+                labelGroup.alpha = 1f;
+                rt.localScale = Vector3.one * 0.8f;
+                labelTween = DOTween.Sequence().SetUpdate(true)
+                    .Join(rt.DOScale(1f, labelInTime * 0.6f).SetEase(Ease.OutBack));
+                return;
+            }
+
+            rt.anchoredPosition = new Vector2(0f, crosshairSize * 0.15f);
+            rt.localScale = Vector3.one * 0.2f;
+            labelGroup.alpha = 0f;
+            labelTween = DOTween.Sequence().SetUpdate(true)
+                .Join(rt.DOAnchorPosY(labelHeight, labelInTime).SetEase(Ease.OutCubic))
+                .Join(rt.DOScale(1f, labelInTime).SetEase(Ease.OutBack))
+                .Join(labelGroup.DOFade(1f, labelInTime * 0.6f));
         }
+
+        /// <summary>The part before the first "·" (the control's name without its value).</summary>
+        static string Head(string t)
+        {
+            int i = t.IndexOf('·');
+            return (i < 0 ? t : t.Substring(0, i)).Trim();
+        }
+
+        /// <summary>Old name for <see cref="SetLabel"/>.</summary>
+        public void SetPrompt(string text) => SetLabel(text);
     }
 }

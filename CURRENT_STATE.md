@@ -448,3 +448,16 @@ The active Submariner asset uses 154 editable pieces in Blender, 83,714 triangle
 - Checked: EditMode `UnderPressure.Periscope.Tests` 20/20; Play Mode captures of bow, aft, busy label, side/back pose (`Temp/periscope/`, not committed); hover drop 2.02 → 1.92 m, use 1.62 m; leave restores controller, camera (pos, FOV, near clip) and cursor lock; console: no errors.
 - Also checked: real E (from 2.2 m, edge of reach) and Esc key events; walking off after leaving at 180°; a forced power cut while looking (stays in, turns).
 - Not tested: two real players (host + client), late join while someone is in the periscope, a client's view of the turn smoothing, the oxygen-burst restart while in use, a build. In a power cut the sea light and outer searchlights dim as everywhere, so the periscope picture darkens; the periscope itself keeps working (user decision: nothing special).
+
+## 2026-11-28 22:23 (UTC+3) — Opening medal and Atlantic chart
+
+The opening shot loads a two-sided Blender medal with seven URP materials. The Atlantic display combines Natural Earth coastlines and depth contours with the existing contacts, a growing solid trace and a dashed projection. Shot durations, voice recordings and subtitle timings retain their existing config values.
+
+- 2026-11-28 22:02 (UTC+3) — Submariner gloves now have longer staggered fingers, flatter palms and a relaxed wrist angle. Updated Unity skin: 84,194 triangles. Close-up in `Source~/Previews/Eldiven.png`.
+
+## 2026-11-28 23:14 (UTC+3) — Project Silent: yellow crosshair, labels above, tutorial outlines, once per launch, skip
+
+- The crosshair turns yellow (with a small pop) on anything usable; the hand icon is gone. The name of what is under it sits above the crosshair in green and grows up out of it (DOTween); red warnings use the same spot. No hint lines under the crosshair any more.
+- Tutorial: the objects of the current lesson blink with a white QuickOutline (knobs → keyboard → plugs → fuse door and switches → pumps). It plays once per launch (a restart after the oxygen burst skips it); any player holding Tab for 2 s skips it for both, and faults a lesson forced are repaired first.
+- The game is called PROJECT SILENT (title screen, product name). The intro uses Codex's two-sided medal model and the Natural Earth North Atlantic chart.
+- Not tested: real Tab hold, client-side skip with two peers, 16:10 intro framing.

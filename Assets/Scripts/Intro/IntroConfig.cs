@@ -30,6 +30,8 @@ namespace UnderPressure.Intro
         public float titleSeconds = 4f;
 
         [Header("Medal")]
+        [Tooltip("Unit-radius, double-sided presentation model, facing the intro camera along -Z.")]
+        public GameObject medalModel;
         public Material medalFront;
         public Material medalBack;
         [Tooltip("Coin radius (m) and thickness as a share of the radius.")]
@@ -42,13 +44,14 @@ namespace UnderPressure.Intro
         public string medalTitle = "PROJECT SILENT";
 
         [Header("Screens")]
+        public Texture2D atlanticChart;
         public TMP_FontAsset screenFont;
         public TMP_FontAsset titleFont;
         public Color phosphor = new Color(0.62f, 0.93f, 0.62f, 1f);
         public Color phosphorDim = new Color(0.32f, 0.58f, 0.36f, 1f);
         public Color screenBackground = new Color(0.03f, 0.08f, 0.04f, 1f);
         public Color titleColor = new Color(0.86f, 0.88f, 0.9f, 1f);
-        public string gameTitle = "UNDER PRESSURE";
+        public string gameTitle = "PROJECT SILENT";
 
         [Header("Cabin shot")]
         [Tooltip("Full-body character for the two agents (seen from behind).")]

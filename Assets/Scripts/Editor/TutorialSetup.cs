@@ -55,25 +55,30 @@ namespace UnderPressure.EditorTools
             cfg.steps = new[]
             {
                 // 1. Radio: the two knobs and the direction keys (the radio case, port side, z 2.0).
-                Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
+                Outline(Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f))),
+                    "Radio_Knob_Left_Pivot", "Radio_Knob_Right_Pivot", "Radio_Dir_*_Pivot"),
                 // 2. Morse: the radio stays lit (the code comes from it), plus the sonar screen and keyboard on the left
                 //    (z 0.7-1.2) and the chalk Morse chart on the right (z 2.6-3.4): three lights at once.
-                Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
+                Outline(Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
                     Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
+                    "Keyboard_Key_*_Pivot"),
                 // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light),
                 //    plus the paper card to the right of the cables (which sign goes in which socket).
-                Step(TutorialConfig.Puzzle.HelmWires, "TUT_W",
+                Outline(Step(TutorialConfig.Puzzle.HelmWires, "TUT_W",
                     Spot("WireCabinetStation", new Vector3(0f, 0.1f, -0.3f), new Vector3(0.2f, 0.9f, -1.7f)),
                     Spot("Wire_Note_Paper", CentreOffset("Wire_Note_Paper"), new Vector3(-0.15f, 0.85f, -1.5f))),
+                    "Wire_Plug_*_Pivot"),
                 // 4. Fuse box by the aft pressure door.
-                Step(TutorialConfig.Puzzle.FuseBox, "TUT_F",
+                Outline(Step(TutorialConfig.Puzzle.FuseBox, "TUT_F",
                     Spot("PowerFuseStation", Vector3.zero, new Vector3(-1.1f, 0.95f, 0.9f))),
+                    "Fuse_Door_Pivot", "Fuse_Switch_*_Pivot"),
                 // 5. Oxygen pumps on the starboard wall.
-                Step(TutorialConfig.Puzzle.Oxygen, "TUT_O",
+                Outline(Step(TutorialConfig.Puzzle.Oxygen, "TUT_O",
                     Spot("OxygenPressureStation", new Vector3(0f, 0.4f, 0.3f), new Vector3(-1.4f, 1.4f, -0.2f))),
+                    "Oxygen_Release_A_Pivot", "Oxygen_Release_B_Pivot"),
             };
             cfg.openingLine = "TUT_00";
             cfg.endingLine = "TUT_99";
@@ -101,6 +106,13 @@ namespace UnderPressure.EditorTools
                 puzzle = p, spots = spots,
                 intro = prefix + "0", hints = new[] { prefix + "1", prefix + "2", prefix + "3" },
             };
+
+        /// <summary>The objects that blink with a white outline during the lesson (what the crew must use).</summary>
+        static TutorialConfig.Step Outline(TutorialConfig.Step s, params string[] names)
+        {
+            s.outlines = names;
+            return s;
+        }
 
         /// <summary>From an object's position to the middle of what it draws (for roots that sit at the origin).</summary>
         static Vector3 CentreOffset(string name)

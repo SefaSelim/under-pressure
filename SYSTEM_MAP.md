@@ -369,7 +369,7 @@ Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServe
 | `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (asmdef `UnderPressure.Intro.Logic`, no Unity refs) | Shot lengths → current shot and local time, skip fade, single `Ended` event |
 | `Assets/Scripts/Intro/IntroConfig.cs` | Shot lengths, medal lights and materials, screen colours and fonts, agent model/controller/scale/spots, volume, `editorStartShot` for tuning; asset `Assets/Settings/Gameplay/IntroConfig.asset` |
 | `Assets/Scripts/Intro/IntroDirector.cs` | On scene object `Intro`. Plays the seven shots with its own camera (depth +50; Main Camera's culling mask is 0 meanwhile), builds the medal mesh, softbox reflection probe and two spot lights at (0, 5000, 0), the two agents, cabin lamp flicker; skip keys; restores fog, ambient, reflections, cursor and the camera mask; `DeferHost(Action)` for the network manager; statics reset on `SubsystemRegistration` (Play Mode without domain reload) |
-| `Assets/Scripts/Intro/IntroScreens.cs` | Screen-space overlay (sorting 30000, 1920×1080 reference): medal title and line, dossier, map (hand-drawn coastlines, plain lon/lat), sonar scope, title, letterbox, fade, glitch strips, skip hint; textures made in code |
+| `Assets/Scripts/Intro/IntroScreens.cs` | Screen-space overlay (sorting 30000, 1920×1080 reference): medal title and line, dossier, map (Natural Earth chart, lon/lat projection, animated confirmed and projected tracks), sonar scope, title, letterbox, fade, glitch strips, skip hint; textures made in code |
 | `Assets/Scripts/Intro/IntroAudio.cs` | Synthesised drone, medal swell and ping, ticks, CRT on, sonar ping, title hit, glitch |
 | `Assets/Scripts/Multiplayer/UPNetworkManager.cs` | Also: `Start` asks `IntroDirector.DeferHost(HostNow)` before auto-hosting |
 | `Assets/Scripts/Editor/IntroSetup.cs` | Menu *Under Pressure/Setup/Intro*: imports the emblem (height map → normal map), `M_IntroMedalFront/Back.mat`, config links (VT323 SDF, LiberationSans SDF, `Character_01.fbx`, `Sailor.controller`), scene object `Intro`; saves the scene |
@@ -492,3 +492,17 @@ Design delivery only: no scripts.
 | `Assets/Tests/EditMode/Periscope/` (asmdef `UnderPressure.Periscope.Tests`) | 20 rule tests |
 
 **Authority:** the server owns who uses the periscope and the yaw. A client enters only after the `user` SyncVar names it (two simultaneous E presses cannot both get in); it predicts its own turn and sends it at most every 0.05 s, with the final yaw in the leave. Leaving is predicted locally (a `leavePending` flag stops a re-entry until the server clears `user`). Late joiners draw the lift, turn and pose from the two SyncVars. The local player's body is placed on the stand point every LateUpdate with the CharacterController off; NetworkTransform carries it to the others.
+
+The intro config references `Art/Intro/Medal/ProjectSilent_Medal.fbx` and `Art/Intro/Chart/NorthAtlanticChart.png`. The Unity setup menu resolves both assets on rebuild. Editable Blender geometry and the chart generation script are in their respective `Source~` folders.
+
+## 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip
+
+| Script | What it does |
+|---|---|
+| `Scripts/UI/CrosshairHUD.cs` | crosshair white/yellow (interactive), drag arrows, `SetLabel` (label above the crosshair, DOTween grow-in); `SetPrompt` = `SetLabel` |
+| `Scripts/Radio/StationInteractor.cs` | no IMGUI any more; picks the one label (Flash warning > drag target > control > aim target) and sends it to the HUD |
+| `Scripts/Tutorial/TutorialPresenter.cs` | + per-lesson blinking QuickOutline on `TutorialConfig.Step.outlines` (name patterns, `*`), + hold-Tab skip hint and fill bar |
+| `Scripts/Tutorial/TutorialDirector.cs` | + `PlayedThisLaunch` static (no replay after the restart), `CmdSkip` (scene object, `requiresAuthority = false`), `ServerSkip` repairs forced faults |
+| `Assets/QuickOutline/` (third party) | local patch: non-readable meshes use mesh normals (`_UseMeshNormals`) instead of baked smooth normals |
+
+**Authority:** the skip is requested by any client through the scene `Tutorial` object's Command; the server validates the sender has a player and ends the tutorial for everyone (`finished`, `active` SyncVars, `RpcEnd`). `PlayedThisLaunch` lives on the host.

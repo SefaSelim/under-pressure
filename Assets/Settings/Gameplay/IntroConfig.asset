@@ -23,6 +23,7 @@ MonoBehaviour:
   cabinSeconds: 10
   sonarSeconds: 6.5
   titleSeconds: 5
+  medalModel: {fileID: 919132149155446097, guid: 2dc97beffba34018a08c233f6328aa3d, type: 3}
   medalFront: {fileID: 2100000, guid: 144914fbab1adc14e84ef8061aaef41d, type: 2}
   medalBack: {fileID: 2100000, guid: e136185922db12a428fb7c1aed99be7a, type: 2}
   medalRadius: 1
@@ -32,13 +33,14 @@ MonoBehaviour:
   rimLight: {r: 0.55, g: 0.68, b: 1, a: 1}
   rimIntensity: 2.5
   medalTitle: PROJECT SILENT
+  atlanticChart: {fileID: 2800000, guid: f3c580c684fd4bda957bf0e32a417f76, type: 3}
   screenFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
-  titleFont: {fileID: 11400000, guid: f934397fccf5719488976fc69716cdee, type: 2}
+  titleFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
   phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
   screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
   titleColor: {r: 0.86, g: 0.88, b: 0.9, a: 1}
-  gameTitle: UNDER PRESSURE
+  gameTitle: PROJECT SILENT
   agentModel: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
   agentController: {fileID: 9100000, guid: 55891be09bd5aa34baab509a3acca4e1, type: 2}
   agentScale: 0.9906598

@@ -77,13 +77,17 @@ namespace UnderPressure.EditorTools
             Material front = EnsureFront(sb);
             Material back = EnsureBack(sb);
             IntroConfig cfg = EnsureConfig(sb);
+            cfg.medalModel = Load<GameObject>(ArtDir + "/Medal/ProjectSilent_Medal.fbx", "two-sided medal", sb);
+            cfg.atlanticChart = Load<Texture2D>(ArtDir + "/Chart/NorthAtlanticChart.png", "Atlantic chart", sb);
             cfg.medalFront = front;
             cfg.medalBack = back;
             cfg.screenFont = Load<TMP_FontAsset>(ScreenFontPath, "screen font", sb);
             cfg.titleFont = Load<TMP_FontAsset>(TitleFontPath, "title font", sb);
             cfg.agentModel = Load<GameObject>(AgentModelPath, "agent model", sb);
             cfg.agentController = Load<RuntimeAnimatorController>(AgentControllerPath, "agent controller", sb);
-            sb.Append(ApplyVoice(cfg));
+            // Existing configs carry the recorded subtitles and their edited timings.
+            if (cfg.voiceLines == null || cfg.voiceLines.Length == 0)
+                sb.Append(ApplyVoice(cfg));
             EditorUtility.SetDirty(cfg);
             sb.AppendLine(EnsureSceneObject(cfg));
             AssetDatabase.SaveAssets();

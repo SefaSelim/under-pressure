@@ -43,6 +43,25 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: reopened the packed .blend over local Blender MCP, verified 19 packed maps, 61 editable texts, 37 editable curves and nine rays exiting the helm through the glass. Unity 6000.6.0f1 loaded the prefab and rendered it in an isolated project using the same settings. Confirmed 20 external material bindings, +Z alignment, 1.15 m oxygen handle spacing, 18 floor hits and nine unobstructed aisle rays. Verified delivered file hashes and Unity asset references. Play Mode with players and multiplayer were not tested; gameplay is not implemented.
 - Status: uncommitted.
 
+### 2026-11-27 23:17 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch main — Blender skills and FBX exporter
+- Asked: find and add Claude skills, MCP servers and Blender add-ons for mesh editing, AI-model cleanup and Unity export.
+- Changed (project): no project files except this log. The 13 skills from `arjun988/blender-skills` (MIT, v1.3.0, markdown only, no scripts) — `blender-director`, `blender-modeler`, `hard-surface`, `vehicle-artist`, `retopology`, `uv-workflow`, `materials`, `asset-optimization`, `lod-pipeline`, `collision-proxy`, `unity-export`, `export-pipeline`, `qa-review`, plus the shared `.claude/skills/references/` folder and `.claude/BLENDER-SKILLS-LICENSE` — were prepared as `blender-skills-for-under-pressure.zip` but NOT installed: remote tools cannot write into `.claude/`. They are not in the project yet; add a new entry once they are extracted. The zip's `unity-export/SKILL.md` and `export-pipeline/SKILL.md` carry a project override block at the top (FBX not glTF; Apply Scalings = FBX Units Scale, Forward -Z, Up Y, Apply Unit on, Use Space Transform on, Apply Transform off, Bake Axis Conversion on in Unity; bow +Z, deck at zero; Blender Lab MCP).
+- Blender (outside the project): installed and enabled the extension `BatchForge: Batch Export Tool` 2.8.0 (GPL-3.0, extensions.blender.org) in Blender 5.1.2 at `%APPDATA%\Blender Foundation\Blender\5.1\extensions\blender_org\batchforge_batch_export`. No scene, prefab, ProjectSettings or package changes. The open Blender scene was not touched or saved.
+- Status: uncommitted (this log only; skills pending manual extraction).
+- Notes / risks: the skills were written for ahujasid's blender-mcp; this machine uses the Blender Lab MCP, so tool names may differ (override block says so). `blender-director` is an orchestrator that triggers on any Blender task and may overlap `unity-rig-animation` and `asset-spec`; the override and AGENTS.md win. Toolkit helper check: none of the project agents/skills fits tool installation. MAIN_GDD.md unchanged (no mechanic or decision changed).
+
+### 2026-11-27 23:22 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch main — Blender skills installed
+- Changed: the user extracted `blender-skills-for-under-pressure.zip` into the project root (see the previous entry for the contents): 13 skills (`blender-director`, `blender-modeler`, `hard-surface`, `vehicle-artist`, `retopology`, `uv-workflow`, `materials`, `asset-optimization`, `lod-pipeline`, `collision-proxy`, `unity-export`, `export-pipeline`, `qa-review`), `.claude/skills/references/` (9 files) and `.claude/BLENDER-SKILLS-LICENSE`. Verified over the file listing: `blender-director` and `unity-export` (with the project override block) are present. No existing file was overwritten; no scene, prefab, ProjectSettings or package changes.
+- Why: Blender asset cleanup, retopology, UV and Unity FBX export workflow for the AI-generated models.
+- Status: uncommitted
+- Notes / risks: not yet run against the Blender Lab MCP; test with `unity-export` on one small asset first.
+
+### 2026-11-28 00:17 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby_blender_update — Blender modeling extensions
+- Changed (Blender, outside the project): installed and enabled four free extensions from extensions.blender.org in Blender 5.1.2: Bool Tool 2.1.0, LoopTools 4.7.7, EdgeFlow 1.1.2, UniV 4.0.0 (all GPL, Blender 4.2+/4.5+). No scene, prefab, ProjectSettings or package changes; the open Blender scene was not touched or saved. Project files for this branch: the Blender skills and `.claude/BLENDER-SKILLS-LICENSE` from the two entries above, and this log.
+- Why: boolean cuts, hole fixing, edge flow and UV cleanup for AI-generated models.
+- Status: uncommitted (to be committed and pushed as branch `mby_blender_update`)
+- Notes / risks: UniV changes UV editor shortcuts; disable it in Edit > Preferences > Get Extensions if it gets in the way.
+
 ### 2026-11-27 23:17 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Cabin lighting matched to the Blender render
 - Asked: make the Unity cabin look as close as possible to the Blender Cycles render `Kabin.png`, editing the submarine prefab.
 - Changed (prefab): `UnderPressure_Submarine.prefab › Cabin_Lights › Warm_Practical_A/B/C` (Point, I 2.25, R 5.25, shadows off) removed → `Practical_Down_A/B/C` (Spot, down, local (0, 2.8, −3.18 / −0.46 / 2.30), colour 1/0.936/0.821, I 12, R 7, angle 160/inner 60, Soft shadows strength 0.85, soft quality High), `Aft_Deck_Fill` (Spot, (0.5, 1.7, −4.05), I 3.5, R 7, no shadows), `Bow_Water_Skylight` (Spot, (0, 2.35, 4.62) facing aft and down, colour 0.742/0.891/0.945, I 4, R 14, angle 150, Soft shadows). Positions and directions converted from the Blender lights `Practical_down*`, `Deck_Aft_Bounce`, `Bow_Skylight`. `… › Forward_Observation_Glass › MeshRenderer › Cast Shadows On → Off`. New `Cabin_Look_Volume › Volume` (global, priority 10, profile `Assets/Models/Gemi/Settings/Cabin_Look_Profile.asset`: Tonemapping Neutral, ColorAdjustments post exposure 0.25 / contrast −8, WhiteBalance temperature 8, Bloom 0.35 threshold 0.95, Vignette 0.18).
@@ -159,3 +178,53 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Rule: `AGENTS.md` new section *Branch names start with a version* (`vMAJOR.MINOR-short-name`, next free version; older branches: cabin-lighting v0.1, multiplayer-fps v0.2, underwater-environment v0.3, mby-rebuild v0.4); tag versions now come from the branch version (`v0.5-merge` → `v0.5.0`). `.claude/skills/version-tags/SKILL.md` (+ naming steps) and `.claude/docs/library.md` updated. Existing branches were not renamed (that would delete them on GitHub for everyone).
 - Not checked: Play Mode / two-player run after the merge.
 - Status: committed (Merge multiplayer-fps into v0.5-merge)
+
+### 2026-11-28 01:12 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby_blender_update — Merge cabin-lighting
+- Changed: merged `origin/cabin-lighting` (423c044: cabin lighting, deep underwater sky/fog, window shader fixes, VolFx 2.9.1 and Cinemachine) into `mby_blender_update` (63eba87: Blender skills, `.claude/BLENDER-SKILLS-LICENSE`, Blender extensions log). The only conflict was `WORKLOG.md` (both sides appended entries); resolved by keeping every entry from both sides unchanged. No scene, prefab, ProjectSettings or package file was edited in the merge; they come unchanged from `cabin-lighting`.
+- Why: continue the model-to-game work on one branch that has the lighting work and the Blender toolkit; `mby-rebuild` starts from this merge.
+- Status: committed (Merge origin/cabin-lighting into mby_blender_update)
+- Notes / risks: whoever pulls needs Git LFS for `Assets/VolFx/` and must let Unity resolve packages (see the VolFx entry). The Blender skills entries above still say `uncommitted`; they are now committed on this branch.
+
+### 2026-11-28 01:31 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Blender version and submarine axis decisions
+- Asked: audit the submarine model read-only, then settle the Blender version and the Unity axis setup.
+- Changed (docs only): `PROJECT_CONTEXT.md` (two user decisions: edit/save the submarine `.blend` in Blender 5.3; keep the current axis setup) and the Under Pressure override block in `.claude/skills/unity-export/SKILL.md` and `.claude/skills/export-pipeline/SKILL.md` (it said Bake Axis Conversion on gives 0,0,0 rotation, which is not true for this model). No Blender file, FBX, prefab, scene, ProjectSettings or package changes.
+- Checks (all outside the project, in a temporary folder): the `.blend` is file version 5.3.31 and Blender 5.1.2 warns on load; a 5.1.2 re-export with the documented settings matched the shipped FBX (888 models; parents, material names, local transforms, vertices, polygon indices, normals, UVs). Throwaway Unity 6000.6.0f1 project: shipped settings + Y 180 place 771/771 meshes within 5 mm of Blender; Bake Axis Conversion on places 771/771 without the 180 but `Submarine_Assembly` keeps a 90° X, rotations stay and pivot local X and Z flip; with Blender Apply Transform no mesh matched at an extra yaw of 0 or 180 and nested rotated groups moved (e.g. `Sonar_Fan_Rotor_Pivot`).
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: Blender 5.3 is not installed on this machine yet; the Blender Lab MCP add-on and the installed extensions are not tested on 5.3. `MAIN_GDD.md` unchanged (tooling decisions, no mechanic). `.claude/skills/unity-rig-animation/references/blender-to-unity.md` still describes Bake Axis Conversion for characters and was not re-checked.
+
+### 2026-11-28 01:59 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Gameplay loop recorded, puzzle design started
+- Asked: make the submarine interior fit a two-player, manual-driven puzzle game; propose puzzles and the modelling they need.
+- Changed (docs only): `MAIN_GDD.md` new section *Oynanış döngüsü ve kontrol kılavuzu* (user statements as ⬜, the two examples as ❓ AÇIK), Son güncelleme and history line; `PROJECT_CONTEXT.md` one decision. No scene, prefab, Blender, ProjectSettings or package changes.
+- Checks: documentation only. Puzzle proposals are drafted in chat by the `game-designer` agent and are not in the GDD until approved.
+- Status: committed (Add radio and sonar station to the submarine)
+
+### 2026-11-28 02:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Radio and sonar module flow recorded
+- Asked: design the first module (radio frequency, code, sonar login, live torpedo positions, 2-minute change) from a sketch, simple for everyone.
+- Changed (docs only): `MAIN_GDD.md` new section *Radyo ve sonar* (user flow as ⬜, details ❓), shortened example (1), Son güncelleme and history line; `PROJECT_CONTEXT.md` one decision. No scene, prefab, Blender, ProjectSettings or package changes.
+- Checks: documentation only; the proposed screens, tables and timings are in chat (`game-designer` agent), not in the GDD, and untested.
+- Status: committed (Add radio and sonar station to the submarine)
+
+### 2026-11-28 02:54 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Radio and sonar station model
+- Asked: per a sketch, model a code radio beside the sonar console with code screens, a mouse-clickable keyboard and suitable desks, and add them to the Unity submarine. Programmers do code and physics.
+- Changed (Blender 5.3, background; `Assets/Models/Gemi/Source~/UnderPressure_Submarine.blend`): added 135 objects (99 renderers, 4,435 tris, existing `UP_*` materials only): `Radio_Receiver` group (case, header, lock lamp, display, two knob pivots with ticks and MIN/MAKS labels, four direction button pivots), `Screen_Sonar_Code`, `Screen_Sonar_Input` and frames, `Keyboard_Assembly` (tray, 2 brackets, 28 key pivots with caps and labels), `Listening_Steel_Desk_Leg_20/21`.
+- Changed (existing parts): `Listening_Steel_Desk_Worktop` and `_Back_Stretcher` lengthened toward the bow (end y 1.38 → 2.58); `_Leg_10/11` and `_Side_Stretcher_1` moved +1.2 m; `Listening_Signal_Meter` (with needle), `Listening_Gain_Selector_Pivot` and `Listening_Gain_Caption` moved from the console to `Radio_Receiver` (parent and position changed, names kept). Nothing deleted or renamed.
+- Unity: `UnderPressure_Submarine.fbx` overwritten and reimported; `.meta`, prefab, scene, materials, ProjectSettings and packages unchanged; no collider or Rigidbody added or edited. The open `SampleScene` already had unsaved Editor changes and was neither saved nor reloaded.
+- Checks: before the edit, a 5.3 re-export of the untouched `.blend` matched the shipped FBX. After: 888 → 1023 models, none removed, only the listed existing models differ, no new material names, 11 mesh intersections, all between mounted parts (bolts, meter, lamp, case plate, keyboard brackets). Unity preview scene: 870 mesh renderers, 0 missing materials, glass override and hidden waveform intact, screen normals and UVs correct, console 0 errors. Not tested: Play Mode, clicking, collisions.
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: `ListeningStation` collider not resized (see CURRENT_STATE). Knob meaning (MIN/MAKS) and the letter set are assumptions to confirm. The Blender MCP add-on is not connected in 5.3; the live Blender window was not touched.
+
+### 2026-11-28 03:00 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Numbered radio dials
+- Asked: make the frequency readable on the radio: left knob 0–100, right knob 100–200.
+- Changed (Blender 5.3, background; source `.blend`): added `Radio_Knob_Left_Number_000…100` and `Radio_Knob_Right_Number_100…200` (12 text meshes, `UP_paper`); `Radio_Knob_Left/Right_Ticks` rebuilt (long every 20, short every 10); `_Label` text MIN/MAKS → `0 – 100` / `100 – 200`; knob groups moved 2 cm apart (left y 1.72 → 1.70, right 2.18 → 2.20); `Listening_Gain_Selector_Pivot` and `_Caption` moved 2 cm toward the bow.
+- Unity: `UnderPressure_Submarine.fbx` overwritten and reimported; `.meta`, prefab, scene, ProjectSettings and packages unchanged; no colliders. Open scene not saved.
+- Checks: 1023 → 1035 FBX models, none removed, only the listed ones differ; numbers intersect nothing; Unity preview scene 882 mesh renderers, 0 missing materials, console 0 errors; dial read from a rendered picture. Not tested: Play Mode.
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: if left = lower and right = upper bound, every target range must contain 100 (open question in `MAIN_GDD.md`).
+
+### 2026-11-28 03:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge mby-rebuild
+- Asked: merge `mby-rebuild` on top of `v0.5-merge` and push.
+- Merged `origin/mby-rebuild` (bd767c1, Mahmut Berk Yaman: Blender skills and `.claude/BLENDER-SKILLS-LICENSE`, radio and sonar station in `Assets/Models/Gemi/UnderPressure_Submarine.fbx` and `Source~/UnderPressure_Submarine.blend`, GDD gameplay loop and radio/sonar sections). Binary FBX/.blend taken from mby-rebuild (only that side changed them).
+- Conflicts: only the docs (MAIN_GDD.md, PROJECT_CONTEXT.md, SYSTEM_MAP.md, CURRENT_STATE.md, WORKLOG.md), all additions on both sides; both kept. MAIN_GDD *Son güncelleme* → 03:00 (the later), *Değişiklik geçmişi* sorted by time. Scene and prefabs merged without conflicts.
+- Checks in the Editor after reimport: compile 0 errors, 0 warnings; `UnderPressure_Submarine.prefab` 0 missing scripts, 0 dangling prefab modifications, 5 cabin lights, `Forward_Observation_Glass` still uses `M_Env_UnderwaterWindow` (shadows off), new `Radio_*` parts present; SampleScene 9 roots, 0 missing scripts.
+- Not checked: Play Mode / two-player run; whether the new radio/sonar geometry needs the canyon clearance re-measured (hull bounds unchanged in the import).
+- Status: committed (Merge mby-rebuild into v0.5-merge)

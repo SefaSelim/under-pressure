@@ -37,3 +37,20 @@ Scripts (namespace `UnderPressure.*`, no asmdef, Assembly-CSharp):
 | `Scripts/Editor/SteamBuildPostprocess.cs` | writes `steam_appid.txt` next to Windows builds |
 
 Authority: the host owns connections, the player cap and spawning. Each player owns its own movement (NetworkTransformReliable and `pitch` are client→server); animation speed is measured locally on every peer. Players live in world space: the submarine interior is static for now.
+
+## 2026-11-28 — Radio and sonar station parts (for gameplay scripts)
+
+All under `Station_Soviet_Listening` inside the submarine FBX. Axes are each pivot’s local axes in Unity.
+
+| Part | Names | How it moves |
+|---|---|---|
+| Sonar code screen / input screen | `Screen_Sonar_Code` (0.22 × 0.24 m), `Screen_Sonar_Input` (0.22 × 0.07 m) under `Listening_Receiver_Rack` | static quads, UV 0–1 (u right, v up) |
+| Radio display | `Screen_Radio_Display` (0.57 × 0.15 m) under `Radio_Receiver` | static quad, UV 0–1 |
+| Tuning knobs (left 0–100, right 100–200) | `Radio_Knob_Left_Pivot`, `Radio_Knob_Right_Pivot` | rotate about local Y from the rest rotation |
+| Direction buttons | `Radio_Dir_North/East/South/West_Pivot` (labels K, D, G, B) | press along local +Y (into the panel) |
+| Keyboard | `Keyboard_Assembly` › `Keyboard_Key_<A–Z>_Pivot`, `Keyboard_Key_Backspace_Pivot` (SİL), `Keyboard_Key_Enter_Pivot` (GİR) | press along local −Z; caps 4 cm |
+| Feedback | `Radio_Lock_Lamp_Lens` (shares `UP_green`), `Listening_Signal_Meter_Needle_Pivot` (local Y), `Listening_Gain_Selector_Pivot` (local Y, volume) | the lamp needs a per-renderer material change |
+| Torpedo picture | existing `Listening_Contact_CRT_Display_Layers` (contacts, sweep, arcs) | move the contact transforms |
+
+Screen local axes in Unity (all three screens): the player's right is local −X, up is local +Z, the surface normal is local −Y; rotate any child canvas or text to match. Knobs: clockwise as the player sees it is a negative angle about local Y.
+Knob values: the rest rotation shows the middle of the dial (left 50, right 150). Angle about local Y added to the rest rotation = −2.7° × (value − middle), so the ends are +135° (0 / 100) and −135° (100 / 200).

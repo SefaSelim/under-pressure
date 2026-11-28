@@ -107,8 +107,9 @@ namespace UnderPressure.EditorTools
             AssetDatabase.DeleteAsset(MeshAssetPath);
             s_MainMesh = null;
 
-            var rockMat = LitMaterial("M_Env_Rock", new Color(0.30f, 0.35f, 0.33f), m => { m.SetFloat("_Wrap", 0.3f); });
-            var seabedMat = LitMaterial("M_Env_Seabed", new Color(0.33f, 0.36f, 0.31f), m => { m.SetFloat("_Wrap", 0.4f); });
+            // Ambient 2 (was 1, 2026-11-28): the canyon reads ahead through the window; the searchlights fade out by ~20 m.
+            var rockMat = LitMaterial("M_Env_Rock", new Color(0.30f, 0.35f, 0.33f), m => { m.SetFloat("_Wrap", 0.3f); m.SetFloat("_AmbientStrength", 2f); });
+            var seabedMat = LitMaterial("M_Env_Seabed", new Color(0.33f, 0.36f, 0.31f), m => { m.SetFloat("_Wrap", 0.4f); m.SetFloat("_AmbientStrength", 2f); });
             var fishMat = LitMaterial("M_Env_Fish", new Color(0.70f, 0.80f, 0.82f), m =>
             {
                 Keyword(m, "_WIGGLE", "_Wiggle", true);
@@ -231,10 +232,11 @@ namespace UnderPressure.EditorTools
             {
                 root.AddComponent<FollowTarget>();
                 // Bow searchlights outside the hull, slightly down and toed out, cool white.
-                AddSpot(root.transform, "Searchlight_Port", new Vector3(-1.3f, 0.6f, 6.9f), new Vector3(7f, -5f, 0f), 46f, 22f, 40f, LightShadows.Soft);
-                AddSpot(root.transform, "Searchlight_Starboard", new Vector3(1.3f, 0.6f, 6.9f), new Vector3(7f, 5f, 0f), 46f, 22f, 40f, LightShadows.None);
+                // 2026-11-28: brighter and farther (28, 52 m) with a soft cone edge (inner 8°), see AddSpot.
+                AddSpot(root.transform, "Searchlight_Port", new Vector3(-1.3f, 0.6f, 6.9f), new Vector3(7f, -5f, 0f), 46f, 28f, 52f, LightShadows.Soft);
+                AddSpot(root.transform, "Searchlight_Starboard", new Vector3(1.3f, 0.6f, 6.9f), new Vector3(7f, 5f, 0f), 46f, 28f, 52f, LightShadows.None);
                 // Wide, weak fill so near rock passing the glass stays readable.
-                AddSpot(root.transform, "Bow_Wide_Fill", new Vector3(0f, 2.2f, 6.6f), new Vector3(2f, 0f, 0f), 130f, 4f, 16f, LightShadows.None);
+                AddSpot(root.transform, "Bow_Wide_Fill", new Vector3(0f, 2.2f, 6.6f), new Vector3(2f, 0f, 0f), 130f, 6.5f, 20f, LightShadows.None);
                 // Visible light in the water in front of each searchlight (2026-11-28: the lit water near the bow
                 // should read): an additive cone, strongest at the lamp, gone after ~18 m.
                 AddBeam(root.transform.Find("Searchlight_Port"), 18f, 24f);
@@ -259,7 +261,7 @@ namespace UnderPressure.EditorTools
             l.type = LightType.Spot;
             l.color = new Color(0.82f, 0.95f, 1f);
             l.intensity = intensity; l.range = range;
-            l.spotAngle = angle; l.innerSpotAngle = angle * 0.45f;
+            l.spotAngle = angle; l.innerSpotAngle = name.StartsWith("Searchlight") ? 8f : angle * 0.45f;
             l.shadows = shadows; l.shadowStrength = 0.9f; l.shadowNearPlane = 0.5f;
             l.lightmapBakeType = LightmapBakeType.Realtime;
             var ad = go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
@@ -275,9 +277,13 @@ namespace UnderPressure.EditorTools
             if (mat == null) { mat = new Material(sh); AssetDatabase.CreateAsset(mat, path); }
             mat.shader = sh;
             mat.SetColor("_Color", new Color(0.55f, 0.78f, 0.85f));
-            mat.SetFloat("_Intensity", 0.32f);
+            // Soft beam (2026-11-28): fainter, softer sides, slow fade-in, thins near the camera, drifts.
+            mat.SetFloat("_Intensity", 0.18f);
             mat.SetFloat("_Falloff", 2.2f);
-            mat.SetFloat("_EdgeSoftness", 2f);
+            mat.SetFloat("_EdgeSoftness", 3f);
+            mat.SetFloat("_StartFade", 0.25f);
+            mat.SetFloat("_NearFade", 5f);
+            mat.SetFloat("_Drift", 0.35f);
             EditorUtility.SetDirty(mat);
             var go = new GameObject("Beam");
             go.transform.SetParent(lamp, false);

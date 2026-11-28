@@ -1,6 +1,6 @@
 # Planet world, globe chart, voyage, quests, map (`world-map`)
 
-Index of commit `33662f7ce9` (2026-11-28).
+Index of commit `615f670412` (2026-11-28).
 
 Sphere planet frame and sky, globe chart table with pins and routes, voyage stages and sea chart, quest board and followed quest, map level selection.
 

@@ -978,3 +978,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Also committed: the user's own subtitle edit in `IntroConfig.asset` (VO_03 wording).
 - Checks: see CURRENT_STATE "Wire lesson lights the info card; softer bow searchlights".
 - Status: committed; pushed with branch v0.16-light-polish
+
+### 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed atmosphere
+- Asked: let us see ahead a bit more easily; add a few atmosphere elements suited to the ocean floor.
+- Helpers: `unity-vfx-game-feel` skill (layered particles, every module set, distance fade); `unity-cli` for the Editor. Coral and seaweed left out (the user had them removed earlier).
+- View: `M_Env_Rock.mat`, `M_Env_Seabed.mat` › _AmbientStrength (1 → 2). Prefab `Env_SubExterior.prefab` › Searchlight_Port/Starboard › Light › Intensity (16 → 28), Range (40 → 52); Bow_Wide_Fill › Intensity (4 → 6.5), Range (16 → 20). `UnderwaterWorldBuilder.cs` updated to the same values (and the soft beam material values from the last entry) so a rebuild keeps them.
+- Added: `SeabedAtmosphere.cs`, `SeabedAtmosphereBuilder.cs`, materials `M_Env_Silt.mat` (Particles/Unlit, alpha), `M_Env_Plankton.mat` (Particles/Unlit, additive), prefab `Assets/Environment/Underwater/World/Env_SeabedAtmosphere.prefab` (23 Seep_, 17 Silt_, 11 Plankton_ particle systems, local simulation, shadows off).
+- Scene `SampleScene.unity`: + root `Env_SeabedAtmosphere` (prefab instance). No Rigidbody, collider or ProjectSettings change (the builder's temporary seabed MeshColliders are removed again).
+- Checks: see CURRENT_STATE "Clearer view ahead; seabed atmosphere". Play Mode re-serialized fonts and materials reverted.
+- Status: committed; pushed with branch v0.16-light-polish

@@ -45,8 +45,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.82, g: 0.95, b: 1, a: 1}
-  m_Intensity: 16
-  m_Range: 40
+  m_Intensity: 28
+  m_Range: 52
   m_SpotAngle: 46
   m_InnerSpotAngle: 8
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -262,8 +262,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.82, g: 0.95, b: 1, a: 1}
-  m_Intensity: 4
-  m_Range: 16
+  m_Intensity: 6.5
+  m_Range: 20
   m_SpotAngle: 130
   m_InnerSpotAngle: 58.5
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -7558,8 +7558,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.82, g: 0.95, b: 1, a: 1}
-  m_Intensity: 16
-  m_Range: 40
+  m_Intensity: 28
+  m_Range: 52
   m_SpotAngle: 46
   m_InnerSpotAngle: 8
   m_CookieSize2D: {x: 0.5, y: 0.5}

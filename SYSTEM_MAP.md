@@ -397,3 +397,10 @@ Authority: the server runs the tutorial; every peer draws it from the SyncVars a
 | Script | What it does |
 |---|---|
 | `Assets/Scripts/Player/CharacterShadowLight.cs` | On each character (added by PlayerAvatar.Awake and IntroDirector.SpawnAgents): picks the strongest shadow-casting light at the character and sets the renderers' rendering layers so only that light draws its shadow; gives every shadow light a slot (rendering layers 2-7) and custom shadow layers. Local visuals on every peer; nothing networked. |
+
+## 2026-11-28: Seabed atmosphere
+
+| Script | What it does |
+|---|---|
+| `Assets/Environment/Scripts/SeabedAtmosphere.cs` | On `Env_SeabedAtmosphere`: follows the moving underwater world's pose; fades each particle emitter by distance from the camera (22-60 m). Visual only, local on every peer. |
+| `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` | Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene. |

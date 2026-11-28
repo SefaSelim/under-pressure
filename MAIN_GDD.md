@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 19:48 (UTC+3)
+**Son güncelleme:** 2026-11-28 20:03 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -156,7 +156,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Kabin ışığı Blender kabin renderını görsel hedef alır: tavandaki üç lambadan aşağı düşen sıcak, yumuşak ışık ve yumuşak gölgeler; tavana ve duvarlara sekmiş sıcak dolgu; kıçtaki sonar masasının arkasından hafif sıcak dolgu; ön camdan içeri sızan soğuk, camgöbeği su ışığı. Camın dışı gökyüzü değil, derin sudur.
 
-🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez. Denizaltının iki ön projektörünün suda görünen hüzmeleri yumuşaktır: sönük, kenarları dağılan, lambadan uzaklaştıkça açılan ve suyun içinde yavaşça dalgalanan bir ışık; kamera hüzmenin içine ya da yakınına girince hüzme incelir, ekranı beyaza boğmaz (sinematik dahil).
+🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez. Denizaltının iki ön projektörünün suda görünen hüzmeleri yumuşaktır: sönük, kenarları dağılan, lambadan uzaklaştıkça açılan ve suyun içinde yavaşça dalgalanan bir ışık; kamera hüzmenin içine ya da yakınına girince hüzme incelir, ekranı beyaza boğmaz (sinematik dahil). Projektörlerin ışığı yakındaki kayaları daha güçlü aydınlatır (yaklaşık 20 m'ye kadar etkili) ve kanyonun kayaları biraz daha aydınlıktır; böylece ön camdan ileriye bakınca kanyonun katmanları seçilir, dünya yine karanlık kalır. Deniz dibinin atmosferi (yalnızca görsel): yol boyunca ve açıklıklarda dipteki çatlaklardan ince, kıvrılarak yükselen gaz kabarcığı sütunları (arada bir kısa bir fokurtu), zeminin hemen üstünde ağır ağır sürüklenen soluk tortu bulutları ve açıklıklarda yanıp sönen küçük camgöbeği-yeşil biyolüminesan planktonlar. Bunlar uzaklaştıkça (yaklaşık 22–60 m arası) silinir.
 
 🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer.
 
@@ -328,3 +328,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim boyunca denizaltı ilerlemez; eğitim bitince ilerlemeye başlar.
 - 2026-11-28 19:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimin açılışında telsize düşen spot kaldırıldı, kabin karanlık başlar; sigorta panosunun lambaları da eğitim boyunca söner (sigorta dersi hariç).
 - 2026-11-28 19:48 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: kablo dersinde bilgi kâğıdı da aydınlanır; denizaltının ön projektörleri yumuşatıldı (daha sönük, kenarları yumuşak, kameraya yaklaşınca hüzme incelir, suyun içinde hafifçe dalgalanır), sinematikte kameraya vurmaz.
+- 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: ileri daha rahat görünsün (projektörler ve kaya aydınlığı arttı); deniz dibine atmosfer: kabarcık sütunları, tortu bulutu, biyolüminesan plankton.

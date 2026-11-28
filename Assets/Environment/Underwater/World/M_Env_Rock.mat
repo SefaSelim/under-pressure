@@ -25,7 +25,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _AmbientStrength: 1
+    - _AmbientStrength: 2
     - _BodyLength: 0.25
     - _GlowPulse: 0.6
     - _Pulse: 0

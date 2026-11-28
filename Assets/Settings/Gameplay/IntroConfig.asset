@@ -33,7 +33,7 @@ MonoBehaviour:
   rimIntensity: 2.5
   medalTitle: PROJECT SILENT
   screenFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
-  titleFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  titleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
   phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
   phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
   screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
@@ -52,52 +52,52 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: ea00121d33c14e046936a8aaf909c1c5, type: 3}
     shot: 0
     offset: 0.5
-    subtitle: "Yolda\u015Flar. Amerikal\u0131lar buna\n\xABProject Silent\xBB diyor."
+    subtitle: "Yolda\u015Flar, Amerikal\u0131lar buna Project Silent diyor"
   - id: VO_02
     clip: {fileID: 8300000, guid: 741788d93fd2f054ea89a03ce70eadb1, type: 3}
     shot: 0
     offset: 7.2
-    subtitle: "Teknelerimizi duyuyor.\nBiz onu duyam\u0131yoruz."
+    subtitle: "Seslerimizi duyuyorlar\nBiz onlar\u0131 duyam\u0131yoruz"
   - id: VO_03
     clip: {fileID: 8300000, guid: e7a4338474cbcb644ae0caa8a572897a, type: 3}
     shot: 1
     offset: 0.6
-    subtitle: "Sesinden teknenin s\u0131n\u0131f\u0131n\u0131 tan\u0131r.\nBazen teknenin kendisini bile."
+    subtitle: "Sesinden cihaz\u0131 tan\u0131yacaklar\nBazen arac\u0131n kendisini bile"
   - id: VO_04
     clip: {fileID: 8300000, guid: fc97d273d56674242b6497ba6256f8cb, type: 3}
     shot: 1
     offset: 5.9
-    subtitle: "Onu ald\u0131n\u0131z.\nAma Norfolk'ta fark edildiniz."
+    subtitle: "Onu almay\u0131 ba\u015Fard\u0131n\u0131z ama Norfolk'ta fark edildiniz"
   - id: VO_05
     clip: {fileID: 8300000, guid: dfa94c380fd3e7d41904788bca4c7ebe, type: 3}
     shot: 2
     offset: 0.5
-    subtitle: "\u015Eimdi donanmalar\u0131 sizi ar\u0131yor.\nMuhripler denize a\xE7\u0131ld\u0131 bile."
+    subtitle: "\u015Eimdi donanmalar\u0131 sizi ar\u0131yor\nMuhripler denize a\xE7\u0131ld\u0131 bile"
   - id: VO_06
     clip: {fileID: 8300000, guid: 09fb8c54434f37541a9c2ccc7bab8302, type: 3}
     shot: 2
     offset: 5.2
-    subtitle: "Rotan\u0131z Severomorsk. Eve."
+    subtitle: "Rotan\u0131z Severomorsk, Eve"
   - id: VO_07
     clip: {fileID: 8300000, guid: 7246f4b40e2a0c9449ce89b664a14d33, type: 3}
     shot: 3
     offset: 0.6
-    subtitle: "Derinde kal\u0131n. Sessiz gidin.\nHer ses, ard\u0131n\u0131zda bir iz."
+    subtitle: "Derinde kal\u0131n. Sessiz gidin.\nHer ses, ard\u0131n\u0131zda bir iz b\u0131rakacak"
   - id: VO_08
     clip: {fileID: 8300000, guid: 228c51a722d10dc49afd6001cb49e9ce, type: 3}
     shot: 4
     offset: 0.4
-    subtitle: "Cihaz huysuz:\nenerji, so\u011Futma, g\xFCvenlik."
+    subtitle: "Cihaz huysuz\nenerji, so\u011Futma, g\xFCvenlik"
   - id: VO_09
     clip: {fileID: 8300000, guid: ba811672e48361c45b15c98bbd29cc8f, type: 3}
     shot: 4
     offset: 5.5
-    subtitle: "Tekne ar\u0131za verecek.\nBirlikte kal\u0131n."
+    subtitle: "Ara\xE7 ar\u0131za verecek\nBirlikte kal\u0131n"
   - id: VO_10
     clip: {fileID: 8300000, guid: f4333335a52942843a00eaeff623d0e5, type: 3}
     shot: 5
     offset: 0.8
-    subtitle: "\u015Eimdiden arkan\u0131zdalar. Dinleyin."
+    subtitle: "\u015Eimdiden pe\u015Finizdeler, Dinleyin"
   - id: VO_11
     clip: {fileID: 8300000, guid: 7087c0c5001749947bdf3d5ea9fbf374, type: 3}
     shot: 6
@@ -105,6 +105,6 @@ MonoBehaviour:
     subtitle: "\u0130yi \u015Fanslar, yolda\u015Flar.\nVatan bekliyor."
   voiceVolume: 1
   subtitles: 1
-  subtitleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  subtitleFont: {fileID: 11400000, guid: feef6d7b68b377d42a270d63318c7745, type: 2}
   subtitleColor: {r: 0.95, g: 0.93, b: 0.86, a: 1}
   subtitleSize: 38

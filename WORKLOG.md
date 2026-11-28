@@ -902,3 +902,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: HasCharacters(Turkish set) true, 0 missing; a TextMeshPro test string "ÇAĞRI İŞİ ŞÜPHELİ ÖĞÜN" resolves every letter (19/19 visible).
 - Not committed: `Assets/Fonts/Barlow_Semi_Condensed/` (the user's, not part of this request).
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 13:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Commit the user's Editor work before the new branch
+- Asked: push everything before switching to a new branch.
+- Committed as the user left them: `IntroConfig.asset` (title font → the user's new font, the user's own subtitle wording), `SampleScene.unity` (re-saved by the Editor: same 286 objects and names, fileIDs/order changed), `LiberationSans SDF - Fallback.asset` (TMP dynamic glyphs), `Assets/Fonts/Barlow_Semi_Condensed/` (the user's new font).
+- Status: committed; pushed with branch v0.13-merge

@@ -54,10 +54,22 @@ namespace UnderPressure.EditorTools
             // Lessons in order; spotlight targets are the station roots (world positions noted for reference).
             cfg.steps = new[]
             {
-                Step(TutorialConfig.Puzzle.Sonar, "RadioSonarStation", new Vector3(0f, 0.05f, 0f), new Vector3(1.1f, 1.35f, -0.5f), "TUT_R"),      // (-1.33, 1.22, 1.88)
-                Step(TutorialConfig.Puzzle.HelmWires, "WireCabinetStation", new Vector3(0f, 0.1f, -0.3f), new Vector3(0.2f, 0.9f, -1.7f), "TUT_W"), // (0, 0.47, 3.94) under the helm
-                Step(TutorialConfig.Puzzle.FuseBox, "PowerFuseStation", Vector3.zero, new Vector3(-1.1f, 0.95f, 0.9f), "TUT_F"),                    // (1.34, 1.55, -4.35)
-                Step(TutorialConfig.Puzzle.Oxygen, "OxygenPressureStation", new Vector3(0f, 0.4f, 0.3f), new Vector3(-1.4f, 1.4f, -0.2f), "TUT_O"), // (1.74, 1.0, 1.62)
+                // 1. Radio: the two knobs and the direction keys (the radio case, port side, z 2.0).
+                Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
+                    Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f))),
+                // 2. Morse: the sonar screen and keyboard on the left (z 0.7-1.2) and the chalk Morse chart on the right (z 2.6-3.4).
+                Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
+                    Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
+                    Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
+                // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light).
+                Step(TutorialConfig.Puzzle.HelmWires, "TUT_W",
+                    Spot("WireCabinetStation", new Vector3(0f, 0.1f, -0.3f), new Vector3(0.2f, 0.9f, -1.7f))),
+                // 4. Fuse box by the aft pressure door.
+                Step(TutorialConfig.Puzzle.FuseBox, "TUT_F",
+                    Spot("PowerFuseStation", Vector3.zero, new Vector3(-1.1f, 0.95f, 0.9f))),
+                // 5. Oxygen pumps on the starboard wall.
+                Step(TutorialConfig.Puzzle.Oxygen, "TUT_O",
+                    Spot("OxygenPressureStation", new Vector3(0f, 0.4f, 0.3f), new Vector3(-1.4f, 1.4f, -0.2f))),
             };
             cfg.openingLine = "TUT_00";
             cfg.endingLine = "TUT_99";
@@ -79,12 +91,27 @@ namespace UnderPressure.EditorTools
             cfg.subtitleFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SubtitleFontPath);
         }
 
-        static TutorialConfig.Step Step(TutorialConfig.Puzzle p, string target, Vector3 aim, Vector3 lamp, string prefix) =>
+        static TutorialConfig.Step Step(TutorialConfig.Puzzle p, string prefix, params TutorialConfig.Spot[] spots) =>
             new TutorialConfig.Step
             {
-                puzzle = p, target = target, aimOffset = aim, lampOffset = lamp,
+                puzzle = p, spots = spots,
                 intro = prefix + "0", hints = new[] { prefix + "1", prefix + "2", prefix + "3" },
             };
+
+        /// <summary>From an object's position to the middle of what it draws (for roots that sit at the origin).</summary>
+        static Vector3 CentreOffset(string name)
+        {
+            GameObject go = GameObject.Find(name);
+            if (go == null) return Vector3.zero;
+            Renderer[] rs = go.GetComponentsInChildren<Renderer>();
+            if (rs.Length == 0) return Vector3.zero;
+            Bounds b = rs[0].bounds;
+            foreach (Renderer r in rs) b.Encapsulate(r.bounds);
+            return b.center - go.transform.position;
+        }
+
+        static TutorialConfig.Spot Spot(string target, Vector3 aim, Vector3 lamp) =>
+            new TutorialConfig.Spot { target = target, aimOffset = aim, lampOffset = lamp };
 
         static string EnsureSceneObjects(TutorialConfig cfg)
         {

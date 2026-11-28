@@ -12,7 +12,20 @@ namespace UnderPressure.Tutorial
     [CreateAssetMenu(menuName = "Under Pressure/Tutorial Config", fileName = "TutorialConfig")]
     public sealed class TutorialConfig : ScriptableObject
     {
-        public enum Puzzle { Sonar = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3 }
+        /// <summary>RadioTuning: knobs and direction until the Morse signal comes; SonarCode: decode it with the chalk
+        /// chart and type the word on the sonar keyboard.</summary>
+        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4 }
+
+        [System.Serializable]
+        public sealed class Spot
+        {
+            [Tooltip("Scene object the light points at.")]
+            public string target;
+            [Tooltip("Offset from the target's position to the point the light aims at, metres.")]
+            public Vector3 aimOffset;
+            [Tooltip("Where the light hangs, from the aim point, metres (clear of the console and walls).")]
+            public Vector3 lampOffset = new Vector3(0f, 1.5f, 0f);
+        }
 
         [System.Serializable]
         public sealed class Line
@@ -26,12 +39,8 @@ namespace UnderPressure.Tutorial
         public sealed class Step
         {
             public Puzzle puzzle;
-            [Tooltip("Scene object the spotlight points at (a station root).")]
-            public string target;
-            [Tooltip("Offset from the target's position to the point the light aims at, metres.")]
-            public Vector3 aimOffset;
-            [Tooltip("Where the spotlight hangs, from the aim point, metres (clear of the console and walls).")]
-            public Vector3 lampOffset = new Vector3(0f, 1.5f, 0f);
+            [Tooltip("Spotlights on while this lesson runs (the rest of the cabin stays dark).")]
+            public Spot[] spots = new Spot[0];
             [Tooltip("Ids of the opening line and the three hints (each harsher and more explicit).")]
             public string intro;
             public string[] hints = new string[3];

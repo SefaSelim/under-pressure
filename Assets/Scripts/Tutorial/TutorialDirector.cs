@@ -13,7 +13,8 @@ namespace UnderPressure.Tutorial
 {
     /// <summary>
     /// The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side. When both players are in, the cabin goes
-    /// dark and the radio voice teaches each puzzle once, in order (sonar code, helm wires, fuse box, oxygen): it starts
+    /// dark and the radio voice teaches each puzzle once, in order (radio tuning, Morse code on the sonar, helm wires,
+    /// fuse box, oxygen): it starts
     /// the puzzle, speaks its opening line, and if the crew take longer than <see cref="TutorialConfig.hintDelay"/> or
     /// make a wrong move, gives the next of three hints (harsher and more explicit each time). When all are solved the
     /// voice says the signal is being jammed, the radio cuts out and the lights come back.
@@ -93,7 +94,7 @@ namespace UnderPressure.Tutorial
 
         // ------------------------------------------------------------------ wrong moves (server)
 
-        void OnRadioJudged(bool accepted) { if (!accepted && Is(TutorialConfig.Puzzle.Sonar)) wrongMove = true; }
+        void OnRadioJudged(bool accepted) { if (!accepted && Is(TutorialConfig.Puzzle.SonarCode)) wrongMove = true; }
 
         void OnPowerEvent(PowerEventKind kind, int id, int fuseIndex, FuseLetter letter, byte mask, uint actor)
         {
@@ -224,7 +225,8 @@ namespace UnderPressure.Tutorial
         {
             switch (CurrentStep.puzzle)
             {
-                case TutorialConfig.Puzzle.Sonar: return radio == null || radio.State == RadioModuleState.Unlocked;
+                case TutorialConfig.Puzzle.RadioTuning: return radio == null || radio.State != RadioModuleState.Locked;
+                case TutorialConfig.Puzzle.SonarCode: return radio == null || radio.State == RadioModuleState.Unlocked;
                 case TutorialConfig.Puzzle.HelmWires: return wire == null || !wire.FaultActive;
                 case TutorialConfig.Puzzle.FuseBox: return fuse == null || fuse.Powered;
                 case TutorialConfig.Puzzle.Oxygen: return oxygen == null || oxygenVented;

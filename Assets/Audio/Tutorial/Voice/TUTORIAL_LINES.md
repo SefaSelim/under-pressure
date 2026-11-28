@@ -1,6 +1,6 @@
 # Tutorial radio lines (Turkish)
 
-The voice on the radio (the stand-in cube on the table) teaches the two players each puzzle once at the start of the
+The voice on the radio (the stand-in cube on the table) teaches the two players each puzzle once (radio tuning, Morse code, helm wires, fuse box, oxygen) at the start of the
 game. Record each line as its own file with exactly these names, in this folder (WAV/OGG, mono): `TUT_00.wav` …
 Lines are spoken to **two** players. The game plays them through a radio effect (muffled, a little static), so record
 them clean. The current files are placeholders made with the Windows Turkish voice (Tolga).
@@ -11,10 +11,14 @@ harsher and more explicit than the last (the third explains everything, fed up).
 | id | when | line |
 |---|---|---|
 | TUT_00 | opening, lights go dark | Yoldaşlar, beni duyuyor musunuz? Burası merkez. Işıkları ben kıstım, sakin olun. Yola çıkmadan önce ikinizin de gemideki her arızayı bir kez giderebildiğini görmem lazım. |
-| TUT_R0 | sonar: start | Önce sonar. Amerikalılar peşinizdeyken kör kalamazsınız. Telsizi doğru frekansa ve yöne ayarlayın, gelen mors kodunu çözün ve kelimeyi sonarın klavyesine yazın. |
-| TUT_R1 | sonar: hint 1 | Ne bekliyorsunuz? Telsizde iki düğme var. Biri frekansın tam kısmı, öbürü noktadan sonrası. Sinyal gelince yön tuşuna basın. |
-| TUT_R2 | sonar: hint 2 | Yoldaşlar, bu kadar zor olmamalı! Mors tablosu duvarda, telsizin hemen yanında. Kısa ses nokta, uzun ses çizgi. Harf harf çözün. |
-| TUT_R3 | sonar: hint 3 | Peki. Adım adım anlatıyorum, bir daha anlatmam. Sol düğmeyle frekansın tamını, sağ düğmeyle küsuratını tutturun. Sinyal en güçlü olduğunda doğru yön tuşuna basın. Ekranda akan mors harflerini duvardaki tabloyla tek tek çözün, kelimeyi klavyeye yazın ve GİR tuşuna basın. |
+| TUT_R0 | radio tuning: start | Önce telsiz. Amerikalıların sinyalini yakalamak için doğru kanalı bulmalısınız. Soldaki düğme frekansın tam kısmını, sağdaki düğme noktadan sonrasını ayarlar. Frekansı tutturun ve doğru yön tuşuna basın. |
+| TUT_R1 | radio tuning: hint 1 | Ne bekliyorsunuz? Sonar ekranında aranan frekans yazıyor. Düğmeleri ona getirin. |
+| TUT_R2 | radio tuning: hint 2 | Yoldaşlar, ekranı okuyun! Sol düğme tam sayıyı, sağ düğme küsuratı ayarlar. Frekans tutunca ekrandaki yönün tuşuna basın. |
+| TUT_R3 | radio tuning: hint 3 | Peki, tane tane anlatıyorum. Sonar ekranındaki frekansın tamını sol düğmeyle, noktadan sonrasını sağ düğmeyle aynen yapın. Sonra ekranda yazan yönün tuşuna basın. Telsizden mors sesi gelmeye başlayınca tamamdır. |
+| TUT_M0 | Morse code: start | Sinyal geldi. Şimdi telsizden gelen mors kodunu dinleyin. Sağdaki duvarda tebeşirle çizilmiş mors tablosu var. Kelimeyi çözün ve soldaki sonarın klavyesine yazın. |
+| TUT_M1 | Morse code: hint 1 | Hâlâ mı? Kısa ses nokta, uzun ses çizgi. Harfleri sağdaki tabloda bulun. |
+| TUT_M2 | Morse code: hint 2 | Yoldaşlar, bu kadar zor olmamalı! Telsizin ekranında sesler de akıyor, oradan okuyun. Her harfi tabloyla eşleştirin ve sırayla yazın. |
+| TUT_M3 | Morse code: hint 3 | Bıktım sizden. Telsiz ekranında akan noktaları ve çizgileri tek tek okuyun. Sağdaki tablodan her birinin hangi harf olduğunu bulun. Kelimeyi soldaki klavyeye yazın ve GİR tuşuna basın. Yanlış yazarsanız silin, baştan yazın. |
 | TUT_W0 | helm wires: start | Şimdi dümen. Kablolar fırladı, dümenin elektriği yok. Dümenin altındaki dolaba eğilin, yanan lambaya bakın ve kabloları doğru yuvalara takın. |
 | TUT_W1 | helm wires: hint 1 | Hâlâ mı? Dolapta hangi lamba yanıyor, önce ona bakın. Her lambanın kendi kartı var. |
 | TUT_W2 | helm wires: hint 2 | Dikkat edin yoldaşlar, gerçek bir arızada ikinci yanlışta kısa devre olur! Kartta her kablonun hangi işarete gideceği yazıyor. Rengi bulun, işareti bulun, takın. |

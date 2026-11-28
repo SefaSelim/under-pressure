@@ -23,9 +23,10 @@ namespace UnderPressure.Tutorial
         TutorialConfig config;
         ShipPower shipPower;
         TutorialRadio radio;
-        Light spot;
-        Transform spotTarget;
-        Vector3 spotAim, spotLamp;
+        // One light per spot of the current lesson (pooled); the opening lights the radio.
+        readonly System.Collections.Generic.List<Light> spots = new System.Collections.Generic.List<Light>();
+        readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp)> targets =
+            new System.Collections.Generic.List<(Transform, Vector3, Vector3)>();
         float spotLevel;
         bool darkened, ended;
         int shownStep = -2;
@@ -64,20 +65,6 @@ namespace UnderPressure.Tutorial
                     radio = r.GetComponent<TutorialRadio>();
                     if (radio == null) radio = r.AddComponent<TutorialRadio>();
                 }
-            }
-            var go = new GameObject("Tutorial_Spotlight");
-            go.transform.SetParent(transform, false);
-            spot = go.AddComponent<Light>();
-            spot.type = LightType.Spot;
-            spot.shadows = LightShadows.Soft;
-            spot.intensity = 0f;
-            spot.enabled = false;
-            if (config != null)
-            {
-                spot.color = config.spotColor;
-                spot.spotAngle = config.spotAngle;
-                spot.innerSpotAngle = config.spotAngle * 0.55f;
-                spot.range = config.spotRange;
             }
             BuildSubtitles();
         }
@@ -134,21 +121,25 @@ namespace UnderPressure.Tutorial
                 darkened = true;
             }
 
-            // Spotlight: on the radio during the opening, then on the puzzle being taught.
+            // Spotlights: on the radio during the opening, then on what the lesson is about (fade in on a change).
             if (on && director.step != shownStep)
             {
                 shownStep = director.step;
-                PickTarget();
+                PickTargets();
+                spotLevel = 0f;
             }
-            float want = on && spotTarget != null ? 1f : 0f;
+            float want = on && targets.Count > 0 ? 1f : 0f;
             spotLevel = Mathf.MoveTowards(spotLevel, want, Time.deltaTime * (want > spotLevel ? 1.2f : 2f));
-            spot.enabled = spotLevel > 0.001f;
-            spot.intensity = config.spotIntensity * Mathf.SmoothStep(0f, 1f, spotLevel);
-            if (spotTarget != null)
+            for (int i = 0; i < spots.Count; i++)
             {
-                Vector3 aim = spotTarget.position + spotAim;
-                Vector3 from = aim + spotLamp;
-                spot.transform.SetPositionAndRotation(from, Quaternion.LookRotation(aim - from));
+                Light l = spots[i];
+                bool use = i < targets.Count && targets[i].t != null && spotLevel > 0.001f;
+                l.enabled = use;
+                if (!use) continue;
+                l.intensity = config.spotIntensity * Mathf.SmoothStep(0f, 1f, spotLevel);
+                Vector3 aim = targets[i].t.position + targets[i].aim;
+                Vector3 from = aim + targets[i].lamp;
+                l.transform.SetPositionAndRotation(from, Quaternion.LookRotation(aim - from));
             }
 
             // Subtitle fade.
@@ -157,25 +148,36 @@ namespace UnderPressure.Tutorial
             if (subtitle != null) subtitle.alpha = subtitleAlpha;
         }
 
-        void PickTarget()
+        void PickTargets()
         {
-            spotTarget = null;
-            spotAim = Vector3.zero;
-            spotLamp = config.radioLampOffset;
+            targets.Clear();
             TutorialConfig.Step s = director.CurrentStep;
             if (director.step < 0)
             {
-                if (radio != null) spotTarget = radio.transform;
-                return;
+                if (radio != null) targets.Add((radio.transform, Vector3.zero, config.radioLampOffset));
             }
-            if (s == null)
-                return;   // the ending: no spotlight
-            GameObject t = GameObject.Find(s.target);
-            if (t != null)
+            else if (s != null && s.spots != null)
             {
-                spotTarget = t.transform;
-                spotAim = s.aimOffset;
-                spotLamp = s.lampOffset;
+                foreach (TutorialConfig.Spot sp in s.spots)
+                {
+                    GameObject t = sp != null ? GameObject.Find(sp.target) : null;
+                    if (t != null) targets.Add((t.transform, sp.aimOffset, sp.lampOffset));
+                    else if (sp != null) Debug.LogWarning("[Tutorial] spotlight target not found: " + sp.target);
+                }
+            }
+            while (spots.Count < targets.Count)
+            {
+                var go = new GameObject("Tutorial_Spotlight_" + spots.Count);
+                go.transform.SetParent(transform, false);
+                var l = go.AddComponent<Light>();
+                l.type = LightType.Spot;
+                l.shadows = spots.Count == 0 ? LightShadows.Soft : LightShadows.None;
+                l.color = config.spotColor;
+                l.spotAngle = config.spotAngle;
+                l.innerSpotAngle = config.spotAngle * 0.55f;
+                l.range = config.spotRange;
+                l.enabled = false;
+                spots.Add(l);
             }
         }
 

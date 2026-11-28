@@ -917,3 +917,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene `SampleScene.unity`: + root `Tutorial` (NetworkIdentity sceneId 3126672006, TutorialDirector config, TutorialPresenter); + root `Tutorial_Radio` (cube, no collider, M_Tutorial_RadioStandIn, TutorialRadio). No Rigidbody, ProjectSettings or prefab change. Also committed: the user's own `IntroConfig.asset` font changes (title and subtitle font).
 - Checks: see CURRENT_STATE "Start-of-game tutorial". Unity re-serialized three font atlases and a teammate material during play; reverted, not committed.
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial: radio tuning and Morse as two lessons, sonar and chart lit
+- Asked: in the Morse part the radar (left) and the Morse alphabet (right) stayed dark — light them; make the radio and the Morse two separate lessons with separate lines.
+- Changed: `TutorialConfig.cs` (Puzzle.RadioTuning, Spot class, Step.spots), `TutorialDirector.cs` (RadioTuning solved when the radio leaves Locked; wrong codes count in SonarCode), `TutorialPresenter.cs` (several spotlights per lesson), `TutorialSetup.cs` (five lessons and their spots, CentreOffset for the chart), `TUTORIAL_LINES.md` (TUT_R0–R3 tuning, + TUT_M0–M3 Morse), regenerated placeholder WAVs (+ TUT_M0–M3), `TutorialConfig.asset` re-run. Scene unchanged (only config).
+- Checks: see CURRENT_STATE "Tutorial: radio tuning and Morse split".
+- Status: committed; pushed with branch v0.15-tutorial

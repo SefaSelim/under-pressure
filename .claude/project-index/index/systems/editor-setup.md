@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `fb518ee91a` (2026-11-28).
+Index of commit `4853ceefbd` (2026-11-28).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-14 scripts, 0 networked, 4066 lines.
+14 scripts, 0 networked, 4093 lines.
 
 ### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 9.3)
 (no summary comment; read the file header)
@@ -78,12 +78,13 @@ Writes steam_appid.txt (the app id from SteamSettings, 480 = Spacewar) next to a
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (150 l, ~1955 tok, rank 1.4)
-Under Pressure/Setup/Tutorial: config from TUTORIAL_LINES.md, scene objects, the radio cube
+### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (177 l, ~2321 tok, rank 1.4)
+From an object's position to the middle of what it draws (for roots that sit at the origin).
 - types: TutorialSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Tutorial
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial)
-- worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial
+- worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial | WORKLOG.md:921 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial: radio tuning and Morse 
+- last commit: 2026-11-28
 
 ### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 1.8)
 Repeatable setup for the two-player FPS base: character import, arms-only mesh, Animator controller, Player prefab, network objects in the cabin scene and Steam settings.

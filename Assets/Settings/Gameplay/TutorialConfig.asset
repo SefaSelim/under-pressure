@@ -22,37 +22,54 @@ MonoBehaviour:
   oxygenHoldPressure: 25
   oxygenCap: 85
   steps:
-  - puzzle: 0
-    target: RadioSonarStation
-    aimOffset: {x: 0, y: 0.05, z: 0}
-    lampOffset: {x: 1.1, y: 1.35, z: -0.5}
+  - puzzle: 4
+    spots:
+    - target: Radio_Pressed_Case
+      aimOffset: {x: 0.25, y: 0, z: -0.05}
+      lampOffset: {x: 1.1, y: 1.3, z: -0.4}
     intro: TUT_R0
     hints:
     - TUT_R1
     - TUT_R2
     - TUT_R3
+  - puzzle: 0
+    spots:
+    - target: Screen_Sonar_Code
+      aimOffset: {x: 0.05, y: -0.12, z: -0.2}
+      lampOffset: {x: 1.1, y: 1.3, z: -0.3}
+    - target: Morse_Chalk_Chart
+      aimOffset: {x: -2.0540001, y: 1.0041683, z: 2.8877501}
+      lampOffset: {x: 1.4, y: 1.2, z: -0.2}
+    intro: TUT_M0
+    hints:
+    - TUT_M1
+    - TUT_M2
+    - TUT_M3
   - puzzle: 1
-    target: WireCabinetStation
-    aimOffset: {x: 0, y: 0.1, z: -0.3}
-    lampOffset: {x: 0.2, y: 0.9, z: -1.7}
+    spots:
+    - target: WireCabinetStation
+      aimOffset: {x: 0, y: 0.1, z: -0.3}
+      lampOffset: {x: 0.2, y: 0.9, z: -1.7}
     intro: TUT_W0
     hints:
     - TUT_W1
     - TUT_W2
     - TUT_W3
   - puzzle: 2
-    target: PowerFuseStation
-    aimOffset: {x: 0, y: 0, z: 0}
-    lampOffset: {x: -1.1, y: 0.95, z: 0.9}
+    spots:
+    - target: PowerFuseStation
+      aimOffset: {x: 0, y: 0, z: 0}
+      lampOffset: {x: -1.1, y: 0.95, z: 0.9}
     intro: TUT_F0
     hints:
     - TUT_F1
     - TUT_F2
     - TUT_F3
   - puzzle: 3
-    target: OxygenPressureStation
-    aimOffset: {x: 0, y: 0.4, z: 0.3}
-    lampOffset: {x: -1.4, y: 1.4, z: -0.2}
+    spots:
+    - target: OxygenPressureStation
+      aimOffset: {x: 0, y: 0.4, z: 0.3}
+      lampOffset: {x: -1.4, y: 1.4, z: -0.2}
     intro: TUT_O0
     hints:
     - TUT_O1
@@ -66,16 +83,28 @@ MonoBehaviour:
     subtitle: "Yolda\u015Flar, beni duyuyor musunuz? Buras\u0131 merkez. I\u015F\u0131klar\u0131 ben k\u0131st\u0131m, sakin olun. Yola \xE7\u0131kmadan \xF6nce ikinizin de gemideki her ar\u0131zay\u0131 bir kez giderebildi\u011Fini g\xF6rmem laz\u0131m."
   - id: TUT_R0
     clip: {fileID: 8300000, guid: 523e75ca771984a4292b1e46eb865ac1, type: 3}
-    subtitle: "\xD6nce sonar. Amerikal\u0131lar pe\u015Finizdeyken k\xF6r kalamazs\u0131n\u0131z. Telsizi do\u011Fru frekansa ve y\xF6ne ayarlay\u0131n, gelen mors kodunu \xE7\xF6z\xFCn ve kelimeyi sonar\u0131n klavyesine yaz\u0131n."
+    subtitle: "\xD6nce telsiz. Amerikal\u0131lar\u0131n sinyalini yakalamak i\xE7in do\u011Fru kanal\u0131 bulmal\u0131s\u0131n\u0131z. Soldaki d\xFC\u011Fme frekans\u0131n tam k\u0131sm\u0131n\u0131, sa\u011Fdaki d\xFC\u011Fme noktadan sonras\u0131n\u0131 ayarlar. Frekans\u0131 tutturun ve do\u011Fru y\xF6n tu\u015Funa bas\u0131n."
   - id: TUT_R1
     clip: {fileID: 8300000, guid: ae0f4880829927740aba05920fe0e098, type: 3}
-    subtitle: "Ne bekliyorsunuz? Telsizde iki d\xFC\u011Fme var. Biri frekans\u0131n tam k\u0131sm\u0131, \xF6b\xFCr\xFC noktadan sonras\u0131. Sinyal gelince y\xF6n tu\u015Funa bas\u0131n."
+    subtitle: "Ne bekliyorsunuz? Sonar ekran\u0131nda aranan frekans yaz\u0131yor. D\xFC\u011Fmeleri ona getirin."
   - id: TUT_R2
     clip: {fileID: 8300000, guid: 33d96349c0300534d95dfc224421ce76, type: 3}
-    subtitle: "Yolda\u015Flar, bu kadar zor olmamal\u0131! Mors tablosu duvarda, telsizin hemen yan\u0131nda. K\u0131sa ses nokta, uzun ses \xE7izgi. Harf harf \xE7\xF6z\xFCn."
+    subtitle: "Yolda\u015Flar, ekran\u0131 okuyun! Sol d\xFC\u011Fme tam say\u0131y\u0131, sa\u011F d\xFC\u011Fme k\xFCsurat\u0131 ayarlar. Frekans tutunca ekrandaki y\xF6n\xFCn tu\u015Funa bas\u0131n."
   - id: TUT_R3
     clip: {fileID: 8300000, guid: e7b50051104aa2349a489c0b622e7ce1, type: 3}
-    subtitle: "Peki. Ad\u0131m ad\u0131m anlat\u0131yorum, bir daha anlatmam. Sol d\xFC\u011Fmeyle frekans\u0131n tam\u0131n\u0131, sa\u011F d\xFC\u011Fmeyle k\xFCsurat\u0131n\u0131 tutturun. Sinyal en g\xFC\xE7l\xFC oldu\u011Funda do\u011Fru y\xF6n tu\u015Funa bas\u0131n. Ekranda akan mors harflerini duvardaki tabloyla tek tek \xE7\xF6z\xFCn, kelimeyi klavyeye yaz\u0131n ve G\u0130R tu\u015Funa bas\u0131n."
+    subtitle: "Peki, tane tane anlat\u0131yorum. Sonar ekran\u0131ndaki frekans\u0131n tam\u0131n\u0131 sol d\xFC\u011Fmeyle, noktadan sonras\u0131n\u0131 sa\u011F d\xFC\u011Fmeyle aynen yap\u0131n. Sonra ekranda yazan y\xF6n\xFCn tu\u015Funa bas\u0131n. Telsizden mors sesi gelmeye ba\u015Flay\u0131nca tamamd\u0131r."
+  - id: TUT_M0
+    clip: {fileID: 8300000, guid: fd2690a111605194d86bcc518fde276e, type: 3}
+    subtitle: "Sinyal geldi. \u015Eimdi telsizden gelen mors kodunu dinleyin. Sa\u011Fdaki duvarda tebe\u015Firle \xE7izilmi\u015F mors tablosu var. Kelimeyi \xE7\xF6z\xFCn ve soldaki sonar\u0131n klavyesine yaz\u0131n."
+  - id: TUT_M1
+    clip: {fileID: 8300000, guid: 1501c8c9a750ea7459c7443b9e7b3dd4, type: 3}
+    subtitle: "H\xE2l\xE2 m\u0131? K\u0131sa ses nokta, uzun ses \xE7izgi. Harfleri sa\u011Fdaki tabloda bulun."
+  - id: TUT_M2
+    clip: {fileID: 8300000, guid: 1ed081a80c52882449ce4655ae59fcbb, type: 3}
+    subtitle: "Yolda\u015Flar, bu kadar zor olmamal\u0131! Telsizin ekran\u0131nda sesler de ak\u0131yor, oradan okuyun. Her harfi tabloyla e\u015Fle\u015Ftirin ve s\u0131rayla yaz\u0131n."
+  - id: TUT_M3
+    clip: {fileID: 8300000, guid: 285237de04d4e444f9e9c388e3c31545, type: 3}
+    subtitle: "B\u0131kt\u0131m sizden. Telsiz ekran\u0131nda akan noktalar\u0131 ve \xE7izgileri tek tek okuyun. Sa\u011Fdaki tablodan her birinin hangi harf oldu\u011Funu bulun. Kelimeyi soldaki klavyeye yaz\u0131n ve G\u0130R tu\u015Funa bas\u0131n. Yanl\u0131\u015F yazarsan\u0131z silin, ba\u015Ftan yaz\u0131n."
   - id: TUT_W0
     clip: {fileID: 8300000, guid: e99cda613b6d66449b097850deeb88a9, type: 3}
     subtitle: "\u015Eimdi d\xFCmen. Kablolar f\u0131rlad\u0131, d\xFCmenin elektri\u011Fi yok. D\xFCmenin alt\u0131ndaki dolaba e\u011Filin, yanan lambaya bak\u0131n ve kablolar\u0131 do\u011Fru yuvalara tak\u0131n."

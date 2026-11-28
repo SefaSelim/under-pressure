@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 13:30 (UTC+3)
+**Son güncelleme:** 2026-11-28 14:03 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -229,7 +229,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
 
-🟡 Bulmacalar sırayla, birer kez tetiklenir: sonar kodu (telsiz, mors ve klavye), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca ona tavandan sıcak bir spot ışığı düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
+🟡 Bulmacalar sırayla, birer kez tetiklenir: telsiz ayarı (iki düğme ve yön tuşu, mors sinyali gelene kadar; spot telsizde), mors kodu (kelimeyi duvardaki tebeşir tablosuyla çözüp sonarın klavyesine yazmak; spotlar soldaki sonar ekranı ve klavyede ve sağdaki mors tablosunda), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca onun parçalarına tavandan sıcak spot ışıkları düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
 
 🟡 Her bulmacada telsiz önce görevi anlatır (hafifçe hikâyeye bağlayarak). Oyuncular 20 saniye içinde çözemezse ya da yanlış bir şey yaparsa (yanlış kod, yanlış kablo, yanlış sigorta, pompayı erken bırakmak) ses bir ipucu verir. Üç ipucu vardır: her biri öncekinden daha sert bir azarlamayla ve daha çok şey söyleyerek gelir; üçüncüsü bıkmış bir şekilde her şeyi adım adım anlatır. Üçüncüden sonra başka ipucu gelmez.
 
@@ -237,7 +237,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Bütün bulmacalar çözülünce ses "sanırım sinyal bozucu kullanıyorlar, buradan sonra yalnızsınız yoldaşlar" der, telsiz cızırtıyla kesilir ve kabinin ışıkları geri gelir. Zorunlu olaylar bundan sonra normal zamanlayıcılarıyla başlar (ilki en az 60 sn sonra).
 
-🧪 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (18 replik). Şimdiki sesler Windows'un Türkçe metin okuma sesiyle (Tolga) üretilmiş yer tutuculardır; ekip aynı adlarla kendi kayıtlarını koyacak. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
+🧪 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Şimdiki sesler Windows'un Türkçe metin okuma sesiyle (Tolga) üretilmiş yer tutuculardır; ekip aynı adlarla kendi kayıtlarını koyacak. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
 
 ## Oyuncular ve bağlantı
 
@@ -317,3 +317,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 12:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: introya Rusça anlatıcı (Sovyet irtibat ajanı) ve Türkçe altyazı gelecek; 11 replik yazıldı, kayıtlar kullanıcıdan; sistem sonra planlanacak.
 - 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — Intro seslendirildi: kullanıcının 11 Rusça kaydı sahnelere yerleşti, Türkçe altyazı eklendi; sahneler kayıtlara göre uzadı (intro ~62 sn).
 - 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: başlangıç eğitimi. Karanlık kabin, masadaki telsizden boğuk ses, bulmacalar sırayla (sonar, kablo, sigorta, oksijen) ve sadece o bulmacaya spot ışığı; 20 sn ya da yanlışta giderek sertleşen 3 ipucu; sonda sinyal bozucu, telsiz kesilir, ışıklar gelir. Sesler şimdilik yer tutucu (Türkçe TTS).
+- 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimde telsiz ayarı ve mors kodu iki ayrı ders oldu (ayrı metinler); mors dersinde soldaki sonar ekranı ile sağdaki mors tablosu da aydınlanır.

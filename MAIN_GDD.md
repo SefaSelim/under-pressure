@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 06:32 (UTC+3)
+**Son güncelleme:** 2026-11-28 06:35 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -59,7 +59,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Denizaltı gerçekten ilerler: sabit 3 m/s ile dümdüz gider; şimdilik yalnızca sağa-sola dönülür. Derinlik ve hız ayarı sonra gelecek.
 
-🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâhın altında keçeli kalemle çizilmiş gibi bir el ikonu belirir. Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa el ikonu soluk görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
+🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâhın altında kalın, keçeli kalem çizgisiyle çizilmiş, kapalı (kavrayan) bir yumruk ikonu belirir. Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa el ikonu soluk görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
 
 🟡 Direksiyonu tutarken de oyuncu kendi elini, kolunu ya da gövdesini hiç görmez; yalnızca direksiyonun döndüğünü görür. Diğer oyuncu direksiyonun aynı açıyla döndüğünü görür.
 
@@ -101,3 +101,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyondaki eller ve E ile dümene geçme (oturma) kaldırıldı. Direksiyon herhangi bir yerinden sol tıkla basılı tutulup sürüklenir; tutulan nokta fare imlecine doğru döner. Oyuncu hiçbir vücut parçasını görmez.
 - 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyon tutulurken nişangâh ortada kalır, ekran (bakış) fareyle döner; direksiyon nişangâhın gösterdiği yere doğru döner.
 - 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyona bakınca yazı yerine nişangâhın altında el ikonu çıkar (başkası tutuyorsa soluk).
+- 2026-11-28 06:35 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: el ikonu açık el yerine kalın çizgili, kavrayan bir yumruk ikonu oldu (kullanıcının verdiği örnek tarzında).

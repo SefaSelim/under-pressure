@@ -361,3 +361,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode HUD capture with the hand under the crosshair on the rim; drag still +60.0° / -60.0°. Not checked: real mouse, two peers.
 - Not committed (user's own changes): `SampleScene.unity` `m_IsActive` overrides on Cabin_Lights / Outside_Water, `Assets/Settings/DefaultVolumeProfile.asset`, `PC_RPAsset.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`, `Assets/Settings/Build Profiles/`.
 - Status: committed (Show a hand icon on the helm wheel instead of prompt text); pushed with branch v0.8-helm-drive
+
+### 2026-11-28 06:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon redrawn as an outlined grabbing fist
+- Asked: the open-hand icon was not liked; make it like the reference image (thick outline, closed fist).
+- Changed: `Assets/UI/Source~/make_hand_icon.py` (rewritten: one thick off-white marker outline, four knuckles, thumb on the left, round palm; same ink/halo recipe) → `Assets/Resources/UI/T_Icon_Hand.png` regenerated (same file and import settings). No code, scene, prefab or ProjectSettings change.
+- Checks: preview and Play Mode HUD capture with the crosshair on the rim.
+- Status: committed (Redraw the helm hand icon as an outlined grabbing fist); pushed with branch v0.8-helm-drive

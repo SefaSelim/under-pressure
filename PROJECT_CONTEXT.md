@@ -22,3 +22,4 @@ The user's design decisions, in the order they were made. Add new decisions at t
 - 2026-11-28 — The hands on the wheel and taking the helm with E (seat) are dropped. The wheel is a physical control: hold the left mouse button on any point of it and drag; the wheel turns so the grabbed point points at the mouse. No seat, and the local player sees no body parts at all, also while steering.
 - 2026-11-28 — While the wheel is held the crosshair stays fixed in the centre and the view keeps turning with the mouse; the wheel follows where the crosshair points.
 - 2026-11-28 — A hand icon replaces the "hold left click" prompt text: it appears under the crosshair when the crosshair is on the wheel (same logic as the text).
+- 2026-11-28 — The hand icon follows the user's reference: a thick-outline closed (grabbing) fist with four knuckles on top and the thumb folded on the left, not an open hand.

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5495a78564911247a35c8b8e0b5bd6b, type: 3}
+  m_Name: TorpedoConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Torpedo.TorpedoConfig
+  battle:
+    screenRange: 120
+    blastRadius: 14
+    aimMaxSpeed: 0.45
+    aimExponent: 2
+    aimResponse: 12
+    stickDeadZone: 0.1
+    reloadSeconds: 4
+    ownSpeed: 8.1
+    ownFuseRadius: 6
+    enemyTorpedoSpeed: 2.7
+    enemyTorpedoTurn: 12
+    hitRadius: 4
+    missRunout: 40
+    enemyTorpedoLife: 100
+    spawnRangeMin: 104
+    spawnRangeMax: 114
+    subSpeed: 2
+    subHoldRange: 95
+    subFirstFire: 8
+    subFireInterval: 30
+    firstWaveDelay: 30
+    waveGapMin: 60
+    waveGapMax: 75
+    secondSpawnDelay: 6
+    minBearingApart: 90
+    hullMax: 4
+  restartSeconds: 6
+  contactSendInterval: 0.1
+  reachMeters: 1.6
+  serverRangeMeters: 2.6
+  pixelsForFullTilt: 260
+  stickMaxAngle: 20
+  stickFollowRate: 22
+  buttonTravel: 0.0025
+  stickSendInterval: 0.033
+  scopeShader: {fileID: 4800000, guid: 40f40145a6651414a98703cfbf74d808, type: 3}
+  scopeFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
+  sweepSeconds: 2.4
+  afterglowSeconds: 2.2
+  phosphor: {r: 0.36, g: 1, b: 0.45, a: 1}
+  phosphorDim: {r: 0.04, g: 0.16, b: 0.07, a: 1}
+  backColor: {r: 0.006, g: 0.03, b: 0.012, a: 1}
+  warnColor: {r: 1, g: 0.32, b: 0.2, a: 1}
+  scopeLift: 0.003
+  scopeBrightness: 2.2
+  screenReady: {fileID: 2800000, guid: 116bc1efb82b44844b2cd4200f873480, type: 3}
+  screenLoading: {fileID: 2800000, guid: 331bfb2bdad6b6845a6e07f699bdb122, type: 3}
+  screenEmpty: {fileID: 2800000, guid: 358bbf027e62a4244a85595aa7339fea, type: 3}
+  screenEmission: 1.6
+  audioMinDistance: 1.5
+  audioMaxDistance: 18
+  endFont: {fileID: 12800000, guid: 2670fce7a5ca5ab4faa824b13d441adc, type: 3}

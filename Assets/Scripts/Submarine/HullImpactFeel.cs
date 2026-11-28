@@ -74,6 +74,10 @@ namespace UnderPressure.SubmarineSystems
             }
         }
 
+        /// <summary>Shakes the hull without the rock-impact sound (a torpedo launch or hit brings its own sound);
+        /// <paramref name="amount"/> 0–1 is added to the trauma.</summary>
+        public void AddTrauma(float amount) => trauma = Mathf.Clamp01(trauma + Mathf.Max(0f, amount));
+
         /// <summary>How hard the hull grinds along rock this frame, 0–1 (from the drive's synced value).</summary>
         public void SetScrape(float value) => scrape = Mathf.Clamp01(value);
 

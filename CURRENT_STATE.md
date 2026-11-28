@@ -484,3 +484,13 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - Three smaller copies beside the hatch (top to bottom: effects, music, speech) set volume by dragging like the helm wheel; saved per computer; new mixer `Resources/Audio/UP_Mixer` with SFX / Music / Voice groups; every unrouted source goes to SFX.
 - Intro: hold Tab, a bar fills at the top right, skip when full. The tutorial skip bar now visibly fills.
 - Not tested with real key presses (Editor unfocused); the sounds were not listened to.
+
+## 2026-11-28 — Counter-torpedo: sonar crosshair, helm joystick, waves, sinking
+
+- The American sonar's contact CRT (`Listening_Contact_CRT`, left of the code screen) now shows a bow-up 360° scope (`UnderPressure/CRT_Sonar_Contacts` on a runtime quad): range rings, a 2.4 s sweep, American subs (diamonds) and torpedoes (blinking dots with a wake) that glow when swept, our torpedo's dashed run, a large crosshair (ring = 14 m blast radius) whose brackets close over a target and whose ring fills while reloading, TÜP bar, KORPUS blocks, TEMAS count, blasts, hit flash. Shown only while the sonar is unlocked and powered (the radio presenter's existing on/off).
+- The helm TORPEDA joystick works: hold LMB on the grip (view locked), mouse tilts the stick, RMB fires (no zoom while held). One holder at a time; the stick tilt is seen by both. Unlimited torpedoes, 4 s reload. The helm torpedo screen switches READY / LOADING (blinking) / NO TORPEDO (sunk) and goes dark in a power cut.
+- Waves are mandatory events (`torpedo-wave`), only while the sonar is live; threats freeze otherwise. 4 hull hits → BATTIK screen → the scene reloads for everyone after 6 s. Torpedo alarm lamps blink while an American torpedo is out. Hull hits shake the hull, stutter the lamps and flash a warning under the crosshair.
+- Dev keys (host, debug builds): F12 starts a wave, Shift+F12 a hull hit.
+- Not tested: two players, late join mid-wave, the real mouse feel, sounds by ear, a build. The helm screen pictures are static (percentage and count do not change).
+
+- 2026-11-28 (follow-up): waves are American submarines only (1 → 1 → 2); every American torpedo comes from a sub on the scope. Fire with the red PUSK button right of the joystick (aim, left-click; anyone beside the joystick may press it), not right-click. Scope: red torpedoes, larger subs, a ring on each new contact, a red rim arc at the bearing of the last hit (3 s). Subs stop at 95 m.

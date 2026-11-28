@@ -3,6 +3,7 @@ using UnderPressure.Oxygen;
 using UnderPressure.Power;
 using UnderPressure.Player;
 using UnderPressure.Radio;
+using UnderPressure.Torpedo;
 using UnderPressure.Wire;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,8 @@ namespace UnderPressure.Events
     /// build): F9 cuts the power now (bypasses the gap, still recorded), F10 makes the power cut due (waits for the gap),
     /// F11 makes the American sonar's code change due while it is open (waits for the gap), F8 starts the helm wire fault
     /// now (bypasses the gap, still recorded), F7 makes it due (waits for the gap and the power). F6 jumps the oxygen pressure to 74 / 89 / 98 %; F5 toggles a
-    /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). The C-key crouch stand-in
+    /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). F12 starts a
+    /// torpedo wave now (bypasses the gap, still recorded); Shift+F12 is a hull hit from astern (four sink the boat). The C-key crouch stand-in
     /// is retired (2026-11-28): the game crouches with Ctrl (PlayerMotor).
     /// </summary>
     [DisallowMultipleComponent]
@@ -59,6 +61,13 @@ namespace UnderPressure.Events
             {
                 OxygenStation.DevPartner = !OxygenStation.DevPartner;
                 Debug.Log($"[Dev] F5: oxygen stand-in partner {(OxygenStation.DevPartner ? "ON (fills alone, one pump counts as two)" : "OFF")}.");
+            }
+            if (kb.f12Key.wasPressedThisFrame)
+            {
+                var torpedo = FindAnyObjectByType<TorpedoStation>();
+                bool shift = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
+                if (torpedo != null && shift) { Debug.Log("[Dev] Shift+F12: hull hit."); torpedo.ServerForceHullHit(); }
+                else if (torpedo != null) { Debug.Log("[Dev] F12: torpedo wave forced."); torpedo.ServerForceWave(); }
             }
             if (kb.f9Key.wasPressedThisFrame)
             {

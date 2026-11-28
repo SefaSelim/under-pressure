@@ -404,3 +404,72 @@ Authority: the server runs the tutorial; every peer draws it from the SyncVars a
 |---|---|
 | `Assets/Environment/Scripts/SeabedAtmosphere.cs` | On `Env_SeabedAtmosphere`: follows the moving underwater world's pose; fades each particle emitter by distance from the camera (22-60 m). Visual only, local on every peer. |
 | `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` | Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene. |
+
+## 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover
+
+Design delivery only: no scripts. The console layout, joystick, screen and glass cover are scene objects and overrides in `SampleScene`; model import settings (material remaps) are in the `.meta` files.
+
+Models: `Assets/Models/Helm/Source~/build_helm_torpedo_station.py` (Blender, background) writes `Helm_Joystick.fbx` and `Helm_Wire_Cover.fbx`. Keep their hierarchies at most two levels deep: the baked-axis export turns anything deeper by 90 degrees.
+
+**Joystick** — scene root `Helm_Torpedo_Joystick` (world (1.14, 0.987, 4.067), X 310: local +Y is the panel normal, local +Z up the slope, the player is toward local −Z). No scripts, colliders or network yet.
+
+| Part | Names | What the code does |
+|---|---|---|
+| Static | `Torpedo_Joystick_Base`, `Torpedo_Joystick_Legend_Text` | module plate, box, flange, boot seat, TORPEDA plate |
+| Stick | `Torpedo_Joystick_Stick` (the bellows mesh; origin = gimbal, local (0, 0.052, 0.018)) with children `Torpedo_Joystick_Grip` and `Torpedo_Joystick_Button` | tilt from the rest rotation: local X = toward/away from the player (positive = grip up the slope), local Z = left/right; about ±20 degrees (checked: no gap at the bellows' foot at 20) |
+| Button | `Torpedo_Joystick_Button` (origin on the grip surface, player side) | press along local +Z by about 2–3 mm |
+
+Grab target: the grip spans about 0.11–0.25 m along the root's local +Y. Add the collider or aim test with the gameplay script, following `IHelmControl` / `PlayerInteractor` or `StationControl`. Authority, the holder, state sync and late join come with the design.
+
+**Wire cabinet cover** — scene root `Helm_Wire_Glass_Cover` › `Wire_Glass_Cover_Hinge` (left edge, back face, at world (−0.515, 0.465, 3.929)) › `Wire_Glass_Cover_Frame`, `_Glass`, `_Rivets`, `_Hinges`, `_Handle`. To open it later, turn the hinge about local Y (positive angles bring the free edge toward the player; not checked for clipping), add a click collider, and let plugs be grabbed only while it is open (as `PowerFuseStation` does for the fuse door). Until then it has no collider, so the wire puzzle's rays pass through. It replaces `Wire_Cover_Pivot` / `Wire_Cover_Closed_Pose` (the old pivot is inactive in `SampleScene`; it stays in the FBX).
+
+**Torpedo screen** — scene root `Helm_Torpedo_Screen` (from `Helm_Torpedo_Screen.fbx`; world (1.14, 1.119, 4.167), X 15: on the top edge of the joystick plate, leaning back) › `Torpedo_Screen_Casing`, `Torpedo_Screen_Plate_Text`, `Torpedo_Screen_Bracket`, `Screen_Torpedo`. No script, collider or light; the three lamps are static lenses (`UP_green`, `UP_amber`, `UP_red`) and the knobs do not turn.
+
+| What | Where |
+|---|---|
+| Screen quad | `Screen_Torpedo`, 0.30 x 0.1875 m, UV 0–1 (u to the player's right, v up), faces local −Z |
+| Material | `Assets/Models/Helm/Materials/UP_torpedo_screen.mat` (URP Lit, the picture is the **emission map**, emission white) |
+| Finished looks (1280 x 800 = 320 x 200 pixel art x 4, with scanlines) | `Assets/Models/Helm/Textures/T_TorpedoScreen_Ready` (assigned now), `_Loading` (45 %, 08), `_Empty` |
+| Layers to animate (full screen) | `T_TorpedoScreen_Layer_Background` (opaque: frame, panels, empty tube and meter, with scanlines), `_Layer_Torpedo` (grey shading, tint it), `_Layer_Ghost` (dashed outline, white), `_Layer_Arrows` (the three chevrons, white) |
+| Layout in 320 x 200 pixels from the top left (x 4 for texture pixels) | status banner 6,21–313,41 (word centred, 5 x 7 font at 2x); torpedo 262 x 34 at 26,64; load bar: 20 segments 8 x 12 from x 40 every 10, top 120; percentage right-aligned at 308, top 119; count digits 18 x 30 at 22,154 and 44,154; rack torpedoes 148 x 11 at x 132, tops 150 / 164 / 178; chevrons from 290,151 every 13 |
+| Colours (sRGB) | ink 150,232,180; ready 72,222,104; loading 250,176,44; warning 232,62,42; panel line 46,100,74; background 8,22,18 |
+
+For the programmer: either swap the emission map between the three looks (a per-renderer property block), or build a live screen on the quad from the layers and the layout above (as `RadioSonarPresenter` builds its screens). Percentage, count and status word are baked into the three finished pictures, so live values need the second way; the 5 x 7 font is in the art script. For a power cut, dim the emission (`ShipPower` already dims named emissive renderers); whether it goes dark is an open design question. The pictures are drawn by `Assets/Models/Helm/Source~/make_torpedo_screen.py` (art source, needs Pillow).
+
+## 2026-11-28 — Two-way radio hookup (for the programmer)
+
+Design delivery only: no scripts. Scene root `TwoWayRadio` (instance of `Assets/Models/TwoWayRadio/TwoWayRadio.fbx`; world (-1.6963, 0.7905, -0.482), yaw 270: local -Z is the face, toward the aisle; local +X is the player's right). The material remaps are in the FBX `.meta` (the radio's own materials are in `Assets/Models/TwoWayRadio/Materials`). Rebuild with `blender -b --factory-startup --python Assets/Models/TwoWayRadio/Source~/build_two_way_radio.py` (it also bakes the paint atlas through `paint_rust.py`), keeping every object top level. All parts are direct children named `TwoWayRadio_<part>`.
+
+| Part | Notes for code |
+|---|---|
+| `Speaker_Grille` | the loudspeaker: put the 3D `AudioSource` here (origin at the grille centre, on the face) |
+| `Lamp_Call` | off (`UP_led_red`); for example lit while a message plays (rule open). `Lamp_Power` is lit (`UP_lamp_green`) |
+| `Screen`, `Screen_Text` | `Screen`: dark glass, unlit segments and the MGTS legend; `Screen_Text`: the lit digits 156.800 (`UP_radio_led`); hide it to draw a live readout |
+| `Meter_Needle` | origin at the needle pivot; rests 28 degrees left of upright, the scale spans -50 to +50 degrees about the face normal |
+| `Toggle_Power`, `Toggle_Call` | origins at each lever foot; both modelled up |
+| `Knob_Channel`, `Knob_Volume`, `Knob_Squelch` | origins on the control panel at each knob axis; the axis is the face normal (leans back 10 degrees) |
+| `Handset`, `Handset_Cradle`, `Handset_Cord` | separate meshes; the cord is rigid, so picking the handset up needs a runtime cord |
+| `Case`, `Yoke`, `Feet`, `Supply_Leads` | static |
+
+No colliders: add them (or aim triggers, as `AimTriggerBox` does) with the gameplay script. The lamps and digits are not in `ShipPower`'s emissive list.
+
+## 2026-11-28 — Cabin lamps hookup (for the programmer)
+
+Design delivery only: no scripts.
+
+| What | How code uses it |
+|---|---|
+| Torpedo alarm | scene root `TorpedoAlarmLamps` › `Animator` (controller `Assets/Models/CabinDecor/Animations/TorpedoAlarm`): `animator.SetBool("Alarm", true/false)` starts and stops all five lamps together (1 s blink). The server should decide when; set the bool on every peer from synced state, so late joiners see it. Lamps are children `TorpedoAlarm_01..05` › `Light`, `Decor_AlarmLamp_Glow`; the clip binds those paths, so renaming or moving them out of the group breaks the blink |
+| Atmosphere flicker | `UnderPressure_Submarine/FlickerLamp_01..03`, each an `Animator` with one looping clip (stepped `Light.m_Intensity` and glow `MeshRenderer.m_Enabled`). Runs on its own and is not synced between peers |
+| Power cut | `ShipPower.lightNames` / `emissiveNames` list `FlickerLamp_Light_0N` / `FlickerLamp_Glow_0N`: `ShipPower` owns the light's `enabled` and the glow's emission, the clip owns intensity and the renderer's `enabled`. Do not animate `Practical_Down_*` or `Fixture_*` the same way: `ShipPower` writes their intensity and emission |
+| Torpedo alarm in a power cut | not in `ShipPower`'s lists, so it can blink in the dark (rule open, MAIN_GDD) |
+
+## 2026-11-28 — Helm sonar map screen
+
+| File | Role |
+|---|---|
+| `Scripts/Submarine/SonarMapScreen.cs` | 3D sonar map on the helm CRT: height texture from `CanyonMinimap.DistanceField`, terrain grid, sub mark and SUB tag, offscreen camera (layer `SonarMap`) into a render texture; sets the `_Sonar*` shader globals each frame |
+| `Scripts/Submarine/CanyonMinimap.cs` | now also `DistanceField(metresPerPixel, out w, out h, reach)` and `WorldMin` (shared by the minimap picture and the sonar screen) |
+| `Models/Helm/Shaders/Map_Helm_Sonar.shader` | terrain / sub mark (`_SONAR_MARKER`) / SUB tag (`_SONAR_LABEL`): grid and contour lines, ping front, afterglow, echo ring, optional station ring |
+| `Models/Helm/Shaders/CRT_Helm_Sonar.shader` | the tube face: barrel curve, scanlines, bloom ring, rolling band, flicker, vignette |
+| `Models/Helm/Source~/build_helm_sonar_screen.py` | Blender source of `Helm_Sonar_Screen.fbx` (imports helpers from `build_helm_torpedo_station.py`) |

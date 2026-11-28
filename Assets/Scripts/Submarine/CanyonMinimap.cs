@@ -82,24 +82,34 @@ namespace UnderPressure.SubmarineSystems
             size.x = Mathf.Max(size.x, 1f); size.y = Mathf.Max(size.y, 1f);
         }
 
-        void Draw()
+        /// <summary>World position (x, z) of the picture's lower-left corner, metres.</summary>
+        public Vector2 WorldMin { get { Frame(); return min; } }
+
+        /// <summary>
+        /// Signed distance to the open water (metres; negative in the water, positive in the rock) on a grid over the
+        /// picture's frame, row by row from the south-west corner. Only pixels within <paramref name="reach"/> metres
+        /// (at least two pixels) of a passage are measured; the rest stay float.MaxValue. The sonar screen builds its 3D
+        /// terrain from it.
+        /// </summary>
+        public float[] DistanceField(float metresPerPixel, out int w, out int h, float reach = 0f)
         {
             Frame();
-            float metresPerPixel = Mathf.Max(size.x, size.y) / Mathf.Max(16, resolution);
-            int w = Mathf.Max(1, Mathf.RoundToInt(size.x / metresPerPixel));
-            int h = Mathf.Max(1, Mathf.RoundToInt(size.y / metresPerPixel));
+            w = Mathf.Max(1, Mathf.RoundToInt(size.x / metresPerPixel));
+            h = Mathf.Max(1, Mathf.RoundToInt(size.y / metresPerPixel));
+            int width = w, height = h;
             var dist = new float[w * h];
             for (int i = 0; i < dist.Length; i++) dist[i] = float.MaxValue;
 
             // Each shape only touches the pixels near it.
             void Stamp(Vector2 a, Vector2 b, float r)
             {
-                Vector2 lo = Vector2.Min(a, b) - Vector2.one * (r + 2f * metresPerPixel);
-                Vector2 hi = Vector2.Max(a, b) + Vector2.one * (r + 2f * metresPerPixel);
+                float grow = r + Mathf.Max(2f * metresPerPixel, reach);
+                Vector2 lo = Vector2.Min(a, b) - Vector2.one * grow;
+                Vector2 hi = Vector2.Max(a, b) + Vector2.one * grow;
                 int x0 = Mathf.Max(0, Mathf.FloorToInt((lo.x - min.x) / metresPerPixel));
-                int x1 = Mathf.Min(w - 1, Mathf.CeilToInt((hi.x - min.x) / metresPerPixel));
+                int x1 = Mathf.Min(width - 1, Mathf.CeilToInt((hi.x - min.x) / metresPerPixel));
                 int y0 = Mathf.Max(0, Mathf.FloorToInt((lo.y - min.y) / metresPerPixel));
-                int y1 = Mathf.Min(h - 1, Mathf.CeilToInt((hi.y - min.y) / metresPerPixel));
+                int y1 = Mathf.Min(height - 1, Mathf.CeilToInt((hi.y - min.y) / metresPerPixel));
                 Vector2 ab = b - a;
                 float len2 = ab.sqrMagnitude;
                 for (int y = y0; y <= y1; y++)
@@ -108,7 +118,7 @@ namespace UnderPressure.SubmarineSystems
                         var p = new Vector2(min.x + (x + 0.5f) * metresPerPixel, min.y + (y + 0.5f) * metresPerPixel);
                         float t = len2 > 0f ? Mathf.Clamp01(Vector2.Dot(p - a, ab) / len2) : 0f;
                         float d = Vector2.Distance(p, a + ab * t) - r;
-                        int k = y * w + x;
+                        int k = y * width + x;
                         if (d < dist[k]) dist[k] = d;
                     }
             }
@@ -121,7 +131,14 @@ namespace UnderPressure.SubmarineSystems
                     if (n.radius > 0f)
                         Stamp(n.pos, n.pos, n.radius);
             }
+            return dist;
+        }
 
+        void Draw()
+        {
+            Frame();
+            float metresPerPixel = Mathf.Max(size.x, size.y) / Mathf.Max(16, resolution);
+            float[] dist = DistanceField(metresPerPixel, out int w, out int h);
             var px = new Color[w * h];
             float edgeWidth = 1.5f * metresPerPixel;
             for (int i = 0; i < px.Length; i++)

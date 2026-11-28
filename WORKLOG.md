@@ -347,3 +347,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode host drag through the code path: +60.0° / -60.0° as expected, grabbed point 0.0° off the pointer, final angle reaches the server. Not checked: real mouse (Editor unfocused), two peers.
 - Not committed (user's own changes): `SampleScene.unity` `m_IsActive` overrides on Cabin_Lights / Outside_Water, `Assets/Settings/DefaultVolumeProfile.asset`, `PC_RPAsset.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`, `Assets/Settings/Build Profiles/`.
 - Status: committed (Steer the helm wheel by left-click drag; drop helm hands and seat)
+
+### 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centred, view turns
+- Asked: the crosshair stays fixed in the centre; while turning the wheel the view turns too.
+- Changed: `PlayerInteractor.cs` (drag uses the camera's centre ray; no pointer, no view lock), `PlayerMotor.cs` (− `LookLocked`, `LookDelta`), `CrosshairHUD.cs` (− `SetCrosshairOffset`), `SubmarineDriveSettings.cs` (− `pointerSensitivity`); `Assets/Settings/Gameplay/SubmarineDriveSettings.asset` › pointerSensitivity removed. No scene, prefab, collider or ProjectSettings change.
+- Checks: compile 0 errors; Play Mode host drag by turning the view: +60.0° / -60.0°, grabbed point 0.0° off the crosshair, final angle on the server. Not checked: real mouse, two peers.
+- Status: committed (Keep the crosshair centred while dragging the helm wheel)

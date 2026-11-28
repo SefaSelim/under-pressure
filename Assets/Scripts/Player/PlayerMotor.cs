@@ -7,9 +7,7 @@ namespace UnderPressure.Player
 {
     /// <summary>
     /// First-person walking and looking for the local player: Move/Look from the project-wide Input System actions,
-    /// a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti). While
-    /// <see cref="LookLocked"/> is set (the helm wheel is held, PlayerInteractor) the view stays still and the mouse
-    /// movement is only reported in <see cref="LookDelta"/> (MAIN_GDD: Sürüş).
+    /// a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti).
     /// </summary>
     /// <remarks>
     /// Owner-driven: the owner moves itself and NetworkTransform (client to server) carries position and yaw;
@@ -45,12 +43,6 @@ namespace UnderPressure.Player
 
         /// <summary>True while the owner holds Sprint and moves (owner only).</summary>
         public bool IsRunning { get; private set; }
-
-        /// <summary>Owner only: while true the mouse does not turn the view (the helm wheel is being dragged).</summary>
-        public bool LookLocked { get; set; }
-
-        /// <summary>Raw look input this frame in pixels (owner only; zero while input is blocked).</summary>
-        public Vector2 LookDelta { get; private set; }
 
         /// <summary>True when local input is blocked (window unfocused, overlay open, cursor free).</summary>
         public bool InputIsBlocked => InputBlocked;
@@ -109,10 +101,6 @@ namespace UnderPressure.Player
 
             // Look: yaw on the body, pitch on the camera pivot. Mouse delta is already per frame.
             Vector2 look = !blocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
-            LookDelta = look;
-            if (LookLocked)
-                look = Vector2.zero;   // the mouse moves the wheel pointer instead (PlayerInteractor)
-
             transform.Rotate(0f, look.x * lookSensitivity, 0f, Space.Self);
             localPitch = Mathf.Clamp(localPitch - look.y * lookSensitivity, -pitchLimit, pitchLimit);
             if (cameraPivot != null)

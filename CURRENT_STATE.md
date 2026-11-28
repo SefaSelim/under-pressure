@@ -100,3 +100,8 @@ What is actually implemented today. Update it when an implementation is finished
 - Removed: the pilot hands (`Submariner_HelmHands.fbx`, `build_helm_hands.py`), `PlayerHelmIK` (the other player no longer gets hands-on-wheel IK), grips and stand point in `HelmWheel`, `PlayerMotor` seat mode. The local player sees no body parts at all.
 - Fixed: the wheel model turned the wrong way (counter-clockwise for a right turn); positive wheel is now clockwise as the player sees it. The host's own commands with a null sender are now accepted (Mirror #4058); `CmdTakeHelm` checks the player is within 4 m of the wheel.
 - Checked: compile 0 errors; Play Mode host, drag driven through the code path: aim on the rim found, drag 2 → 4 o'clock = +60.0° (grabbed point 0.0° off the pointer), 4 → 12 o'clock = -60.0°, release → server wheel -60.0°. Not checked: real mouse input (the Editor window was not focused), two peers.
+
+## 2026-11-28 — Helm wheel drag: crosshair stays centred
+
+- While the wheel is held the view is no longer locked and the crosshair stays in the centre: the camera turns with the mouse as usual and the wheel turns so the grabbed point follows where the centre ray meets the wheel plane. `PlayerMotor.LookLocked` / `LookDelta`, `CrosshairHUD.SetCrosshairOffset` and the `pointerSensitivity` setting are removed.
+- Checked: compile 0 errors; Play Mode host, view turned step by step from the 2 o'clock grab to 4 o'clock → +60.0° (grabbed point 0.0° off the crosshair), then to 12 o'clock → -60.0°; release → server wheel -60.0°. Not checked: real mouse, two peers.

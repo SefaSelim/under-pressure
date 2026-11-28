@@ -8,9 +8,9 @@ namespace UnderPressure.Player
 {
     /// <summary>
     /// Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel,
-    /// hold the left mouse button and drag. The view stays still while the button is held; the mouse moves a pointer
-    /// (the crosshair) over the screen and the wheel turns so the grabbed point keeps pointing at the pointer, up to
-    /// the wheel's lock. Releasing leaves the wheel where it is. No seat, nothing is drawn of the player.
+    /// hold the left mouse button and drag. The crosshair stays in the centre and the view keeps turning with the
+    /// mouse; the wheel turns so the grabbed point keeps pointing at where the crosshair meets the wheel's plane, up
+    /// to the wheel's lock. Releasing leaves the wheel where it is. No seat, nothing is drawn of the player.
     /// </summary>
     /// <remarks>
     /// The server decides who holds the wheel (<see cref="SubmarineDrive.helmOwner"/>, one player at a time); this
@@ -29,7 +29,6 @@ namespace UnderPressure.Player
         HelmWheel helm;
 
         bool dragging;
-        Vector2 pointer;          // drag pointer offset from the screen centre, pixels
         Vector3 lastRadial;       // grabbed direction in the wheel plane, last frame
         float localWheel;
         float lastSend;
@@ -73,7 +72,7 @@ namespace UnderPressure.Player
                 else
                 {
                     Drag(cam, s);
-                    if (hud != null) { hud.SetCrosshairOffset(pointer); hud.SetPrompt(null); }
+                    if (hud != null) hud.SetPrompt(null);
                     return;
                 }
             }
@@ -85,7 +84,6 @@ namespace UnderPressure.Player
                 releaseHoldUntil = 0f;
             }
 
-            if (hud != null) hud.SetCrosshairOffset(Vector2.zero);
             Vector3 radial = default;
             bool onWheel = !blocked && AimedAtWheel(cam, s, out radial);
             if (hud != null)
@@ -94,11 +92,9 @@ namespace UnderPressure.Player
             if (onWheel && !heldByOther && mouse.leftButton.wasPressedThisFrame)
             {
                 dragging = true;
-                pointer = Vector2.zero;
                 lastRadial = radial;
                 localWheel = drive.VisualWheel;
                 releaseHoldUntil = 0f;
-                motor.LookLocked = true;
                 drive.SetOwnerPreview(true, localWheel);
                 drive.CmdTakeHelm();
             }
@@ -117,12 +113,8 @@ namespace UnderPressure.Player
 
         void Drag(Camera cam, SubmarineDriveSettings s)
         {
-            // The pointer moves with the mouse (the view is locked), kept on screen.
-            pointer += motor.LookDelta * s.pointerSensitivity;
-            float hx = Screen.width * 0.5f, hy = Screen.height * 0.5f;
-            pointer = new Vector2(Mathf.Clamp(pointer.x, -hx, hx), Mathf.Clamp(pointer.y, -hy, hy));
-
-            Ray ray = cam.ScreenPointToRay(new Vector3(hx + pointer.x, hy + pointer.y, 0f));
+            // The view turns with the mouse as usual; the crosshair (screen centre) is the pointer.
+            var ray = new Ray(cam.transform.position, cam.transform.forward);
             if (helm.TryPlanePoint(ray, out Vector3 point, out _))
             {
                 Vector3 radial = helm.Radial(point);
@@ -150,12 +142,9 @@ namespace UnderPressure.Player
         void Release()
         {
             dragging = false;
-            motor.LookLocked = false;
             drive.CmdLeaveHelm(localWheel);
             lastSentWheel = float.NaN;
             releaseHoldUntil = Time.unscaledTime + 1f;
-            if (avatar != null && avatar.Hud != null)
-                avatar.Hud.SetCrosshairOffset(Vector2.zero);
         }
 
         void OnDisable()

@@ -19,6 +19,5 @@ MonoBehaviour:
   interactDistance: 2.2
   grabReach: 1.25
   minGrabRadius: 0.03
-  pointerSensitivity: 1
   releaseDistance: 3
   correctionRate: 3

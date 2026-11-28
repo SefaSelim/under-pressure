@@ -33,9 +33,6 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Points closer to the centre than this (metres) give no direction: grabbing there and dragging the pointer through it does nothing.")]
         public float minGrabRadius = 0.03f;
 
-        [Tooltip("Screen pixels the drag pointer moves per pixel of mouse movement.")]
-        public float pointerSensitivity = 1f;
-
         [Tooltip("Farther than this from the wheel centre (metres) the grab is let go (the player walked away).")]
         public float releaseDistance = 3f;
 

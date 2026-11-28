@@ -54,3 +54,61 @@ All under `Station_Soviet_Listening` inside the submarine FBX. Axes are each piv
 
 Screen local axes in Unity (all three screens): the player's right is local −X, up is local +Z, the surface normal is local −Y; rotate any child canvas or text to match. Knobs: clockwise as the player sees it is a negative angle about local Y.
 Knob values: the rest rotation shows the middle of the dial (left 50, right 150). Angle about local Y added to the rest rotation = −2.7° × (value − middle), so the ends are +135° (0 / 100) and −135° (100 / 200).
+
+## 2026-11-28 — Fuse panel hookup (for the programmer)
+
+Path in the submarine: `ModelAlignment/UnderPressure_Submarine/Submarine_Assembly/Station_Fuse_Box`. No scripts yet. Store each pivot's rest `localRotation` and rotate from it.
+
+| Part | Names | What the code does |
+|---|---|---|
+| Door | `Fuse_Door_Pivot` (frame, panel, handle, hinges, note, lamp strip and `Fuse_Door_Light` are children) | closed = rest; open = `rest * Quaternion.Euler(0, 0, -135)` (swings toward the hatch; checked clear at 60, 90, 120, 135°) |
+| Error lamps | `Fuse_Lamp_1` … `Fuse_Lamp_5` (1 = top), bezels `Fuse_Lamp_Bezel_n` | lit count = digit, colour = letter. Per renderer: `var m = lamp.material; m.EnableKeyword("_EMISSION"); m.SetColor("_BaseColor", c); m.SetColor("_EmissionColor", c * 1.2f);` off = base white, emission black. Material is the shared `UP_white`: never edit the asset |
+| Fuses | `Fuse_Switch_<code>_Pivot` › `Fuse_Switch_<code>_Lever`, code = letter + digit (`Z3`) | rest = lever up; activated = `rest * Quaternion.Euler(-64, 0, 0)` (lever down). Find by name: `$"Fuse_Switch_{letter}{count}_Pivot"` |
+| Per fuse, static | `Fuse_Switch_<code>_Body/_Guard/_Screw`, `Fuse_Plate_<code>`, `Fuse_Label_<code>` | labels are baked text meshes; shuffling at runtime needs runtime text in place of the label renderers and a code → pivot map |
+| Note | `Fuse_Door_Note`, `Fuse_Door_Note_Text`, `Fuse_Door_Note_Tape` | static (door glass is `UP_smoked_glass`, see-through): Yeşil = Z, Mavi = S, Turuncu = A, Mor = F |
+| Lights | `…/Fuse_Door_Pivot/Fuse_Door_Light`, `…/Station_Fuse_Box/Fuse_Box_Light` | prefab-added point lights, always on; switch them with the power state if the lit-cabin patch is unwanted |
+
+Fuse layout, left to right as the player sees it: R1 `F4 F3 S1 Z1 A4`, R2 `S4 A1 F5 Z3 F1`, R3 `S2 A3 A2 Z4 S3`, R4 `Z2 F2 A5 Z5 S5`.
+
+Power cut: turn off `Cabin_Lights` (`Practical_Down_A/B/C`, `Aft_Deck_Fill`; `Bow_Water_Skylight` is the water light), turn off emission per renderer on `Fixture_00/01/02_Diffuser` and `Aft_Lamp_Opal_Globe` (material `UP_lamp`, also used by `Fuse_Door_Lamp_Lens`, the helm cabinet's `Wire_Cabinet_Lamp_Lens` and the bow floodlight reflectors), and dim the Trilight ambient in `RenderSettings` if it should be darker (the panel stays readable with it black). Check in a build that the `_EMISSION` variant of the lamps is included.
+
+No colliders: add one per fuse pivot (about 0.078 × 0.107 m) and one on the door for click rays. The cabin `AftWall` BoxCollider face (z −4.40) is behind the visible wall (−4.348). Two players: the error (colour, count), door, levers and power state must be synced by the server.
+
+## 2026-11-28 — Helm wire puzzle hookup (for the programmer)
+
+All under `ModelAlignment/UnderPressure_Submarine/Submarine_Assembly/Station_Helm`. No scripts yet.
+
+| Part | Names | What the code does |
+|---|---|---|
+| Status lamp | `Helm_Status_Light/Helm_Status_Lens` (`_Post`, `_Bezel`, `_Cage` static) | white now; per renderer `m = lens.material; m.EnableKeyword("_EMISSION"); m.SetColor("_BaseColor", c); m.SetColor("_EmissionColor", c * 2f);` green = steering powered, red = fault. `UP_white` is shared: never edit the asset |
+| State LEDs | `Helm_Wire_Cabinet/Wire_Led_Red`, `_Green`, `_Blue`, `_Yellow` | light one the same way (keyword already on in `UP_led_*`; set `_EmissionColor`); off = black emission |
+| Cable | group `Wire_Cable_<c>` at the gland with children `Wire_<c>_Seg_00` … `_27`; c = `Orange`, `White`, `Black`, `Purple` | flat siblings, pose them from rope joints (below) |
+| Plug | `Wire_Plug_<c>_Pivot` (children: sleeve, `_Collar`, `_Tip`, `_Pins`) | sits on the last joint; the pins reach 0.065 beyond the pivot |
+| Socket | `Wire_Socket_<s>_Pivot`, s = `Triangle`, `Square`, `Star`, `Pentagon` | faces the pilot; insertion direction = `socket.up`; connected plug position = `socket.position - socket.up * 0.065f` |
+| Cover | `Wire_Cover_Pivot` (children `Wire_Cover`, `_Screws`, `_Handle`), `Wire_Cover_Closed_Pose` | lying on the deck. Closed: `pivot.SetPositionAndRotation(pose.position, pose.rotation)` and set every child's `localPosition` to zero (scene overrides moved some) |
+| Card | `Helm_Wire_Cabinet/Wire_Note_*` | static |
+
+**Cable model for physics.** Each cable is 29 joints, 28 segments of 0.03429 m (0.96 m), capsule radius 0.012. A segment's origin is its start joint and it extends along its local **−X**; rounded ends overlap, so bends leave no gap. The rest pose is already settled without any cable passing through another: read the starting joints from the segment positions, the last joint from the plug pivot. Farthest gland-to-connected-plug distance is 0.885 m, so the spare length lies on the cabinet floor and "extends" as the plug is pulled; no stretching is needed.
+
+```csharp
+// joints[0..28]: world space, from your rope solver. grp = Wire_Cable_<c>, cabinet = Helm_Wire_Cabinet
+for (int i = 0; i < 28; i++) {
+    seg[i].localPosition = grp.InverseTransformPoint(joints[i]);
+    seg[i].localRotation = Quaternion.FromToRotation(Vector3.left, grp.InverseTransformDirection(joints[i + 1] - joints[i]));
+}
+plug.position = joints[28];
+plug.localRotation = Quaternion.FromToRotation(Vector3.left, cabinet.InverseTransformDirection(plugDirection)); // socket.up when connected
+```
+
+Suggested solver: position-based rope (Verlet) with gravity; pin joint 0 (group position) and joint 1 (0.034 m toward the pilot's right) so the cable leaves the gland straight; pin the plug to the pointer while dragging; keep joint spacing 0.03429; push **segment against segment** of different cables (and non-neighbours of the same cable) to at least 0.024 apart, which is what makes them ride over and under; keep joints inside the cabinet: x −0.43 … 0.30, height 0.171 … 0.64, depth z 3.955 … 4.15 (submarine at the origin). The depth limit is for free joints only: the plug end at a connected socket sits at z 3.92 (socket z 3.985 minus the 0.065 plug), slightly in front of the console face (3.94) and inside the closed cover (z 3.909–3.931), so the cover must stay off while plugs are connected (the closed-cover overlap was checked in the rest pose only). Drag the plug on a plane near the front (z ≈ 3.98). Rigidbody chains with a `CapsuleCollider` per segment would also fit these sizes but are harder to keep stable.
+
+Solutions (socket ← cable; only red's white → triangle and black → pentagon come from the user, the rest are placeholders; they are baked into the card mesh, so a change means re-exporting it):
+
+| State | Triangle | Square | Star | Pentagon |
+|---|---|---|---|---|
+| Red | White | Purple | Orange | Black |
+| Green | Orange | Black | White | Purple |
+| Blue | Black | Orange | Purple | White |
+| Yellow | Purple | White | Black | Orange |
+
+Light: `Helm_Wire_Cabinet/Wire_Cabinet_Light` (prefab-added point light, always on). From about 0.4 m in front of the console the wheel hides the upper cabinet; a fixed puzzle camera about 0.9 m back would avoid it. No colliders on the new parts, and the cabin `HelmStation` BoxCollider (front face z 3.79) stands in front of the cabinet and card: reshape it or leave it out of the pointer ray. Two players: fault, lit LED, connections, cable shapes if both must see them, cover and status lamp must be synced by the server.

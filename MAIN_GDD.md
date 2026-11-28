@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 03:22 (UTC+3)
+**Son güncelleme:** 2026-11-28 06:11 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -34,6 +34,35 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 ❓ AÇIK — Hedef aralığın iki düğmeyle nasıl girileceği (sol alt sınır, sağ üst sınır sayılırsa aralık 100’ü içermek zorundadır; örneğin 40–45 girilemez), kod kelimeleri (klavyede Ç, Ğ, İ, Ö, Ş, Ü yoktur) ve bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi.
 
 ❓ AÇIK — Sahnedeki dümen konsolundan kapaklı torpido düğmesi, I ve II onarım düğmeleri, derinlik kolu ve arıza seçicisi kaldırıldı; dümen ve torpido ile ilgili aşağıdaki kuralların geçerli kalıp kalmadığı belli değildir.
+
+## Sigorta kutusu
+
+🟡 Model: kıç basınç kapısının sancak yanındaki duvarda kapaklı, paslanmış boyalı çelik bir sigorta panosu vardır; altından iki zırhlı kablo iner. Kapak sağa, basınç kapısına doğru açılır. İçeride solda üstten alta 5 yuvarlak renk lambası (sönükken beyaz), yanında 4 satır × 5 sütun 20 şalterli sigorta bulunur. Her sigortanın altında etiketi vardır: Z1–Z5, S1–S5, A1–A5, F1–F5; satırlara karışık dağılır (modeldeki dizilim sabittir). Kapak yarı saydam koyudur; kapalıyken içerisi ve notun arkası hafifçe seçilir. Kapağın iç yüzüne bir parça bantla asılmış yapışkan notta **Yeşil = Z, Mavi = S, Turuncu = A, Mor = F** yazar. Elektrik kesikken notu ve sigortaları görmek için panoda hafif bir ışık yanar. Henüz açılmaz ve basılamaz.
+
+⬜ Kural: bir modül hata verince geminin içinde elektrik kesilir ve panodaki lambalar o hataya göre renkli yanar. Yanan rengin nottaki karşılığı harfi, yanan lamba sayısı rakamı verir (3 yeşil lamba → Z3). Oyuncu kapağı açar ve o etiketli sigortayı aktif eder; geminin ışıkları geri gelir. Böylece 20 farklı kombinasyon oluşur.
+
+❓ AÇIK — Hangi modül hatasının hangi renk ve sayıyı yakacağı, yanlış sigortada ne olacağı, süre sınırı, etiket diziliminin her oyunda karışıp karışmayacağı, lambaların hangi sırayla yanacağı (çizimde üstten) ve sigortanın hangi hareketle aktif olacağı (modelde şalter yukarıdadır, aşağı iner; çizimdeki oktan varsayım).
+
+## Dümen elektriği (kablo bulmacası)
+
+🟡 Model: dümen konsolunun ortasında, kapağı sökülüp yere bırakılmış derin bir gömme dolap vardır. Üst plakada soldan sağa dört kare LED (kırmızı, yeşil, mavi, sarı) ve harfleri (K, Y, M, S); solda dört kablo girişi (üstten alta turuncu, beyaz, siyah, mor); sağda anahtarlı dört yuva (üstten alta üçgen, kare, yıldız, beşgen) bulunur. Kablolar kalın, boydan boya bükülebilir parçalıdır; boşta dolabın tabanına sarkar ve birbirinin üstünden, altından geçer. Dolabın sağındaki kapağa bantla asılmış sararmış bakım kartı, yanan LED’e göre hangi şekle hangi renk kablonun takılacağını simgelerle gösterir. Direksiyonun arkasında kafesli, şimdilik beyaz bir durum lambası yükselir. Dolabın içinde zayıf bir servis lambası yanar. Kablolar henüz sürüklenmez, lambalar yanmaz.
+
+⬜ Kural (kablo hissi): oyuncu fişi fareyle çeker. Kablo fizik tabanlı davranır: çekildikçe yerden kalkıp uzar, sarkar ve sallanır; kablolar birbirinin içinden geçmez, üstünden ya da altından dolanır.
+
+⬜ Kural (Among Us kablo görevi gibi): durum lambası yeşilken dümen elektriği ve direksiyon aksamı çalışır. Lamba kırmızı yanarsa oyuncu açık dolaba gider, yanan LED’e bakar ve dört kabloyu nota göre şekil yuvalarına takar. Dört durumun her birinin tek ve sabit bir çözümü vardır. Kablo renkleri LED renklerinden farklıdır; not, çözümü renkli şekil simgeleriyle gösterir. Kullanıcının verdiği kırmızı durum örneği: beyaz kablo → üçgen, siyah kablo → beşgen; yıldız ve kare kabloları (örnekte kırmızı ve yeşil denmişti) LED renkleriyle karışmasın diye başka renktedir.
+
+❓ AÇIK (modelde yer tutucu, kullanıcı onayı bekliyor) — Yıldız ve kare kabloları için seçilen turuncu ve mor, kabloların ve yuvaların sırası, kırmızı dışındaki üç satır ve notun tamamı:
+
+| LED | Üçgen | Kare | Yıldız | Beşgen |
+|---|---|---|---|---|
+| Kırmızı (K) | beyaz | mor | turuncu | siyah |
+| Yeşil (Y) | turuncu | siyah | beyaz | mor |
+| Mavi (M) | siyah | turuncu | mor | beyaz |
+| Sarı (S) | mor | beyaz | siyah | turuncu |
+
+❓ AÇIK — Arızanın ne zaman çıkacağı, hangi LED’in nasıl seçileceği, yanlış bağlantıda ne olacağı, süre sınırı, arıza sırasında direksiyonun nasıl davranacağı, dolap kapağının oyun içinde kapanıp açılıp açılmayacağı ve bulmaca sırasında bakış (yakından direksiyon, dolabın üstünü kapatıyor).
+
+🟡 Görünüm: yeni modeller geminin 1980’ler dokusuna uyar — yıpranmış, yer yer paslı boya, bakalit, pirinç, soluk renkler, sararmış kâğıt.
 
 ## Kabin ve görüş
 
@@ -85,3 +114,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 02:54 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Bulmacalar tek kişilik ve çok basit; radyo ve sonar yan yana: sonar aralık ve yön verir, radyo ayarlanır, kod klavyeden veya gemi klavyesinden girilir. Mors yerine sonar ekranındaki kod geçti. İstasyon modeli eklendi.
 - 2026-11-28 03:00 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Radyo düğmelerinin kadranı: soldaki 0–100, sağdaki 100–200; MIN/MAKS etiketleri kaldırıldı.
 - 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.
+- 2026-11-28 04:31 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Sigorta kutusu kaydedildi: 4×5 beyaz buton, altlarında karışık 10 sayı ve 10 harf; model eklendi, mekanik açık.
+- 2026-11-28 05:06 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Sigorta kutusu baştan tanımlandı (önceki 20 butonlu taslağın yerine): kapaklı pano, iç yüzde renk–harf notu, 5 renk lambası, Z/S/A/F × 1–5 etiketli 20 sigorta, elektrik kesintisi kuralı; yeni model ve hafif ışık eklendi.
+- 2026-11-28 05:42 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Dümen elektriği kablo bulmacası kaydedildi (durum lambası, 4 LED, 4 kablo, 4 şekil yuvası, not kâğıdı, dört sabit çözüm) ve modeli eklendi; sigorta kapağı yarı saydam oldu, not bantla asıldı, şalterler küçüldü.
+- 2026-11-28 06:11 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kabloların fizik tabanlı davranışı kural olarak yazıldı; sigorta panosu ve kablo dolabı 1980’ler gemi dokusunda (paslı, soluk) yeniden modellendi, dolap derinleşti.

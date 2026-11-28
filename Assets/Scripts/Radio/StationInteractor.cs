@@ -45,7 +45,8 @@ namespace UnderPressure.Radio
             if (!IsLocal)
                 return;
 
-            if (InputBlocked)
+            // Looking through the periscope: the crosshair ray would start outside the hull (MAIN_GDD › Periskop).
+            if (InputBlocked || motor.stationLocked)
             {
                 SetHovered(null);
                 SetAimTarget(null);
@@ -289,7 +290,7 @@ namespace UnderPressure.Radio
 
         void OnGUI()
         {
-            if (!IsLocal || Cursor.lockState != CursorLockMode.Locked || InviteOverlay.IsOpen)
+            if (!IsLocal || Cursor.lockState != CursorLockMode.Locked || InviteOverlay.IsOpen || motor.stationLocked)
                 return;
             EnsureGui();
             float cx = Screen.width * 0.5f, cy = Screen.height * 0.5f;
@@ -351,7 +352,7 @@ namespace UnderPressure.Radio
             }
             bool aiming = (dragTarget is Object dto && dto != null) || dragging != null || hovered != null
                           || (aimTarget is Object ao && ao != null);
-            bool shown = Cursor.lockState == CursorLockMode.Locked && !InviteOverlay.IsOpen;
+            bool shown = Cursor.lockState == CursorLockMode.Locked && !InviteOverlay.IsOpen && !motor.stationLocked;
             hud.SetStationHand(aiming && shown, dragging != null && shown);   // a knob held and turned: double arrow
         }
 

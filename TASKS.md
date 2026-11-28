@@ -19,9 +19,10 @@ Model hazır; teknik bağlantılar `SYSTEM_MAP.md` › *Oxygen pressure station 
 
 Model hazır; teknik bağlantılar `SYSTEM_MAP.md` › *Periscope hookup*.
 
-- [ ] Nişangâhla bakınca hafif iniş ve E istemi; E ile göz hizasına iniş, yürüme kilidi, E / Esc ile çıkış
-- [ ] Fareyle 360° dönüş; dış periskop başı aynı açıyla döner; görüntü dış başın kamerasından
-- [ ] Kullanan oyuncunun duruşu (göz merceğe dayalı, eller kollarda) ve diğer oyuncunun bunu görmesi; sunucu yetkili, geç katılma ve kopma
-- [ ] Denizaltı ilerlerken pervanenin dönmesi (periskoptan kıça bakınca görünür)
+- [x] Nişangâhla bakınca hafif iniş ve E istemi; E ile göz hizasına iniş, yürüme kilidi, E / Esc ile çıkış
+- [x] Fareyle 360° dönüş; dış periskop başı aynı açıyla döner; görüntü dış başın kamerasından
+- [x] Kullanan oyuncunun duruşu (göz merceğe dayalı, eller kollarda) ve diğer oyuncunun bunu görmesi; sunucu yetkili, geç katılma ve kopma
+- [x] Denizaltı ilerlerken pervanenin dönmesi (periskoptan kıça bakınca görünür)
+- [x] Tek kullanıcı / DOLU; elektrik kesintisi etkilemez (kullanıcı kararları)
+- [ ] İki oyunculu deneme (host + istemci, geç katılma) ve oyun derlemesi
 - [ ] Sonra: dürbün görüntüsü sistemi (ek mekanik)
-- [ ] Açık sorular için kullanıcı kararı (GDD’deki ❓ maddeleri)

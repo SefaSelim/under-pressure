@@ -311,3 +311,13 @@ What is actually implemented today. Update it when an implementation is finished
 ## 2026-11-28 — Intro agents use the current character
 
 - `IntroConfig.asset`: agentModel Sailor/Character_01.fbx → Submariner/Character_01.fbx, agentController Sailor/Sailor.controller → Submariner/Sailor.controller, agentScale 0.36 → 0.9906598 (the player prefab's Body scale). `IntroSetup.cs` and the `IntroConfig` default follow. Checked: the intro's cabin shot shows the two masked submariners at the helm and the sonar, 1.85 m tall, material Sailor (Submariner).
+
+## 2026-11-28 — Periscope mechanic
+
+- Works (single player, Play Mode, host): aiming at the inner periscope slides it down 10 cm and shows "PERİSKOP · E: bak"; E (server confirms first) lowers it to eye height (eyepiece 1.62 m), the body steps to the eyepiece (0.2 m closer than the model's stand point), walking/crouch/body-look stop, the view comes from the outer head (FOV 50°, fixed 22° down tilt) and a short black blink plays; the mouse turns inner periscope + outer head 360° (mouse right = view right, measured), the body circles with it; E or Esc steps away (Esc does not free the cursor there), the periscope rises and keeps its direction.
+- One user at a time: another player's E is refused; their label reads "PERİSKOP · DOLU / diğer oyuncu bakıyor" and they see it lowered. A user who disconnects or ends up > 3.5 m away is released by the server. Power cuts are ignored by the periscope.
+- Pose: the user's body puts the mask's eyes to the eyecup and both hands on the grips (IK) on every peer; the arms are bent sharply (grips are close to the eyepiece).
+- Propeller (`Propeller_Pivot`) spins with the submarine's speed (90°/s per m/s about its shaft); seen aft through the periscope (upper blades above the hull, hub behind the upper rudder).
+- Checked: EditMode `UnderPressure.Periscope.Tests` 20/20; Play Mode captures of bow, aft, busy label, side/back pose (`Temp/periscope/`, not committed); hover drop 2.02 → 1.92 m, use 1.62 m; leave restores controller, camera (pos, FOV, near clip) and cursor lock; console: no errors.
+- Also checked: real E (from 2.2 m, edge of reach) and Esc key events; walking off after leaving at 180°; a forced power cut while looking (stays in, turns).
+- Not tested: two real players (host + client), late join while someone is in the periscope, a client's view of the turn smoothing, the oxygen-burst restart while in use, a build. In a power cut the sea light and outer searchlights dim as everywhere, so the periscope picture darkens; the periscope itself keeps working (user decision: nothing special).

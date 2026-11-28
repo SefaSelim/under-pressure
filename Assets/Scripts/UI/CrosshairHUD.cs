@@ -145,6 +145,12 @@ namespace UnderPressure.UI
             warningAudio.spatialBlend = 0f;
             warningAudio.volume = 0.35f;
             warningBeep = MakeBeep();
+
+            // Small hold bar just under the crosshair (the exit wheel; hidden at 0).
+            progressTrack = MakeBar("ProgressTrack", new Color(0f, 0f, 0f, 0.55f), progressWidth + 4f, progressHeight + 4f);
+            progressFill = MakeBar("ProgressFill", interactColor, 0f, progressHeight);
+            progressFill.rectTransform.anchoredPosition += new Vector2(2f, 0f);
+            SetProgress(0f);
         }
 
         /// <summary>Two short square-ish beeps (an old submarine alarm), synthesised.</summary>
@@ -185,6 +191,43 @@ namespace UnderPressure.UI
                 warningAudio.PlayOneShot(warningBeep);
                 nextBeep = Time.unscaledTime + beepEvery;
             }
+        }
+
+        [Header("Hold bar under the crosshair")]
+        public float progressWidth = 76f;
+        public float progressHeight = 5f;
+        [Tooltip("Bar centre below the crosshair centre at 1080p, pixels.")]
+        public float progressBelow = 40f;
+        Image progressTrack, progressFill;
+
+        Image MakeBar(string name, Color c, float w, float h)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            var img = go.AddComponent<Image>();
+            img.color = c;
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0f, 0.5f);   // grows to the right from the left end
+            rt.anchoredPosition = new Vector2(-(progressWidth + 4f) * 0.5f, -progressBelow);
+            rt.sizeDelta = new Vector2(w, h);
+            return img;
+        }
+
+        /// <summary>
+        /// Fills the small bar under the crosshair (0..1) so a hold shows when it will finish (the exit wheel);
+        /// 0 hides it.
+        /// </summary>
+        public void SetProgress(float p)
+        {
+            if (progressFill == null)
+                return;
+            p = Mathf.Clamp01(p);
+            bool show = p > 0.001f;
+            if (progressTrack.enabled != show) progressTrack.enabled = show;
+            if (progressFill.enabled != show) progressFill.enabled = show;
+            progressFill.rectTransform.sizeDelta = new Vector2(progressWidth * p, progressHeight);
         }
 
         void OnDestroy()

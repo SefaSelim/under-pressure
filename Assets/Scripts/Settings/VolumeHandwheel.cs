@@ -5,8 +5,8 @@ namespace UnderPressure.Settings
 {
     /// <summary>
     /// A small steel handwheel by the aft hatch that sets one volume (MAIN_GDD: Ayarlar — ses çarkları): effects, music
-    /// or speech. Used like the helm wheel: hold the left mouse button on it and turn it with the view; clockwise is
-    /// louder. The wheel's turn shows the level (0 % at its start, 100 % after <see cref="fullTurn"/> degrees), it
+    /// or speech. Used like the helm wheel: hold the left mouse button on it and turn it with the view; like a valve,
+    /// counter-clockwise opens it (louder) and clockwise closes it (quieter). The wheel's turn shows the level (0 % at its start, 100 % after <see cref="fullTurn"/> degrees), it
     /// ticks every few percent, and the name and level show above the crosshair. Saved on this computer; local only.
     /// </summary>
     public sealed class VolumeHandwheel : CabinHandwheel, IAimDragTarget
@@ -32,7 +32,7 @@ namespace UnderPressure.Settings
             base.Start();
             value = AudioLevels.Get(channel);
             lastTick = Mathf.RoundToInt(value / Mathf.Max(0.01f, tickStep));
-            SetAngle(value * fullTurn);
+            SetAngle(-value * fullTurn);
         }
 
         public bool BeginDrag(Ray ray)
@@ -47,12 +47,13 @@ namespace UnderPressure.Settings
         {
             if (!dragging || !PlaneDir(ray, out Vector3 dir))
                 return;
-            // Clockwise (as the player sees it) = positive, like the helm wheel.
-            float delta = Vector3.SignedAngle(lastDir, dir, axis);
+            // Like a valve: counter-clockwise (as the player sees it) opens = louder, clockwise closes = quieter
+            // (user, 2026-11-29: the first version ran the other way). The wheel follows the crosshair either way.
+            float delta = -Vector3.SignedAngle(lastDir, dir, axis);
             lastDir = dir;
             float before = value;
             value = Mathf.Clamp01(value + delta / Mathf.Max(1f, fullTurn));
-            SetAngle(value * fullTurn);
+            SetAngle(-value * fullTurn);
             AudioLevels.Set(channel, value);
 
             int tick = Mathf.RoundToInt(value / Mathf.Max(0.01f, tickStep));

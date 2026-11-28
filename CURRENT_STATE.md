@@ -514,3 +514,9 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 ## 2026-11-29 — Crew handbook cover (branch v0.19-ocean-map, uncommitted)
 - The manual shelf holds a closed olive linen handbook (`Assets/Models/CrewManual/Decor_CrewManual.prefab`) with the illustrated cover (title CREW HANDBOOK / SUBMARINE OPERATIONS MANUAL, flag, submarine in waves, iron corners, red RESTRICTED banner) and a titled spine. The cover swings on `Cover_Hinge` (local Z 0 → 180); the first page (`Page_Content`) is blank. The old open book (`Operating_Manual` in the submarine model) is hidden in the scene, not deleted.
 - Not built yet: the handbook's pages and opening it in play (programmers).
+
+## 2026-11-29 01:44 (UTC+3) — v0.21-merge: torpedo + ocean map/handbook merged; wheels and voices
+
+- Merged v0.19-sonar-torpedo (counter-torpedo) and v0.20-ocean-map-handbook (new map, compass, detection warning, crew handbook) on top of v0.18-merge; v0.20's helm hint lines are not shown (labels only).
+- Volume wheels sit around the hatch wheel and open counter-clockwise; the exit wheel turns while the left mouse button is held, with a bar under the crosshair.
+- Tutorial radio uses the team's recorded Russian lines (converted from Opus to WAV; continuation parts joined). Torpedo voice lines are in `Assets/Audio/Torpedo/Voice/`, unused yet.

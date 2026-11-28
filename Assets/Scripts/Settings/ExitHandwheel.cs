@@ -1,17 +1,23 @@
+using UnderPressure.Interaction;
+using UnderPressure.UI;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace UnderPressure.Settings
 {
     /// <summary>
     /// The aft hatch's handwheel is the way out of the game (MAIN_GDD: Ayarlar — çıkış çarkı; there is no menu UI):
-    /// with the crosshair on it the player holds E, the wheel turns with a grinding creak, and when it has turned far
-    /// enough the game closes. Letting go before that spins it back. Only this player leaves; nothing is networked.
+    /// with the crosshair on it the player holds the left mouse button, the wheel turns with a grinding creak and a
+    /// small bar under the crosshair fills; when it is full the game closes. Letting go before that spins the wheel
+    /// back and empties the bar. Only this player leaves; nothing is networked.
     /// </summary>
-    public sealed class ExitHandwheel : CabinHandwheel
+    /// <remarks>
+    /// Held through <see cref="IAimDragTarget"/>: <see cref="UnderPressure.Radio.StationInteractor"/> calls
+    /// BeginDrag on the press and EndDrag on the release (or when input is blocked).
+    /// </remarks>
+    public sealed class ExitHandwheel : CabinHandwheel, IAimDragTarget
     {
         [Header("Exit")]
-        [Tooltip("Seconds E must be held to leave.")]
+        [Tooltip("Seconds the left mouse button must be held to leave.")]
         public float holdSeconds = 2.5f;
         [Tooltip("How far the wheel has turned when the game closes, degrees.")]
         public float turnDegrees = 450f;
@@ -21,22 +27,36 @@ namespace UnderPressure.Settings
 
         float progress;     // 0..1 of the hold
         float angle;
-        bool leaving;
+        bool holding, leaving;
+        CrosshairHUD hud;
 
         public override string Label => label;
+        public string DragLabel => label;
+
+        public bool BeginDrag(Ray ray)
+        {
+            if (!Ready || leaving)
+                return false;
+            holding = true;
+            return true;
+        }
+
+        public void DragTo(Ray ray) { }
+
+        public void EndDrag() => holding = false;
 
         void Update()
         {
             if (!Ready || leaving)
                 return;
-            Keyboard kb = Keyboard.current;
-            bool holding = hovered && !InputBlocked && kb != null && kb.eKey.isPressed;
+            if (InputBlocked)
+                holding = false;
             float before = angle;
             if (holding)
             {
                 progress = Mathf.Min(1f, progress + Time.deltaTime / Mathf.Max(0.1f, holdSeconds));
-                // Heavy start, then it runs: ease-in on the turn.
-                angle = turnDegrees * progress * progress * (3f - 2f * progress) * 0.35f + turnDegrees * progress * 0.65f;
+                // Heavy start, then it runs: part eased, part linear.
+                angle = turnDegrees * (progress * progress * (3f - 2f * progress) * 0.35f + progress * 0.65f);
             }
             else
             {
@@ -46,10 +66,21 @@ namespace UnderPressure.Settings
             SetAngle(angle);
             float speed = Time.deltaTime > 0f ? Mathf.Abs(angle - before) / Time.deltaTime : 0f;
             TurnSound(speed / Mathf.Max(1f, turnDegrees / Mathf.Max(0.1f, holdSeconds)));
+            ShowProgress(holding || progress > 0f ? progress : 0f);
 
             if (holding && progress >= 1f)
                 Leave();
         }
+
+        void ShowProgress(float p)
+        {
+            if (hud == null)
+                hud = FindAnyObjectByType<CrosshairHUD>();
+            if (hud != null)
+                hud.SetProgress(p);
+        }
+
+        void OnDisable() => ShowProgress(0f);
 
         void Leave()
         {

@@ -563,3 +563,13 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 | `Assets/Scripts/UI/CrosshairHUD.cs` | + `SetWarning(text, beepEvery)` (blinking top line, synthesised beep) |
 | `Assets/Environment/Scripts/GlowPulse.cs` | breathing/blinking intensity for the glow-vine lights |
 | `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Vines.cs` | `BuildGlowVines`: vines laid on the rock by rays (temporary colliders), berries, lights; group Flora |
+
+## 2026-11-29 — v0.21-merge notes
+
+| Script / asset | Change |
+|---|---|
+| `Scripts/Settings/ExitHandwheel.cs` | now IAimDragTarget (held with the left mouse button through StationInteractor), drives `CrosshairHUD.SetProgress` |
+| `Scripts/UI/CrosshairHUD.cs` | + `SetProgress` (hold bar under the crosshair); + `SetWarning` from v0.20 (top warning + beep) |
+| `Scripts/Player/PlayerInteractor.cs` | helm label + v0.20 detection warning; v0.20 helm hints not shown |
+| `Audio/Tutorial/Voice/TUT_*.wav` | team recordings (Opus originals in `Source~/telsiz_rus_ogg`) |
+| `Audio/Torpedo/Voice/` | five recorded torpedo lines, not used yet |

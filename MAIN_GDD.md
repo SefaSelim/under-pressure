@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 00:52 (UTC+3)
+**Son güncelleme:** 2026-11-29 01:44 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -366,7 +366,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ⬜ Kullanıcı kararı: eğitimin sonunda (ya da dümen dersinde) telsiz pusula hilesini söyler. Önerilen replik: “Yolunuzu kaybederseniz sonar ekranının kenarındaki lambalara bakın. K yanında yeşil yanıyorsa kuzeye gidiyorsunuz, doğru. Sarı yanan harf hangi yöne dönmeniz gerektiğini söyler. Kırmızı G yanıyorsa geri dönüyorsunuz demektir. Unutmayın: hep kuzeye.” El kitabına da aynı not girer: “Hep kuzey. Sonar çerçevesinde K yeşil = doğru; sarı harf = o yöne dön; kırmızı G = ters yön.” (Henüz eklenmedi: ses kaydı ve eğitim sırası programcılara/ekibe.)
 
-🧪 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Şimdiki sesler Windows'un Türkçe metin okuma sesiyle (Tolga) üretilmiş yer tutuculardır; ekip aynı adlarla kendi kayıtlarını koyacak. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
+🟡 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Sesler ekibin kendi kaydettiği ve telsiz efektiyle işlediği Rusça kayıtlardır (altyazı Türkçe); bazı replikler birden çok parça olarak kaydedildi, parçalar sırayla tek replik olarak çalar. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
 
 ## Oyuncular ve bağlantı
 
@@ -390,9 +390,9 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Oyunda menü arayüzü yoktur; ayarlar kabindeki çarklarla yapılır (kullanıcı kararı).
 
-🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) oyundan çıkıştır. Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **E** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar; yaklaşık 2,5 saniye basılı tutunca çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyun kapanır. Daha önce bırakılırsa çark geri döner. Yalnız çarkı çeviren oyuncu oyundan çıkar.
+🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) oyundan çıkıştır. Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **Sol tuş** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar ve nişangâhın hemen altında küçük sarı bir bar dolar (ne zaman çıkılacağı belli olsun diye); yaklaşık 2,5 saniye basılı tutunca bar dolar, çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyun kapanır. Daha önce bırakılırsa çark geri döner ve bar boşalır (kullanıcı kararı: E değil sol tuş). Yalnız çarkı çeviren oyuncu oyundan çıkar.
 
-🟡 **Ses çarkları:** kapının solunda, kapı ile ranza arasında, kapı çarkının küçük üç kopyası alt alta durur: üstte efekt sesi, ortada müzik sesi, altta konuşma sesi. Direksiyon gibi kullanılır: nişangâhla bakıp sol tuş basılı tutulur ve bakışla çevrilir; saat yönü sesi açar, ters yönü kısar. %0’dan %100’e yaklaşık 300° döner; çarkın dönüklüğü seviyeyi gösterir, her %5’te küçük bir cırcır tıkı duyulur. Nişangâhın üstünde ad ve seviye yazar (ör. “MÜZİK SESİ · %70”). Seviyeler oyuncunun kendi bilgisayarında saklanır, her oyuncu kendi sesini ayarlar.
+🟡 **Ses çarkları:** kapının üstünde, ortadaki büyük çarkın etrafına 120° aralıklarla dizilmiş, kapı çarkının küçük üç kopyası vardır (kullanıcı kararı): efekt sesi, müzik sesi, konuşma sesi. Direksiyon gibi kullanılır: nişangâhla bakıp sol tuş basılı tutulur ve bakışla çevrilir; vana gibi, saat yönünün tersine çevirmek sesi açar, saat yönüne çevirmek kısar (kullanıcı kararı). %0’dan %100’e yaklaşık 300° döner; çarkın dönüklüğü seviyeyi gösterir, her %5’te küçük bir cırcır tıkı duyulur. Nişangâhın üstünde ad ve seviye yazar (ör. “MÜZİK SESİ · %70”). Seviyeler oyuncunun kendi bilgisayarında saklanır, her oyuncu kendi sesini ayarlar.
 - Efekt: konuşma ve müzik dışındaki bütün sesler.
 - Müzik: introdaki müzik (uğultu, madalya çınlaması, başlık vuruşu). Oyun içinde henüz müzik yoktur.
 - Konuşma: introdaki Rusça seslendirme ve eğitim telsizinin sesi.
@@ -502,3 +502,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 00:04 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararları: okyanusa girince otomatik ve hızlı yüzeye çıkış (cutscene yazılımcılara); tespit yüksekliği (+3,5 m) uyarısı ve artan ceza (modül, modül, 4–5 torpido, sonra 7–8 torpido; torpido sistemi henüz yok); kollar PS1/retro yenilendi, ölçek yazıları pano fontunda, yeşil göstergeler, kollara ve dümene nişangâh altı açıklama; kanyon duvarları boşluksuz yamaç + plato, kayalar her yönden dolu; ışıklı amber sarmaşıklar ve yanıp sönen küçük ışıklar; yol boyu balık, denizanası ve önden geçen büyük balıklar.
 - 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: menü arayüzü yok; kıç kapının çarkı E basılı tutulunca dönerek (sesiyle) oyundan çıkarır; yanında küçük üç çark efekt, müzik ve konuşma sesini direksiyon gibi çevrilerek ayarlar; intro Tab basılı tutulup sağ üstteki bar dolunca atlanır; eğitimdeki Tab barı görünür hale getirildi.
 - 2026-11-29 00:52 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: raftaki açık kılavuz, kullanıcının referans kapağıyla bizim kabin tasarımı karıştırılarak kapak resimli, kapalı bir el kitabına çevrildi; sayfa içeriği yazılımcılara bırakıldı.
+- 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.19-sonar-torpedo (Turan) ve v0.20-ocean-map-handbook (Mahmut) v0.21-merge dalında katıldı, iki taraftaki her şey korundu (v0.20’nin dümen ipucu satırları ayarlarda duruyor ama kullanıcı kararı gereği nişangâhta gösterilmez). Kullanıcı kararları: ses çarkları kapıdaki büyük çarkın etrafına dizildi ve vana gibi saat yönünün tersine açar; çıkış çarkı E yerine sol tuşla, nişangâh altında dolan bir barla; eğitim telsizinde ekibin Rusça kayıtları kullanılıyor.

@@ -1,0 +1,100 @@
+using TMPro;
+using UnityEngine;
+
+namespace UnderPressure.Tutorial
+{
+    /// <summary>
+    /// Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each
+    /// puzzle once, in order, in a darkened cabin with a spotlight on the puzzle; hints escalate after a delay or a
+    /// wrong action; at the end the signal is jammed and the lights come back. Built by Under Pressure/Setup/Tutorial
+    /// (lines from Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md).
+    /// </summary>
+    [CreateAssetMenu(menuName = "Under Pressure/Tutorial Config", fileName = "TutorialConfig")]
+    public sealed class TutorialConfig : ScriptableObject
+    {
+        public enum Puzzle { Sonar = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3 }
+
+        [System.Serializable]
+        public sealed class Line
+        {
+            public string id;
+            public AudioClip clip;
+            [TextArea] public string subtitle;
+        }
+
+        [System.Serializable]
+        public sealed class Step
+        {
+            public Puzzle puzzle;
+            [Tooltip("Scene object the spotlight points at (a station root).")]
+            public string target;
+            [Tooltip("Offset from the target's position to the point the light aims at, metres.")]
+            public Vector3 aimOffset;
+            [Tooltip("Where the spotlight hangs, from the aim point, metres (clear of the console and walls).")]
+            public Vector3 lampOffset = new Vector3(0f, 1.5f, 0f);
+            [Tooltip("Ids of the opening line and the three hints (each harsher and more explicit).")]
+            public string intro;
+            public string[] hints = new string[3];
+        }
+
+        [Header("Play")]
+        [Tooltip("Off: no tutorial; the game starts with the lights on and the events on their timers.")]
+        public bool playTutorial = true;
+        [Tooltip("Players needed before it starts (the game is for two).")]
+        public int playersToStart = 2;
+        [Tooltip("Editor and development builds: start with one player after this many seconds (for testing).")]
+        public float soloStartSeconds = 6f;
+        [Tooltip("Pause after both players are in, seconds.")]
+        public float startDelay = 3f;
+
+        [Header("Flow")]
+        [Tooltip("Seconds without solving (after a line ends) before the next hint.")]
+        public float hintDelay = 20f;
+        [Tooltip("Pause after a puzzle is solved before the next one, seconds.")]
+        public float stepGap = 2.5f;
+        [Tooltip("Oxygen pressure set when the oxygen lesson starts (it can be vented from 50 %), percent.")]
+        public float oxygenStartPressure = 62f;
+        [Tooltip("Until the oxygen lesson the pressure is held at or below this; during it, at or below oxygenCap.")]
+        public float oxygenHoldPressure = 25f;
+        public float oxygenCap = 85f;
+
+        public Step[] steps = new Step[0];
+        public string openingLine = "TUT_00";
+        public string endingLine = "TUT_99";
+        public Line[] lines = new Line[0];
+
+        [Header("Look")]
+        [Tooltip("Scene object of the radio (the stand-in cube on the table); the voice comes from it.")]
+        public string radioName = "Tutorial_Radio";
+        public Color spotColor = new Color(1f, 0.92f, 0.78f);
+        public float spotIntensity = 7f;
+        public float spotAngle = 42f;
+        public float spotRange = 6f;
+        [Tooltip("Where the spotlight hangs over the radio during the opening, from the radio, metres.")]
+        public Vector3 radioLampOffset = new Vector3(0.8f, 1.6f, 0f);
+
+        [Header("Radio sound")]
+        public AudioClip clickClip;
+        public AudioClip staticClip;
+        public AudioClip cutoffClip;
+        [Range(0f, 1f)] public float voiceVolume = 1f;
+        [Range(0f, 1f)] public float staticVolume = 0.12f;
+
+        [Header("Subtitles")]
+        public bool subtitles = true;
+        public TMP_FontAsset subtitleFont;
+        public Color subtitleColor = new Color(0.95f, 0.93f, 0.86f, 1f);
+        public float subtitleSize = 34f;
+
+        public int LineIndex(string id)
+        {
+            for (int i = 0; i < lines.Length; i++)
+                if (lines[i] != null && lines[i].id == id)
+                    return i;
+            return -1;
+        }
+
+        public float LineLength(int index) =>
+            index >= 0 && index < lines.Length && lines[index] != null && lines[index].clip != null ? lines[index].clip.length : 3f;
+    }
+}

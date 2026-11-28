@@ -23,6 +23,10 @@ namespace UnderPressure.Events
 
         public static MandatoryEventDirector Instance { get; private set; }
 
+        /// <summary>While true no mandatory event may start on its own (the start-of-game tutorial runs its own
+        /// events; forced starts still work). Server only.</summary>
+        public static bool Held { get; set; }
+
         MandatoryEventGate gate;
         string waitingLogged;
 
@@ -47,6 +51,8 @@ namespace UnderPressure.Events
         /// <summary>True when a mandatory event may start now (always true without a director).</summary>
         public static bool CanBegin(string id)
         {
+            if (Held)
+                return false;
             MandatoryEventDirector d = Instance;
             if (d == null || d.gate == null)
                 return true;

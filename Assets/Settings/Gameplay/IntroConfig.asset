@@ -33,7 +33,7 @@ MonoBehaviour:
   rimIntensity: 2.5
   medalTitle: PROJECT SILENT
   screenFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
-  titleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  titleFont: {fileID: 11400000, guid: f934397fccf5719488976fc69716cdee, type: 2}
   phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
   phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
   screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
@@ -105,6 +105,6 @@ MonoBehaviour:
     subtitle: "\u0130yi \u015Fanslar, yolda\u015Flar.\nVatan bekliyor."
   voiceVolume: 1
   subtitles: 1
-  subtitleFont: {fileID: 11400000, guid: feef6d7b68b377d42a270d63318c7745, type: 2}
+  subtitleFont: {fileID: 11400000, guid: f934397fccf5719488976fc69716cdee, type: 2}
   subtitleColor: {r: 0.95, g: 0.93, b: 0.86, a: 1}
   subtitleSize: 38

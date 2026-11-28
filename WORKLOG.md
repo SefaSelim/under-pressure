@@ -907,3 +907,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Asked: push everything before switching to a new branch.
 - Committed as the user left them: `IntroConfig.asset` (title font → the user's new font, the user's own subtitle wording), `SampleScene.unity` (re-saved by the Editor: same 286 objects and names, fileIDs/order changed), `LiberationSans SDF - Fallback.asset` (TMP dynamic glyphs), `Assets/Fonts/Barlow_Semi_Condensed/` (the user's new font).
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial
+- Asked: push everything and start a new branch; a radio (a cube on a table for now) that trembles and speaks in a muffled radio voice; at game start each puzzle is triggered once in turn; the cabin goes dark (not black) with a spotlight on the puzzle being taught; the voice explains with a bit of story; after 20 s or a wrong move a hint, harsher each time, three times (the last explains everything, fed up); at the end a jammer, the crew is alone from here, the radio crackles out, the lights come back; lines for two players; placeholder voice for now. Plan first and take the recommended options.
+- Before: committed and pushed the user's Editor work on v0.13-merge (89b7e5b); new branch `v0.15-tutorial` from it.
+- Helpers: Explore agent (puzzle start/solve/fail APIs), mirror-netcode (director authority), unity-cli.
+- Added: `Assets/Scripts/Tutorial/` (TutorialConfig, TutorialDirector, TutorialPresenter, TutorialRadio), `Assets/Scripts/Editor/TutorialSetup.cs`, `Assets/Settings/Gameplay/TutorialConfig.asset`, `M_Tutorial_RadioStandIn.mat`, `Assets/Audio/Tutorial/` (18 TTS lines, 3 radio SFX, TUTORIAL_LINES.md, Source~ scripts).
+- Changed (teammates' code, small hooks): `MandatoryEventDirector.cs` (+ static Held: CanBegin false while held), `WireCabinetStation.cs` (+ shortCircuitSuppressed: ShortCircuit treated as Wrong).
+- Scene `SampleScene.unity`: + root `Tutorial` (NetworkIdentity sceneId 3126672006, TutorialDirector config, TutorialPresenter); + root `Tutorial_Radio` (cube, no collider, M_Tutorial_RadioStandIn, TutorialRadio). No Rigidbody, ProjectSettings or prefab change. Also committed: the user's own `IntroConfig.asset` font changes (title and subtitle font).
+- Checks: see CURRENT_STATE "Start-of-game tutorial". Unity re-serialized three font atlases and a teammate material during play; reverted, not committed.
+- Status: committed; pushed with branch v0.15-tutorial

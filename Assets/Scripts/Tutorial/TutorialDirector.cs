@@ -1,0 +1,289 @@
+using Mirror;
+using UnderPressure.Events;
+using UnderPressure.Oxygen;
+using UnderPressure.Power;
+using UnderPressure.Power.Logic;
+using UnderPressure.Radio;
+using UnderPressure.Radio.Logic;
+using UnderPressure.Wire;
+using UnderPressure.Wire.Logic;
+using UnityEngine;
+
+namespace UnderPressure.Tutorial
+{
+    /// <summary>
+    /// The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side. When both players are in, the cabin goes
+    /// dark and the radio voice teaches each puzzle once, in order (sonar code, helm wires, fuse box, oxygen): it starts
+    /// the puzzle, speaks its opening line, and if the crew take longer than <see cref="TutorialConfig.hintDelay"/> or
+    /// make a wrong move, gives the next of three hints (harsher and more explicit each time). When all are solved the
+    /// voice says the signal is being jammed, the radio cuts out and the lights come back.
+    /// </summary>
+    /// <remarks>
+    /// Scene object (NetworkIdentity). The server owns the flow: <see cref="active"/>, <see cref="step"/> and
+    /// <see cref="hint"/> are SyncVars (the presenter darkens the cabin and points the spotlight from them, so a late
+    /// joiner sees the right state); each spoken line goes to every peer through <see cref="RpcSay"/> and the ending
+    /// through <see cref="RpcEnd"/>. While it runs, the mandatory events' own timers are held
+    /// (<see cref="MandatoryEventDirector.Held"/>), a second wrong helm wire does not short the power, and the oxygen
+    /// pressure is kept out of the danger zone. Wrong moves come from the stations' events (raised on the host too).
+    /// </remarks>
+    [DisallowMultipleComponent]
+    public sealed class TutorialDirector : NetworkBehaviour
+    {
+        public TutorialConfig config;
+
+        /// <summary>True from the dark opening to the moment the lights come back.</summary>
+        [SyncVar] public bool active;
+        /// <summary>-1 opening, 0..steps-1 the puzzle being taught, steps = the ending.</summary>
+        [SyncVar] public int step = -1;
+        /// <summary>Hints given for the current puzzle (0..3).</summary>
+        [SyncVar] public int hint;
+        /// <summary>Set once it has run (or was skipped) this session.</summary>
+        [SyncVar] public bool finished;
+
+        /// <summary>Raised on every peer when a line starts: index into <see cref="TutorialConfig.lines"/>.</summary>
+        public event System.Action<int> LineStarted;
+        /// <summary>Raised on every peer when the signal is cut (the end).</summary>
+        public event System.Action Ended;
+
+        enum Phase { Waiting, Speaking, Working, Solved, Ending, Done }
+        Phase phase = Phase.Waiting;
+        double phaseUntil;          // a line or a pause ends at this network time
+        double idleSince;           // since when the crew have been working without a hint
+        double waitStart = -1;
+        bool wrongMove;
+        bool oxygenVented;
+
+        RadioSonarStation radio;
+        PowerFuseStation fuse;
+        WireCabinetStation wire;
+        OxygenStation oxygen;
+
+        public int StepCount => config != null ? config.steps.Length : 0;
+        public TutorialConfig.Step CurrentStep => config != null && step >= 0 && step < config.steps.Length ? config.steps[step] : null;
+
+        public override void OnStartServer()
+        {
+            radio = FindAnyObjectByType<RadioSonarStation>();
+            fuse = FindAnyObjectByType<PowerFuseStation>();
+            wire = FindAnyObjectByType<WireCabinetStation>();
+            oxygen = FindAnyObjectByType<OxygenStation>();
+            if (config == null || !config.playTutorial || finished)
+            {
+                finished = true;
+                phase = Phase.Done;
+                return;
+            }
+            // Hold the stations' own timers from the start, so nothing breaks before the lesson does it on purpose.
+            MandatoryEventDirector.Held = true;
+            if (radio != null) radio.CodeJudged += OnRadioJudged;
+            if (fuse != null) fuse.PowerEvent += OnPowerEvent;
+            if (wire != null) wire.WireEvent += OnWireEvent;
+            if (oxygen != null) oxygen.OxygenEvent += OnOxygenEvent;
+        }
+
+        public override void OnStopServer()
+        {
+            if (!finished)
+                ReleaseHolds();
+            if (radio != null) radio.CodeJudged -= OnRadioJudged;
+            if (fuse != null) fuse.PowerEvent -= OnPowerEvent;
+            if (wire != null) wire.WireEvent -= OnWireEvent;
+            if (oxygen != null) oxygen.OxygenEvent -= OnOxygenEvent;
+        }
+
+        // ------------------------------------------------------------------ wrong moves (server)
+
+        void OnRadioJudged(bool accepted) { if (!accepted && Is(TutorialConfig.Puzzle.Sonar)) wrongMove = true; }
+
+        void OnPowerEvent(PowerEventKind kind, int id, int fuseIndex, FuseLetter letter, byte mask, uint actor)
+        {
+            if (kind == PowerEventKind.WrongFuse && Is(TutorialConfig.Puzzle.FuseBox)) wrongMove = true;
+        }
+
+        void OnWireEvent(WireEventKind kind, int cable, int socket, WireLed led, uint actor)
+        {
+            if ((kind == WireEventKind.Wrong || kind == WireEventKind.ShortCircuit) && Is(TutorialConfig.Puzzle.HelmWires)) wrongMove = true;
+        }
+
+        void OnOxygenEvent(OxygenEventKind kind, int pump, uint actor)
+        {
+            if (!Is(TutorialConfig.Puzzle.Oxygen)) return;
+            if (kind == OxygenEventKind.VentStopped) wrongMove = true;
+            if (kind == OxygenEventKind.VentFinished) oxygenVented = true;
+        }
+
+        bool Is(TutorialConfig.Puzzle p) => isServer && active && CurrentStep != null && CurrentStep.puzzle == p
+                                            && (phase == Phase.Working || phase == Phase.Speaking);
+
+        // ------------------------------------------------------------------ flow (server)
+
+        void Update()
+        {
+            if (!isServer || config == null || phase == Phase.Done)
+                return;
+            double now = NetworkTime.time;
+            KeepOxygenSafe();
+
+            switch (phase)
+            {
+                case Phase.Waiting:
+                    if (ReadyToStart(now))
+                        Begin();
+                    break;
+
+                case Phase.Speaking:
+                    if (now >= phaseUntil)
+                    {
+                        if (step < 0) StartStep(0);
+                        else if (step >= StepCount) { phase = Phase.Ending; phaseUntil = now + 0.1; }
+                        else { phase = Phase.Working; idleSince = now; wrongMove = false; }
+                    }
+                    break;
+
+                case Phase.Working:
+                    if (StepSolved())
+                    {
+                        phase = Phase.Solved;
+                        phaseUntil = now + config.stepGap;
+                        Debug.Log($"[Tutorial] {CurrentStep.puzzle} solved after {hint} hint(s).");
+                        break;
+                    }
+                    bool timedOut = now - idleSince >= config.hintDelay;
+                    if ((timedOut || wrongMove) && hint < 3)
+                    {
+                        Debug.Log($"[Tutorial] {CurrentStep.puzzle}: hint {hint + 1} ({(wrongMove ? "wrong move" : "time")}).");
+                        hint++;
+                        wrongMove = false;
+                        Say(CurrentStep.hints[hint - 1]);
+                    }
+                    else if (hint >= 3)
+                        wrongMove = false;
+                    break;
+
+                case Phase.Solved:
+                    if (now >= phaseUntil)
+                    {
+                        if (step + 1 < StepCount) StartStep(step + 1);
+                        else { step = StepCount; Say(config.endingLine); }
+                    }
+                    break;
+
+                case Phase.Ending:
+                    End();
+                    break;
+            }
+        }
+
+        bool ReadyToStart(double now)
+        {
+            int players = 0;
+            foreach (NetworkConnectionToClient c in NetworkServer.connections.Values)
+                if (c != null && c.identity != null) players++;
+            if (players == 0)
+                return false;
+            if (waitStart < 0) waitStart = now;
+            if (players >= config.playersToStart)
+                return now - waitStart >= config.startDelay;
+            return Debug.isDebugBuild && now - waitStart >= config.soloStartSeconds;   // testing alone
+        }
+
+        void Begin()
+        {
+            active = true;
+            step = -1;
+            hint = 0;
+            if (wire != null) wire.shortCircuitSuppressed = true;
+            Debug.Log("[Tutorial] started.");
+            Say(config.openingLine);
+        }
+
+        void StartStep(int index)
+        {
+            step = index;
+            hint = 0;
+            wrongMove = false;
+            oxygenVented = false;
+            TutorialConfig.Step s = config.steps[index];
+            switch (s.puzzle)
+            {
+                case TutorialConfig.Puzzle.HelmWires:
+                    if (wire != null && !wire.FaultActive) wire.ServerForceFault();
+                    break;
+                case TutorialConfig.Puzzle.FuseBox:
+                    if (fuse != null && fuse.Powered) fuse.ServerForceOutage();
+                    break;
+                case TutorialConfig.Puzzle.Oxygen:
+                    if (oxygen != null) oxygen.ServerSetPressure(config.oxygenStartPressure);
+                    break;
+            }
+            Debug.Log($"[Tutorial] lesson {index + 1}/{StepCount}: {s.puzzle}.");
+            Say(s.intro);
+        }
+
+        bool StepSolved()
+        {
+            switch (CurrentStep.puzzle)
+            {
+                case TutorialConfig.Puzzle.Sonar: return radio == null || radio.State == RadioModuleState.Unlocked;
+                case TutorialConfig.Puzzle.HelmWires: return wire == null || !wire.FaultActive;
+                case TutorialConfig.Puzzle.FuseBox: return fuse == null || fuse.Powered;
+                case TutorialConfig.Puzzle.Oxygen: return oxygen == null || oxygenVented;
+            }
+            return true;
+        }
+
+        void KeepOxygenSafe()
+        {
+            if (oxygen == null || !active || oxygen.Venting)
+                return;
+            bool lesson = CurrentStep != null && CurrentStep.puzzle == TutorialConfig.Puzzle.Oxygen;
+            float cap = lesson ? config.oxygenCap : config.oxygenHoldPressure;
+            if (step >= StepCount) cap = config.oxygenHoldPressure;
+            if (oxygen.Pressure > cap)
+                oxygen.ServerSetPressure(lesson ? config.oxygenStartPressure : config.oxygenHoldPressure);
+        }
+
+        void Say(string id)
+        {
+            int i = config.LineIndex(id);
+            phase = Phase.Speaking;
+            phaseUntil = NetworkTime.time + config.LineLength(i) + 0.5;
+            if (i >= 0)
+                RpcSay(i);
+            else
+                Debug.LogWarning("[Tutorial] missing line " + id);
+        }
+
+        void End()
+        {
+            phase = Phase.Done;
+            finished = true;
+            active = false;
+            ReleaseHolds();
+            RpcEnd();
+            Debug.Log("[Tutorial] finished: the crew is on its own.");
+        }
+
+        void ReleaseHolds()
+        {
+            MandatoryEventDirector.Held = false;
+            MandatoryEventDirector.MarkBegun("tutorial");   // the first real event waits the usual gap
+            if (wire != null) wire.shortCircuitSuppressed = false;
+        }
+
+        /// <summary>Developer: skip the tutorial now (lights back, events on their timers).</summary>
+        [Server]
+        public void ServerSkip()
+        {
+            if (phase == Phase.Done) return;
+            step = StepCount;
+            End();
+        }
+
+        [ClientRpc]
+        void RpcSay(int line) => LineStarted?.Invoke(line);
+
+        [ClientRpc]
+        void RpcEnd() => Ended?.Invoke();
+    }
+}

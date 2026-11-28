@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `2d55159f30` (2026-11-28).
+Index of commit `fb518ee91a` (2026-11-28).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -8,7 +8,7 @@ Docs: SYSTEM_MAP.md#player-health-downed-and-cpr-2026-09-18-combat-phase-1 (anch
 
 6 scripts, 1 networked, 696 lines.
 
-### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (128 l, ~1313 tok, rank 2.2)
+### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (128 l, ~1313 tok, rank 2.1)
 What each player looks like. The local player sees no limbs of their own (the full body still casts its shadow) and gets the crosshair HUD; the scene's Main Camera follows their eyes. The other player is drawn in full.
 - types: PlayerAvatar (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, PlayerCrouchPose, PlayerMotor, SubmarineDrive, ViewKick
@@ -18,7 +18,7 @@ What each player looks like. The local player sees no limbs of their own (the fu
 - worklog: WORKLOG.md:812 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.8-helm-drive with v0.12-oxy | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
 - last commit: 2026-11-28
 
-### PlayerCrouchPose — `Assets/Scripts/Player/PlayerCrouchPose.cs` (94 l, ~1206 tok, rank 1.9)
+### PlayerCrouchPose — `Assets/Scripts/Player/PlayerCrouchPose.cs` (94 l, ~1206 tok, rank 1.8)
 The crouch as the other players see it (MAIN_GDD: Oyuncular ve bağlantı — Ctrl ile çömelme): there is no crouch clip, so the walk/idle pose is bent after the Animator every frame by CrouchAmount: the hips come down, each leg is so…
 - types: PlayerCrouchPose (MonoBehaviour) · ns UnderPressure.Player
 - uses: PlayerMotor
@@ -27,7 +27,7 @@ The crouch as the other players see it (MAIN_GDD: Oyuncular ve bağlantı — Ct
 - worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c
 - last commit: 2026-11-28
 
-### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (167 l, ~1639 tok, rank 1.7)
+### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (167 l, ~1639 tok, rank 1.6)
 Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the wheel, the notched speed lever and the nose lever.
 - types: PlayerInteractor (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, HelmControlId, IHelmControl, PlayerAvatar, PlayerMotor, SubmarineDrive, SubmarineDriveSettings
@@ -37,7 +37,7 @@ Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the whe
 - worklog: WORKLOG.md:371 2026-11-28 06:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon replaces the crosshair | WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:812 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.8-helm-drive with v0.12-oxy
 - last commit: 2026-11-28
 
-### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (47 l, ~443 tok, rank 2.0)
+### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (47 l, ~443 tok, rank 1.9)
 Turns the character's head and upper body toward where the player looks (yaw from the body, pitch from pitch), through the Humanoid look-at IK. Sits on the Body (next to the Animator); the Animator layer needs IK Pass on.
 - types: PlayerLookIK (MonoBehaviour) · ns UnderPressure.Player
 - authority: presentation
@@ -48,7 +48,7 @@ Turns the character's head and upper body toward where the player looks (yaw fro
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (193 l, ~2183 tok, rank 6.0)
+### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (193 l, ~2183 tok, rank 5.7)
 First-person walking and looking for the local player: Move/Look from the project-wide Input System actions, a CharacterController with gravity, Sprint (Shift) to run, Ctrl held to crouch, right mouse button held to zoom;
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar crouching, pitch
@@ -59,7 +59,7 @@ First-person walking and looking for the local player: Move/Look from the projec
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:812 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.8-helm-drive with v0.12-oxy | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c
 - last commit: 2026-11-28
 
-### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 15.4)
+### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 14.7)
 Small, local-only camera kick (pitch / roll impulses on an under-damped spring) layered on top of the look direction. Purely visual: it never changes the player's look or what the crosshair aims at after it settles.
 - types: ViewKick · ns UnderPressure.Player
 - used by: OxygenPresenter, PlayerAvatar, PowerFusePresenter, WireCabinetPresenter

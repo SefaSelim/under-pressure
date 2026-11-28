@@ -84,6 +84,10 @@ namespace UnderPressure.Wire
         public event Action Changed;
 
         public bool FaultActive => faultActive;
+
+        /// <summary>Server: while true a second wrong cable counts as a plain mistake instead of a short circuit
+        /// (the start-of-game tutorial must not cut the power out of turn).</summary>
+        [System.NonSerialized] public bool shortCircuitSuppressed;
         public WireLed Led => (WireLed)led;
         public int PlugMask => plugMask;
         public int WrongSocket => wrongSocket;
@@ -329,6 +333,7 @@ namespace UnderPressure.Wire
                     Debug.Log($"[Wire] helm wires repaired; next fault in {ServerSecondsToNextFault:F0} s.");
                     RpcEvent(WireEventKind.Solved, cable, socket, (byte)puzzle.Led, actor);
                     return;
+                case InsertResult.ShortCircuit when shortCircuitSuppressed:
                 case InsertResult.Wrong:
                     ServerReleaseAll();
                     resetAt = NetworkTime.time + (config != null ? config.wrongResetSeconds : 2f);

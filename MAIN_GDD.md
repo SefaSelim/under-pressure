@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 12:25 (UTC+3)
+**Son güncelleme:** 2026-11-28 13:30 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -225,6 +225,20 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Space, Enter ya da Esc introyu atlar (kısa bir karartma ile). Sağ altta “SPACE - SKIP” yazar. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
 
+## Başlangıç eğitimi (telsizdeki ses)
+
+🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
+
+🟡 Bulmacalar sırayla, birer kez tetiklenir: sonar kodu (telsiz, mors ve klavye), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca ona tavandan sıcak bir spot ışığı düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
+
+🟡 Her bulmacada telsiz önce görevi anlatır (hafifçe hikâyeye bağlayarak). Oyuncular 20 saniye içinde çözemezse ya da yanlış bir şey yaparsa (yanlış kod, yanlış kablo, yanlış sigorta, pompayı erken bırakmak) ses bir ipucu verir. Üç ipucu vardır: her biri öncekinden daha sert bir azarlamayla ve daha çok şey söyleyerek gelir; üçüncüsü bıkmış bir şekilde her şeyi adım adım anlatır. Üçüncüden sonra başka ipucu gelmez.
+
+🟡 Eğitim boyunca güvenlik: zorunlu olayların kendi zamanlayıcıları bekler (elektrik kesintisi, kablo arızası, kod değişimi kendiliğinden başlamaz), dümen kablolarında ikinci yanlış kısa devre yapmaz (normal yanlış sayılır), oksijen basıncı tehlikeli bölgeye çıkmaz.
+
+🟡 Bütün bulmacalar çözülünce ses "sanırım sinyal bozucu kullanıyorlar, buradan sonra yalnızsınız yoldaşlar" der, telsiz cızırtıyla kesilir ve kabinin ışıkları geri gelir. Zorunlu olaylar bundan sonra normal zamanlayıcılarıyla başlar (ilki en az 60 sn sonra).
+
+🧪 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (18 replik). Şimdiki sesler Windows'un Türkçe metin okuma sesiyle (Tolga) üretilmiş yer tutuculardır; ekip aynı adlarla kendi kayıtlarını koyacak. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
+
 ## Oyuncular ve bağlantı
 
 🟡 Oyun iki kişiliktir ve menüsüzdür: oyun açılınca açılış introsu oynar (yukarıda), ardından oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır. Bağlantı koparsa kendi kabinine geri döner. Kabin en fazla iki kişiliktir.
@@ -302,3 +316,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: açılış introsunun kabin sahnesindeki iki ajan, oyuncuların şimdiki karakteri (tulumlu, gaz maskeli denizaltıcı) ile değiştirildi.
 - 2026-11-28 12:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: introya Rusça anlatıcı (Sovyet irtibat ajanı) ve Türkçe altyazı gelecek; 11 replik yazıldı, kayıtlar kullanıcıdan; sistem sonra planlanacak.
 - 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — Intro seslendirildi: kullanıcının 11 Rusça kaydı sahnelere yerleşti, Türkçe altyazı eklendi; sahneler kayıtlara göre uzadı (intro ~62 sn).
+- 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: başlangıç eğitimi. Karanlık kabin, masadaki telsizden boğuk ses, bulmacalar sırayla (sonar, kablo, sigorta, oksijen) ve sadece o bulmacaya spot ışığı; 20 sn ya da yanlışta giderek sertleşen 3 ipucu; sonda sinyal bozucu, telsiz kesilir, ışıklar gelir. Sesler şimdilik yer tutucu (Türkçe TTS).

@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e32ba735e90ee1468c679e4ac15cc9b, type: 3}
+  m_Name: TutorialConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Tutorial.TutorialConfig
+  playTutorial: 1
+  playersToStart: 2
+  soloStartSeconds: 6
+  startDelay: 3
+  hintDelay: 20
+  stepGap: 2.5
+  oxygenStartPressure: 62
+  oxygenHoldPressure: 25
+  oxygenCap: 85
+  steps:
+  - puzzle: 0
+    target: RadioSonarStation
+    aimOffset: {x: 0, y: 0.05, z: 0}
+    lampOffset: {x: 1.1, y: 1.35, z: -0.5}
+    intro: TUT_R0
+    hints:
+    - TUT_R1
+    - TUT_R2
+    - TUT_R3
+  - puzzle: 1
+    target: WireCabinetStation
+    aimOffset: {x: 0, y: 0.1, z: -0.3}
+    lampOffset: {x: 0.2, y: 0.9, z: -1.7}
+    intro: TUT_W0
+    hints:
+    - TUT_W1
+    - TUT_W2
+    - TUT_W3
+  - puzzle: 2
+    target: PowerFuseStation
+    aimOffset: {x: 0, y: 0, z: 0}
+    lampOffset: {x: -1.1, y: 0.95, z: 0.9}
+    intro: TUT_F0
+    hints:
+    - TUT_F1
+    - TUT_F2
+    - TUT_F3
+  - puzzle: 3
+    target: OxygenPressureStation
+    aimOffset: {x: 0, y: 0.4, z: 0.3}
+    lampOffset: {x: -1.4, y: 1.4, z: -0.2}
+    intro: TUT_O0
+    hints:
+    - TUT_O1
+    - TUT_O2
+    - TUT_O3
+  openingLine: TUT_00
+  endingLine: TUT_99
+  lines:
+  - id: TUT_00
+    clip: {fileID: 8300000, guid: 82e3fbe779c62c14d917cc58ebc93d25, type: 3}
+    subtitle: "Yolda\u015Flar, beni duyuyor musunuz? Buras\u0131 merkez. I\u015F\u0131klar\u0131 ben k\u0131st\u0131m, sakin olun. Yola \xE7\u0131kmadan \xF6nce ikinizin de gemideki her ar\u0131zay\u0131 bir kez giderebildi\u011Fini g\xF6rmem laz\u0131m."
+  - id: TUT_R0
+    clip: {fileID: 8300000, guid: 523e75ca771984a4292b1e46eb865ac1, type: 3}
+    subtitle: "\xD6nce sonar. Amerikal\u0131lar pe\u015Finizdeyken k\xF6r kalamazs\u0131n\u0131z. Telsizi do\u011Fru frekansa ve y\xF6ne ayarlay\u0131n, gelen mors kodunu \xE7\xF6z\xFCn ve kelimeyi sonar\u0131n klavyesine yaz\u0131n."
+  - id: TUT_R1
+    clip: {fileID: 8300000, guid: ae0f4880829927740aba05920fe0e098, type: 3}
+    subtitle: "Ne bekliyorsunuz? Telsizde iki d\xFC\u011Fme var. Biri frekans\u0131n tam k\u0131sm\u0131, \xF6b\xFCr\xFC noktadan sonras\u0131. Sinyal gelince y\xF6n tu\u015Funa bas\u0131n."
+  - id: TUT_R2
+    clip: {fileID: 8300000, guid: 33d96349c0300534d95dfc224421ce76, type: 3}
+    subtitle: "Yolda\u015Flar, bu kadar zor olmamal\u0131! Mors tablosu duvarda, telsizin hemen yan\u0131nda. K\u0131sa ses nokta, uzun ses \xE7izgi. Harf harf \xE7\xF6z\xFCn."
+  - id: TUT_R3
+    clip: {fileID: 8300000, guid: e7b50051104aa2349a489c0b622e7ce1, type: 3}
+    subtitle: "Peki. Ad\u0131m ad\u0131m anlat\u0131yorum, bir daha anlatmam. Sol d\xFC\u011Fmeyle frekans\u0131n tam\u0131n\u0131, sa\u011F d\xFC\u011Fmeyle k\xFCsurat\u0131n\u0131 tutturun. Sinyal en g\xFC\xE7l\xFC oldu\u011Funda do\u011Fru y\xF6n tu\u015Funa bas\u0131n. Ekranda akan mors harflerini duvardaki tabloyla tek tek \xE7\xF6z\xFCn, kelimeyi klavyeye yaz\u0131n ve G\u0130R tu\u015Funa bas\u0131n."
+  - id: TUT_W0
+    clip: {fileID: 8300000, guid: e99cda613b6d66449b097850deeb88a9, type: 3}
+    subtitle: "\u015Eimdi d\xFCmen. Kablolar f\u0131rlad\u0131, d\xFCmenin elektri\u011Fi yok. D\xFCmenin alt\u0131ndaki dolaba e\u011Filin, yanan lambaya bak\u0131n ve kablolar\u0131 do\u011Fru yuvalara tak\u0131n."
+  - id: TUT_W1
+    clip: {fileID: 8300000, guid: 6b896b6d8558a59408ecd8077859e4bd, type: 3}
+    subtitle: "H\xE2l\xE2 m\u0131? Dolapta hangi lamba yan\u0131yor, \xF6nce ona bak\u0131n. Her lamban\u0131n kendi kart\u0131 var."
+  - id: TUT_W2
+    clip: {fileID: 8300000, guid: f06fde48298477d4fa3ce0b287918e19, type: 3}
+    subtitle: "Dikkat edin yolda\u015Flar, ger\xE7ek bir ar\u0131zada ikinci yanl\u0131\u015Fta k\u0131sa devre olur! Kartta her kablonun hangi i\u015Farete gidece\u011Fi yaz\u0131yor. Rengi bulun, i\u015Fareti bulun, tak\u0131n."
+  - id: TUT_W3
+    clip: {fileID: 8300000, guid: 54b960f43b3b15f49b140edb512af3c1, type: 3}
+    subtitle: "Yeter. Yanan lamban\u0131n rengini bulun. Karttaki o rengin sat\u0131r\u0131nda d\xF6rt i\u015Faret var. D\xF6rt kabloyu, dolaptaki ayn\u0131 i\u015Faretli yuvalara tek tek tak\u0131n. Bu kadar basit."
+  - id: TUT_F0
+    clip: {fileID: 8300000, guid: aa7f1699863637c47bddcf27fd7fc8f0, type: 3}
+    subtitle: "Elektrik gitti. K\u0131\xE7taki bas\u0131n\xE7 kap\u0131s\u0131n\u0131n yan\u0131nda sigorta kutusu var. Kapa\u011F\u0131n\u0131 a\xE7\u0131n, lambalara bak\u0131n ve do\u011Fru sigortay\u0131 \xE7ekin."
+  - id: TUT_F1
+    clip: {fileID: 8300000, guid: 67bba87356171324bbd5e6c4c31bc09a, type: 3}
+    subtitle: "Lambalara iyi bak\u0131n. Hangi renk yan\u0131yor, ka\xE7 tanesi yan\u0131yor?"
+  - id: TUT_F2
+    clip: {fileID: 8300000, guid: 733adec1b995fc14489498f7ad9425e5, type: 3}
+    subtitle: "Kapa\u011F\u0131n i\xE7inde not var yolda\u015Flar, okuyun \u015Funu! Renk size harfi verir, yanan lamba say\u0131s\u0131 da numaray\u0131."
+  - id: TUT_F3
+    clip: {fileID: 8300000, guid: fc39e83f2b842724c8d8b573b057a8ae, type: 3}
+    subtitle: "B\u0131kt\u0131m art\u0131k. Kapa\u011F\u0131n i\xE7indeki notta yanan rengin harfini bulun. Ka\xE7 lamba yan\u0131yorsa o numaray\u0131 al\u0131n. O harf ile o numaran\u0131n yazd\u0131\u011F\u0131 sigortay\u0131 \xE7ekin. Mesela Z \xFC\xE7."
+  - id: TUT_O0
+    clip: {fileID: 8300000, guid: f69074b650307f4439c8cff52e34ca69, type: 3}
+    subtitle: "Son olarak oksijen. T\xFCplerde bas\u0131n\xE7 y\xFCkseliyor, patlarsa hepimiz biteriz. Pompalar\u0131n ba\u015F\u0131na birer ki\u015Fi ge\xE7in ve ikiniz ayn\u0131 anda bas\u0131l\u0131 tutun."
+  - id: TUT_O1
+    clip: {fileID: 8300000, guid: c240d3bdb470c224bb3427f84f2578b3, type: 3}
+    subtitle: "Tek ba\u015F\u0131n\u0131za olmaz! \u0130kiniz birden, ayn\u0131 anda bas\u0131n ve b\u0131rakmay\u0131n."
+  - id: TUT_O2
+    clip: {fileID: 8300000, guid: 150b431fa03a85d4b863c11ef66a5087, type: 3}
+    subtitle: "B\u0131rakmay\u0131n dedim! Bas\u0131n\xE7 bitene kadar iki pompay\u0131 da birlikte tutun. Y\xFCzde ellinin alt\u0131ndayken bo\u015Faltamazs\u0131n\u0131z."
+  - id: TUT_O3
+    clip: {fileID: 8300000, guid: 8e09f74331b17084c865ac28873da8b5, type: 3}
+    subtitle: "Son kez s\xF6yl\xFCyorum. Biriniz bir pompaya, \xF6b\xFCr\xFCn\xFCz di\u011Fer pompaya. \u0130kiniz ayn\u0131 anda sol t\u0131ka bas\u0131l\u0131 tutun ve g\xF6sterge s\u0131f\u0131ra inene kadar sak\u0131n b\u0131rakmay\u0131n."
+  - id: TUT_99
+    clip: {fileID: 8300000, guid: 37c04a2b0aaeab14383973a73039796b, type: 3}
+    subtitle: "Aferin yolda\u015Flar, haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. San\u0131r\u0131m sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z yolda\u015Flar. Sizi evde bekl..."
+  radioName: Tutorial_Radio
+  spotColor: {r: 1, g: 0.92, b: 0.78, a: 1}
+  spotIntensity: 7
+  spotAngle: 42
+  spotRange: 6
+  radioLampOffset: {x: 0.8, y: 1.6, z: 0}
+  clickClip: {fileID: 8300000, guid: ead7194dd1202ca4fa6b93c6acfbd0af, type: 3}
+  staticClip: {fileID: 8300000, guid: e0668fa38a0cc19478d69436981c3d27, type: 3}
+  cutoffClip: {fileID: 8300000, guid: 3667c464b6a273241bd293f9cde9a29d, type: 3}
+  voiceVolume: 1
+  staticVolume: 0.12
+  subtitles: 1
+  subtitleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  subtitleColor: {r: 0.95, g: 0.93, b: 0.86, a: 1}
+  subtitleSize: 34

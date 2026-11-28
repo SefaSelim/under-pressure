@@ -377,3 +377,17 @@ Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServe
 | `Assets/Tests/EditMode/Intro/` (asmdef `UnderPressure.Intro.Tests`) | 7 timeline tests |
 
 **Authority:** local only, nothing networked. Each peer plays its own intro; the host's server starts after it.
+
+## 2026-11-28 — Tutorial
+
+| Script | What it does |
+|---|---|
+| `Scripts/Tutorial/TutorialDirector.cs` | server flow of the start-of-game tutorial: lessons in order, hints on time or wrong moves, holds the events, keeps oxygen safe; SyncVars active/step/hint, RpcSay/RpcEnd |
+| `Scripts/Tutorial/TutorialPresenter.cs` | dark cabin (ShipPower), spotlight per lesson, subtitles, end crackle and lights back |
+| `Scripts/Tutorial/TutorialRadio.cs` | the radio prop: radio-filtered voice, static, click, tremble |
+| `Scripts/Tutorial/TutorialConfig.cs` | lessons, lines (clip + subtitle), timings, look and sound |
+| `Scripts/Editor/TutorialSetup.cs` | Under Pressure/Setup/Tutorial: config from TUTORIAL_LINES.md, scene objects, the radio cube |
+| `Scripts/Events/MandatoryEventDirector.cs` | + `Held` (no event starts on its own) |
+| `Scripts/Wire/WireCabinetStation.cs` | + `shortCircuitSuppressed` |
+
+Authority: the server runs the tutorial; every peer draws it from the SyncVars and the line RPCs.

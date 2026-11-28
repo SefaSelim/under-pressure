@@ -839,3 +839,149 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene/ProjectSettings: no change. Teammate assets Unity re-serialized on import were reverted, not committed.
 - Checks: compile 0 errors; rebuilt world has no Coral/Seaweed groups; console clean.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 15:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Torpedo joystick model, console layout, glass wire cover
+- **Asked (user):** counter-torpedo station: shrink the four dials and move them left as in the paint drawing, move the speed and nose levers close to the wheel, model a joystick like the reference photo on the far right (mechanics will be written by teammates; it will fire and steer torpedoes and work with the radar); close the wire cabinet with a slightly see-through dark cover like the fuse box's.
+- Helpers: `hard-surface` skill (models), `unity-editor-mcp` skill (Unity CLI; the MCP relay is bound to another project), `project-docs-update` skill. No design agent: the layout was drawn by the user.
+- New: `Assets/Models/Helm/Source~/build_helm_torpedo_station.py` (Blender 5.3, background) → `Assets/Models/Helm/Helm_Joystick.fbx` (2,846 tris) and `Helm_Wire_Cover.fbx`; import: materials remapped to the cabin `UP_*` assets, Preserve Hierarchy on, no animation/cameras/lights/colliders. New material `Assets/Models/Helm/Materials/UP_wire_cover_glass.mat` (copy of `UP_smoked_glass`, no base map, base (0.025, 0.03, 0.028, 0.50), smoothness 0.35; the menu sets these only when it creates the asset). `UP_smoked_glass` unchanged. New editor script `Assets/Scripts/Editor/HelmTorpedoLayoutSetup.cs`. The submarine `.blend`, FBX and prefab are unchanged.
+- Scene `SampleScene` (saved by the setup menu):
+  - `Helm_Sloping_Instrument_Bed/Helm_Heading`, `Helm_Depth`, `Helm_Rudder` › every mesh part › Transform position and scale (1 → 0.72), each dial about its bezel centre on the panel; bezel centres: speed (world x −0.808, top row), KURS (−0.622, top), METR (−0.808, bottom), RUL (−0.622, bottom); rows ±0.092 up the slope.
+  - `Helm_Fascia_-0.63_Bolt_00/01` › position x −0.63 → −0.47.
+  - `Helm_Levers/Lever_SKOR` › position (0.80, 1.0144, 4.0675) → (0.23, 1.0031, 4.0809); `Lever_DIFF` (1.08, 1.0144, 4.0675) → (0.38, 1.0031, 4.0809).
+  - New roots `Helm_Torpedo_Joystick` (1.14, 0.987, 4.0674; X 310) and `Helm_Wire_Glass_Cover` (−0.515, 0.465, 3.929); `Wire_Glass_Cover_Glass` casts no shadows.
+  - `Station_Helm/Wire_Cover_Pivot` › active true → false.
+  - Unity also wrote default values of fields added by earlier code on components of the `SubmarineDrive` object (`hubName`, `markDot`, `markRing`, mark materials, `jitterScale` 2.2, `flutterShare` 0.8) and re-ordered the file's blocks (large line diff, no other object changed).
+- Rigidbody/collider/physics: none added or changed. ProjectSettings and packages: none.
+- Reverted: TMP font atlas churn in `Caveat Brush SDF.asset` and `PT Mono SDF.asset` after the saves and Play Mode runs.
+- Checks (Play Mode host through the Unity CLI): needles 0.027–0.028 m from bezel centres; aim from standing eye points speed 48/48, nose 48/48, wheel 300/300 (with crouched points 94/96, 91/96, 588/600); plug rays 8/8; plugged cables min z 3.874 vs glass inner face 3.859; LEDs never behind the cover's metal (80/80), letters 64/80, badges 72/80; pictures of rest and fault states; console: no new errors. Found and fixed during the checks: the joystick's third-level parts imported turned 90° (hierarchy flattened); the first cover's solid top and sides hid the state LEDs from a standing player (sides and top made glass, top bar slimmed). Final pass: glass opacity set to 0.50 (the fuse door's, near-black tint) after pictures with the pane on/off and a lit blue LED and red badge; the stick's bellows reach down into the box so a 20 degree tilt opens no gap (pictures and vertex heights); the maintenance card's swatches are hidden by the cover's metal only from eyes left of the cabinet (clear 33-36 of 40 eye points); a wrong decision rule removed from the GDD by the first edit (detonating a torpedo with the contact display and capped button) restored as an open question.
+- Not tested: real mouse input, two players, a build, EditMode tests (no runtime code changed).
+- Status: uncommitted
+
+### 2026-11-28 16:22 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Torpedo screen design; delivery without code
+- **Asked (user):** a torpedo-ready screen above the joystick, after the user's sketch, showing the loading state (free to beautify). Then: "we are only designers, we do not write code; the programmers do the software; we push."
+- Helpers: `hard-surface` skill (casing), `unity-editor-mcp` skill (Unity CLI, one-off eval from the scratchpad). A `ui-programmer` agent was started to write the screen script and stopped on the user's instruction.
+- Removed (never committed): `Assets/Scripts/Torpedo/TorpedoScreen.cs`, `Assets/Scripts/Editor/HelmTorpedoLayoutSetup.cs` (+ meta files). The scene already holds the layout they applied; the previous entry's setup menu no longer exists.
+- New: `Assets/Models/Helm/Helm_Torpedo_Screen.fbx` (846 tris; from `build_helm_torpedo_station.py`), `Assets/Models/Helm/Source~/make_torpedo_screen.py` (art source) → `Assets/Models/Helm/Textures/T_TorpedoScreen_{Ready,Loading,Empty,Layer_Background,Layer_Bay,Layer_Torpedo,Layer_Arrow}.png`; material `Assets/Models/Helm/Materials/UP_torpedo_screen.mat` (URP Lit, base (0.012, 0.02, 0.016), smoothness 0.25, emission map Ready, emission white). Import: materials remapped by name (`UP_screen` → `UP_torpedo_screen`), Preserve Hierarchy, no animation/cameras/lights/colliders.
+- Scene `SampleScene`: new root `Helm_Torpedo_Screen` (1.14, 1.1186, 4.1674; X 15); `Screen_Torpedo` casts no shadows. **Added to the open scene and not saved by this task**: the scene held the user's unsaved removal of the 7 parts of `Interior_Architecture/Bridge_Magnetic_Handset` (the wall handset: backplate, cradle, cord, cord tail, receiver ends and grip), which is saved together with the screen when the user saves.
+- Rigidbody/collider/physics: none. ProjectSettings and packages: none.
+- Checks: edit-mode pictures of the three looks and the side view; screen quad normal (0, 0.259, −0.966), no colliders. Not tested: Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 16:29 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Two-way radio model on the port table (tutorial speaker)
+- **Asked (user):** set up the radio on the table the user moved and renamed (`Station_two-way-radio`); it will be the loudspeaker that explains the game's tutorials; build it from the attached photo of a marine VHF set, somewhat improved, with a place to put the handset, matched to the game's theme.
+- Helpers: `hard-surface`, `unity-editor-mcp` (Unity CLI), `project-docs-update` skills. No design agent: the user supplied the reference.
+- New: `Assets/Models/TwoWayRadio/Source~/build_two_way_radio.py` (Blender 5.3, background) → `TwoWayRadio.fbx` (11,816 tris, 15 meshes). Import settings: materials remapped to `Assets/Models/Gemi/Materials/UP_*`, Preserve Hierarchy on, no animation, rig, cameras, lights or colliders. No new materials or textures.
+- Scene `SampleScene`: new root `TwoWayRadio` (position (-1.6963, 0.7905, -0.482), rotation Y 270). **Added to the open scene and not saved by this task**: the open scene held other unsaved changes that are not this task's (a `Helm_Torpedo_Screen` instance, and removed parts of `Bridge_Magnetic_Handset`: `Handset_Receiver_End_0.121` and `_-0.121`, `Handset_Receiver_Grip`, `Handset_Receiver_Cradle`, `Handset_Backplate`, `Handset_Curled_Cord`, `Handset_Cord_Tail`). The scene file on disk was last written 16:14:39.
+- A temporary setup script `Assets/Scripts/Editor/TwoWayRadioSetup.cs` imported and placed the model, then was deleted in the same task (design-only delivery, PROJECT_CONTEXT 2026-11-28). A temporary scene copy `Assets/zz_tworadio_compare.unity` was made to list the unsaved changes and deleted at once.
+- Rigidbody/collider/physics: none added or changed. ProjectSettings and packages: none.
+- Noticed, not changed: `UnderPressure_Submarine › Interior_Collision/SonarStation` BoxCollider is still at the table's old place; the table's new place has no collider.
+- Checks (edit mode): compile completed with no errors after removing the script; lowest point +0.00 mm on the worktop, margins 36 / 169 / 120 / 77 mm; mesh overlap test: joints only; pictures from six viewpoints. Not tested: Play Mode, two players, a build, a power cut.
+- Status: uncommitted
+
+### 2026-11-28 16:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Torpedo screen in an 80s / PS1 style
+- **Asked (user):** make the screen's theme more 80s and PS1; the percentage bar overflows; the red lines were only an example, make it a proper screen design.
+- Helpers: `hard-surface` skill (casing), `unity-editor-mcp` skill (one-off eval). No code added to the project; only the two art-source scripts under `Source~/` changed.
+- `make_torpedo_screen.py` rewritten (320 x 200 pixel art, own 5 x 7 font, dithering, scanlines, 4x): textures `T_TorpedoScreen_{Ready,Loading,Empty,Layer_Background,Layer_Torpedo,Layer_Ghost,Layer_Arrows}.png`; `_Layer_Arrow` and `_Layer_Bay` removed (never committed). Import: max size 2048, no NPOT scaling, mip maps, high-quality compression.
+- `build_helm_torpedo_station.py`: monitor casing (2,222 tris; olive shell, tube hump, dark mask, hood, lamps, `EKRAN T-1` plate, two knobs), raised to clear the panel's top edge; closed shells are forced outward before export (none needed turning). Import remaps by name to the cabin `UP_*` materials.
+- Scene `SampleScene` (open, **not saved**): the `Helm_Torpedo_Screen` instance was destroyed and re-created (same position X 15), because the Editor kept drawing the old mesh's parts after the re-import.
+- Correction to earlier entries: `SampleScene.unity` on disk was saved from the Editor at 16:14 by the user; the "no other object changed" statement of the 15:52 entry covers only the state at that time.
+- Rigidbody/collider/physics: none. ProjectSettings and packages: none.
+- Checks: edit-mode pictures (three looks, close-up, console); bracket overlap with the fascia 3.7 mm (hinge resting on it), casing clear. Not tested: Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 16:41 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — SampleScene saved
+- **Asked (user):** "yes, save" to saving the open scene, including the user's handset removal and the parallel session's radio.
+- Saved `SampleScene` at 16:40 (scene only, no other asset). Written compared with the 16:14 file: new roots `Helm_Torpedo_Screen` and `TwoWayRadio`; submarine instance overrides, including the 7 removed `Bridge_Magnetic_Handset` parts and the user's table edit (`Station_two-way-radio`). The parallel radio session was still working when this was saved; its later scene changes are not covered.
+- Rigidbody/collider/physics: none added or changed by this task. ProjectSettings and packages: none.
+- Checks: the saved file is object-for-object the same as a copy of the open scene taken just before; the open scene is not dirty; no temporary scene left in Assets. Not tested: Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 16:48 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Two-way radio: 1980s look and light rust
+- **Asked (user):** make the radio design more of an 1980s radio and add a little rust, light, fitting the ship's theme.
+- Helpers: `hard-surface`, `materials` (the bake checked against its rules after it was made: no change needed), `unity-editor-mcp`, `project-docs-update`.
+- Changed: `Assets/Models/TwoWayRadio/Source~/build_two_way_radio.py` → `TwoWayRadio.fbx` (11,816 → 14,585 tris, 15 → 18 meshes; case 0.195 → 0.21 high before the 1.12 scale): dark control panel, red star name strip, serial line, rack pulls, red seven-segment readout, signal meter (`Meter_Needle`), two toggles, knurled knobs, ivory keys, black handset.
+- New: `Source~/paint_rust.py`; `Textures/T_TwoWayRadio_Paint.png`, `T_TwoWayRadio_Mask.png` (2048; mask not sRGB); `Materials/UP_radio_paint.mat` (copy of `UP_olive` with the atlas, metallic/smoothness map, smoothness 1), `UP_radio_led.mat` (copy of `UP_amber`, base (0.9, 0.16, 0.07), emission (1.5, 0.17, 0.05)). FBX material remaps redone (15).
+- Scene `SampleScene`: no change by this task. It was saved at 16:40 by the parallel session (its 16:41 entry), which includes the `TwoWayRadio` root; this replaces "not saved" in this task's first entry. The instance's renderers were toggled and rebound in the Editor to clear a stale picture (scene not dirtied).
+- `Assets/Models/Gemi/Materials/UP_lamp_green.mat` shows a float-rounding re-save of `_Color` (file time 16:30) that appeared during the task; no step here edits it; left as is.
+- Rigidbody/collider/physics: none. ProjectSettings and packages: none.
+- Checks (edit mode): atlas UV overlap 0 texels; mesh overlap test joints only (the volume and squelch knobs floated 1 mm, fixed); on the worktop +0.00 mm, margins unchanged; console 0 errors; pictures from six viewpoints. Not tested: Play Mode, two players, a build, a power cut.
+- Status: uncommitted
+
+### 2026-11-28 16:57 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Table collider moved to the radio table
+- **Asked (user):** "yes, move what needs moving and do what needs doing" to moving the collider left at the table's old place.
+- Scene `SampleScene` (saved 16:56; it had no other unsaved change): `UnderPressure_Submarine › Interior_Collision/SonarStation` › Transform position ((-1.45, 0.65, -2.9) → (-1.5579, 0.4, -0.4825)); BoxCollider size ((1.02, 1.3, 0.69) → (0.9243, 0.8, 1.1756)), centre unchanged (0). Six prefab instance overrides, nothing else in the scene file changed. The name is kept.
+- Rigidbody/collider/physics: only the collider above (static, not a trigger). ProjectSettings and packages: none.
+- Checks (edit-mode physics queries): player capsule (r 0.25, h 1.75) cast toward the port wall stops on the box at x -0.846 for z -1.0 / -0.8 / -0.48 / -0.2 / 0.0 and reaches `PortWall` at z -3.1 / -2.9 / -2.7; 0 of 1,055 aim rays (within 2 m, standing and crouched eyes) to 40 radio and sonar keys, knobs, buttons and screens hit the box (lowest target y 0.812, box top 0.80); no spawn within 0.3 m; console 0 errors. Not tested: walking in Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 17:21 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Bunk bed, lockers, first aid box, warning and flicker lamps
+- **Asked (user):** from screenshots and references: a two-person bunk bed by the aft door (decor); military lockers with a US military flag, magnets, girlfriend photos and similar on the door, for the second spot; a first aid box on the empty wall of the third; red warning lamps in specific corners that blink when a torpedo comes; some lamps that flicker every 15-20 s for atmosphere.
+- Helpers: `level-rules`, `hard-surface`, `materials`, `unity-vfx-game-feel`, `prop-gameplay-check` (its measures done by one-off evals; its tool is crewout's), `unity-editor-mcp`, `project-docs-update`. No `level-designer` agent: the user gave the places and references.
+- New assets under `Assets/Models/CabinDecor`: `Source~/build_cabin_decor.py`, `Source~/make_decor_cards.py`; `Decor_BunkBed/Lockers/FirstAid/AlarmLamp/FlickerLamp.fbx` (materials remapped, Preserve Hierarchy, no rig, cameras, lights or colliders in the import); `Textures/T_CabinDecor_Cards.png`; `Materials/UP_decor_blanket, UP_decor_duffel, UP_decor_cards, UP_lamp_alarm_glass, UP_lamp_alarm_glow, UP_lamp_flicker_glass, UP_lamp_flicker_glow` (copies of cabin materials); `Animations/TorpedoAlarm.controller` with `TorpedoAlarm_Blink/Off.anim`, `FlickerLamp_01..03.controller/.anim`.
+- Scene `SampleScene` (saved 17:17; it held no other unsaved change before):
+  - New roots `Decor_BunkBed` (-1.985, 0, -2.74; Y 270), `Decor_Lockers` (1.985, 0, -0.43; Y 90), `Decor_FirstAid` (2.058, 1.15, 3.57; Y 90).
+  - New root `TorpedoAlarmLamps` (Animator, Always Animate): lamps at (-1.45, 2.30, -1.203) Y 180, (1.45, 2.30, -1.203) Y 180, (0, 2.62, 4.643) Y 0, (-1.00, 2.30, -4.348) Y 180, (1.45, 2.30, -1.297) Y 0; each a point `Light` (red, range 3.6, intensity 3.2, no shadows) and glow renderer, both disabled in the scene.
+  - New under `UnderPressure_Submarine`: `FlickerLamp_01` (-1.52, 2.16, -1.297) Y 0, `_02` (-1.55, 1.72, -1.203) Y 180, `_03` (-1.50, 1.62, -4.348) Y 180; each an Animator, a point `Light` (warm, range 2.0, intensity 0.75, no shadows), glow child renamed `FlickerLamp_Glow_0N`.
+  - `PowerFuseStation` › `ShipPower` › `lightNames` + `FlickerLamp_Light_01..03`; `emissiveNames` + `FlickerLamp_Glow_01..03`.
+- **Collider changes:** new BoxColliders (static, not triggers) on `Decor_BunkBed` (centre (0, 0.925, -0.43), size (2.16, 1.85, 0.86)), `Decor_Lockers` (centre (0, 0.94, -0.225), size (1.38, 1.88, 0.45)), `Decor_FirstAid` (centre (0, 0.265, -0.078), size (0.39, 0.53, 0.155)). No Rigidbody. ProjectSettings and packages: none.
+- Found and fixed during the checks: the blanket faced down (invisible); locker keepsakes covered vents and numbers; the cross showed a seam; the flicker lamp base reached 8 mm into its wall.
+- Checks: see CURRENT_STATE "Cabin dressing and warning lamps". Not tested: two players, a build, a player walking by hand.
+- Status: uncommitted
+
+### 2026-11-28 18:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Cabin decor: floating parts fixed, light rust, American wall pieces
+- **Asked (user):** from screenshots: the duffel label and the flag hang in the air; make these objects more rustic with light rust like the other props; add story-like American things to the bare walls.
+- Helpers: `level-rules`, `prop-gameplay-check` (floating check by own script on render meshes), `hard-surface`, `materials`, `level-designer` agent (wall plan: items and texts), `unity-editor-mcp`, `project-docs-update`.
+- `Assets/Models/CabinDecor/Source~/build_cabin_decor.py`: bevels keep their face material; flag, tape, photos, pins, heart, footlockers and stencils seated; locker doors under the flag plain; new duffel; linen material; paint bake; three wall builders; builds only the names given after `--`. `make_decor_cards.py`: aged cards, wall atlas, cloth tiles. `TwoWayRadio/Source~/paint_rust.py`: optional material, bases, size, share, names, scale, wear (Blender's unwrap makes the radio textures vary from run to run, old and new code alike; the edited code reproduced the on-disk radio textures in one of three runs). Radio assets not rewritten.
+- Assets: rebuilt `Decor_BunkBed/Lockers/FirstAid.fbx`; new `Decor_WallRadio/WallBerth/WallOxygen.fbx`; textures `T_CabinDecor_Wall/Blanket/Duffel/Linen.png`, `T_Decor_BunkBed/Lockers/FirstAid_Paint/Mask.png`; materials new `UP_decor_paint_bunkbed/lockers/firstaid, UP_decor_linen, UP_decor_wall`, changed `UP_decor_blanket, UP_decor_duffel` (new base map, white tint); import remaps updated.
+- Scene `SampleScene` (saved 2026-11-28 18:31): new roots `Decor_WallRadio` (-2.058, 1.18, -0.41; Y 270), `Decor_WallBerth` (1.53, 1.30, -1.297; Y 0), `Decor_WallOxygen` (2.058, 1.00, 2.995; Y 90). The bunk instance gained children `Decor_BunkBed_Duffel`, `_DuffelTrim` from its model. Positions, lamps, `ShipPower` lists unchanged.
+- Two font assets (`Assets/Fonts/CaveatBrush/Caveat Brush SDF.asset`, `PTMono/PT Mono SDF.asset`, dynamic glyph tables) were written during this session's import and scene save (18:31); cause not confirmed. Not part of this change: leave them out of a commit.
+- Rigidbody, collider, physics: none changed. ProjectSettings and packages: none.
+- Checks: see CURRENT_STATE "Cabin decor: seated, weathered, wall pieces". Not tested: Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 19:30 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Design decisions: tutorial radio waveform, helm sonar minimap
+- **Asked (user):** on the tutorial radio, replace the 156.800 frequency with voice waveforms synced to the tutorial speaker, a very slight shake while he talks, and very small subtitles; on the helm console's empty spot between DIFF and the torpedo joystick, a framed 3D phosphor-green sonar minimap (2 s ping, echo-lit wireframe/contours that fade, return ring, dashed route). Asked for the architecture first, then step-by-step work.
+- Helpers: `unity-vfx-game-feel` (timing, shake); advisor review. Nothing built yet.
+- `MAIN_GDD.md`: Eğitim telsizi (narration is voice + small text, waveform, slight shake); Kanyon ağı minimap line (place decided); new section "Sonar minimap ekranı" (⬜ rules, ❓ route reveal, north/heading-up, power cut, radar link); Değişiklik geçmişi line.
+- Scene, prefab, asset, ProjectSettings, packages, physics: none.
+- Status: uncommitted
+
+### 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visual + code)
+- **Asked (user):** build the sonar minimap on the helm's empty spot, visuals and code included, "do the best sonar map" (after the 19:30 design).
+- Helpers: `unity-vfx-game-feel`, `unity-editor-mcp`, `hard-surface` style of the helm builders, advisor review. No programmer agent: the user allowed code for this system and it was written here.
+- New: `Assets/Scripts/Submarine/SonarMapScreen.cs`; `Assets/Models/Helm/Shaders/Map_Helm_Sonar.shader`, `CRT_Helm_Sonar.shader`; `Assets/Models/Helm/Helm_Sonar_Screen.fbx` (1,584 tris; Preserve Hierarchy, no colliders/animation/cameras/lights, materials remapped by name to `UP_dark`, `UP_steel`, `UP_ink`, `UP_olive`, `UP_paper`, `UP_sonar_screen`); `Assets/Models/Helm/Source~/build_helm_sonar_screen.py`; materials `Assets/Models/Helm/Materials/UP_sonar_screen.mat` (CRT, brightness 1.3, glow 0.55), `UP_sonar_map.mat` (dim 0.035, grid 9 m, front 2.5 m).
+- Changed: `CanyonMinimap.cs` (distance field split out of `Draw` into `DistanceField(..., reach)`, new `WorldMin`; the minimap picture is unchanged); `build_helm_torpedo_station.py` (builders run only under `__main__`, so the sonar builder can import its helpers; outputs unchanged, not re-run).
+- **ProjectSettings:** `TagManager` › layer 8 (empty → `SonarMap`).
+- Scene `SampleScene` (**added to the open scene, not saved**: the scene already had unsaved changes that are not this task's): new root `Helm_Sonar_Screen` (model instance) at (0.6925, 0.987, 4.0674), rotation X 310 (the joystick's frame); `Screen_Sonar` › MeshRenderer › Cast Shadows On → Off; new component `SonarMapScreen` (minimap → `SubmarineDrive`'s CanyonMinimap, screen → `Screen_Sonar`, mapMaterial → `UP_sonar_map`, cameraZoom 0.92, rockNoise 12). Rigidbody, collider, physics: none. Runtime-only objects (`SonarMapRig`, its camera, meshes, render texture) are created in Play Mode and not saved.
+- Checks: Play Mode as host; sonar texture saved at ping phases 0.11/0.30/0.62 and two eye-level shots of the console (Temp/sonar); console 0 errors; Main Camera far clip 110 m (rig at -6000 m unseen). Plate seated on the panel plane like the joystick module (same origin height and slope). Not tested: client peer, a build, low-end performance.
+- Note: the Editor did not pick up the new script until it was moved away and back with `AssetDatabase.MoveAsset` (Auto Refresh off in EditorPrefs).
+- Status: uncommitted
+
+### 2026-11-28 20:16 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Sonar map screen fixes, scene saved
+- **Asked (user):** save; make the submarine recognisable (clearer shape, yellow dot, "SUB" text, retro/PS1); no dashed route to the exit, players explore, and every path should reach the exit; the green picture should fill the whole screen (frame stayed black); note in the GDD that this screen changes with the new map design (coming next); pings too white/bright and too frequent.
+- Helpers: `unity-vfx-game-feel`, `unity-editor-mcp`, `project-docs-update`.
+- `Map_Helm_Sonar.shader`: route variant removed, `_SONAR_LABEL` variant (pixel tag from `_LabelTex`, vertex colour) added, marker uses vertex colours, `_ZTest` property, no circular clip (fade only at the square's edge via `_SonarExtent`), green ping front `_FrontStrength` 0.45, ground fill everywhere, defaults `_Dim` 0.05, `_Decay` 0.9.
+- `CRT_Helm_Sonar.shader`: barrel curve normalised so the picture reaches every edge; `_Vignette` 0.3, `_Glow` 0.4.
+- `SonarMapScreen.cs`: `RouteMesh` removed; new `MarkerMesh(scale)` (hull, tail planes, tower, yellow dot), `LabelTexture`/`LabelMesh` ("SUB", 5x7 pixels, point filter), `Overlay` materials (ZTest Always, queues 2450/2460); new fields `pingReach`, `markerScale`, `labelHeight`; defaults range 110 → 160, cameraZoom → 0.42, lookAhead → 0.07, period 2 → 3.2, outwardShare 0.5 → 0.45, gridCells 190 → 220, showStation true → false.
+- Materials: `UP_sonar_map` (`_Dim` 0.035 → 0.05, `_Decay` 0.55 → 0.9, `_FrontStrength` 0.45, `_ZTest` 4); `UP_sonar_screen` (`_Vignette` 0.55 → 0.3, `_Glow` 0.55 → 0.4).
+- Scene `SampleScene` › `Helm_Sonar_Screen` › `SonarMapScreen`: range 110 → 160, pingReach 160, cameraZoom 0.92 → 0.42, lookAhead 0.12 → 0.07, period 2 → 3.2, outwardShare 0.5 → 0.45, gridCells 190 → 220, showStation true → false, markerScale 1.25, labelHeight 21. **Scene saved 20:16 at the user's request**; this also wrote every other change that was open in the Editor (the 19:30 and 20:05 entries noted unsaved changes that were not this task's).
+- Rigidbody, collider, physics, ProjectSettings: none (layer `SonarMap` from the 20:05 entry stays).
+- `MAIN_GDD.md`: Sonar minimap ekranı rewritten (fills the tube, SUB mark, 3.2 s green ping, ✅ no route / no exit mark, ⬜ new map where every path reaches the exit and the screen follows it); a line in Kanyon ağı; Değişiklik geçmişi.
+- Checks: Play Mode host, sonar texture at phases 0.15/0.35/0.70 and an eye-level console shot; console 0 errors. Not tested: client peer, a build.
+- Status: uncommitted
+
+### 2026-11-28 20:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Sonar map drawn by the ping, wiped by the echo
+- **Asked (user):** make the echo's return 1.5 s longer, send the next ping 1.5 s after it returns; while the echo returns the green map is erased (wiped, not a sudden blackout) until only the submarine is left; the next ping lights it again; the map is made by the waves. Then: the wipe was too long, shorten it, 0.75 s of empty screen is enough.
+- Helpers: `unity-vfx-game-feel`, `unity-editor-mcp`, `project-docs-update`.
+- `Map_Helm_Sonar.shader`: `Glow` replaced by `Reveal` (front reveals, echo wipes with value-noise patches, pause hides), `Fronts` uses seconds; `_Dim` → `_Revealed` (0.5); new `_WipeWidth` (30 m), `_WipeGrain` (4 m); `_Decay` 0.9 → 0.6; marks unchanged.
+- `SonarMapScreen.cs`: `period`/`outwardShare` → `outTime` 1.44, `backTime` 2.2, `pauseTime` 0.75 (first set to 3.26 / 1.5, then shortened at the user's request).
+- Material `UP_sonar_map`: `_Dim` removed, `_Revealed` 0.5, `_Decay` 0.6, `_WipeWidth` 30, `_WipeGrain` 4.
+- Scene `SampleScene` › `Helm_Sonar_Screen` › `SonarMapScreen`: period/outwardShare (removed) → outTime 1.44, backTime 2.2, pauseTime 0.75. Scene saved 20:36. Rigidbody, collider, physics, ProjectSettings: none.
+- `MAIN_GDD.md`: Sonar minimap ekranı ping paragraph rewritten; Değişiklik geçmişi.
+- Checks: Play Mode host, sonar texture at 0.8 / 1.7 / 2.9 / 4.0 / 5.5 s of the 6.2 s cycle (appearing, full, wiping in patches, only the sub); console 0 errors. The shortened 4.39 s cycle was compiled and saved, not re-captured.
+- Status: uncommitted
+
+### 2026-11-28 20:39 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.17-sonar-map-decor — New branch, everything committed and pushed
+- **Asked (user):** open a new branch with the right version number and push everything.
+- Branch `v0.17-sonar-map-decor` from local `v0.13-merge` (next free version after origin `v0.16-light-polish`); one commit with all uncommitted work listed in the entries above (cabin decor, two-way radio, helm joystick/torpedo screen/wire cover models, sonar map screen, scene, docs, index), including the two font assets noted at 18:35. Branches v0.14-v0.16 on origin are not merged in.
+- Status: committed, pushed

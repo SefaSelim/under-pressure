@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UP_sonar_map
+  m_Shader: {fileID: 4800000, guid: 8f3dab8b3577b9540b6cecb171ede827, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LabelTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ContourStep: 2.2
+    - _DashLength: 9
+    - _DashSpeed: 4
+    - _Decay: 0.6
+    - _FrontStrength: 0.45
+    - _FrontWidth: 2.5
+    - _GridStep: 9
+    - _LineWidth: 1
+    - _Revealed: 0.5
+    - _RouteLift: 1.2
+    - _WipeGrain: 4
+    - _WipeWidth: 30
+    - _ZTest: 4
+    m_Colors:
+    - _FillColor: {r: 0.035, g: 0.15999997, b: 0.089999996, a: 1}
+    - _HotColor: {r: 0.75, g: 1, b: 0.77, a: 1}
+    - _LineColor: {r: 0.28, g: 0.87, b: 0.41, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -296,3 +296,65 @@ What is actually implemented today. Update it when an implementation is finished
 ## 2026-11-28 — Coral and seaweed removed
 
 - At the user's request the coral clusters, their point lights and the seaweed are gone: `BuildCoralAndKelp`, the coral/seaweed meshes and materials, the `_SWAY` shader feature and the `_UP_SubPos`/`_UP_SubMotion` globals are removed; world prefab rebuilt (Life has no Coral/Seaweed). The searchlight beams and everything else from the previous change stay.
+
+## 2026-11-28 — Torpedo joystick model, helm console layout, glass cover on the wire cabinet
+
+- Console layout (scene overrides in `SampleScene`): the four dials scaled to 0.72 in a 2 x 2 block left of the wheel (top: speed "RUL", KURS; bottom: METR, RUL), the two panel bolts at x −0.63 moved to x −0.47; `Lever_SKOR` x 0.80 → 0.23 and `Lever_DIFF` x 1.08 → 0.38, both now flush on the panel (they stood 1.75 cm above it).
+- Torpedo joystick: `Helm_Torpedo_Joystick` (from `Assets/Models/Helm/Helm_Joystick.fbx`) at the right end of the panel. Model only: no script, input, collider or network.
+- Wire cabinet: closed by `Helm_Wire_Glass_Cover` (`Helm_Wire_Cover.fbx`, 7 cm proud, dark glass front, top, bottom and sides, `UP_wire_cover_glass`); the old cover on the deck (`Wire_Cover_Pivot`) is inactive. The cover has no collider and does not open: the plugs are still grabbed through the glass (opening is an open design question).
+- Checked in the Editor (Play Mode host, code path): needles stay on their dials (0.027–0.028 m from the bezel centres); the crosshair picks the right control from 12 standing eye points: speed 48/48, nose 48/48, wheel rim 300/300 (with 12 crouched points added: 94/96, 91/96, 588/600); plug rays reach all plugs 8/8; plugged cables come no closer than 1.5 cm to the glass (cable min z 3.874, glass inner face 3.859); the four state LEDs are never behind the cover's metal from 20 eye points (their letters 64/80, socket badges 72/80); pictures with a forced fault show the lit LED and a red socket badge through the glass; the maintenance card's colour swatches are clear from 33-36 of 40 eye points (the cover hides them only from the cabinet's left); a 20 degree joystick tilt opens no gap at the bellows; no new console errors.
+- Not tested: real mouse feel at the moved levers, two players, a build, the cover in a power cut.
+
+## 2026-11-28 — Torpedo screen (design only)
+
+- `Helm_Torpedo_Screen` stands on the top edge of the joystick module, leaning back 15 degrees, showing the READY picture through `UP_torpedo_screen` (emission). LOADING and NO TORPEDO pictures and four animation layers are in `Assets/Models/Helm/Textures/`. No script: nothing on the screen changes in game, and it stays lit in a power cut.
+- No code is delivered for the console work: the earlier setup menu (`HelmTorpedoLayoutSetup.cs`) and an unfinished screen script were removed; the scene and import settings keep the result.
+- Checked in edit mode: pictures of all three looks on the screen from a standing player's view and from the side. Not tested: Play Mode with the screen, two players, a build.
+
+## 2026-11-28 — Two-way radio on the port table (model only)
+
+- `Assets/Models/TwoWayRadio/TwoWayRadio.fbx` (14,585 tris, 18 meshes): a 1980s set with yoke, rack pulls, speaker louvres, red segment readout, signal meter, toggles, knurled knobs, ivory keypad, a black handset resting in a desk cradle, coiled cord, supply leads and terminal box. Built by `Source~/build_two_way_radio.py` (Blender, background).
+- Painted metal (case, grille, yoke, cradle, terminal box) uses the radio's own `Materials/UP_radio_paint` with a baked 2048 atlas (`Textures/T_TwoWayRadio_Paint`, `_Mask` = metallic R / smoothness A), made by `Source~/paint_rust.py` from the cabin paint textures with light rust (4.6 % of the painted texels solid rust). The lit digits use `Materials/UP_radio_led`. Everything else uses cabin `UP_*` materials.
+- Scene root `TwoWayRadio` in `SampleScene` stands on the worktop of `Station_two-way-radio` at (-1.6963, 0.7905, -0.482), yaw 270 (face to starboard). Saved in the scene file (16:40, by the parallel session on the user's yes); the later model changes need no scene change.
+- No script, sound, light, collider or network. The tutorial speech it is meant for does not exist (MAIN_GDD › Eğitim telsizi).
+- Measured in the Editor: lowest point 0.00 mm above the worktop; inside the worktop with 36 mm (back), 169 mm (front), 120 and 77 mm (ends) to spare; meshes overlap only at joints (mounts, cord ends, handset on cradle). Edit-mode pictures from six viewpoints. Not tested: Play Mode, two players, a build.
+- Known: the radio's lamps and digits are not in `ShipPower`'s list, so by the code they stay lit in a power cut (rule open). After a model re-import the Editor drew the old instance with two materials swapped on the cradle and leads; rebinding the renderers' meshes and materials cleared it; the data was right.
+- Collision: the left-behind box `Interior_Collision/SonarStation` was moved onto the table's new place (floor to table top, x -2.02..-1.096, z -1.07..0.105; saved in the scene). Edit-mode physics: the player capsule stops 0.25 m before the table at five spots, reaches the port wall at the old place, and the box blocks none of 1,055 aim rays to the 40 radio and sonar targets within 2 m. Not walked in Play Mode.
+
+## 2026-11-28 — Torpedo screen redrawn (80s / PS1) and monitor casing
+
+- Replaces the screen look above: 320 x 200 pixel art in separate panels, three looks and four layers (`_Layer_Bay` / `_Layer_Arrow` are gone). The casing is an olive 1980s monitor with three lamp lenses, a unit plate and two knobs (all static).
+- Checked in edit mode: the three looks on the screen from a standing player's view, a close-up of the casing and the whole console; the bracket rests 4 mm into the panel's top edge, the casing is clear of it.
+- Saved in `SampleScene` at 16:40 on the user's request, together with the user's removal of the wall handset and the two-way radio of the parallel session. Not tested: Play Mode with the screen, two players, a build.
+
+## 2026-11-28 — Cabin dressing and warning lamps (design only)
+
+- Models in `Assets/Models/CabinDecor` (`Source~/build_cabin_decor.py`, Blender background; `make_decor_cards.py`, Pillow, paints the flag, five invented portraits and keepsakes into `Textures/T_CabinDecor_Cards.png`): `Decor_BunkBed` (6,949 tris), `Decor_Lockers` (7,523), `Decor_FirstAid` (1,448), `Decor_AlarmLamp` (1,780), `Decor_FlickerLamp` (1,132). Own materials in `Materials/` (blanket, duffel, cards, lamp glass and glow); the rest are cabin `UP_*`.
+- In `SampleScene` (saved): `Decor_BunkBed`, `Decor_Lockers`, `Decor_FirstAid` with a box collider each; `TorpedoAlarmLamps` (five lamps, one `Animator`, controller `Animations/TorpedoAlarm`, bool `Alarm`, off by default); `UnderPressure_Submarine/FlickerLamp_01..03` (own `Animator` each, loops of 15 / 17.5 / 20 s). `ShipPower`'s name lists include the flicker lamps, so a power cut darkens them. No script was added or changed.
+- Nothing in the game sets `Alarm` yet: there is no torpedo system.
+- Checked: no mesh edge of the new objects crosses cabin geometry; the player capsule walks the aisle at x -0.7 / 0 / 0.7 and stops at each new object; the new colliders block no aim ray to fuse panel, radio and sonar, helm or oxygen controls; both spawns clear. Play Mode (host): each flicker lamp stuttered on its cycle, the alarm stayed dark with `Alarm` false, blinked with it true and went dark again; during a forced power cut no flicker lamp showed light in 1,792 checked frames and all three came back; no new console warnings. Not tested: two players, a build, a real player walking, the alarm during a power cut.
+
+## 2026-11-28 — Cabin decor: seated, weathered, wall pieces (design only)
+
+- Everything on the decor now touches what holds it: flag taped flat on two plain locker doors (their upper louvres, numbers and one hinge removed), snapshots, cards, magnets, heart, tape and lettering on their surfaces, footlockers on the floor. The duffel is a new smooth sea bag leaning on the end post with the name stencilled onto the cloth. Bevel faces now keep their own material.
+- Weathering: painted metal of bunk, lockers and first aid box baked per model with light rust (`TwoWayRadio/Source~/paint_rust.py`, now parametrised; radio defaults unchanged) into `Textures/T_Decor_<Model>_Paint/Mask.png`, materials `UP_decor_paint_*`; stained cloth tiles for blanket, duffel and the new `UP_decor_linen`; aged cards.
+- Rebuilt triangle counts: `Decor_BunkBed` 13,573 (was 6,949), `Decor_Lockers` 9,846 (was 7,523).
+- New wall pieces, no colliders: `Decor_WallRadio` (2,920 tris), `Decor_WallBerth` (2,392), `Decor_WallOxygen` (1,472), atlas `T_CabinDecor_Wall.png` (invented art, painted by `make_decor_cards.py`), material `UP_decor_wall`.
+- Checked: in Blender every loose mesh piece of bunk, lockers, first aid, lamps and wall pieces is within 2.5 mm of a seated piece (0 floating; before: 43 on the bunk, 36 on the lockers). In the scene every `Decor_*` root and lamp meets its floor or wall (wall sheets 0.7-2.2 mm off) and no edge goes more than 1.5 mm into another mesh. Pictures from the Editor. Not tested: Play Mode walk, two players, a build.
+
+## 2026-11-28 — Helm sonar map screen (working, scene not saved)
+- `Helm_Sonar_Screen` (scene root, `Assets/Models/Helm/Helm_Sonar_Screen.fbx` from `Source~/build_helm_sonar_screen.py`) at (0.6925, 0.987, 4.0674), X 310, on the sloping helm panel between the DIFF lever and the torpedo joystick module: dark module plate, octagonal olive bezel with bolts, sunken domed tube `Screen_Sonar` (material `UP_sonar_screen`, shader `UnderPressure/CRT_Helm_Sonar`), "GAS-1" legend.
+- `SonarMapScreen` on that root (minimap = `SubmarineDrive`'s `CanyonMinimap`, screen = `Screen_Sonar`, map material `UP_sonar_map`, shader `UnderPressure/Map_Helm_Sonar`). At start it bakes a height texture from the canyon map's distance field (passages low, walls rise over 11 m to ~20 m rock with noise), builds a 190 x 190 terrain grid, the correct-route ribbon and the sub mark on layer `SonarMap` (8) at y -6000, and a camera rendering them into a 560 x 480 MSAA texture shown by the tube. Range 110 m, bow up, 2 s ping (out in 1 s, echo back in 1 s, afterglow fades), dashed route, station ring.
+- Checked in Play Mode (host): picture renders, ping/echo/fade at phases 0.12, 0.30, 0.62, route and walls visible, console 0 errors; player camera far clip 110 m does not reach the rig. Not tested: client peer, a build, power cut, performance on a low-end PC.
+- Open (MAIN_GDD ❓): how much route to show, north/bow up, power cut, radar link, ping sound.
+
+## 2026-11-28 — Sonar map screen: user fixes (scene saved 20:16)
+- No route line and no station mark (`showStation` false; the route code is gone). The picture fills the whole tube: terrain square ±160 m, camera zoom 0.42, look-ahead 0.07, ping reach 160 m, CRT barrel curve scaled to keep the edges filled, rim darkening 0.3, bloom 0.4.
+- Sub mark: top-view hull with tail planes, dark conning tower, yellow dot, and a yellow 5x7 pixel "SUB" tag 21 m above it facing the camera; both drawn without depth test (never hidden by walls).
+- Ping every 3.2 s (outward 45 % of the cycle), green front at 0.45 strength (was the near-white hot colour), afterglow 0.9 s, dim lines 0.05.
+- `SampleScene` saved with the sonar screen (and every other change that was open in the Editor).
+- Waiting: the new canyon map (every path reaches the exit); the screen's terrain follows the map data automatically.
+
+## 2026-11-28 — Sonar map: drawn by the ping, wiped by the echo (scene saved 20:36)
+- Cycle 4.39 s: out 1.44 s (map appears behind the front, short flash then steady `_Revealed` 0.5 glow), back 2.2 s (echo ring returns; behind it the map is erased in noise patches, `_WipeWidth` 30 m, `_WipeGrain` 4 m), pause 0.75 s (black tube, only the sub mark, tag and its small glow). `SonarMapScreen.outTime/backTime/pauseTime` replace `period/outwardShare`; `_SonarPing` = (reach, time in cycle, out, back).
+- Checked in Play Mode at 0.8 / 1.7 / 2.9 / 4.0 / 5.5 s of the previous 6.2 s cycle (drawn, full, wiping, pause); timings then shortened at the user's request; console 0 errors.

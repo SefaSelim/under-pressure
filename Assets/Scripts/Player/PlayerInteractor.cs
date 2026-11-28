@@ -7,16 +7,17 @@ using UnityEngine.InputSystem;
 namespace UnderPressure.Player
 {
     /// <summary>
-    /// Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel
-    /// (the crosshair dot turns into a hand icon, faded when someone else holds the wheel), hold the left mouse button
-    /// and drag; the hand stays while dragging. The crosshair stays in the centre and the view keeps turning with the
-    /// mouse; the wheel turns so the grabbed point keeps pointing at where the crosshair meets the wheel's plane, up
-    /// to the wheel's lock. Releasing leaves the wheel where it is. No seat, nothing is drawn of the player.
+    /// Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the wheel, the notched speed lever and
+    /// the nose lever. Put the crosshair on a control (the crosshair dot turns into a hand icon, faded when someone
+    /// else holds that control), hold the left mouse button and drag; the hand stays while dragging. The crosshair
+    /// stays in the centre and the view keeps turning with the mouse: the wheel turns so the grabbed point follows the
+    /// crosshair, a lever swings forward when the view moves up. Releasing leaves the control where it is (the speed
+    /// lever settles in its nearest notch). No seat, nothing is drawn of the player.
     /// </summary>
     /// <remarks>
-    /// The server decides who holds the wheel (<see cref="SubmarineDrive.helmOwner"/>, one player at a time); this
-    /// machine turns its own wheel at once (owner preview) and sends the angle; the final angle travels with the
-    /// release so it cannot be lost.
+    /// The server decides who holds each control (<see cref="SubmarineDrive.Owner"/>, one player per control); this
+    /// machine moves its own control at once (preview) and sends the value; the final value travels with the release
+    /// so it cannot be lost.
     /// </remarks>
     [DisallowMultipleComponent]
     public sealed class PlayerInteractor : NetworkBehaviour
@@ -24,14 +25,13 @@ namespace UnderPressure.Player
         PlayerMotor motor;
         PlayerAvatar avatar;
         SubmarineDrive drive;
-        HelmWheel helm;
 
-        bool dragging;
-        Vector3 lastRadial;       // grabbed direction in the wheel plane, last frame
-        float localWheel;
+        IHelmControl held;        // the control being dragged, null when none
+        float localValue;
         float lastSend;
-        float lastSentWheel = float.NaN;
-        float releaseHoldUntil;   // keep showing our own angle until the server's catches up
+        float lastSentValue = float.NaN;
+        HelmControlId releasedId;
+        float releaseHoldUntil;   // keep showing our own value until the server's catches up
 
         void Awake()
         {
@@ -39,18 +39,16 @@ namespace UnderPressure.Player
             avatar = GetComponent<PlayerAvatar>();
         }
 
-        bool FindHelm()
+        bool FindDrive()
         {
             if (drive == null)
                 drive = FindAnyObjectByType<SubmarineDrive>();
-            if (drive != null && helm == null)
-                helm = drive.GetComponent<HelmWheel>();
-            return drive != null && helm != null && helm.Ready && drive.settings != null;
+            return drive != null && drive.settings != null;
         }
 
         void Update()
         {
-            if (!isLocalPlayer || motor == null || !FindHelm())
+            if (!isLocalPlayer || motor == null || !FindDrive())
                 return;
 
             SubmarineDriveSettings s = drive.settings;
@@ -58,97 +56,111 @@ namespace UnderPressure.Player
             Camera cam = Camera.main;
             Mouse mouse = Mouse.current;
             bool blocked = motor.InputIsBlocked || cam == null || mouse == null;
-            bool heldByOther = drive.helmOwner != 0 && drive.helmOwner != netId;
+            Ray ray = cam != null ? new Ray(cam.transform.position, cam.transform.forward) : default;
 
-            if (dragging)
+            if (held != null)
             {
-                bool tooFar = Vector3.Distance(cam != null ? cam.transform.position : helm.Center, helm.Center) > s.releaseDistance;
+                uint owner = drive.Owner(held.ControlId);
+                bool heldByOther = owner != 0 && owner != netId;
+                bool tooFar = cam == null || Vector3.Distance(cam.transform.position, held.GrabCenter) > s.releaseDistance;
                 if (blocked || !mouse.leftButton.isPressed || heldByOther || tooFar)
                 {
-                    Release();
+                    Release(s);
                 }
                 else
                 {
-                    Drag(cam, s);
+                    DragHeld(ray, s);
                     if (hud != null) hud.SetHandIcon(true);   // holding: the hand stays in the dot's place
                     return;
                 }
             }
 
-            // Let go a moment ago: keep our angle on screen until the server's synced angle matches it.
-            if (releaseHoldUntil > 0f && (Time.unscaledTime > releaseHoldUntil || Mathf.Abs(drive.wheel - localWheel) < 0.5f))
+            // Let go a moment ago: keep our value on screen until the server's synced value matches it.
+            if (releaseHoldUntil > 0f && (Time.unscaledTime > releaseHoldUntil
+                                          || Mathf.Abs(SyncedValue(releasedId) - localValue) < 0.01f))
             {
-                drive.SetOwnerPreview(false, 0f);
+                drive.SetPreview(releasedId, false, 0f);
                 releaseHoldUntil = 0f;
             }
 
-            Vector3 radial = default;
-            bool onWheel = !blocked && AimedAtWheel(cam, s, out radial);
+            IHelmControl aimed = blocked ? null : Aimed(ray, s);
+            bool free = aimed != null && (drive.Owner(aimed.ControlId) == 0 || drive.Owner(aimed.ControlId) == netId);
             if (hud != null)
-                hud.SetHandIcon(onWheel, !heldByOther);
+                hud.SetHandIcon(aimed != null, free);
 
-            if (onWheel && !heldByOther && mouse.leftButton.wasPressedThisFrame)
+            if (aimed != null && free && mouse.leftButton.wasPressedThisFrame)
+                Grab(aimed, ray, s);
+        }
+
+        /// <summary>The control under the crosshair (the nearest along the ray), or null.</summary>
+        IHelmControl Aimed(Ray ray, SubmarineDriveSettings s)
+        {
+            IHelmControl best = null;
+            float bestDistance = float.MaxValue;
+            foreach (IHelmControl c in drive.Controls)
             {
-                dragging = true;
-                lastRadial = radial;
-                localWheel = drive.VisualWheel;
+                if (c == null || !c.Ready || !c.TryAim(ray, s, out float d) || d >= bestDistance)
+                    continue;
+                best = c;
+                bestDistance = d;
+            }
+            return best;
+        }
+
+        float SyncedValue(HelmControlId id)
+        {
+            switch (id)
+            {
+                case HelmControlId.Wheel: return drive.wheel;
+                case HelmControlId.Speed: return drive.speedNotch;
+                default: return drive.noseTarget;
+            }
+        }
+
+        void Grab(IHelmControl c, Ray ray, SubmarineDriveSettings s)
+        {
+            if (releaseHoldUntil > 0f)
+            {
+                drive.SetPreview(releasedId, false, 0f);
                 releaseHoldUntil = 0f;
-                drive.SetOwnerPreview(true, localWheel);
-                drive.CmdTakeHelm();
             }
+            held = c;
+            localValue = drive.VisualValue(c.ControlId);
+            c.BeginDrag(ray, localValue, s);
+            drive.SetPreview(c.ControlId, true, localValue);
+            drive.CmdGrab(c.ControlId);
         }
 
-        bool AimedAtWheel(Camera cam, SubmarineDriveSettings s, out Vector3 radial)
+        void DragHeld(Ray ray, SubmarineDriveSettings s)
         {
-            radial = default;
-            var ray = new Ray(cam.transform.position, cam.transform.forward);
-            if (!helm.TryPlanePoint(ray, out Vector3 point, out float distance) || distance > s.interactDistance)
-                return false;
-            radial = helm.Radial(point);
-            float r = radial.magnitude;
-            return r <= helm.Radius * s.grabReach && r >= s.minGrabRadius;
-        }
-
-        void Drag(Camera cam, SubmarineDriveSettings s)
-        {
-            // The view turns with the mouse as usual; the crosshair (screen centre) is the pointer.
-            var ray = new Ray(cam.transform.position, cam.transform.forward);
-            if (helm.TryPlanePoint(ray, out Vector3 point, out _))
+            localValue = held.Drag(ray, s);
+            drive.SetPreview(held.ControlId, true, localValue);
+            if (drive.Owner(held.ControlId) == netId && Time.unscaledTime - lastSend >= s.steerSendInterval
+                && !Mathf.Approximately(localValue, lastSentValue))
             {
-                Vector3 radial = helm.Radial(point);
-                if (radial.magnitude >= s.minGrabRadius)
-                {
-                    // Turn by the angle the pointer swept around the centre since last frame, stopping at the lock.
-                    // SignedAngle about the axis (pointing away from the player) is negative for a clockwise sweep
-                    // as the player sees it; clockwise = positive wheel = steer right.
-                    float delta = -Vector3.SignedAngle(lastRadial, radial, helm.Axis);
-                    localWheel = Mathf.Clamp(localWheel + delta, -s.wheelMax, s.wheelMax);
-                    lastRadial = radial;
-                }
-            }
-
-            drive.SetOwnerPreview(true, localWheel);
-            if (drive.helmOwner == netId && Time.unscaledTime - lastSend >= s.steerSendInterval
-                && !Mathf.Approximately(localWheel, lastSentWheel))
-            {
-                drive.CmdSteer(localWheel);
-                lastSentWheel = localWheel;
+                drive.CmdSetControl(held.ControlId, localValue);
+                lastSentValue = localValue;
                 lastSend = Time.unscaledTime;
             }
         }
 
-        void Release()
+        void Release(SubmarineDriveSettings s)
         {
-            dragging = false;
-            drive.CmdLeaveHelm(localWheel);
-            lastSentWheel = float.NaN;
+            HelmControlId id = held.ControlId;
+            if (id == HelmControlId.Speed)
+                localValue = Mathf.Round(localValue);   // the speed lever settles in its nearest notch
+            drive.SetPreview(id, true, localValue);
+            drive.CmdRelease(id, localValue);
+            held = null;
+            lastSentValue = float.NaN;
+            releasedId = id;
             releaseHoldUntil = Time.unscaledTime + 1f;
         }
 
         void OnDisable()
         {
-            if (dragging && drive != null && isLocalPlayer)
-                Release();
+            if (held != null && drive != null && isLocalPlayer)
+                Release(drive.settings);
         }
     }
 }

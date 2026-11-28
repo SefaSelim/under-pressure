@@ -1,6 +1,6 @@
 # Sea events: ghost ship, pirate ship, boarding, dungeon (`events`)
 
-Index of commit `1f7e4c4dfc` (2026-11-28).
+Index of commit `7e580b3ca6` (2026-11-28).
 
 GhostShipEvent and PirateShipEvent (approach, rigs, gun crews, deck gunmen, landing), boarding planks/nets/lanes, enemy waves, dungeon encounter, boss chest, sea obstacles.
 

@@ -1,6 +1,6 @@
 # Ocean, wind, storm, underwater (`ocean-weather`)
 
-Index of commit `1f7e4c4dfc` (2026-11-28).
+Index of commit `7e580b3ca6` (2026-11-28).
 
 OceanWaves (shared wave clock bound by the network manager), OceanSurface rendering, SeaWind and wind streaks, sea chart texture, underwater render pass, storm event.
 

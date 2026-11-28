@@ -12,12 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16ec0d035095013469bdc38dc5b752e5, type: 3}
   m_Name: SubmarineDriveSettings
   m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.SubmarineDriveSettings
-  forwardSpeed: 3
+  speedNotches:
+  - 0
+  - 1.5
+  - 3
+  - 5
+  startNotch: 2
+  speedChangeRate: 0.6
+  referenceSpeed: 3
   maxTurnRate: 10
+  maxNoseAngle: 10
+  noseChangeRate: 4
+  minDepth: -8
+  maxDepth: 3
+  maxBank: 6
+  bankResponse: 1.5
+  swayRoll: 0.8
+  swayPitch: 0.3
+  swayAtRest: 0.25
+  cameraLean: 0.6
   wheelMax: 135
   steerSendInterval: 0.05
   interactDistance: 2.2
   grabReach: 1.25
   minGrabRadius: 0.03
+  leverGrabRadius: 0.06
+  leverDragGain: 1
   releaseDistance: 3
   correctionRate: 3

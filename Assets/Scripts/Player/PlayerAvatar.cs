@@ -1,4 +1,5 @@
 using Mirror;
+using UnderPressure.SubmarineSystems;
 using UnderPressure.UI;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,7 +13,9 @@ namespace UnderPressure.Player
     /// </summary>
     /// <remarks>
     /// The camera is not parented to the player: it is moved in LateUpdate, so it survives the player object being
-    /// destroyed when the host closes or a join switches rooms. Purely local visuals; nothing networked here.
+    /// destroyed when the host closes or a join switches rooms. The head stays partly level while the hull rolls and
+    /// pitches (<see cref="SubmarineDriveSettings.cameraLean"/>), so the cabin appears to lean into turns
+    /// (MAIN_GDD: Sürüş). Purely local visuals; nothing networked here.
     /// </remarks>
     [DisallowMultipleComponent]
     public sealed class PlayerAvatar : NetworkBehaviour
@@ -32,6 +35,7 @@ namespace UnderPressure.Player
         public CrosshairHUD Hud { get; private set; }
 
         Camera viewCamera;
+        SubmarineDrive drive;
         Vector3 lastPosition;
         float smoothedSpeed;
 
@@ -91,8 +95,19 @@ namespace UnderPressure.Player
 
         void LateUpdate()
         {
-            if (isLocalPlayer && viewCamera != null && motor != null && motor.cameraPivot != null)
-                viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, motor.cameraPivot.rotation);
+            if (!isLocalPlayer || viewCamera == null || motor == null || motor.cameraPivot == null)
+                return;
+            Quaternion rot = motor.cameraPivot.rotation;
+            if (drive == null)
+                drive = FindAnyObjectByType<SubmarineDrive>();
+            if (drive != null && drive.settings != null)
+            {
+                // The cabin is the frame here; an upright head turns against the hull's roll and pitch.
+                float lean = drive.settings.cameraLean;
+                rot = Quaternion.AngleAxis(-drive.Roll * lean, Vector3.forward)
+                    * Quaternion.AngleAxis(-drive.Pitch * lean, Vector3.right) * rot;
+            }
+            viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, rot);
         }
     }
 }

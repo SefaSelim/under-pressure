@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 124202400}
   - component: {fileID: 124202399}
   - component: {fileID: 124202398}
+  - component: {fileID: 124202402}
   m_Layer: 0
   m_Name: SubmarineDrive
   m_TagString: Untagged
@@ -363,10 +364,22 @@ MonoBehaviour:
   streamingParticleRoots:
   - Outside_Water
   - Env_SubExterior
+  speedLever: {fileID: 1899318462}
+  noseLever: {fileID: 1899318463}
+  submarineName: UnderPressure_Submarine
+  cabinCollidersName: Interior_Collision
+  cabinKillMargin: 0.05
   heading: 0
   position: {x: 0, y: 0}
+  depth: 0
+  speed: 0
+  nose: 0
   wheel: 0
+  speedNotch: -1
+  noseTarget: 0
   helmOwner: 0
+  speedOwner: 0
+  noseOwner: 0
 --- !u!114 &124202400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +412,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &124202402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124202397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ad910a5927fbe740bcbdfc9a65a6cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmGauges
+  drive: {fileID: 124202399}
+  submarineName: UnderPressure_Submarine
+  needleResponse: 6
+  wanderHz: 1.3
+  flutterHz: 9
+  jitterAtFullSpeed: 1.6
+  gauges:
+  - label: KURS
+    needle: Helm_Heading_Needle_Pivot/Helm_Heading_Needle
+    centre: Helm_Heading/Helm_Heading_Spindle
+    dial: Helm_Heading/Helm_Heading_Ivory_Dial
+    source: 0
+    min: -180
+    max: 180
+    sweep: 360
+    jitter: 1.2
+  - label: METR
+    needle: Helm_Depth_Needle_Pivot/Helm_Depth_Needle
+    centre: Helm_Depth/Helm_Depth_Spindle
+    dial: Helm_Depth/Helm_Depth_Ivory_Dial
+    source: 1
+    min: 3
+    max: -8
+    sweep: 240
+    jitter: 1.2
+  - label: RUL
+    needle: Helm_Rudder_Needle_Pivot/Helm_Rudder_Needle
+    centre: Helm_Rudder/Helm_Rudder_Spindle
+    dial: Helm_Rudder/Helm_Rudder_Ivory_Dial
+    source: 2
+    min: -135
+    max: 135
+    sweep: 240
+    jitter: 1.2
+  - label: SKOR (left RUL dial)
+    needle: Helm_Rudder/Helm_Rudder_Needle
+    centre: Helm_Rudder/Helm_Rudder_Spindle (1)
+    dial: Helm_Rudder/Helm_Rudder_Ivory_Dial (1)
+    source: 3
+    min: 0
+    max: 5
+    sweep: 240
+    jitter: 1.2
 --- !u!1 &157338290
 GameObject:
   m_ObjectHideFlags: 0
@@ -2024,6 +2092,203 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1899318459
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4541271404653439714, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 337c440cc1954934f905161347a24235, type: 2}
+    - target: {fileID: -4541271404653439714, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2b88a88d33336ce499c528939385d6bc, type: 2}
+    - target: {fileID: -4541271404653439714, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ab2d4eca480eb44bb6374c0db01e4e8, type: 2}
+    - target: {fileID: -4175409082676066894, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 337c440cc1954934f905161347a24235, type: 2}
+    - target: {fileID: -4175409082676066894, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2b88a88d33336ce499c528939385d6bc, type: 2}
+    - target: {fileID: -4175409082676066894, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ab2d4eca480eb44bb6374c0db01e4e8, type: 2}
+    - target: {fileID: -2883243934556858247, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2883243934556858247, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0143698
+      objectReference: {fileID: 0}
+    - target: {fileID: -2883243934556858247, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.067517
+      objectReference: {fileID: 0}
+    - target: {fileID: -2883243934556858247, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.90630776
+      objectReference: {fileID: 0}
+    - target: {fileID: -2883243934556858247, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.42261836
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_Name
+      value: Helm_Levers
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864383207082521474, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864383207082521474, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0143698
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864383207082521474, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.067517
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864383207082521474, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.90630776
+      objectReference: {fileID: 0}
+    - target: {fileID: 3864383207082521474, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.42261836
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065723055631986801, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ca4ae3629d80444aa413ae5c577b6ed, type: 2}
+    - target: {fileID: 7157199712347700219, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0ca4ae3629d80444aa413ae5c577b6ed, type: 2}
+    - target: {fileID: 7357333778761222626, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 337c440cc1954934f905161347a24235, type: 2}
+    - target: {fileID: 7357333778761222626, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2b88a88d33336ce499c528939385d6bc, type: 2}
+    - target: {fileID: 8062168797446131520, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 337c440cc1954934f905161347a24235, type: 2}
+    - target: {fileID: 8062168797446131520, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2b88a88d33336ce499c528939385d6bc, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8947853955487319081, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1899318463}
+    - targetCorrespondingSourceObject: {fileID: -6424857833706661859, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1899318462}
+  m_SourcePrefab: {fileID: 100100000, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+--- !u!1 &1899318460 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6424857833706661859, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+  m_PrefabInstance: {fileID: 1899318459}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1899318461 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8947853955487319081, guid: fa41e08f7dbaadc46b919df3095585f9, type: 3}
+  m_PrefabInstance: {fileID: 1899318459}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1899318462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899318460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2704243740e6c3d4c98d0425494df593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmLever
+  drive: {fileID: 124202399}
+  controlId: 1
+  maxAngle: 35
+  armSuffix: _Arm
+  knobRadius: 0.022
+  submarineName: UnderPressure_Submarine
+--- !u!114 &1899318463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899318461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2704243740e6c3d4c98d0425494df593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmLever
+  drive: {fileID: 124202399}
+  controlId: 2
+  maxAngle: 35
+  armSuffix: _Arm
+  knobRadius: 0.022
+  submarineName: UnderPressure_Submarine
 --- !u!1 &2107182168
 GameObject:
   m_ObjectHideFlags: 0
@@ -2128,3 +2393,4 @@ SceneRoots:
   - {fileID: 306373388}
   - {fileID: 702466088}
   - {fileID: 124202401}
+  - {fileID: 1899318459}

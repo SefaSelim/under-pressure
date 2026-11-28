@@ -5,23 +5,28 @@ using UnityEngine;
 namespace UnderPressure.SubmarineSystems
 {
     /// <summary>
-    /// The submarine's movement (MAIN_GDD: Sürüş): constant forward speed, heading changed by the helm wheel.
-    /// Server-authoritative: the server integrates heading and position from the wheel; clients predict with the
-    /// synced wheel and pull toward the server pose.
+    /// The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the speed, the wheel turns the
+    /// heading, the nose lever tilts the bow up or down so the submarine climbs or dives (between depth limits).
+    /// While moving the hull sways gently and banks into turns (visual only).
+    /// Server-authoritative: the server integrates speed, nose, heading, position and depth from the controls;
+    /// clients predict with the controls they see and pull toward the server values.
     /// </summary>
     /// <remarks>
     /// The cabin never moves. The environment root (Env_UnderwaterWorld) is placed at the inverse of the
-    /// submarine's virtual pose every frame on every peer, so players keep walking on a static floor and their
-    /// NetworkTransforms are untouched. World-space particles (marine snow, hull bubbles) are switched to the
-    /// environment's simulation space so they stream past the glass. The skybox turns with the heading through
-    /// the global shader float <c>_UP_WorldYaw</c>.
-    /// The wheel is held by one player at a time while they keep the left mouse button down on it (netId of their
-    /// player object); commands need no authority because the drive is a scene object; the server checks the sender.
+    /// submarine's virtual pose (position, heading, nose, roll) every frame on every peer, so players keep walking
+    /// on a static floor and their NetworkTransforms are untouched. Sway and bank are computed on each peer from
+    /// synced values and <see cref="NetworkTime.time"/>, so both peers see the same motion without extra traffic.
+    /// World-space particles (marine snow, hull bubbles) are switched to the environment's simulation space so they
+    /// stream past the glass, and die at the cabin volume. The skybox turns with the heading (<c>_UP_WorldYaw</c>).
+    /// Each control (wheel, speed lever, nose lever) is held by one player at a time while they keep the left mouse
+    /// button down on it (netId of their player object); commands need no authority because the drive is a scene
+    /// object; the server checks the sender and range.
     /// </remarks>
     [DisallowMultipleComponent]
     public sealed class SubmarineDrive : NetworkBehaviour
     {
         static readonly int WorldYawId = Shader.PropertyToID("_UP_WorldYaw");
+        const int ControlCount = 3;
 
         public SubmarineDriveSettings settings;
 
@@ -32,6 +37,11 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("World-space particle systems to move into the environment's space (found by name when empty).")]
         public string[] streamingParticleRoots = { "Outside_Water", "Env_SubExterior" };
 
+        [Header("Controls")]
+        [Tooltip("The speed lever (Helm_Levers › SKOR) and the nose lever (Helm_Levers › DIFF).")]
+        public HelmLever speedLever;
+        public HelmLever noseLever;
+
         [Header("Cabin particle kill volume")]
         [Tooltip("Submarine root; its cabin collider group gives the volume outside particles may not enter.")]
         public string submarineName = "UnderPressure_Submarine";
@@ -40,33 +50,88 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Extra margin around the cabin volume, metres.")]
         public float cabinKillMargin = 0.05f;
 
-        /// <summary>Server heading, degrees (0 = the start direction, +Z).</summary>
+        // ---- server state
+        /// <summary>Heading, degrees (0 = the start direction, +Z; positive = turned right).</summary>
         [SyncVar] public float heading;
-        /// <summary>Server position on the sea floor plane (x, z), metres.</summary>
+        /// <summary>Position on the sea floor plane (x, z), metres.</summary>
         [SyncVar] public Vector2 position;
+        /// <summary>Height relative to the start, metres (negative = deeper).</summary>
+        [SyncVar] public float depth;
+        /// <summary>Current forward speed, m/s.</summary>
+        [SyncVar] public float speed;
+        /// <summary>Current nose angle, degrees (positive = nose down).</summary>
+        [SyncVar] public float nose;
+
         /// <summary>Wheel angle, degrees (positive = steer right).</summary>
         [SyncVar] public float wheel;
-        /// <summary>netId of the player holding the wheel, 0 when nobody holds it.</summary>
-        [SyncVar] public uint helmOwner;
+        /// <summary>Speed lever notch (0 = Stop … last = Full).</summary>
+        [SyncVar] public int speedNotch = -1;
+        /// <summary>Nose lever, -1 … 1 (positive = nose down).</summary>
+        [SyncVar] public float noseTarget;
 
-        float simHeading;
+        /// <summary>netId of the player holding each control, 0 when free.</summary>
+        [SyncVar] public uint helmOwner;
+        [SyncVar] public uint speedOwner;
+        [SyncVar] public uint noseOwner;
+
+        // ---- simulated (predicted on clients)
+        float simHeading, simDepth, simSpeed, simNose;
         Vector2 simPosition;
-        bool hasOwnerPreview;
-        float ownerPreviewWheel;
+        float bankRoll;
+
+        readonly bool[] hasPreview = new bool[ControlCount];
+        readonly float[] previewValue = new float[ControlCount];
+        IHelmControl[] controls;
+
+        // ---- public read-outs (gauges, camera)
+        public float SimHeading => simHeading;
+        public float SimDepth => simDepth;
+        public float SimSpeed => simSpeed;
+        public float SimNose => simNose;
+        /// <summary>Visual hull roll, degrees (Unity Z: negative = right side down).</summary>
+        public float Roll { get; private set; }
+        /// <summary>Visual hull pitch, degrees (Unity X: positive = nose down).</summary>
+        public float Pitch { get; private set; }
 
         /// <summary>Wheel angle to draw: the holder's own input on their machine, the synced value elsewhere.</summary>
-        public float VisualWheel => hasOwnerPreview ? ownerPreviewWheel : wheel;
-
+        public float VisualWheel => VisualValue(HelmControlId.Wheel);
         public bool HelmFree => helmOwner == 0;
+
+        public IHelmControl[] Controls
+        {
+            get
+            {
+                if (controls == null)
+                {
+                    var list = new System.Collections.Generic.List<IHelmControl>();
+                    HelmWheel w = GetComponent<HelmWheel>();
+                    if (w != null) list.Add(w);
+                    if (speedLever != null) list.Add(speedLever);
+                    if (noseLever != null) list.Add(noseLever);
+                    controls = list.ToArray();
+                }
+                return controls;
+            }
+        }
 
         void Start()
         {
             if (worldRoot == null)
                 worldRoot = SeaLifeUtil.FindRoot(worldRootName);
             MoveParticlesIntoWorldSpace();
+            if (Authoritative && settings != null && speedNotch < 0)
+            {
+                speedNotch = Mathf.Clamp(settings.startNotch, 0, settings.NotchCount - 1);
+                speed = settings.NotchSpeed(speedNotch);
+            }
             simHeading = heading;
             simPosition = position;
+            simDepth = depth;
+            simSpeed = speed;
+            simNose = nose;
         }
+
+        // ------------------------------------------------------------------ particles
 
         void MoveParticlesIntoWorldSpace()
         {
@@ -87,9 +152,9 @@ namespace UnderPressure.SubmarineSystems
                     main.customSimulationSpace = worldRoot;
                     ParticleSystem.VelocityOverLifetimeModule vel = ps.velocityOverLifetime;
                     if (vel.enabled && vel.space == ParticleSystemSimulationSpace.World)
-                        vel.space = ParticleSystemSimulationSpace.Local;   // keep "up" as up; the root only yaws
+                        vel.space = ParticleSystemSimulationSpace.Local;   // keep "up" as up
 
-                    // The water now streams past the hull, so snow and bubbles would drift through the cabin:
+                    // The water streams past the hull, so snow and bubbles would drift through the cabin:
                     // they die where they meet the cabin volume (behind the glass).
                     if (cabinKill != null)
                     {
@@ -161,6 +226,8 @@ namespace UnderPressure.SubmarineSystems
             return null;
         }
 
+        // ------------------------------------------------------------------ simulation
+
         bool Authoritative => isServer || (!NetworkClient.active && !NetworkServer.active);
 
         void Update()
@@ -171,30 +238,76 @@ namespace UnderPressure.SubmarineSystems
 
             if (Authoritative)
             {
-                if (isServer && helmOwner != 0 && !NetworkServer.spawned.ContainsKey(helmOwner))
-                    helmOwner = 0;   // the pilot left the game
-                Integrate(ref simHeading, ref simPosition, wheel, dt);
+                if (isServer)
+                    FreeLeftControls();
+                Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
                 heading = simHeading;
                 position = simPosition;
+                depth = simDepth;
+                speed = simSpeed;
+                nose = simNose;
             }
             else
             {
-                // Predict with the wheel we see (the pilot's own input on their machine), then pull toward the server.
-                Integrate(ref simHeading, ref simPosition, VisualWheel, dt);
+                // Predict with the controls we see (our own input while we hold one), then pull toward the server.
+                Integrate(VisualWheel, Mathf.RoundToInt(VisualValue(HelmControlId.Speed)), VisualValue(HelmControlId.Nose), dt);
                 float k = 1f - Mathf.Exp(-settings.correctionRate * dt);
                 simHeading = Mathf.LerpAngle(simHeading, heading, k);
                 simPosition = Vector2.Lerp(simPosition, position, k);
+                simDepth = Mathf.Lerp(simDepth, depth, k);
+                simSpeed = Mathf.Lerp(simSpeed, speed, k);
+                simNose = Mathf.Lerp(simNose, nose, k);
             }
 
+            UpdateAttitude(dt);
             ApplyWorldPose();
         }
 
-        void Integrate(ref float h, ref Vector2 p, float wheelAngle, float dt)
+        void FreeLeftControls()
+        {
+            if (helmOwner != 0 && !NetworkServer.spawned.ContainsKey(helmOwner)) helmOwner = 0;
+            if (speedOwner != 0 && !NetworkServer.spawned.ContainsKey(speedOwner)) speedOwner = 0;
+            if (noseOwner != 0 && !NetworkServer.spawned.ContainsKey(noseOwner)) noseOwner = 0;
+        }
+
+        float TurnRate(float wheelAngle, float atSpeed)
         {
             float steer = settings.wheelMax > 0f ? Mathf.Clamp(wheelAngle / settings.wheelMax, -1f, 1f) : 0f;
-            h += steer * settings.maxTurnRate * dt;
-            float rad = h * Mathf.Deg2Rad;
-            p += new Vector2(Mathf.Sin(rad), Mathf.Cos(rad)) * (settings.forwardSpeed * dt);
+            float speedScale = settings.referenceSpeed > 0f ? atSpeed / settings.referenceSpeed : 1f;
+            return steer * settings.maxTurnRate * speedScale;   // a stopped submarine does not turn
+        }
+
+        void Integrate(float wheelAngle, int notch, float noseLever, float dt)
+        {
+            simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
+            float noseGoal = Mathf.Clamp(noseLever, -1f, 1f) * settings.maxNoseAngle;
+            simNose = Mathf.MoveTowards(simNose, noseGoal, settings.noseChangeRate * dt);
+
+            simHeading += TurnRate(wheelAngle, simSpeed) * dt;
+            float noseRad = simNose * Mathf.Deg2Rad;
+            float h = simHeading * Mathf.Deg2Rad;
+            float horizontal = simSpeed * Mathf.Cos(noseRad);
+            simPosition += new Vector2(Mathf.Sin(h), Mathf.Cos(h)) * (horizontal * dt);
+            simDepth = Mathf.Clamp(simDepth - simSpeed * Mathf.Sin(noseRad) * dt, settings.minDepth, settings.maxDepth);
+        }
+
+        void UpdateAttitude(float dt)
+        {
+            // Bank into the turn (right turn = right side down = negative Unity roll), eased.
+            float turn = TurnRate(VisualWheel, simSpeed);
+            float bankGoal = settings.maxTurnRate > 0f ? -turn / settings.maxTurnRate * settings.maxBank : 0f;
+            bankGoal = Mathf.Clamp(bankGoal, -settings.maxBank, settings.maxBank);   // stays slight even at full speed
+            bankRoll = Mathf.Lerp(bankRoll, bankGoal, 1f - Mathf.Exp(-settings.bankResponse * dt));
+
+            // Gentle sway, the same on every peer (shared network clock), stronger while moving.
+            float t = (float)(NetworkTime.time % 10000.0);
+            float moving = settings.referenceSpeed > 0f ? Mathf.Clamp01(simSpeed / settings.referenceSpeed) : 1f;
+            float sway = Mathf.Lerp(settings.swayAtRest, 1f, moving);
+            float rollSway = settings.swayRoll * sway * (Mathf.Sin(t * 0.9f) + 0.5f * Mathf.Sin(t * 1.7f + 1f)) / 1.5f;
+            float pitchSway = settings.swayPitch * sway * Mathf.Sin(t * 0.6f + 2f);
+
+            Roll = bankRoll + rollSway;
+            Pitch = simNose + pitchSway;
         }
 
         void ApplyWorldPose()
@@ -202,19 +315,52 @@ namespace UnderPressure.SubmarineSystems
             Shader.SetGlobalFloat(WorldYawId, simHeading);
             if (worldRoot == null)
                 return;
-            // The world is drawn as seen from the submarine: rotate by -heading around the sub, then offset.
-            Quaternion rot = Quaternion.Euler(0f, -simHeading, 0f);
-            Vector3 offset = rot * new Vector3(-simPosition.x, 0f, -simPosition.y);
-            worldRoot.SetPositionAndRotation(offset, rot);
+            // The world is drawn as seen from the submarine: the inverse of the submarine's pose.
+            Quaternion subRot = Quaternion.Euler(0f, simHeading, 0f) * Quaternion.Euler(Pitch, 0f, Roll);
+            Quaternion rot = Quaternion.Inverse(subRot);
+            Vector3 subPos = new Vector3(simPosition.x, simDepth, simPosition.y);
+            worldRoot.SetPositionAndRotation(rot * -subPos, rot);
         }
 
-        // ------------------------------------------------------------------ helm
+        // ------------------------------------------------------------------ controls
 
-        /// <summary>The pilot's machine shows its own wheel input right away (it is sent to the server too).</summary>
-        public void SetOwnerPreview(bool active, float wheelAngle)
+        /// <summary>The value a control shows: the holder's own input on their machine, the synced value elsewhere.</summary>
+        public float VisualValue(HelmControlId id)
         {
-            hasOwnerPreview = active;
-            ownerPreviewWheel = wheelAngle;
+            int i = (int)id;
+            if (hasPreview[i])
+                return previewValue[i];
+            switch (id)
+            {
+                case HelmControlId.Wheel: return wheel;
+                case HelmControlId.Speed: return speedNotch < 0 && settings != null ? settings.startNotch : speedNotch;
+                default: return noseTarget;
+            }
+        }
+
+        public uint Owner(HelmControlId id) =>
+            id == HelmControlId.Wheel ? helmOwner : id == HelmControlId.Speed ? speedOwner : noseOwner;
+
+        void SetOwner(HelmControlId id, uint netId)
+        {
+            if (id == HelmControlId.Wheel) helmOwner = netId;
+            else if (id == HelmControlId.Speed) speedOwner = netId;
+            else noseOwner = netId;
+        }
+
+        /// <summary>The holder's machine shows its own input right away (it is sent to the server too).</summary>
+        public void SetPreview(HelmControlId id, bool active, float value)
+        {
+            hasPreview[(int)id] = active;
+            previewValue[(int)id] = value;
+        }
+
+        IHelmControl ControlFor(HelmControlId id)
+        {
+            foreach (IHelmControl c in Controls)
+                if (c.ControlId == id)
+                    return c;
+            return null;
         }
 
         // The host's own calls can arrive with a null sender (Mirror #4058): that is the host's local player.
@@ -225,44 +371,55 @@ namespace UnderPressure.SubmarineSystems
             return NetworkServer.active && NetworkClient.active ? NetworkClient.localPlayer : null;
         }
 
-        /// <summary>A player grabs the wheel (left mouse button on it). Only one hand on the wheel at a time.</summary>
+        /// <summary>A player grabs a control (left mouse button on it). One player per control at a time.</summary>
         [Command(requiresAuthority = false)]
-        public void CmdTakeHelm(NetworkConnectionToClient sender = null)
+        public void CmdGrab(HelmControlId id, NetworkConnectionToClient sender = null)
         {
             NetworkIdentity player = SenderPlayer(sender);
-            if (player == null || helmOwner != 0 || settings == null)
+            if (player == null || settings == null || (byte)id >= ControlCount || Owner(id) != 0)
                 return;
-            HelmWheel helm = GetComponent<HelmWheel>();
-            if (helm != null && helm.Ready && Vector3.Distance(player.transform.position, helm.Center) > settings.releaseDistance + 1f)
-                return;   // too far from the wheel
-            helmOwner = player.netId;
+            IHelmControl c = ControlFor(id);
+            if (c != null && c.Ready && Vector3.Distance(player.transform.position, c.GrabCenter) > settings.releaseDistance + 1f)
+                return;   // too far from it
+            SetOwner(id, player.netId);
         }
 
-        /// <summary>The player lets go; the wheel stays at <paramref name="finalWheel"/> (no auto-centre).</summary>
+        /// <summary>The player lets go; the control stays at <paramref name="finalValue"/>.</summary>
         [Command(requiresAuthority = false)]
-        public void CmdLeaveHelm(float finalWheel, NetworkConnectionToClient sender = null)
+        public void CmdRelease(HelmControlId id, float finalValue, NetworkConnectionToClient sender = null)
         {
             NetworkIdentity player = SenderPlayer(sender);
-            if (player == null || helmOwner != player.netId)
+            if (player == null || (byte)id >= ControlCount || Owner(id) != player.netId)
                 return;
-            SetWheel(finalWheel);
-            helmOwner = 0;
+            ApplyControl(id, finalValue);
+            SetOwner(id, 0);
         }
 
         [Command(requiresAuthority = false, channel = Channels.Unreliable)]
-        public void CmdSteer(float wheelAngle, NetworkConnectionToClient sender = null)
+        public void CmdSetControl(HelmControlId id, float value, NetworkConnectionToClient sender = null)
         {
             NetworkIdentity player = SenderPlayer(sender);
-            if (player == null || helmOwner != player.netId)
+            if (player == null || (byte)id >= ControlCount || Owner(id) != player.netId)
                 return;
-            SetWheel(wheelAngle);
+            ApplyControl(id, value);
         }
 
-        void SetWheel(float wheelAngle)
+        void ApplyControl(HelmControlId id, float value)
         {
-            if (settings == null || float.IsNaN(wheelAngle) || float.IsInfinity(wheelAngle))
+            if (settings == null || float.IsNaN(value) || float.IsInfinity(value))
                 return;
-            wheel = Mathf.Clamp(wheelAngle, -settings.wheelMax, settings.wheelMax);
+            switch (id)
+            {
+                case HelmControlId.Wheel:
+                    wheel = Mathf.Clamp(value, -settings.wheelMax, settings.wheelMax);
+                    break;
+                case HelmControlId.Speed:
+                    speedNotch = Mathf.Clamp(Mathf.RoundToInt(value), 0, settings.NotchCount - 1);
+                    break;
+                case HelmControlId.Nose:
+                    noseTarget = Mathf.Clamp(value, -1f, 1f);
+                    break;
+            }
         }
     }
 }

@@ -15,7 +15,7 @@ namespace UnderPressure.SubmarineSystems
     /// The cabin never moves (the world does), so world-space rest poses stay valid.
     /// </remarks>
     [DisallowMultipleComponent]
-    public sealed class HelmWheel : MonoBehaviour
+    public sealed class HelmWheel : MonoBehaviour, IHelmControl
     {
         public SubmarineDrive drive;
 
@@ -40,6 +40,46 @@ namespace UnderPressure.SubmarineSystems
 
         struct Part { public Transform t; public Vector3 pos; public Quaternion rot; }
         Part[] parts;
+
+        // ---- IHelmControl (drag state is local: only the local player drags on this machine)
+        Vector3 lastRadial;
+        float dragValue;
+
+        public HelmControlId ControlId => HelmControlId.Wheel;
+        public Vector3 GrabCenter => Center;
+
+        public bool TryAim(Ray ray, SubmarineDriveSettings s, out float distance)
+        {
+            if (!TryPlanePoint(ray, out Vector3 point, out distance) || distance > s.interactDistance)
+                return false;
+            float r = Radial(point).magnitude;
+            return r <= Radius * s.grabReach && r >= s.minGrabRadius;
+        }
+
+        public void BeginDrag(Ray ray, float value, SubmarineDriveSettings s)
+        {
+            dragValue = value;
+            lastRadial = TryPlanePoint(ray, out Vector3 point, out _) ? Radial(point) : Vector3.zero;
+        }
+
+        public float Drag(Ray ray, SubmarineDriveSettings s)
+        {
+            if (TryPlanePoint(ray, out Vector3 point, out _))
+            {
+                Vector3 radial = Radial(point);
+                if (radial.magnitude >= s.minGrabRadius && lastRadial.sqrMagnitude > 0f)
+                {
+                    // Turn by the angle the crosshair swept around the centre since last frame, stopping at the lock.
+                    // SignedAngle about the axis (pointing away from the player) is negative for a clockwise sweep
+                    // as the player sees it; clockwise = positive wheel = steer right.
+                    float delta = -Vector3.SignedAngle(lastRadial, radial, Axis);
+                    dragValue = Mathf.Clamp(dragValue + delta, -s.wheelMax, s.wheelMax);
+                }
+                if (radial.magnitude >= s.minGrabRadius)
+                    lastRadial = radial;
+            }
+            return dragValue;
+        }
 
         void Start()
         {

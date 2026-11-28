@@ -98,3 +98,15 @@ Removed: `PlayerHelmIK.cs`, `Submariner_HelmHands.fbx`. Authority unchanged: the
 ## 2026-11-28 — Cabin particle kill volume
 
 `SubmarineDrive.BuildCabinKillVolume` makes the runtime trigger `UnderPressure_Submarine/Cabin_ParticleKill` from `Interior_Collision`; the streamed particle systems (`Outside_Water`, `Env_SubExterior`) kill particles that enter it. Purely local visuals on every peer.
+
+## 2026-11-28 — Helm levers, gauges, sway
+
+| Script | What it does |
+|---|---|
+| `Scripts/Submarine/IHelmControl.cs` | `HelmControlId` (Wheel, Speed, Nose) and the grab/drag interface used by PlayerInteractor |
+| `Scripts/Submarine/HelmLever.cs` | a console lever: swings its `*_Arm` about X by the drive's value (speed notches / nose -1…1), aim by arm distance, drag by crosshair up/down |
+| `Scripts/Submarine/HelmGauges.cs` | live dial needles about each dial's own spindle (KURS, METR, RUL, speed) with tremble and damped follow |
+| `Scripts/Submarine/SubmarineDrive.cs` | + depth, speed notches, nose, bank and sway, inverse full pose on the world root, generic control commands |
+| `Scripts/Player/PlayerAvatar.cs` | + camera lean against hull roll/pitch |
+
+Authority: the server owns speed notch, nose target, wheel and each control's holder, plus the integrated pose; sway/bank are computed on every peer from synced values and the network clock.

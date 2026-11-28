@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `8bb9b51175` (2026-11-28).
+Index of commit `b59f2937ce` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-11 scripts, 1 networked, 1068 lines.
+11 scripts, 1 networked, 1101 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 5.8)
 (no summary comment; read the file header)
@@ -93,12 +93,12 @@ Tuning for the submarine drive and the helm (MAIN_GDD: Sürüş — constant for
 - worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:351 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centr
 - last commit: 2026-11-28
 
-### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (87 l, ~871 tok, rank 71.5)
-Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the centre and a short marker-style prompt under it when something can be used).
+### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (120 l, ~1273 tok, rank 71.5)
+Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the centre;
 - types: CrosshairHUD (MonoBehaviour) · ns UnderPressure.UI
 - used by: PlayerAvatar, PlayerInteractor
-- docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:87 2026-11-28 — Helm wheel drag | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:104 2026-11-28 — Helm wheel drag: crosshair stays centred
-- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:351 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centr
+- docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:87 2026-11-28 — Helm wheel drag | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:109 2026-11-28 — Hand icon instead of the helm prompt text
+- worklog: WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:351 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centr | WORKLOG.md:357 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon instead of the helm pr
 - last commit: 2026-11-28
 
 ### Readme — `Assets/TutorialInfo/Readme.cs` (21 l, ~108 tok, rank 71.2)

@@ -7,8 +7,8 @@ using UnityEngine.InputSystem;
 namespace UnderPressure.Player
 {
     /// <summary>
-    /// Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel,
-    /// hold the left mouse button and drag. The crosshair stays in the centre and the view keeps turning with the
+    /// Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel
+    /// (a hand icon appears under it, faded when someone else holds the wheel), hold the left mouse button and drag. The crosshair stays in the centre and the view keeps turning with the
     /// mouse; the wheel turns so the grabbed point keeps pointing at where the crosshair meets the wheel's plane, up
     /// to the wheel's lock. Releasing leaves the wheel where it is. No seat, nothing is drawn of the player.
     /// </summary>
@@ -20,9 +20,6 @@ namespace UnderPressure.Player
     [DisallowMultipleComponent]
     public sealed class PlayerInteractor : NetworkBehaviour
     {
-        const string PromptGrab = "Sol tık basılı tut — Dümen";
-        const string PromptBusy = "Dümen dolu";
-
         PlayerMotor motor;
         PlayerAvatar avatar;
         SubmarineDrive drive;
@@ -72,7 +69,7 @@ namespace UnderPressure.Player
                 else
                 {
                     Drag(cam, s);
-                    if (hud != null) hud.SetPrompt(null);
+                    if (hud != null) hud.SetHandIcon(false);
                     return;
                 }
             }
@@ -87,7 +84,7 @@ namespace UnderPressure.Player
             Vector3 radial = default;
             bool onWheel = !blocked && AimedAtWheel(cam, s, out radial);
             if (hud != null)
-                hud.SetPrompt(onWheel ? (heldByOther ? PromptBusy : PromptGrab) : null);
+                hud.SetHandIcon(onWheel, !heldByOther);
 
             if (onWheel && !heldByOther && mouse.leftButton.wasPressedThisFrame)
             {

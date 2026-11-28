@@ -1,12 +1,12 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `8bb9b51175` (2026-11-28).
+Index of commit `b59f2937ce` (2026-11-28).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
 Docs: SYSTEM_MAP.md#player-health-downed-and-cpr-2026-09-18-combat-phase-1 (anchor not found) · SYSTEM_MAP.md#player-character-and-weapon-hands-2026-09-22 (anchor not found)
 
-4 scripts, 1 networked, 442 lines.
+4 scripts, 1 networked, 439 lines.
 
 ### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (99 l, ~864 tok, rank 8.6)
 What each player looks like. The local player sees no limbs of their own (the full body still casts its shadow) and gets the crosshair HUD; the scene's Main Camera follows their eyes. The other player is drawn in full.
@@ -18,14 +18,14 @@ What each player looks like. The local player sees no limbs of their own (the fu
 - worklog: WORKLOG.md:321 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.7-fp-arms-sprint — Separate first-person arms,  | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no 
 - last commit: 2026-11-28
 
-### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (157 l, ~1575 tok, rank 6.5)
-Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel, hold the left mouse button and drag. The crosshair stays in the centre and the view keeps turning with the mouse;
+### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (154 l, ~1555 tok, rank 6.5)
+Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel (a hand icon appears under it, faded when someone else holds the wheel), hold the left mouse button and drag.
 - types: PlayerInteractor (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, HelmWheel, PlayerAvatar, PlayerMotor, SubmarineDrive, SubmarineDriveSettings
 - used by: - · tools/tests: 1
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:87 2026-11-28 — Helm wheel drag | CURRENT_STATE.md:97 2026-11-28 — Helm wheel: left-click drag (replaces E + seat + hands)
-- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:351 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centr
+- worklog: WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:351 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drag: crosshair stays centr | WORKLOG.md:357 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon instead of the helm pr
 - last commit: 2026-11-28
 
 ### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (47 l, ~443 tok, rank 7.7)

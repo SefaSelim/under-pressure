@@ -353,3 +353,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `PlayerInteractor.cs` (drag uses the camera's centre ray; no pointer, no view lock), `PlayerMotor.cs` (− `LookLocked`, `LookDelta`), `CrosshairHUD.cs` (− `SetCrosshairOffset`), `SubmarineDriveSettings.cs` (− `pointerSensitivity`); `Assets/Settings/Gameplay/SubmarineDriveSettings.asset` › pointerSensitivity removed. No scene, prefab, collider or ProjectSettings change.
 - Checks: compile 0 errors; Play Mode host drag by turning the view: +60.0° / -60.0°, grabbed point 0.0° off the crosshair, final angle on the server. Not checked: real mouse, two peers.
 - Status: committed (Keep the crosshair centred while dragging the helm wheel)
+
+### 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon instead of the helm prompt text
+- Asked: a hand icon instead of "Sol tık basılı tut", same logic; then push everything.
+- Added: `Assets/UI/Source~/make_hand_icon.py` → `Assets/Resources/UI/T_Icon_Hand.png` (import: Default, alpha is transparency, mipmaps, clamp, uncompressed).
+- Changed: `CrosshairHUD.cs` (+ HandIcon RawImage, `SetHandIcon`, `handSize` 64, `handBusyAlpha` 0.35), `PlayerInteractor.cs` (hand icon instead of the prompt texts). No scene, prefab, collider or ProjectSettings change.
+- Checks: compile 0 errors; Play Mode HUD capture with the hand under the crosshair on the rim; drag still +60.0° / -60.0°. Not checked: real mouse, two peers.
+- Not committed (user's own changes): `SampleScene.unity` `m_IsActive` overrides on Cabin_Lights / Outside_Water, `Assets/Settings/DefaultVolumeProfile.asset`, `PC_RPAsset.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`, `Assets/Settings/Build Profiles/`.
+- Status: committed (Show a hand icon on the helm wheel instead of prompt text); pushed with branch v0.8-helm-drive

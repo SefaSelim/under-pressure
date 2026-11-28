@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 03:22 (UTC+3)
+**Son güncelleme:** 2026-11-28 05:55 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -21,17 +21,27 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ## Radyo ve sonar
 
-⬜ Kod bulma (radyo) ve sonar sistemi yan yanadır; bir oyuncu sistemi tek başına çalıştırır.
+✅ Kod bulma (radyo) ve sonar sistemi yan yanadır; bir oyuncu sistemi tek başına çalıştırır.
 
-⬜ Sonar ekranı hedef frekans aralığını ve yönü yazar (örnek: 97–102 DOĞU). Dört yön vardır; frekanslar 0–200 arasındadır ve aralıklar dar seçilir. Oyuncu radyoyu bu aralığa ve yöne getirir.
+✅ Sonar şifre ekranı hedef frekansı ve yönü yazar (örnek: 98.176 KUZEY). Frekansın noktadan önceki kısmı 0–100, noktadan sonraki kısmı 0–200 arasındadır; dört yön vardır (KUZEY, DOĞU, GÜNEY, BATI). Her yeni hedef bir öncekinden belirgin farklıdır ve yönü değişir.
 
-⬜ Doğru aralık girilince sonar ekranında yazılacak kod görünür (örnek: SANCAK). Oyuncu kodu bilgisayar klavyesinden ya da sonar ekranının altındaki gemi klavyesinin tuşlarına fareyle basarak girer. Sonar açılır; arkadan gelen Amerikan torpidolarının canlı konumu görünür.
+✅ Sol düğme frekansın tam sayı kısmını (0–100), sağ düğme noktadan sonraki kısmını (0–200) ayarlar. Radyo ekranının üst satırı ayarlanan frekansı ve basılı yönü sayıyla gösterir; değer tam tutmalıdır. Oyuncu düğmeye nişangâhla bakıp fare tekerleğiyle 1’er adım (Shift ile 10’ar) ya da sol tık basılı sürükleyerek çevirir; her adımda düğme tıkırdar. Yön tuşları basılınca tok ve belirgin bir klik sesi çıkarır.
 
-⬜ Frekans ve radyo sistemi 2 dakikada bir değişir; frekans ayarı yeniden kurulur.
+✅ Frekans tutup doğru yön tuşuna (K, D, G, B) basılınca kilit lambası yanar ve radyo ekranında mors sinyali sağdan sola akar; aynı anda sesi de duyulur. Kısa ve uzun çizgiler okuma çizgisinden geçerken ton çalar. Harflerin arasında belirgin boşluk, kelime sonunda daha uzun bir boşluk ve ayraç vardır; kelime durmadan tekrarlanır. Bir birim 0,12 saniyedir: nokta 1, çizgi 3, harf içi boşluk 1, harf arası 12, kelime sonu 24 birim (harf arası kolay takip edilsin diye ilk denemedeki 4 birimin üç katı). Frekans doğru ama yön yanlışsa lamba yavaş yanıp söner ve ekranda “TAŞIYICI · YÖN SEÇ” yazar. Sinyal yokken ekranda ve hoparlörde parazit vardır.
 
-🟡 İstasyonun modeli hazırdır: radyoda geniş ekran, iki büyük döner düğme (soldaki 0–100, sağdaki 100–200 kadranlı; sayılar 20’şer, çizgiler 10’ar), dört yön düğmesi (K, D, G, B), kilit lambası ve sinyal ibresi; sonar konsolunda temas ekranının yanında kod ve giriş ekranları, altında A–Z, SİL ve GİR tuşlu klavye.
+🟡 İki oyuncu sinyali aynı anda görür ve duyar; düğmeleri, tuşları ve yazılan kodu ikisi de görür. (İki oyunculu deneme henüz yapılmadı.)
 
-❓ AÇIK — Hedef aralığın iki düğmeyle nasıl girileceği (sol alt sınır, sağ üst sınır sayılırsa aralık 100’ü içermek zorundadır; örneğin 40–45 girilemez), kod kelimeleri (klavyede Ç, Ğ, İ, Ö, Ş, Ü yoktur) ve bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi.
+✅ Oyuncu mors sinyalini iskele duvarında, radyonun yanındaki tebeşirle çizilmiş mors tablosuyla çözer (iki panelde A–M ve N–Z) ve kelimeyi sonar klavyesine girer: yalnızca oyundaki klavyenin tuşlarına nişangâhla bakıp fareyle tıklayarak. GİR gönderir, SİL son harfi siler. Gerçek bilgisayar klavyesi şifre yazmaz; böylece W A S D her zaman yürütür ve yanlışlıkla şifreye harf girmez. Yanlış kodda giriş ekranı kırmızı yanıp söner, “HATALI” yazar ve giriş silinir; doğru kodda “ERİŞİM ONAYLANDI” yazar, zil çalar ve sonar açılır. Kod en fazla 8 harftir.
+
+✅ İlk kelime SOLARK’tır. Sonar açıkken bir sayaç işler; 4 dakika dolunca ABD sistemi değişir: sonar yeniden kilitlenir, yeni frekans, yön ve kelime gelir, basılı yön bırakılır. Yeni kelime DALGA, KUTUP, RADAR, TAYFA, ROTOR arasından rastgele seçilir ve bir öncekiyle aynı olmaz. Sonar kapalıyken süre işlemez. Sonar açıkken şifre ekranında geri sayım yoktur: ortada düz duran, ekran noktalarından oluşan pikselli bir açık kilit simgesi, altında “SILENT SONAR SYSTEM”, üstünde “U.S. NAVY” yazar. Değişim anında ekran parazitle bozulur ve “SİSTEM DEĞİŞTİ” yazar.
+
+⬜ Sonar açılınca arkadan gelen Amerikan torpidolarının canlı konumu görünür. Şimdilik yalnızca temas ekranı açılır; torpido sistemi henüz yoktur.
+
+🟡 İstasyonun modeli hazırdır: radyoda geniş ekran, iki büyük döner düğme (soldaki 0–100, sayılar 20’şer; sağdaki 0–200, sayılar 40’ar; çizgiler her iki kadranda aynı yerde), dört yön düğmesi (K, D, G, B), kilit lambası ve sinyal ibresi; sonar konsolunda temas ekranının yanında şifre ve giriş ekranları, altında A–Z, SİL ve GİR tuşlu klavye. Sinyal ibresi ve ses düğmesi henüz çalışmaz.
+
+🟡 Ekranlar eski bir monokrom bilgisayar ekranı gibidir: koyu yeşil zemin, hafif parlayan açık yeşil yazı, eski terminal yazı tipi (VT323), kesikli çizgi ayraçlar ve giriş satırında “A>” istemi. Kadran rakamları Sovyet daktilo/teknik çizim havasındadır (PT Mono). Duvardaki mors tablosu tebeşirle elle yazılmış gibidir (Caveat Brush); yalnızca harfler ve işaretleri vardır, başlık ya da açıklama yoktur. Kilit lambası yeşil yanmaya devam eder.
+
+❓ AÇIK — Bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi. Ayrıca: kelimeyi bilen bir oyuncu frekansı ayarlamadan da girebilir; buna izin verilip verilmeyeceği.
 
 ❓ AÇIK — Sahnedeki dümen konsolundan kapaklı torpido düğmesi, I ve II onarım düğmeleri, derinlik kolu ve arıza seçicisi kaldırıldı; dümen ve torpido ile ilgili aşağıdaki kuralların geçerli kalıp kalmadığı belli değildir.
 
@@ -85,3 +95,8 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 02:54 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Bulmacalar tek kişilik ve çok basit; radyo ve sonar yan yana: sonar aralık ve yön verir, radyo ayarlanır, kod klavyeden veya gemi klavyesinden girilir. Mors yerine sonar ekranındaki kod geçti. İstasyon modeli eklendi.
 - 2026-11-28 03:00 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Radyo düğmelerinin kadranı: soldaki 0–100, sağdaki 100–200; MIN/MAKS etiketleri kaldırıldı.
 - 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.
+- 2026-11-28 05:03 (UTC+3) — Turan (Claude Code) — Radyo ve sonar modülü çalışır hale geldi ve kullanıcı kararlarıyla değişti: sol düğme frekansın tam sayısı (0–100), sağ düğme noktadan sonrası (0–200, kadran 0–200 yapıldı); yön tuşundan sonra radyo ekranında sağdan sola akan sesli mors; tebeşirle çizilmiş mors tablosu duvarda; ilk kelime SOLARK, sonrakiler 5 kelimelik havuzdan rastgele; sistem yalnız sonar açıkken sayılan 4 dakikada bir değişir (2 dakikanın yerine). Aralık ve kod kelimesi açık soruları kapandı; nişangâh ve yazı modu eklendi.
+- 2026-11-28 05:23 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: sonar açıkken geri sayım yerine açık kilit ve “U.S. NAVY · SILENT SONAR SYSTEM”; mors harf arası 4’ten 12 birime (kelime sonu 24); ekran yazıları VT323, tebeşir ve kadran PT Mono; yön tuşlarının klik sesi daha tok ve yüksek.
+- 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: ekranlar eski monokrom bilgisayar ekranı görünümüne geçti (gri-yeşil zemin, koyu yazı, kesikli ayraçlar, “A>” istemi); tebeşir tablosu Caveat Brush; açık kilit simgesi düzeltildi ve ortalandı. İki oyunculu senkron 🟡 (denenmedi).
+- 2026-11-28 05:49 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: ekran zemini koyu yeşil (yazı açık yeşil), tebeşir tablosundan “MORS” başlığı ve “kısa / uzun” açıklaması kaldırıldı, açık kilit simgesi pikselli (LCD noktaları) yapıldı.
+- 2026-11-28 05:55 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: şifre yalnızca oyundaki klavyeye fareyle tıklanarak yazılır; gerçek klavyeyle yazma ve yazı modu kaldırıldı (W A S D artık şifreye harf yazmaz, yürüme hiç kilitlenmez).

@@ -54,3 +54,20 @@ All under `Station_Soviet_Listening` inside the submarine FBX. Axes are each piv
 
 Screen local axes in Unity (all three screens): the player's right is local −X, up is local +Z, the surface normal is local −Y; rotate any child canvas or text to match. Knobs: clockwise as the player sees it is a negative angle about local Y.
 Knob values: the rest rotation shows the middle of the dial (left 50, right 150). Angle about local Y added to the rest rotation = −2.7° × (value − middle), so the ends are +135° (0 / 100) and −135° (100 / 200).
+
+## 2026-11-28 — Radio, Morse and sonar code module
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Radio/Logic/*` (asmdef `UnderPressure.Radio.Logic`, no Unity references) | Rules: `MorseCode` (A–Z table, looping timeline), `RadioTarget` (frequency + direction, exact match, random targets), `WordRotation` (SOLARK first, then random, no repeat), `RadioModule` (Locked → Signal → Unlocked state machine, open timer only while Unlocked) |
+| `Assets/Scripts/Radio/RadioSonarConfig.cs` | ScriptableObject with every tunable value; asset `Assets/Settings/Gameplay/RadioSonarConfig.asset` |
+| `Assets/Scripts/Radio/RadioSonarStation.cs` | NetworkBehaviour on the scene object `RadioSonarStation`: the server runs `RadioModule`, SyncVars mirror it, `[Command(requiresAuthority = false)]` input with a range check, local knob prediction, C# events for the presenter |
+| `Assets/Scripts/Radio/RadioSonarPresenter.cs` | World-space TMP canvases on the three screen quads (old monochrome look, VT323), Morse strip, open padlock, knob/lamp/contact display; adds `StationControl` to the parts |
+| `Assets/Scripts/Radio/RadioAudio.cs` | Synthesised Morse tone (audio thread, DSP-clock aligned), static, control one-shots |
+| `Assets/Scripts/Radio/StationControl.cs` | Clickable part: runtime trigger box from its meshes, press spring, hover swell |
+| `Assets/Scripts/Radio/StationInteractor.cs` | On the Player prefab, local only: crosshair raycast, wheel/drag knobs, clicks on buttons and in-game keys (the real keyboard never types), IMGUI crosshair and hints |
+| `Assets/Scripts/Radio/RadioStationParts.cs` | Finds the station parts by name under `Station_Soviet_Listening` |
+| `Assets/Scripts/Editor/RadioSonarSetup.cs` | Menu *Under Pressure/Setup/Radio Sonar Station*: config, scene object, Player interactor, right dial 0–200, chalk chart (idempotent) |
+| `Assets/Tests/EditMode/*` (asmdef `UnderPressure.Radio.Tests`) | 72 NUnit tests for the logic |
+
+Authority: the server owns all module state (target, word, knobs, pressed direction, typed text, state, timer start). Clients send knob values (throttled), direction presses, letters, backspace and submit; the server ignores senders farther than `serverRangeMeters` from the radio. Morse playback is derived on every peer from the `signalStart` NetworkTime SyncVar. Code results and button presses are ClientRpc events; late joiners draw from SyncVars. `PlayerMotor` gained `lookLocked` (no looking while a knob is dragged).

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463043ab1e2aa2547a252b643da3f036, type: 3}
+  m_Name: RadioSonarConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Radio.RadioSonarConfig
+  words:
+  - SOLARK
+  - DALGA
+  - KUTUP
+  - RADAR
+  - TAYFA
+  - ROTOR
+  openSeconds: 240
+  maxCodeLength: 8
+  ranges:
+    wholeMin: 0
+    wholeMax: 100
+    fracMin: 0
+    fracMax: 200
+    targetWholeMin: 5
+    targetWholeMax: 95
+    targetFracMin: 5
+    targetFracMax: 195
+    minWholeChange: 15
+  morseUnitSeconds: 0.12
+  morseTiming:
+    dotUnits: 1
+    dashUnits: 3
+    symbolGapUnits: 1
+    letterGapUnits: 12
+    wordGapUnits: 24
+  morseLeadInSeconds: 1.2
+  toneHz: 700
+  toneVolume: 0.35
+  toneRampMs: 6
+  staticVolumeLocked: 0.1
+  staticVolumeSignal: 0.025
+  staticVolumeUnlocked: 0.015
+  uiSoundVolume: 0.5
+  dirButtonVolume: 0.95
+  audioMinDistance: 1.2
+  audioMaxDistance: 14
+  leftDegreesPerStep: -2.7
+  leftRestValue: 50
+  rightDegreesPerStep: -1.35
+  rightRestValue: 100
+  knobSmoothTime: 0.05
+  reachMeters: 2
+  serverRangeMeters: 4.5
+  dragPixelsPerStep: 5
+  wheelStep: 1
+  wheelStepWithShift: 10
+  knobSendInterval: 0.06
+  pressDepth: 0.006
+  latchedDepth: 0.003
+  phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
+  phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
+  highlight: {r: 0.88, g: 1, b: 0.86, a: 1}
+  screenBackground: {r: 0.04, g: 0.17, b: 0.08, a: 1}
+  errorTint: {r: 1, g: 0.42, b: 0.32, a: 1}
+  lampColor: {r: 0.45, g: 1, b: 0.55, a: 1}
+  textBleed: 0.55
+  stripVisibleUnits: 72
+  readLine: 0.2
+  rotationNoticeSeconds: 3

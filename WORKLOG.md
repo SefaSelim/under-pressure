@@ -655,3 +655,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: the new and changed C# compiled outside Unity with dotnet against the 6000.6 engine DLLs and the project's Mirror/Steam assemblies (0 errors, 0 warnings, no weaver); the open Editor also recompiled the first version with the Mirror weaver, no CS or weaver error in `Logs/Editor.log`. The 37 rule tests pass under dotnet/NUnit (not the Unity Test Runner).
 - Not checked: the setup menu, Play Mode, part names found at runtime, the swelling (one earlier test saw cylinder A not bulge), how the effects and sounds look and sound, two players, the restart over Steam, a build (`_EMISSION` variants).
 - Status: committed
+
+### 2026-11-28 13:43 (UTC+3) — Turan (Claude Code) — branch v0.12-oxygen-station — Oxygen station set up in the scene (by the user), new branch
+- **Asked (user):** open a new branch and push.
+- The user ran *Under Pressure/Setup/Oxygen Pressure Station* in the Editor. Committed its result:
+  - `Assets/Scenes/SampleScene.unity`: new root GameObject `OxygenPressureStation` (NetworkIdentity, OxygenStation › config = OxygenConfig, OxygenPresenter). No Rigidbody or collider.
+  - New `Assets/Settings/Gameplay/OxygenConfig.asset`, `Assets/Models/Gemi/Materials/UP_o2_steam.mat`.
+- Left out (Editor drift, not part of this task): the three font SDF assets, `UP_wire_spark.mat` (re-serialised by the Editor), `ProjectSettings/VersionControlSettings.asset`, `under-pressure.slnx`.
+- Not checked: Play Mode.
+- Status: committed, pushed (branch v0.12-oxygen-station)

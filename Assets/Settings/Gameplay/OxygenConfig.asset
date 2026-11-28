@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4db7efda6cb1645bec4c300fa6ab03, type: 3}
+  m_Name: OxygenConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Oxygen.OxygenConfig
+  segmentEnd:
+  - 50
+  - 75
+  - 100
+  segmentRate:
+  - 1.25
+  - 0.8333333
+  - 0.625
+  ventMinPressure: 50
+  ventFullSeconds: 7
+  ventMinSeconds: 3
+  alarmYellow: 75
+  alarmRed: 90
+  reachMeters: 2.2
+  serverRangeMeters: 3.5
+  lonePressWarnDelay: 0.3
+  restartSeconds: 6
+  endFont: {fileID: 12800000, guid: 2670fce7a5ca5ab4faa824b13d441adc, type: 3}
+  needleDegreesPerPercent: -2.7
+  pumpTravel: 0.16
+  swellMaxWeight: 90
+  barGreen: {r: 0.35, g: 0.88, b: 0.43, a: 1}
+  barYellow: {r: 1, g: 0.76, b: 0.15, a: 1}
+  barRed: {r: 1, g: 0.22, b: 0.15, a: 1}
+  barEmission: 1.6
+  alarmYellowColor: {r: 1, g: 0.66, b: 0.06, a: 1}
+  alarmRedColor: {r: 1, g: 0.08, b: 0.04, a: 1}
+  spinYellow: 360
+  spinRed: 720
+  steamMaterial: {fileID: 2100000, guid: a22bf76139df55f4cb57c5e906a6fd7a, type: 2}
+  sparkMaterial: {fileID: 2100000, guid: 1709c0d02e0d15041805ecfcfddfb9a5, type: 2}
+  blastKickPitch: 90
+  blastKickRoll: 70
+  sirenVolume: 0.55
+  hissVolume: 0.7
+  creakVolume: 0.45
+  blastVolume: 1
+  audioMinDistance: 1.5
+  audioMaxDistance: 22

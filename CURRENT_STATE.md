@@ -64,3 +64,8 @@ What is actually implemented today. Update it when an implementation is finished
 - The user rearranged the helm console and listening station as scene overrides on the submarine instance in `SampleScene` (the prefab and FBX are unchanged): the wheel moved to the centre and tilted to 45°, four dials around it (the added fourth repeats the rudder dial), the keyboard and worktop moved, 38 parts removed (among them the capped intercept button, repair buttons, depth lever, fault reset selector, one service door and the console handles).
 - Known for the programmers: several moved needles and the wheel parts were moved without their pivots (`Helm_Depth/Heading/Rudder_Needle`, `Listening_Signal_Meter_Needle`, `Helm_Wheel_Pivot` children), so rotating those pivots now swings the parts around the old spot.
 - These edits exist only in `SampleScene`; another scene using the prefab does not get them.
+
+## 2026-11-28 — Submariner character (Codex's build, not in the game yet)
+
+- `Assets/Characters/Submariner/`: hazmat-suit submariner by Codex — `Character_01.fbx` (36k tris, 22 bones, 1.86 m), `Animations/Sailor@Idle.fbx` (3.8 s) and `Sailor@Walking.fbx` (0.73 s, tuned to the 2 m/s walk), atlas textures, editable `Source~/Submariner.blend`. Rebuild with Blender: `blender -b --factory-startup --python Assets/Characters/Submariner/Source~/run_codex_build.py` (Codex's scripts are kept unchanged in `Source~/codex_up_crew_1128/`).
+- Not wired: the Player prefab still uses `Assets/Characters/Sailor` (Turan). Codex's `adapt_setup.py` (Humanoid import, arms, prefab) has not been run; the FBXs import as Generic.

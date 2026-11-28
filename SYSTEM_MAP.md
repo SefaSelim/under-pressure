@@ -54,3 +54,7 @@ All under `Station_Soviet_Listening` inside the submarine FBX. Axes are each piv
 
 Screen local axes in Unity (all three screens): the player's right is local −X, up is local +Z, the surface normal is local −Y; rotate any child canvas or text to match. Knobs: clockwise as the player sees it is a negative angle about local Y.
 Knob values: the rest rotation shows the middle of the dial (left 50, right 150). Angle about local Y added to the rest rotation = −2.7° × (value − middle), so the ends are +135° (0 / 100) and −135° (100 / 200).
+
+## 2026-11-28 — Submariner character source
+
+`Assets/Characters/Submariner/Source~/run_codex_build.py` runs Codex's character scripts (`codex_up_crew_1128/base, rig, cloth, gear, head, build.py`, unchanged) in background Blender and writes `Character_01.fbx`, `Animations/Sailor@Idle.fbx`, `Animations/Sailor@Walking.fbx`, the atlas PNGs and `Source~/Submariner.blend` into `Assets/Characters/Submariner/`. `adapt_setup.py` and `CrewVerify.cs` there are Codex's unfinished Unity wiring and test; not used yet.

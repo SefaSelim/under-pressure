@@ -35,8 +35,11 @@ namespace UnderPressure.UI
         public float labelHeight = 58f;
         [Tooltip("Seconds the label takes to grow up out of the crosshair.")]
         public float labelInTime = 0.24f;
-        [Tooltip("Seconds the label takes to fade out.")]
-        public float labelOutTime = 0.1f;
+        [Tooltip("Seconds the label takes to shrink back into the crosshair (the grow-in played backwards).")]
+        public float labelOutTime = 0.24f;
+        [Tooltip("The helm's label (wheel, levers) shows for at most this long while the crosshair stays on the same " +
+                 "control or holds it, seconds; it comes back after looking away.")]
+        public float helmLabelSeconds = 2f;
 
         RawImage crosshair;
         RawImage dragIcon;
@@ -200,10 +203,20 @@ namespace UnderPressure.UI
         /// </summary>
         public void SetHelmLabel(string text)
         {
-            helmLabel = text ?? string.Empty;
+            string t = text ?? string.Empty;
+            if (t != helmWanted)
+            {
+                helmWanted = t;
+                helmSince = Time.unscaledTime;   // a new control (or none): its label may show again
+            }
+            // Only a reminder: after helmLabelSeconds on the same control it fades out (user, 2026-11-28).
+            bool expired = t.Length > 0 && helmLabelSeconds > 0f && Time.unscaledTime - helmSince > helmLabelSeconds;
+            helmLabel = expired ? string.Empty : t;
             ShowLabel();
         }
 
+        string helmWanted = string.Empty;
+        float helmSince;
         string stationLabel = string.Empty, helmLabel = string.Empty;
         Color stationColor = Color.white;
 
@@ -236,8 +249,11 @@ namespace UnderPressure.UI
 
             if (t.Length == 0)
             {
+                // Leaves the way it came (user, 2026-11-28): shrinks back down into the crosshair and fades.
                 labelTween = DOTween.Sequence().SetUpdate(true)
-                    .Join(labelGroup.DOFade(0f, labelOutTime))
+                    .Join(rt.DOAnchorPosY(crosshairSize * 0.15f, labelOutTime).SetEase(Ease.InCubic))
+                    .Join(rt.DOScale(0.2f, labelOutTime).SetEase(Ease.InBack))
+                    .Join(labelGroup.DOFade(0f, labelOutTime).SetEase(Ease.InQuad))
                     .OnComplete(() => label.text = string.Empty);
                 return;
             }

@@ -1249,3 +1249,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene `SampleScene.unity` › `SubmarineDrive` › HelmWheel › gripModel (none → Helm_Wheel_Grip.fbx), gripTopMaterial (none → M_Helm_Grip_Red), gripSideMaterial (none → M_Helm_Grip_Yellow), gripAngles, gripRimRadius 0.234, label serialized. The save also wrote the Morse chalk texts' colour (white → 0.93/0.93/0.88/0.95, the builder's value) and TMP style hash. Prefabs, ProjectSettings, Rigidbody, colliders: none.
 - Checks: compile 0 errors; Play Mode camera renders: red grip at the top, yellows at 4 and 8 o'clock; wheel turned 60° → all three turned with it; console 0 errors. Font atlas churn reverted.
 - Status: committed
+
+### 2026-11-28 23:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm label times out after 2 s; labels leave the way they came
+- **Asked (user):** the "Direksiyon" label should disappear after more than 2 s on the wheel (up to 2 s it may show); then: it should leave with the same animation it came with.
+- `Assets/Scripts/UI/CrosshairHUD.cs`: `SetHelmLabel` remembers when the helm label last changed; after `helmLabelSeconds` (2) on the same control (looking or holding) it is cleared; looking away and back shows it again. Applies to the wheel and both levers (same path). The exit is the grow-in played backwards for every crosshair label: y 58 → 12, scale 1 → 0.2 (InBack), fade, `labelOutTime` 0.1 → 0.24 s.
+- Scene, prefabs, ProjectSettings, Rigidbody, colliders: none.
+- Checks: compile 0 errors; Play Mode (HUD driven directly, the Editor window was unfocused): label shown, gone after > 2 s on the same control, shown again after "away"; after an exit the label rests at y 12, scale 0.20, alpha 0 (the grow-in's start); console 0 errors. The exit motion itself was not watched frame by frame.
+- Status: committed

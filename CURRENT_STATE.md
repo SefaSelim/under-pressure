@@ -473,3 +473,7 @@ Looking at the wheel or the two helm levers shows DİREKSİYON / HIZ KOLU / YÜK
 ## 2026-11-28 23:49 (UTC+3) — Wheel grips
 
 The wheel has three ridged rubber grips (Blender model `Helm_Wheel_Grip.fbx`) 120° apart, made at runtime on the rim: dark red at the top when straight, dark mustard at 4 and 8 o'clock; they turn with the wheel. The faint top band is gone; the hub dot stays.
+
+## 2026-11-28 23:55 (UTC+3) — Helm label timeout, label exit animation
+
+The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s on the same control and return after looking away. Every crosshair label now leaves by shrinking back into the crosshair (the entrance reversed, 0.24 s).

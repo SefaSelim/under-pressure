@@ -29,10 +29,18 @@ namespace UnderPressure.SubmarineSystems
         public float markDot = 0.022f, markRing = 0.036f;
         [Tooltip("Materials for the mark, found by name on the console (the levers use them).")]
         public string markDotMaterial = "UP_paper", markRingMaterial = "UP_ink";
-        [Tooltip("Straight-ahead mark: a faint worn band on the top of the rim (turns with the wheel), width along the rim, metres.")]
-        public float topMarkWidth = 0.014f;
-        [Tooltip("Band brightness: the hub dot's ivory times this (low = faint, worn).")]
-        [Range(0f, 1f)] public float topMarkStrength = 0.45f;
+        [Header("Grips")]
+        [Tooltip("Ridged rubber grip that wraps the rim (Assets/Models/Helm/Helm_Wheel_Grip.fbx; arc in local XY, middle at +Y, " +
+                 "made for a rim of gripRimRadius).")]
+        public GameObject gripModel;
+        [Tooltip("The grip at the top when the wheel is straight (dark red): it shows the wheel's middle.")]
+        public Material gripTopMaterial;
+        [Tooltip("The other grips (dark yellow).")]
+        public Material gripSideMaterial;
+        [Tooltip("Where the grips sit on the rim when the wheel is straight, degrees clockwise from the top; the first is the top grip.")]
+        public float[] gripAngles = { 0f, 120f, -120f };
+        [Tooltip("Rim radius the grip model was made for, metres (it is scaled to the measured rim).")]
+        public float gripRimRadius = 0.234f;
 
         [Tooltip("Name shown above the crosshair while it is on the wheel.")]
         public string label = "DİREKSİYON";
@@ -148,7 +156,7 @@ namespace UnderPressure.SubmarineSystems
             float outer = Mathf.Max(worldSize.x, Mathf.Max(worldSize.y, worldSize.z)) * 0.5f;
             Radius = outer - thin * 0.5f;
             BuildCentreMark(sub);
-            BuildTopMark(sub, rim, thin);
+            BuildGrips(sub, rim);
             Ready = true;
         }
 
@@ -203,48 +211,35 @@ namespace UnderPressure.SubmarineSystems
         }
 
         /// <summary>
-        /// A faint worn band across the top of the rim when the wheel is straight (user, 2026-11-28: show the wheel's
-        /// middle, but not loudly), like the tape mark on a car's wheel. Parented to the rim, so it turns with it and
-        /// its position tells how far the wheel is turned. No collider, no shadow.
+        /// Three ridged rubber grips on the rim, 120 degrees apart (user, 2026-11-28): a dark red one at the top when the
+        /// wheel is straight (so its middle reads at a glance, without a loud mark) and two dark yellow ones. Parented to
+        /// the rim, so they turn with the wheel. Visual only: no colliders (the wheel's own aim test is unchanged).
         /// </summary>
-        void BuildTopMark(Transform sub, Transform rim, float tube)
+        void BuildGrips(Transform sub, Transform rim)
         {
-            Renderer rimRenderer = rim.GetComponent<Renderer>();
-            Material rimMat = rimRenderer != null ? rimRenderer.sharedMaterial : null;
-            Material ivory = null;
-            foreach (Renderer r in sub.GetComponentsInChildren<Renderer>(true))
-            {
-                foreach (Material m in r.sharedMaterials)
-                    if (m != null && m.name == markDotMaterial) { ivory = m; break; }
-                if (ivory != null) break;
-            }
-            if (rimMat == null && ivory == null)
+            if (gripModel == null || gripAngles == null)
                 return;
-            // A muted, worn ivory: the hub dot's ivory darkened (the rim's own texture is dark with a white tint, so
-            // tinting the rim material would not give a soft light band).
-            var mat = new Material(ivory != null ? ivory : rimMat) { name = "Helm_Wheel_TopMark (runtime)" };
-            if (mat.HasProperty("_BaseColor"))
+            Vector3 up = Vector3.ProjectOnPlane(sub.up, Axis).normalized;   // 12 o'clock on the rim
+            float scale = gripRimRadius > 0f ? Radius / gripRimRadius : 1f;
+            for (int i = 0; i < gripAngles.Length; i++)
             {
-                Color c = mat.GetColor("_BaseColor") * topMarkStrength;
-                c.a = 1f;
-                mat.SetColor("_BaseColor", c);
+                // Clockwise as the player sees it (looking along Axis).
+                Vector3 dir = Quaternion.AngleAxis(gripAngles[i], Axis) * up;
+                GameObject g = Instantiate(gripModel);
+                g.name = "Helm_Wheel_Grip_" + i;
+                g.transform.SetPositionAndRotation(Center, Quaternion.LookRotation(Axis, dir));
+                g.transform.SetParent(rim, true);
+                Vector3 ls = rim.lossyScale;
+                g.transform.localScale = new Vector3(scale / Mathf.Max(1e-5f, ls.x), scale / Mathf.Max(1e-5f, ls.y), scale / Mathf.Max(1e-5f, ls.z));
+                Material m = i == 0 ? gripTopMaterial : gripSideMaterial;
+                foreach (Renderer r in g.GetComponentsInChildren<Renderer>())
+                {
+                    if (m != null) r.sharedMaterial = m;
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                }
+                foreach (Collider c in g.GetComponentsInChildren<Collider>())
+                    Destroy(c);
             }
-            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.2f);
-
-            Vector3 up = Vector3.ProjectOnPlane(sub.up, Axis).normalized;      // 12 o'clock on the rim
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = "Helm_Wheel_TopMark";
-            Object.Destroy(go.GetComponent<Collider>());
-            go.transform.SetParent(rim, true);
-            go.transform.SetPositionAndRotation(Center + up * Radius, Quaternion.LookRotation(Axis, up));
-            // LookRotation(Axis, up): local x runs along the rim there, y outward, z along the axis. Slightly larger than
-            // the tube so it wraps it like a painted band (the rim's scale is uniform).
-            Vector3 world = new Vector3(topMarkWidth, tube * 1.06f, tube * 1.06f);
-            Vector3 ls = rim.lossyScale;
-            go.transform.localScale = new Vector3(world.x / Mathf.Max(1e-5f, ls.x), world.y / Mathf.Max(1e-5f, ls.y), world.z / Mathf.Max(1e-5f, ls.z));
-            var mr = go.GetComponent<MeshRenderer>();
-            mr.sharedMaterial = mat;
-            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         /// <summary>A flat unit disc (diameter 1) in the XY plane, drawn from both sides, lit as facing +Z.</summary>

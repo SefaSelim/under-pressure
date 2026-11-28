@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `60e51f150e` (2026-11-28).
+Index of commit `8996892cb3` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-90 scripts, 7 networked, 20010 lines.
+90 scripts, 7 networked, 20005 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.3)
 (no summary comment; read the file header)
@@ -511,8 +511,8 @@ The helm console's dials come alive (MAIN_GDD: Sürüş): each needle follows th
 - uses: SeaLifeUtil, SubmarineDrive
 - used by: OxygenAudio, TutorialRadio
 - placed: SampleScene x1 (SubmarineDrive)
-- docs: SYSTEM_MAP.md:7 2026-11-27 — Submarine art assembly | SYSTEM_MAP.md:467 2026-11-28 — Helm sonar map screen | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | CURRENT_STATE.md:7 2026-11-27 — Modular submarine | CURRENT_STATE.md:452 2026-11-28 22:23 (UTC+3) — Opening medal and Atlantic chart
-- worklog: WORKLOG.md:1092 2026-11-28 18:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Cabin decor: floating parts  | WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
+- docs: SYSTEM_MAP.md:7 2026-11-27 — Submarine art assembly | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:7 2026-11-27 — Modular submarine | CURRENT_STATE.md:452 2026-11-28 22:23 (UTC+3) — Opening medal and Atlantic chart
+- worklog: WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1244 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Wheel grips instead of the top band
 - last commit: 2026-11-28
 
 ### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (161 l, ~1702 tok, rank 1.5)
@@ -525,14 +525,15 @@ A helm lever on the console right of the wheel (MAIN_GDD: Sürüş): SKOR is the
 - worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
-### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (301 l, ~3864 tok, rank 1.6)
+### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (296 l, ~3778 tok, rank 1.6)
 Turns the helm wheel model by VisualWheel and answers where a view ray meets the wheel (MAIN_GDD: Sürüş — the wheel is grabbed anywhere with the left mouse button and dragged; no seat, no hands are drawn).
 - types: HelmWheel (MonoBehaviour), Part (struct) · ns UnderPressure.SubmarineSystems
+- authority: presentation
 - uses: HelmControlId, IHelmControl, SeaLifeUtil, SubmarineDrive, SubmarineDriveSettings
 - used by: SonarMapScreen, SubmarineDrive · tools/tests: 1
 - placed: SampleScene x1 (SubmarineDrive)
-- docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
-- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
+- docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer) | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
+- worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight | WORKLOG.md:1244 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Wheel grips instead of the top band
 - last commit: 2026-11-28
 
 ### HullImpactFeel — `Assets/Scripts/Submarine/HullImpactFeel.cs` (115 l, ~1285 tok, rank 10.3)
@@ -549,7 +550,7 @@ The helm's grabbable controls (MAIN_GDD: Sürüş). The id is what travels in th
 - types: HelmControlId (enum, byte), IHelmControl (interface) · ns UnderPressure.SubmarineSystems
 - uses: SubmarineDriveSettings
 - used by: HelmLever, HelmWheel, PlayerInteractor, SubmarineDrive
-- docs: SYSTEM_MAP.md:102 2026-11-28 — Helm levers, gauges, sway | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | CURRENT_STATE.md:124 2026-11-28 — Sway, banking, speed and nose levers, live helm gauges
+- docs: SYSTEM_MAP.md:102 2026-11-28 — Helm levers, gauges, sway | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:124 2026-11-28 — Sway, banking, speed and nose levers, live helm gauges
 - worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
@@ -579,7 +580,7 @@ The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the 
 - used by: CanyonMinimap, HelmGauges, HelmLever, HelmWheel, PeriscopePresenter, PlayerAvatar, PlayerInteractor, SonarMapScreen, TutorialDirector
 - placed: SampleScene x1 (SubmarineDrive)
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:425 2026-11-28 — Helm sonar map screen (working, scene not saved)
-- worklog: WORKLOG.md:972 2026-11-28 19:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Wire lesson card lit; softer  | WORKLOG.md:1004 2026-11-28 15:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Torpedo joystick model, cons | WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua
+- worklog: WORKLOG.md:1004 2026-11-28 15:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Torpedo joystick model, cons | WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1244 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Wheel grips instead of the top band
 - last commit: 2026-11-28
 
 ### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (141 l, ~1656 tok, rank 39.6)

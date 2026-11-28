@@ -469,3 +469,7 @@ The chalk Morse chart on the port wall is four blocks side by side under `Morse_
 ## 2026-11-28 23:36 (UTC+3) — Helm labels, wheel straight-ahead band
 
 Looking at the wheel or the two helm levers shows DİREKSİYON / HIZ KOLU / YÜKSEKLİK KOLU above the crosshair with the same grow-up animation. A faint ivory band on the top of the rim (made at runtime) turns with the wheel and shows when it is straight. Lever labels were not seen on screen (Editor unfocused), only read back.
+
+## 2026-11-28 23:49 (UTC+3) — Wheel grips
+
+The wheel has three ridged rubber grips (Blender model `Helm_Wheel_Grip.fbx`) 120° apart, made at runtime on the rim: dark red at the top when straight, dark mustard at 4 and 8 o'clock; they turn with the wheel. The faint top band is gone; the hub dot stays.

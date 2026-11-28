@@ -506,3 +506,8 @@ The intro config references `Art/Intro/Medal/ProjectSilent_Medal.fbx` and `Art/I
 | `Assets/QuickOutline/` (third party) | local patch: non-readable meshes use mesh normals (`_UseMeshNormals`) instead of baked smooth normals |
 
 **Authority:** the skip is requested by any client through the scene `Tutorial` object's Command; the server validates the sender has a player and ends the tutorial for everyone (`finished`, `active` SyncVars, `RpcEnd`). `PlayedThisLaunch` lives on the host.
+
+| Script / asset (2026-11-28 23:49) | What it does |
+|---|---|
+| `Scripts/Submarine/HelmWheel.cs` | + `BuildGrips`: three `Helm_Wheel_Grip` copies on the rim (red top, yellow sides), + `label`; `IHelmControl.Label` on wheel and levers feeds `CrosshairHUD.SetHelmLabel` |
+| `Models/Helm/Helm_Wheel_Grip.fbx` | grip sleeve built by `Source~/build_helm_wheel_grip.py` |

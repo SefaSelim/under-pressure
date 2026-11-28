@@ -1068,6 +1068,15 @@ MonoBehaviour:
   markRing: 0.036
   markDotMaterial: UP_paper
   markRingMaterial: UP_ink
+  gripModel: {fileID: 919132149155446097, guid: 1a19766c762599f4184228143f70330e, type: 3}
+  gripTopMaterial: {fileID: 2100000, guid: 3b995ebd6cc63484992be28f7dfd63ef, type: 2}
+  gripSideMaterial: {fileID: 2100000, guid: 19b2f37cb2cde624eb99ee3bcd9e8483, type: 2}
+  gripAngles:
+  - 0
+  - 120
+  - -120
+  gripRimRadius: 0.234
+  label: "D\u0130REKS\u0130YON"
   partNames:
   - Helm_Bakelite_Wheel_Rim
   - Helm_Wheel_Boss
@@ -7452,7 +7461,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4074827245
   m_fontColor: {r: 0.93, g: 0.93, b: 0.88, a: 0.95}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7465,7 +7474,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -9473,7 +9482,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4074827245
   m_fontColor: {r: 0.93, g: 0.93, b: 0.88, a: 0.95}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9486,7 +9495,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -11299,6 +11308,7 @@ MonoBehaviour:
   armSuffix: _Arm
   knobRadius: 0.022
   submarineName: UnderPressure_Submarine
+  label: 
 --- !u!114 &1899318463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11317,6 +11327,7 @@ MonoBehaviour:
   armSuffix: _Arm
   knobRadius: 0.022
   submarineName: UnderPressure_Submarine
+  label: 
 --- !u!1 &1926451335
 GameObject:
   m_ObjectHideFlags: 0
@@ -11530,7 +11541,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4074827245
   m_fontColor: {r: 0.93, g: 0.93, b: 0.88, a: 0.95}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11543,7 +11554,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -11711,7 +11722,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4074827245
   m_fontColor: {r: 0.93, g: 0.93, b: 0.88, a: 0.95}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11724,7 +11735,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

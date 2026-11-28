@@ -1,6 +1,6 @@
 # Items, carrying, belt, storage, wearables, treasure (`items`)
 
-Index of commit `60e51f150e` (2026-11-28).
+Index of commit `8996892cb3` (2026-11-28).
 
 Physical carry items (ItemSync/ItemReleaseSync, CarryItem, placement, throw), tools (mop, bucket, fishing rod), belt and tool slots, storage crates and shelves, coins, loot chests, wearables with rarity and star perks, treasure map.
 

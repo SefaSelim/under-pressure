@@ -1240,3 +1240,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode (host): crosshair on the wheel → yellow + "DİREKSİYON" above it (captured); camera render shows the band as a soft light strip at the top of the rim; lever `Label` values read back as HIZ KOLU / YÜKSEKLİK KOLU; console 0 errors.
 - Not tested on screen: the lever labels (the Editor window lost focus, so input-driven aiming stopped; same code path as the wheel).
 - Status: committed
+
+### 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Wheel grips instead of the top band
+- **Asked (user, with a sketch):** remove the band; make grip sleeves in Blender, red and yellow, three of them 120° apart, the red one at the top; slightly dark colours, not loud.
+- New `Assets/Models/Helm/Source~/build_helm_wheel_grip.py` (Blender 5.3 CLI) → `Assets/Models/Helm/Helm_Wheel_Grip.fbx` (+ `Source~/Helm_Wheel_Grip.blend`): one ridged rubber sleeve (36° of the rim, 7 finger ridges, 4.8 mm over a 21.3 mm tube, ends rounded onto the rim; 2,328 verts), arc in local XY with its middle at +Y, made for a 0.234 m rim. Unity import bounds checked (centre y 0.232, 0.158 × 0.062 × 0.057 m).
+- New materials `Assets/Models/Helm/Materials/M_Helm_Grip_Red.mat` (URP Lit, 0.40/0.085/0.07, smoothness 0.22) and `M_Helm_Grip_Yellow.mat` (0.47/0.34/0.09).
+- `HelmWheel.cs`: `BuildTopMark` and its fields removed; `BuildGrips` instantiates the model three times at `gripAngles` {0, 120, -120}° around the wheel axis from 12 o'clock, parented to the rim (turns with it), scaled to the measured rim, first one red, others yellow; no colliders.
+- Scene `SampleScene.unity` › `SubmarineDrive` › HelmWheel › gripModel (none → Helm_Wheel_Grip.fbx), gripTopMaterial (none → M_Helm_Grip_Red), gripSideMaterial (none → M_Helm_Grip_Yellow), gripAngles, gripRimRadius 0.234, label serialized. The save also wrote the Morse chalk texts' colour (white → 0.93/0.93/0.88/0.95, the builder's value) and TMP style hash. Prefabs, ProjectSettings, Rigidbody, colliders: none.
+- Checks: compile 0 errors; Play Mode camera renders: red grip at the top, yellows at 4 and 8 o'clock; wheel turned 60° → all three turned with it; console 0 errors. Font atlas churn reverted.
+- Status: committed

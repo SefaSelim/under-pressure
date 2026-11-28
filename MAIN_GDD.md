@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-28 23:36 (UTC+3)
+**Son güncelleme:** 2026-11-28 23:49 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -274,7 +274,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 🟡 Direksiyonun solundaki göstergeler canlıdır: ibreler sürekli hafifçe titrer, değer değişince gecikip yerine oturur. Üst sırada soldaki saat (üzerinde RUL yazar) hızı, sağdaki KURS pusula gibi yönü (tam tur = tam dönüş) gösterir; alt sırada METR derinliği, RUL direksiyon açısını gösterir. Hız arttıkça titreme biraz artar.
 🟡 Göstergelerin titremesi sertleşti (kullanıcı kararı): ibreler daha geniş ve daha hızlı titrer.
 
-🟡 Direksiyonun tam ortasında, göbeğin üstünde küçük bir merkez işareti vardır (koyu halka içinde fildişi nokta); direksiyonla birlikte döner ve ortayı belli eder. Ayrıca jantın tepesinde, direksiyon düzken saat 12 hizasına gelen ince, soluk, aşınmış fildişi bir bant vardır (göze batmaz): direksiyonla birlikte döner, böylece direksiyonun ne kadar kırık olduğu ve ne zaman düz olduğu bir bakışta okunur (kullanıcı kararı).
+🟡 Direksiyonun tam ortasında, göbeğin üstünde küçük bir merkez işareti vardır (koyu halka içinde fildişi nokta); direksiyonla birlikte döner ve ortayı belli eder. Jantın üstünde, aralarında 120° olan üç boğumlu lastik tutamaç vardır (kullanıcı kararı): direksiyon düzken en üstteki (saat 12) koyu kırmızı, diğer ikisi (saat 4 ve 8) koyu hardal sarısıdır; renkler soluk, göze batmaz. Tutamaçlar direksiyonla birlikte döner, böylece kırmızı tutamaçtan direksiyonun ne kadar kırık olduğu ve ne zaman düz olduğu bir bakışta okunur.
 
 🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâh sarıya döner ve üstünde yeşil “DİREKSİYON” yazısı büyüyerek çıkar; direksiyon tutulduğu sürece ikisi de kalır. Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında Yarım hızda denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla ve hızla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa nişangâh soluk sarı görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
 
@@ -430,3 +430,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: oyunun adı Project Silent (başlık ekranı ve uygulama adı); el ikonu kalktı, kullanılabilir şeye bakınca nişangâh sarıya döner; nişangâh altındaki beyaz açıklama satırları kalktı, yeşil ad yazısı nişangâhın üstüne taşındı ve büyüyerek çıkar (uyarılar da); eğitimde kullanılacak eşyalar yanıp sönen beyaz dış çizgiyle parlar; eğitim oyun açılışında bir kez oynar (yeniden başlamada oynamaz) ve Tab basılı tutularak herkes için atlanabilir. Codex’in iki yüzlü madalyası ve gerçek kıyılı Kuzey Atlantik haritası introya katıldı.
 - 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: duvardaki tebeşir mors tablosu işaret sayısına göre gruplandı (1, 2, 3 ve 4 işaretli harfler ayrı bloklar, yan yana); blokların duvardaki hizasını kullanıcı elle ayarlayacak.
 - 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: direksiyon, hız kolu ve yükseklik kolu için de nişangâh üstünde büyüyerek çıkan yeşil ad yazısı (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU); direksiyonun düz konumunu gösteren, jantın tepesinde göze batmayan soluk bir bant.
+- 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyonun tepesindeki soluk bant kalktı; yerine jantta 120° aralıklı üç boğumlu lastik tutamaç geldi (üstte koyu kırmızı, iki yanda koyu hardal sarısı), direksiyonla birlikte döner.

@@ -8,7 +8,7 @@
 //  - and places both prefabs in the open scene.
 // Menu: Tools/Under Pressure/Build Underwater World. Re-runnable: it replaces what it built.
 using System.Collections.Generic;
-using UnderPressure.Environment;
+using UnderPressure.Sea;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

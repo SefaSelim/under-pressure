@@ -1,7 +1,7 @@
 // Shared helpers for the ambient sea life (visual only, client-local, no colliders, no networking).
 using UnityEngine;
 
-namespace UnderPressure.Environment
+namespace UnderPressure.Sea
 {
     public static class SeaLifeUtil
     {

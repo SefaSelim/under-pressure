@@ -3,7 +3,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UnderPressure.Environment
+namespace UnderPressure.Sea
 {
     [ExecuteAlways]
     public class FishCruisers : MonoBehaviour

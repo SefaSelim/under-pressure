@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 02:20 (UTC+3)
+**Son güncelleme:** 2026-11-28 02:29 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -33,6 +33,16 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen alarmı yaklaşık 90 saniyede bir, düz bir kesitte gelir. Denizaltı son yönünde ve derinliğinde süzülürken iki oyuncu ayrı kolları aynı anda tutarak tüpü boşaltır. Alarm ışığı ve ibre sonucu birlikte gösterir.
 
+## Oyuncular ve bağlantı
+
+🟡 Oyun iki kişiliktir ve menüsüzdür: oyun açılınca oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır. Bağlantı koparsa kendi kabinine geri döner. Kabin en fazla iki kişiliktir.
+
+🟡 F2 tuşu Steam arkadaş listesini açar; listeden DAVET ile çağrı gönderilir. Steam katmanı (Shift+Tab) açıksa oradan da davet edilebilir. Ekranın sol üstündeki küçük satır Steam adını ve bağlantı durumunu gösterir.
+
+🟡 Oyuncular birinci şahıs bakışla kabinde yürür: WASD ile yürür, fare ile bakar. Koşma ve zıplama yoktur. Esc imleci serbest bırakır, tıklayınca bakış geri gelir. Host sonarın yanında başlar, arkadaşı kural kitabının yanında.
+
+🟡 ❓ AÇIK (kolların ekrandaki duruşu) — Oyuncu kendi gövdesini görmez, yalnızca kollarını görür; gövdesinin gölgesi yine düşer. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür. Diğer oyuncunun başı ve göğsü, baktığı yukarı-aşağı yöne doğru hafifçe döner. Şu an elimizde yalnızca durma ve yürüme animasyonları var ve bunlarda kollar yanlarda duruyor. Bu yüzden oyuncu normal bakışta kendi kollarını görmüyor; neredeyse dik aşağı bakınca tek kol ve kesik omuz kenarı görünüyor. Kolların ekranda nasıl duracağı (öne tutulmuş bir duruş ya da istasyon etkileşimleri) henüz kararlaştırılmadı.
+
 ## Değişiklik geçmişi
 
 - 2026-11-27 — SefaSelim (Claude Code) — boş GDD iskeleti oluşturuldu.
@@ -43,3 +53,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararıyla su PLAN.md'deki koyu mavi-yeşile döndü (mor-bordonun yerine); sis 12–70 m. Başlangıç kanyonu, deniz tabanı, pruva projektörleri, kabarcıklar, balık sürüleri, büyük balıklar, denizanaları ve hafif VolFx gren/renk kayması eklendi (yalnızca çevre, oyun kuralı yok).
 - 2026-11-28 02:05 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı isteğiyle ekrana hafif pikselleşme eklendi.
 - 2026-11-28 02:20 (UTC+3) — SefaSelim (Unity Editor) + Claude Code — Pikselleşme kullanıcı tarafından kapatıldı (güç 0.99 olarak bırakıldı).
+- 2026-11-28 02:29 (UTC+3) — Turan (Claude Code) — İki oyunculu bağlantı (menüsüz, açılışta kabinde host, Steam 480 arkadaş daveti, F2 davet listesi), birinci şahıs yürüme/bakış ve kendi kolların/diğer oyuncunun tam vücudu kaydedildi.

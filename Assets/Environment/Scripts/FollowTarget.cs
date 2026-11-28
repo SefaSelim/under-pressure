@@ -3,7 +3,7 @@
 // name (scene root first) when no target is assigned.
 using UnityEngine;
 
-namespace UnderPressure.Environment
+namespace UnderPressure.Sea
 {
     [ExecuteAlways]
     [DefaultExecutionOrder(1000)] // after whatever moves the submarine

@@ -117,7 +117,7 @@ Pick helpers per `AGENTS.md` step 5. For finding code always start with `project
 | `start` | core | First-time onboarding — asks where you are, then guides you to the right workflow. |
 | `unity-editor-mcp` | crewout | Drive the open crewout Unity Editor from Claude through the Unity MCP relay (com.unity.ai.assistant 2.19): run C#, stop/enter Play Mode, recompile, run tests, read the… |
 | `unity-yaml-merge` | crewout | Merge branches that touch Unity scenes, prefabs, controllers and .meta files in crewout without losing anyone's work: UnityYAMLMerge (Smart Merge), object-by-object me… |
-| `version-tags` | crewout | crewout's branch housekeeping from AGENTS.md: turn finished GitHub branches into annotated version tags (vMAJOR.MINOR.PATCH) and delete them, keep only main and the wo… |
+| `version-tags` | crewout | Name every new branch `vMAJOR.MINOR-short-name` (next free version) and turn finished GitHub branches into annotated version tags (vMAJOR.MINOR.0)… |
 
 ### Architecture and code
 

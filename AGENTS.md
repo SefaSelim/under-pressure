@@ -76,15 +76,32 @@ there is project code.
 - Append only: add your entry at the bottom; never edit or delete other entries.
 - When investigating a regression, check `WORKLOG.md` and `git log` before changing code.
 
+## Branch names start with a version (everyone, every tool)
+
+Every new branch name begins with a version number, so the GitHub branch list shows the order branches were
+started in: **`vMAJOR.MINOR-short-name`**, for example `v0.5-merge`, `v0.6-route-lamps`.
+
+- **The next number** is one MINOR above the highest version already used in a branch name or a tag. Look first:
+  `git fetch --prune origin && git branch -r && git tag -l "v*" --sort=-v:refname | head -3`.
+  `v0.9` is followed by `v0.10` (numbers, not decimals).
+- `short-name`: lowercase words joined by `-`, saying what the branch is for.
+- One branch, one number. Never reuse or renumber a pushed branch; a branch started from another one still gets
+  the next free number.
+- Branches made before this rule (2026-11-28) keep their names. Their versions, in push order:
+  `cabin-lighting` = v0.1, `multiplayer-fps` = v0.2, `underwater-environment` = v0.3, `mby-rebuild` = v0.4.
+  `v0.5-merge` is the first branch named this way.
+- When a finished branch later becomes a tag (next section), the tag is its version with `.0` added
+  (`v0.5-merge` → tag `v0.5.0`); fixes pushed later to the same line raise PATCH (`v0.5.1`).
+
 ## Old branches become version tags (GitHub branch list)
 
 GitHub keeps only `main` (the default branch, which cannot be deleted) and the branch being worked on. When a new
 branch is started, every older branch on GitHub becomes a **version tag** and is deleted, so the branch list stays
 short. Nothing is lost: the tag holds every commit.
 
-- **Version:** `vMAJOR.MINOR.PATCH`, in the order the branches were finished. A branch that adds or changes a
-  mechanic or content raises MINOR (`v0.10.0` → `v0.11.0`); one with only fixes, docs or tooling raises PATCH
-  (`v0.11.0` → `v0.11.1`). Look at the latest with `git tag -l "v*" --sort=-v:refname | head -1`.
+- **Version:** the branch's own version from its name plus `.0` (`v0.5-merge` → `v0.5.0`); for the older
+  unnumbered branches use the versions listed in the section above. Look at the latest with
+  `git tag -l "v*" --sort=-v:refname | head -1`.
 - **The tag is annotated** with the branch name and a one-line summary of what it changed, so `git tag -n` reads as
   a changelog.
 - It deletes branches on GitHub for the whole team, so ask the user first; leave out any branch someone is still

@@ -432,3 +432,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Fixed: the quick test now uses a true lower bound (box distance outside the grown box, −half inside). `Assets/Environment/Scripts/CanyonMapData.cs` only; no scene, prefab or settings change.
 - Checks (Play Mode host, 60 fps replay from the real start (0, 0)): straight ahead at Half/Full now runs on into the maze (stops only at the rock between the two branches at J1); the four autopilot routes from the start all reach their ends (correct route 231 s), max overlap 0.000 m, 0 bound violations.
 - Status: committed; pushed with branch v0.8-helm-drive
+
+### 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Soft distant rocks, wider passages
+- Asked: rocks appear with hard edges at first sight — render them earlier and softer; make the space between the rocks a bit wider, same map.
+- Cause: far rocks faded into one flat fog colour, darker than the sky gradient behind them, so they showed as dark hard-edged silhouettes.
+- Added: `Assets/Environment/Scripts/UnderwaterFog.cs` (on the world prefab root).
+- Changed: `Lit_Env_Underwater.shader` (WaterFog: eased linear fog toward the sky colour per view direction), `UnderwaterWorldBuilder.cs` (FogEnd 70 → 85, FarClip 90 → 110, adds UnderwaterFog), `UnderwaterWorldBuilder.Network.cs` (PassageWiden 2.5, ClearingWiden 2, URP light data on station lights); rebuilt `Env_UnderwaterWorld.prefab`, `Env_UnderwaterWorld_Meshes.asset`, `Env_CanyonMap.asset` (VolFx profile rebuild identical, reverted).
+- Scene `SampleScene.unity`: RenderSettings › m_LinearFogEnd (70 → 85); Main Camera › Camera › far clip plane (90 → 110); SubmarineDrive › SubmarineDrive heading/position/wheel/speedNotch reset to defaults (a test had written 8 / (0,30) / 25 / 3 in edit mode, never committed). No collider/Rigidbody/ProjectSettings change.
+- Checks: see CURRENT_STATE "Soft distant rocks, wider passages".
+- Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
+- Status: committed; pushed with branch v0.8-helm-drive

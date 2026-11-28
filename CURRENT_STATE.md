@@ -159,3 +159,10 @@ What is actually implemented today. Update it when an implementation is finished
 ## 2026-11-28 — Fix: lane wall at the start/maze joint
 
 - `CanyonMapData.SignedDistance` early-out fixed (it ignored all passages after the first containing one, so the start passage's end at z ≈ 101 blocked the submarine). Routes re-run from the true start: all four reach their ends, overlap 0, bound violations 0.
+
+## 2026-11-28 — Soft distant rocks, wider passages
+
+- Fog: `Lit_Env_Underwater` now eases the linear fog (smoothstep) and fades into the sky's water colour in the view direction (horizon/shallow/deep gradient, from `M_Env_UnderwaterSky` via shader globals set by the new `UnderwaterFog` component on the world root, `[ExecuteAlways]`, colours converted to linear) instead of one flat fog colour — the dark silhouettes with hard edges are gone. Fog end 70 → 85 m, camera far clip 90 → 110 m (scene RenderSettings and Main Camera, set by the builder).
+- Network: every passage +2.5 m half width (+5 m wide), clearings/bulbs/station +2 m radius; same layout. Station lights carry their UniversalAdditionalLightData in the prefab (no scene overrides).
+- Fixed: test values (heading 8, position (0, 30), wheel 25, Full) had been written into the scene's SubmarineDrive in edit mode by a test run; reset to the defaults (0, (0,0), 0, notch -1). This could have made the start look stuck.
+- Checked (Play Mode host, 60 fps replay): the four autopilot routes from the start all reach their ends, overlap 0.000 m, 0 bound violations; captures from the cabin show the far rocks fading into the water.

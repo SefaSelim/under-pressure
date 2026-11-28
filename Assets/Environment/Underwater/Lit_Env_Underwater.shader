@@ -53,6 +53,11 @@ Shader "UnderPressure/Lit_Env_Underwater"
         float _PulseAmp, _PulseSpeed, _GlowPulse;
     CBUFFER_END
 
+    // Water colour of the sky in every direction (set from the sky material at runtime by UnderwaterFog), so far
+    // geometry fades into exactly the water behind it instead of into one flat fog colour (no dark silhouettes).
+    half4 _UP_SkyHorizon, _UP_SkyShallow, _UP_SkyDeep;
+    float4 _UP_SkyParams;   // x: horizon height, y: gradient power, z: deep fade, w: 1 when set
+
     // Per-object phase so neighbouring fish/jellies do not move in lockstep. Hashed from the object's
     // scale, which is random but fixed per fish (position would change every frame and make the sway pop).
     float ObjectPhase()
@@ -147,6 +152,28 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 return o;
             }
 
+            // Linear fog distances from the scene's fog settings, eased so things appear and vanish gently, mixed
+            // toward the sky's water colour in the view direction (flat fog colour until the globals are set).
+            half3 WaterFog(half3 col, float3 positionWS)
+            {
+            #if defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2)
+                float3 d = positionWS - GetCameraPositionWS();
+                float dist = length(d);
+                float vis = saturate(dist * unity_FogParams.z + unity_FogParams.w);   // 1 near … 0 at fog end
+                vis = vis * vis * (3.0 - 2.0 * vis);
+                half3 fogCol = unity_FogColor.rgb;
+                if (_UP_SkyParams.w > 0.5)
+                {
+                    float h = d.y / max(dist, 1e-4) - _UP_SkyParams.x;
+                    half3 sky = lerp(_UP_SkyHorizon.rgb, _UP_SkyShallow.rgb, pow(saturate(h), 1.0 / max(_UP_SkyParams.y, 0.01)));
+                    fogCol = lerp(sky, _UP_SkyDeep.rgb, smoothstep(0.0, _UP_SkyParams.z, saturate(-h)));
+                }
+                return lerp(fogCol, col, vis);
+            #else
+                return col;
+            #endif
+            }
+
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
@@ -176,7 +203,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 // Glow (jellyfish), optionally breathing with the bell pulse.
                 col += _EmissionColor.rgb * lerp(1.0, 0.4 + i.pulse, _GlowPulse);
 
-                col = MixFog(col, i.fogFactor);
+                col = WaterFog(col, i.positionWS);
                 return half4(col, 1.0);
             }
             ENDHLSL

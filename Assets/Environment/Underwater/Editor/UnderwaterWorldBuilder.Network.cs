@@ -10,6 +10,7 @@ using UnderPressure.Sea;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace UnderPressure.EditorTools
 {
@@ -18,6 +19,9 @@ namespace UnderPressure.EditorTools
         const float SeabedY = -12f;           // the trench floor the start section ends on
         const string MapAssetPath = WorldDir + "/Env_CanyonMap.asset";
         const float StartZ = -38f, NetworkStartZ = 95f;
+        // 2026-11-28 (user): same map, a bit more room between the rocks: every passage 5 m wider (2.5 m a side),
+        // every clearing, bulb and the station area 2 m more radius.
+        const float PassageWiden = 2.5f, ClearingWiden = 2f;
 
         struct NetNode { public string id; public float x, z; public CanyonMapData.NodeKind kind; public float radius; public NetNode(string id, float x, float z, CanyonMapData.NodeKind k, float r) { this.id = id; this.x = x; this.z = z; kind = k; radius = r; } }
         struct NetEdge { public string a, b; public float half; public float[] via; public NetEdge(string a, string b, float half, params float[] via) { this.a = a; this.b = b; this.half = half; this.via = via; } }
@@ -78,7 +82,7 @@ namespace UnderPressure.EditorTools
             }
             var nodes = new List<CanyonMapData.Node>();
             foreach (NetNode n in NetNodes)
-                nodes.Add(new CanyonMapData.Node { id = n.id, pos = new Vector2(n.x, n.z), kind = n.kind, radius = n.radius });
+                nodes.Add(new CanyonMapData.Node { id = n.id, pos = new Vector2(n.x, n.z), kind = n.kind, radius = n.radius > 0f ? n.radius + ClearingWiden : 0f });
 
             var edges = new List<CanyonMapData.Edge>();
             // The hand-placed start section is the first passage: straight from the back wall to the network.
@@ -90,7 +94,7 @@ namespace UnderPressure.EditorTools
                 ctrl.Add(new Vector2(a.x, a.z));
                 for (int i = 0; i + 1 < e.via.Length; i += 2) ctrl.Add(new Vector2(e.via[i], e.via[i + 1]));
                 ctrl.Add(new Vector2(b.x, b.z));
-                edges.Add(new CanyonMapData.Edge { a = e.a, b = e.b, half = e.half, points = CanyonMapData.SmoothLine(ctrl, 2f) });
+                edges.Add(new CanyonMapData.Edge { a = e.a, b = e.b, half = e.half + PassageWiden, points = CanyonMapData.SmoothLine(ctrl, 2f) });
             }
             // Junctions open up a little more than the widest passage that meets there (no scraping at the corner).
             foreach (CanyonMapData.Node n in nodes)
@@ -394,6 +398,7 @@ namespace UnderPressure.EditorTools
             beacon.transform.localPosition = new Vector3(0f, 17f, 2f);
             beacon.type = LightType.Point; beacon.color = new Color(1f, 0.72f, 0.4f); beacon.intensity = 3f; beacon.range = 40f;
             beacon.shadows = LightShadows.None;
+            beacon.gameObject.AddComponent<UniversalAdditionalLightData>();   // URP adds it anyway; keep it in the prefab, not as a scene override
             foreach (int side in new[] { -1, 1 })
             {
                 var flood = new GameObject(side < 0 ? "Flood_L" : "Flood_R").AddComponent<Light>();
@@ -402,6 +407,7 @@ namespace UnderPressure.EditorTools
                 flood.transform.localRotation = Quaternion.Euler(55f, side * -15f + 180f, 0f);
                 flood.type = LightType.Spot; flood.spotAngle = 70f; flood.color = new Color(0.85f, 0.95f, 1f); flood.intensity = 1.2f; flood.range = 26f;
                 flood.shadows = LightShadows.None;
+                flood.gameObject.AddComponent<UniversalAdditionalLightData>();
             }
         }
 

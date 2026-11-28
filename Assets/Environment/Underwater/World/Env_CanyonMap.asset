@@ -20,15 +20,15 @@ MonoBehaviour:
   - id: J1
     pos: {x: 0, y: 205}
     kind: 1
-    radius: 15
+    radius: 17.5
   - id: C1
     pos: {x: -100, y: 335}
     kind: 2
-    radius: 36
+    radius: 38
   - id: C2
     pos: {x: 105, y: 350}
     kind: 2
-    radius: 34
+    radius: 36
   - id: J2
     pos: {x: 0, y: 480}
     kind: 1
@@ -36,11 +36,11 @@ MonoBehaviour:
   - id: C3
     pos: {x: -165, y: 600}
     kind: 2
-    radius: 40
+    radius: 42
   - id: C4
     pos: {x: 140, y: 620}
     kind: 2
-    radius: 36
+    radius: 38
   - id: J4
     pos: {x: -5, y: 690}
     kind: 1
@@ -48,27 +48,27 @@ MonoBehaviour:
   - id: C5
     pos: {x: -25, y: 850}
     kind: 2
-    radius: 42
+    radius: 44
   - id: J3
     pos: {x: 150, y: 830}
     kind: 1
-    radius: 13
+    radius: 15.5
   - id: D1
     pos: {x: -95, y: 935}
     kind: 3
-    radius: 24
+    radius: 26
   - id: D2
     pos: {x: 5, y: 1015}
     kind: 3
-    radius: 26
+    radius: 28
   - id: D3
     pos: {x: 222, y: 880}
     kind: 3
-    radius: 24
+    radius: 26
   - id: G
     pos: {x: 210, y: 995}
     kind: 4
-    radius: 38
+    radius: 40
   edges:
   - a: Start_Back
     b: S
@@ -135,7 +135,7 @@ MonoBehaviour:
     - {x: 0, y: 95}
   - a: S
     b: J1
-    half: 11
+    half: 13.5
     points:
     - {x: 0, y: 95}
     - {x: 0.18345301, y: 97.25738}
@@ -190,7 +190,7 @@ MonoBehaviour:
     - {x: 0, y: 205}
   - a: J1
     b: C1
-    half: 10
+    half: 12.5
     points:
     - {x: 0, y: 205}
     - {x: -1.651862, y: 206.42061}
@@ -269,7 +269,7 @@ MonoBehaviour:
     - {x: -100, y: 335}
   - a: J1
     b: C2
-    half: 9
+    half: 11.5
     points:
     - {x: 0, y: 205}
     - {x: 1.5253904, y: 206.53735}
@@ -355,7 +355,7 @@ MonoBehaviour:
     - {x: 105, y: 350}
   - a: C1
     b: J2
-    half: 9
+    half: 11.5
     points:
     - {x: -100, y: 335}
     - {x: -98.437386, y: 336.51514}
@@ -441,7 +441,7 @@ MonoBehaviour:
     - {x: 0, y: 480}
   - a: C2
     b: J2
-    half: 10
+    half: 12.5
     points:
     - {x: 105, y: 350}
     - {x: 103.36238, y: 351.44162}
@@ -521,7 +521,7 @@ MonoBehaviour:
     - {x: 0, y: 480}
   - a: C1
     b: C3
-    half: 11
+    half: 13.5
     points:
     - {x: -100, y: 335}
     - {x: -100.763824, y: 337.01227}
@@ -652,7 +652,7 @@ MonoBehaviour:
     - {x: -165, y: 600}
   - a: C2
     b: C4
-    half: 8
+    half: 10.5
     points:
     - {x: 105, y: 350}
     - {x: 105.98663, y: 351.92053}
@@ -784,7 +784,7 @@ MonoBehaviour:
     - {x: 140, y: 620}
   - a: J2
     b: J4
-    half: 13
+    half: 15.5
     points:
     - {x: 0, y: 480}
     - {x: -0.27038312, y: 482.1264}
@@ -884,7 +884,7 @@ MonoBehaviour:
     - {x: -5, y: 690}
   - a: C3
     b: J4
-    half: 8
+    half: 10.5
     points:
     - {x: -165, y: 600}
     - {x: -163.00806, y: 600.8515}
@@ -972,7 +972,7 @@ MonoBehaviour:
     - {x: -5, y: 690}
   - a: J4
     b: C4
-    half: 8
+    half: 10.5
     points:
     - {x: -5, y: 690}
     - {x: -3.1945953, y: 688.77155}
@@ -1050,7 +1050,7 @@ MonoBehaviour:
     - {x: 140, y: 620}
   - a: J4
     b: C5
-    half: 12
+    half: 14.5
     points:
     - {x: -5, y: 690}
     - {x: -4.6829376, y: 692.1655}
@@ -1130,7 +1130,7 @@ MonoBehaviour:
     - {x: -25, y: 850}
   - a: C3
     b: C5
-    half: 9
+    half: 11.5
     points:
     - {x: -165, y: 600}
     - {x: -164.58282, y: 602.08887}
@@ -1272,7 +1272,7 @@ MonoBehaviour:
     - {x: -25, y: 850}
   - a: C3
     b: D1
-    half: 10
+    half: 12.5
     points:
     - {x: -165, y: 600}
     - {x: -166.16716, y: 601.76935}
@@ -1538,7 +1538,7 @@ MonoBehaviour:
     - {x: -95, y: 935}
   - a: C5
     b: D2
-    half: 8
+    half: 10.5
     points:
     - {x: -25, y: 850}
     - {x: -24.729301, y: 852.2062}
@@ -1618,7 +1618,7 @@ MonoBehaviour:
     - {x: 5, y: 1015}
   - a: C4
     b: J3
-    half: 9
+    half: 11.5
     points:
     - {x: 140, y: 620}
     - {x: 140.91635, y: 622.0019}
@@ -1722,7 +1722,7 @@ MonoBehaviour:
     - {x: 150, y: 830}
   - a: J3
     b: D3
-    half: 8
+    half: 10.5
     points:
     - {x: 150, y: 830}
     - {x: 151.85724, y: 830.7845}
@@ -1768,7 +1768,7 @@ MonoBehaviour:
     - {x: 222, y: 880}
   - a: J3
     b: G
-    half: 8
+    half: 10.5
     points:
     - {x: 150, y: 830}
     - {x: 149.80457, y: 832.2124}
@@ -1866,5 +1866,5 @@ MonoBehaviour:
   - C4
   - J3
   - G
-  boundsMin: {x: -254.43211, y: -48}
-  boundsMax: {x: 248, y: 1041}
+  boundsMin: {x: -256.93213, y: -48}
+  boundsMax: {x: 250, y: 1043}

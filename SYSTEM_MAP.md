@@ -141,3 +141,9 @@ Authority: the server decides hits and sends `RpcHullImpact`; collision runs on 
 | `Scripts/Submarine/HullImpactFeel.cs` | + scraping bumps and shake from `SubmarineDrive.scrape` |
 
 Removed: `Environment/Scripts/CanyonRoute.cs`, `UnderwaterWorldBuilder.Corridor.cs`. Authority: `scrape` is a server SyncVar; the minimap reads each peer's simulated pose.
+
+## 2026-11-28 — Underwater fog colours
+
+| Script | What it does |
+|---|---|
+| `Environment/Scripts/UnderwaterFog.cs` | pushes the underwater sky's gradient colours (linear) as shader globals `_UP_SkyHorizon/_UP_SkyShallow/_UP_SkyDeep/_UP_SkyParams`; `Lit_Env_Underwater` fades distant geometry into them |

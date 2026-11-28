@@ -40,7 +40,9 @@ namespace UnderPressure.EditorTools
         // does not override that. Set PixelationOn = true to bring it back.
         const float PixelationScale = 0.99f;
         const bool PixelationOn = false;
-        const float FogStart = 12f, FogEnd = 70f, FarClip = 90f;
+        // 2026-11-28: fog end 70 → 85 and far clip 90 → 110 so rocks come out of the water earlier and more gently
+        // (the shader eases the fog and fades into the sky's own colour in each direction, see UnderwaterFog).
+        const float FogStart = 12f, FogEnd = 85f, FarClip = 110f;
 
         // ---------- canyon layout (level-designer pass, 2026-11-28): name, type, centre, size w×h×d, yaw, rough ----------
         enum Kind { Slab, Column, Buttress, Shelf, Boulder, Talus }
@@ -175,6 +177,9 @@ namespace UnderPressure.EditorTools
                 jellies.transform.localPosition = new Vector3(0, 4, 30);
                 jellies.jellyMesh = jellyMesh; jellies.material = jellyMat; jellies.count = 9;
                 jellies.areaSize = new Vector3(14, 10, 50); jellies.seed = 21;
+
+                // Distant geometry fades into the sky's water colour (shader globals from the sky material).
+                world.AddComponent<UnderwaterFog>().sky = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_UnderwaterSky.mat");
 
                 // Subtle VolFx look (whole screen).
                 var volGo = new GameObject("Env_Underwater_Volume");

@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 10:11 (UTC+3)
+**Son güncelleme:** 2026-11-28 10:29 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -45,11 +45,12 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer.
 
-🟡 Kanyon ağı (labirent): başlangıç bölümünden sonra kanyon tek bir gövdeden ikiye, sonra üç-dört kola ayrılır; kollar birbirine tekrar tekrar bağlanır, aralarında elmas biçimli kaya adaları kalır. Klasik labirentten farkı, aynı yere birden çok yoldan gidilebilmesidir. Ağ yaklaşık 500 m genişliğinde ve 950 m uzunluğundadır; toplam ~3,6 km yol, 17 geçit vardır. Geçitler 16–28 m genişliğindedir.
-- Açıklıklar: beş geniş açık alan (yarıçap 34–42 m), her biri üç-dört yola bağlanır; zemininde birkaç kaya bloğu, içinde denizanaları ve büyük balıklar vardır. Biri (en geniş ve en düz kolun sonundaki) bir tuzaktır: oradan yalnızca çıkmaz bir yol devam eder.
+🟡 Kanyon ağı (labirent): başlangıç bölümünden sonra kanyon tek bir gövdeden ikiye, sonra üç-dört kola ayrılır; kollar birbirine tekrar tekrar bağlanır, aralarında elmas biçimli kaya adaları kalır. Klasik labirentten farkı, aynı yere birden çok yoldan gidilebilmesidir. Ağ yaklaşık 500 m genişliğinde ve 950 m uzunluğundadır; toplam ~3,6 km yol, 17 geçit vardır. Geçitler 21–31 m genişliğindedir (harita aynı kalarak her geçit 5 m genişletildi).
+- Açıklıklar: beş geniş açık alan (yarıçap 36–44 m), her biri üç-dört yola bağlanır; zemininde birkaç kaya bloğu, içinde denizanaları ve büyük balıklar vardır. Biri (en geniş ve en düz kolun sonundaki) bir tuzaktır: oradan yalnızca çıkmaz bir yol devam eder.
 - Çıkmazlar: üç çıkmaz sokak vardır (sol üstte geri kıvrılan bir kanca, ortada yuvarlak bir çıkmaz, sağda bir yan çatal); hepsinin sonunda geri vitesi olmayan denizaltının dönebileceği kadar geniş bir cep vardır. Keskin açılı kavşaklar da dönebilecek kadar geniş açılır.
 - Doğru yer: tek bir doğru yer vardır, ağın sağ üst köşesinde, tek bir dar geçitle girilen bir açıklıkta duran bir araştırma istasyonu (ayaklar üstünde platform, ışıklı pencereli kubbe, iki modül, tepesinde sıcak renkli bir işaret ışığı olan direk). En kısa doğru yol yaklaşık 900 m'dir (Tam hızla 3,5 dakika). ❓ AÇIK: istasyona varınca ne olacağı (kurtulma) henüz tasarlanmadı ve kurulmadı.
 - Minimap: ağın tepeden görünen bir haritası (yollar, açıklıklar, istasyon) ve denizaltının yeri ile yönü oyunun içinde hazırdır ama hiçbir yerde gösterilmez. ❓ AÇIK: nerede gösterileceğine kullanıcı karar verecek.
+- Uzaktaki kayalar suyun içinden yumuşakça belirir: görüş ~85 m'ye kadar kademeli açılır ve kayalar uzakta tam arkalarındaki suyun rengine karışır (sert kenarlı koyu siluetler yok).
 - Balık sürüleri yollar boyunca, denizanaları ve büyük balıklar açıklıklarda tekrar eder. Kayalar, deniz tabanı ve kanyon duvarları denizaltıyı durdurur (bkz. Sürüş — çarpma); denizaltı ağın dışına çıkamaz; hasar henüz yoktur.
 
 🟡 Pruvada dışarıdaki suya bakan iki projektör ve geniş, zayıf bir dolgu ışığı vardır; dümenci önündeki kaya yüzlerini bu ışıkta görür. Pruvanın altından ve kıçtan arada bir kabarcık öbekleri yükselir.
@@ -123,3 +124,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: denizaltı burnunun baktığı yöne gider (burun yukarı = tırmanır); kayalar ve deniz tabanı gövdeyi durdurur; çarpınca tüm oyuncular boğuk bir çarpma sesi duyar ve ekranları sallanır. Derinlik sınırı −8…+3 m'den taban…+15 m'ye genişletildi; bakış burnun eğimini artık sönümlemiyor.
 - 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: derinlik sınırı daraltıldı (−8…+5 m); denizaltı kanyonun dışına çıkamaz (duvar boşlukları, başlangıcın arkası ve koridor sonu kapalı); gövde kayaların içine asla girmez; sert çarpmada hafif geri tepme (geri vites yerine sıkışmayı önler).
 - 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: harita, kullanıcının çizimine göre birbirine bağlanan çok yollu bir kanyon labirentine dönüştü (5 açıklık, 3 çıkmaz, sağ üstte tek doğru yer: istasyon; kurtulma sistemi henüz yok, ❓ AÇIK); minimap kuruldu ama gösterilmiyor (yeri ❓ AÇIK); duvar dibinden giderken sarsıntı ve çarpma sesi sürer; yandan çarpınca karşı tarafa atar.
+- 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: uzaktaki kayalar yumuşakça ve daha erken belirsin (görüş 70 → 85 m, sis suyun rengine karışır); kayaların arası biraz açılsın, harita aynı kalsın (geçitler +5 m, açıklıklar +2 m yarıçap).

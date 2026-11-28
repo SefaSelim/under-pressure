@@ -19,7 +19,7 @@ RenderSettings:
   m_FogMode: 1
   m_FogDensity: 0.01
   m_LinearFogStart: 12
-  m_LinearFogEnd: 70
+  m_LinearFogEnd: 85
   m_AmbientSkyColor: {r: 0.28, g: 0.27, b: 0.22, a: 1}
   m_AmbientEquatorColor: {r: 0.38, g: 0.36, b: 0.27, a: 1}
   m_AmbientGroundColor: {r: 0.48, g: 0.43, b: 0.31, a: 1}
@@ -1627,7 +1627,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.05
-  far clip plane: 90
+  far clip plane: 110
   field of view: 62.6
   orthographic: 0
   orthographic size: 5

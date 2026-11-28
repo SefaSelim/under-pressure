@@ -319,3 +319,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: başlangıç eğitimi. Karanlık kabin, masadaki telsizden boğuk ses, bulmacalar sırayla (sonar, kablo, sigorta, oksijen) ve sadece o bulmacaya spot ışığı; 20 sn ya da yanlışta giderek sertleşen 3 ipucu; sonda sinyal bozucu, telsiz kesilir, ışıklar gelir. Sesler şimdilik yer tutucu (Türkçe TTS).
 - 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimde telsiz ayarı ve mors kodu iki ayrı ders oldu (ayrı metinler); mors dersinde soldaki sonar ekranı ile sağdaki mors tablosu da aydınlanır.
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors dersinde telsizin ışığı da açık kalır (üç yere aynı anda spot).
+- 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim replikleri kısaltıldı; ses kısa, öz ve sert konuşur.

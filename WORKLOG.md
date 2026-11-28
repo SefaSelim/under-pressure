@@ -928,3 +928,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Asked: keep the light on the radio in the Morse lesson as well, three lights at once.
 - Changed: `TutorialSetup.cs` (SonarCode spots: + Radio_Pressed_Case), `TutorialConfig.asset` re-run. Checked in Play Mode: 3 spots on in the Morse lesson (picture).
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial lines shorter and curter
+- Asked: shorten the lines; harsh, summary-like, short and to the point.
+- Changed: `TUTORIAL_LINES.md` (all 22 lines rewritten, same meaning, about half as long), placeholder WAVs regenerated (Turkish TTS), `TutorialConfig.asset` re-run (subtitles). Total placeholder speech 133 s.
+- Status: committed; pushed with branch v0.15-tutorial

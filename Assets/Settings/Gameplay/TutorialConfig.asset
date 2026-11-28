@@ -83,70 +83,70 @@ MonoBehaviour:
   lines:
   - id: TUT_00
     clip: {fileID: 8300000, guid: 82e3fbe779c62c14d917cc58ebc93d25, type: 3}
-    subtitle: "Yolda\u015Flar, beni duyuyor musunuz? Buras\u0131 merkez. I\u015F\u0131klar\u0131 ben k\u0131st\u0131m, sakin olun. Yola \xE7\u0131kmadan \xF6nce ikinizin de gemideki her ar\u0131zay\u0131 bir kez giderebildi\u011Fini g\xF6rmem laz\u0131m."
+    subtitle: "Merkez konu\u015Fuyor. I\u015F\u0131klar\u0131 ben kestim. Yola \xE7\u0131kmadan \xF6nce her ar\u0131zay\u0131 bir kez \xE7\xF6zeceksiniz. Dinleyin."
   - id: TUT_R0
     clip: {fileID: 8300000, guid: 523e75ca771984a4292b1e46eb865ac1, type: 3}
-    subtitle: "\xD6nce telsiz. Amerikal\u0131lar\u0131n sinyalini yakalamak i\xE7in do\u011Fru kanal\u0131 bulmal\u0131s\u0131n\u0131z. Soldaki d\xFC\u011Fme frekans\u0131n tam k\u0131sm\u0131n\u0131, sa\u011Fdaki d\xFC\u011Fme noktadan sonras\u0131n\u0131 ayarlar. Frekans\u0131 tutturun ve do\u011Fru y\xF6n tu\u015Funa bas\u0131n."
+    subtitle: "\xD6nce telsiz. Sol d\xFC\u011Fme frekans\u0131n tam\u0131, sa\u011F d\xFC\u011Fme k\xFCsurat\u0131. Frekans\u0131 tutturun, do\u011Fru y\xF6ne bas\u0131n."
   - id: TUT_R1
     clip: {fileID: 8300000, guid: ae0f4880829927740aba05920fe0e098, type: 3}
-    subtitle: "Ne bekliyorsunuz? Sonar ekran\u0131nda aranan frekans yaz\u0131yor. D\xFC\u011Fmeleri ona getirin."
+    subtitle: "Ne bekliyorsunuz? Frekans sonar ekran\u0131nda yaz\u0131yor."
   - id: TUT_R2
     clip: {fileID: 8300000, guid: 33d96349c0300534d95dfc224421ce76, type: 3}
-    subtitle: "Yolda\u015Flar, ekran\u0131 okuyun! Sol d\xFC\u011Fme tam say\u0131y\u0131, sa\u011F d\xFC\u011Fme k\xFCsurat\u0131 ayarlar. Frekans tutunca ekrandaki y\xF6n\xFCn tu\u015Funa bas\u0131n."
+    subtitle: "Ekran\u0131 okuyun! Sol tam say\u0131, sa\u011F k\xFCsurat. Sonra ekrandaki y\xF6n."
   - id: TUT_R3
     clip: {fileID: 8300000, guid: e7b50051104aa2349a489c0b622e7ce1, type: 3}
-    subtitle: "Peki, tane tane anlat\u0131yorum. Sonar ekran\u0131ndaki frekans\u0131n tam\u0131n\u0131 sol d\xFC\u011Fmeyle, noktadan sonras\u0131n\u0131 sa\u011F d\xFC\u011Fmeyle aynen yap\u0131n. Sonra ekranda yazan y\xF6n\xFCn tu\u015Funa bas\u0131n. Telsizden mors sesi gelmeye ba\u015Flay\u0131nca tamamd\u0131r."
+    subtitle: "B\u0131kt\u0131m. Ekrandaki frekans\u0131 aynen \xE7evirin, yazan y\xF6ne bas\u0131n. Mors sesi gelince tamam."
   - id: TUT_M0
     clip: {fileID: 8300000, guid: fd2690a111605194d86bcc518fde276e, type: 3}
-    subtitle: "Sinyal geldi. \u015Eimdi telsizden gelen mors kodunu dinleyin. Sa\u011Fdaki duvarda tebe\u015Firle \xE7izilmi\u015F mors tablosu var. Kelimeyi \xE7\xF6z\xFCn ve soldaki sonar\u0131n klavyesine yaz\u0131n."
+    subtitle: "Sinyal geldi. Morsu dinleyin, sa\u011Fdaki tabloyla \xE7\xF6z\xFCn, soldaki klavyeye yaz\u0131n."
   - id: TUT_M1
     clip: {fileID: 8300000, guid: 1501c8c9a750ea7459c7443b9e7b3dd4, type: 3}
-    subtitle: "H\xE2l\xE2 m\u0131? K\u0131sa ses nokta, uzun ses \xE7izgi. Harfleri sa\u011Fdaki tabloda bulun."
+    subtitle: "H\xE2l\xE2 m\u0131? K\u0131sa nokta, uzun \xE7izgi."
   - id: TUT_M2
     clip: {fileID: 8300000, guid: 1ed081a80c52882449ce4655ae59fcbb, type: 3}
-    subtitle: "Yolda\u015Flar, bu kadar zor olmamal\u0131! Telsizin ekran\u0131nda sesler de ak\u0131yor, oradan okuyun. Her harfi tabloyla e\u015Fle\u015Ftirin ve s\u0131rayla yaz\u0131n."
+    subtitle: "Bu kadar zor de\u011Fil! Telsiz ekran\u0131ndan okuyun, tabloyla e\u015Fle\u015Ftirin."
   - id: TUT_M3
     clip: {fileID: 8300000, guid: 285237de04d4e444f9e9c388e3c31545, type: 3}
-    subtitle: "B\u0131kt\u0131m sizden. Telsiz ekran\u0131nda akan noktalar\u0131 ve \xE7izgileri tek tek okuyun. Sa\u011Fdaki tablodan her birinin hangi harf oldu\u011Funu bulun. Kelimeyi soldaki klavyeye yaz\u0131n ve G\u0130R tu\u015Funa bas\u0131n. Yanl\u0131\u015F yazarsan\u0131z silin, ba\u015Ftan yaz\u0131n."
+    subtitle: "Son kez. Ekrandaki i\u015Faretleri tek tek tabloda bulun, kelimeyi yaz\u0131n, G\u0130R'e bas\u0131n."
   - id: TUT_W0
     clip: {fileID: 8300000, guid: e99cda613b6d66449b097850deeb88a9, type: 3}
-    subtitle: "\u015Eimdi d\xFCmen. Kablolar f\u0131rlad\u0131, d\xFCmenin elektri\u011Fi yok. D\xFCmenin alt\u0131ndaki dolaba e\u011Filin, yanan lambaya bak\u0131n ve kablolar\u0131 do\u011Fru yuvalara tak\u0131n."
+    subtitle: "D\xFCmen kablolar\u0131 koptu. D\xFCmenin alt\u0131ndaki dolab\u0131 a\xE7\u0131n, yanan lambaya g\xF6re kablolar\u0131 tak\u0131n."
   - id: TUT_W1
     clip: {fileID: 8300000, guid: 6b896b6d8558a59408ecd8077859e4bd, type: 3}
-    subtitle: "H\xE2l\xE2 m\u0131? Dolapta hangi lamba yan\u0131yor, \xF6nce ona bak\u0131n. Her lamban\u0131n kendi kart\u0131 var."
+    subtitle: "Lambaya bak\u0131n! Her lamban\u0131n kart\u0131 var."
   - id: TUT_W2
     clip: {fileID: 8300000, guid: f06fde48298477d4fa3ce0b287918e19, type: 3}
-    subtitle: "Dikkat edin yolda\u015Flar, ger\xE7ek bir ar\u0131zada ikinci yanl\u0131\u015Fta k\u0131sa devre olur! Kartta her kablonun hangi i\u015Farete gidece\u011Fi yaz\u0131yor. Rengi bulun, i\u015Fareti bulun, tak\u0131n."
+    subtitle: "Dikkat! Ger\xE7ekte ikinci hata k\u0131sa devre demek. Kartta her kablonun i\u015Fareti yaz\u0131yor."
   - id: TUT_W3
     clip: {fileID: 8300000, guid: 54b960f43b3b15f49b140edb512af3c1, type: 3}
-    subtitle: "Yeter. Yanan lamban\u0131n rengini bulun. Karttaki o rengin sat\u0131r\u0131nda d\xF6rt i\u015Faret var. D\xF6rt kabloyu, dolaptaki ayn\u0131 i\u015Faretli yuvalara tek tek tak\u0131n. Bu kadar basit."
+    subtitle: "Yeter. Lamban\u0131n rengini bulun, karttaki d\xF6rt i\u015Farete g\xF6re d\xF6rt kabloyu tak\u0131n. Bu kadar."
   - id: TUT_F0
     clip: {fileID: 8300000, guid: aa7f1699863637c47bddcf27fd7fc8f0, type: 3}
-    subtitle: "Elektrik gitti. K\u0131\xE7taki bas\u0131n\xE7 kap\u0131s\u0131n\u0131n yan\u0131nda sigorta kutusu var. Kapa\u011F\u0131n\u0131 a\xE7\u0131n, lambalara bak\u0131n ve do\u011Fru sigortay\u0131 \xE7ekin."
+    subtitle: "Elektrik gitti. Arka kap\u0131n\u0131n yan\u0131ndaki sigorta kutusunu a\xE7\u0131n, do\u011Fru sigortay\u0131 \xE7ekin."
   - id: TUT_F1
     clip: {fileID: 8300000, guid: 67bba87356171324bbd5e6c4c31bc09a, type: 3}
-    subtitle: "Lambalara iyi bak\u0131n. Hangi renk yan\u0131yor, ka\xE7 tanesi yan\u0131yor?"
+    subtitle: "Lambalara bak\u0131n. Renk ve say\u0131."
   - id: TUT_F2
     clip: {fileID: 8300000, guid: 733adec1b995fc14489498f7ad9425e5, type: 3}
-    subtitle: "Kapa\u011F\u0131n i\xE7inde not var yolda\u015Flar, okuyun \u015Funu! Renk size harfi verir, yanan lamba say\u0131s\u0131 da numaray\u0131."
+    subtitle: "Kapaktaki notu okuyun! Renk harfi, lamba say\u0131s\u0131 numaray\u0131 verir."
   - id: TUT_F3
     clip: {fileID: 8300000, guid: fc39e83f2b842724c8d8b573b057a8ae, type: 3}
-    subtitle: "B\u0131kt\u0131m art\u0131k. Kapa\u011F\u0131n i\xE7indeki notta yanan rengin harfini bulun. Ka\xE7 lamba yan\u0131yorsa o numaray\u0131 al\u0131n. O harf ile o numaran\u0131n yazd\u0131\u011F\u0131 sigortay\u0131 \xE7ekin. Mesela Z \xFC\xE7."
+    subtitle: "B\u0131kt\u0131m sizden. Rengin harfi, lambalar\u0131n say\u0131s\u0131. O sigortay\u0131 \xE7ekin. Mesela Z \xFC\xE7."
   - id: TUT_O0
     clip: {fileID: 8300000, guid: f69074b650307f4439c8cff52e34ca69, type: 3}
-    subtitle: "Son olarak oksijen. T\xFCplerde bas\u0131n\xE7 y\xFCkseliyor, patlarsa hepimiz biteriz. Pompalar\u0131n ba\u015F\u0131na birer ki\u015Fi ge\xE7in ve ikiniz ayn\u0131 anda bas\u0131l\u0131 tutun."
+    subtitle: "Son olarak oksijen. Bas\u0131n\xE7 y\xFCkseliyor. Pompalara birer ki\u015Fi, ayn\u0131 anda bas\u0131l\u0131 tutun."
   - id: TUT_O1
     clip: {fileID: 8300000, guid: c240d3bdb470c224bb3427f84f2578b3, type: 3}
-    subtitle: "Tek ba\u015F\u0131n\u0131za olmaz! \u0130kiniz birden, ayn\u0131 anda bas\u0131n ve b\u0131rakmay\u0131n."
+    subtitle: "Tek ba\u015F\u0131n\u0131za olmaz! \u0130kiniz birden."
   - id: TUT_O2
     clip: {fileID: 8300000, guid: 150b431fa03a85d4b863c11ef66a5087, type: 3}
-    subtitle: "B\u0131rakmay\u0131n dedim! Bas\u0131n\xE7 bitene kadar iki pompay\u0131 da birlikte tutun. Y\xFCzde ellinin alt\u0131ndayken bo\u015Faltamazs\u0131n\u0131z."
+    subtitle: "B\u0131rakmay\u0131n! Bas\u0131n\xE7 bitene kadar ikiniz de tutun."
   - id: TUT_O3
     clip: {fileID: 8300000, guid: 8e09f74331b17084c865ac28873da8b5, type: 3}
-    subtitle: "Son kez s\xF6yl\xFCyorum. Biriniz bir pompaya, \xF6b\xFCr\xFCn\xFCz di\u011Fer pompaya. \u0130kiniz ayn\u0131 anda sol t\u0131ka bas\u0131l\u0131 tutun ve g\xF6sterge s\u0131f\u0131ra inene kadar sak\u0131n b\u0131rakmay\u0131n."
+    subtitle: "Son kez. Biriniz bir pompaya, \xF6b\xFCr\xFC di\u011Ferine. \u0130kiniz bas\u0131l\u0131 tutun, s\u0131f\u0131ra inene kadar b\u0131rakmay\u0131n."
   - id: TUT_99
     clip: {fileID: 8300000, guid: 37c04a2b0aaeab14383973a73039796b, type: 3}
-    subtitle: "Aferin yolda\u015Flar, haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. San\u0131r\u0131m sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z yolda\u015Flar. Sizi evde bekl..."
+    subtitle: "Haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z, yolda\u015Flar. Sizi evde bekl..."
   radioName: Tutorial_Radio
   spotColor: {r: 1, g: 0.92, b: 0.78, a: 1}
   spotIntensity: 7

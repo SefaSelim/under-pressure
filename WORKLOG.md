@@ -425,3 +425,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: see CURRENT_STATE 2026-11-28 "Canyon maze…". The Editor hung "compiling" for ~1 h before; the user restarted it.
 - Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
 - Status: committed; pushed with branch v0.8-helm-drive
+
+### 2026-11-28 10:17 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Fix: submarine stopped where the start section meets the maze
+- Asked: at the start the submarine got stuck as if something were in front.
+- Cause: `CanyonMapData.SignedDistance` skipped every other passage once the point was inside the first one (its quick box test compared a box distance of 0 against a negative distance), so the end of the start passage (z ≈ 101) acted as a wall for the lane.
+- Fixed: the quick test now uses a true lower bound (box distance outside the grown box, −half inside). `Assets/Environment/Scripts/CanyonMapData.cs` only; no scene, prefab or settings change.
+- Checks (Play Mode host, 60 fps replay from the real start (0, 0)): straight ahead at Half/Full now runs on into the maze (stops only at the rock between the two branches at J1); the four autopilot routes from the start all reach their ends (correct route 231 s), max overlap 0.000 m, 0 bound violations.
+- Status: committed; pushed with branch v0.8-helm-drive

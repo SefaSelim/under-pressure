@@ -81,8 +81,12 @@ namespace UnderPressure.Sea
                 // Cheap reject: the box distance is a lower bound.
                 float bx = Mathf.Max(e.box.xMin - p.x, 0f, p.x - e.box.xMax);
                 float by = Mathf.Max(e.box.yMin - p.y, 0f, p.y - e.box.yMax);
-                if (best < float.MaxValue && Mathf.Sqrt(bx * bx + by * by) >= best)
-                    continue;   // the grown box is closer than the passage itself, so nothing better here
+                // Lower bound of this passage's distance: outside its grown box at least the box distance, inside it
+                // at least -half. Skip it when even that cannot beat what was found.
+                float boxDist = Mathf.Sqrt(bx * bx + by * by);
+                float lower = boxDist > 0f ? boxDist : -e.half;
+                if (lower >= best)
+                    continue;
                 float d = DistanceToLine(e.points, p, out _) - e.half;
                 if (d < best) best = d;
             }

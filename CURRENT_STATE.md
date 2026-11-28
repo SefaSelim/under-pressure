@@ -155,3 +155,7 @@ What is actually implemented today. Update it when an implementation is finished
 - Feel: `SubmarineDrive.scrape` (SyncVar 0–1) while within 1 s of rock contact and moving/pushing → `HullImpactFeel` keeps a trauma floor and plays impact bumps every 0.22–0.7 s. Recoil now = 0.8 + 0.6 × (speed into rock + 0.35 × hull speed) m/s straight off the rock (sideways for side hits), threshold 1 m/s into rock, a yaw kick away from the rock (up to 14°/s), and the hull keeps 70 % of its along-rock speed, so it bumps along walls instead of stopping.
 - Runtime collision scene: 113,729 convex chunks (was 37,754).
 - Checked (Play Mode host, 60 fps replay through `Step`, autopilot with random nose): S→J1→C2→C4→J3→G reached in 208 s (900 m), decoy …→C5→D2 214 s, hook …→C3→D1 241 s, hairpin route …→J2→J4→C4→J3→D3 294 s (23 bumps); every run max overlap 0.000 m, 0 bound violations, depth −8…+5. Side hit at 35°/Full: thrown 1.44 m sideways, bow kicked 6° away; along a wall at ~8°: bumps every ~2 s, scrape 1.0 for ~1.5 s after each, keeps 3–4 m/s. Not checked: real mouse, two peers, listening.
+
+## 2026-11-28 — Fix: lane wall at the start/maze joint
+
+- `CanyonMapData.SignedDistance` early-out fixed (it ignored all passages after the first containing one, so the start passage's end at z ≈ 101 blocked the submarine). Routes re-run from the true start: all four reach their ends, overlap 0, bound violations 0.

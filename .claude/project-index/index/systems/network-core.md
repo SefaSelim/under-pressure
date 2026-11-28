@@ -1,14 +1,14 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `08f70b4361` (2026-11-28).
+Index of commit `8ca947830d` (2026-11-28).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
 Docs: SYSTEM_MAP.md#startup-and-dependency-flow (anchor not found) · SYSTEM_MAP.md#network-authority-and-data-contracts (anchor not found) · SYSTEM_MAP.md#scaling-by-player-count-2026-09-22 (anchor not found)
 
-5 scripts, 0 networked, 959 lines.
+5 scripts, 0 networked, 960 lines.
 
-### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1282 tok, rank 4.7)
+### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1282 tok, rank 4.3)
 A small status line (Steam name, host/connected, players) and the F2 friend invite list.
 - types: InviteOverlay (MonoBehaviour) · ns UnderPressure.Multiplayer
 - authority: local
@@ -19,7 +19,7 @@ A small status line (Steam name, host/connected, players) and the F2 friend invi
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran
 - last commit: 2026-11-28
 
-### SteamBootstrap — `Assets/Scripts/Multiplayer/SteamBootstrap.cs` (192 l, ~1921 tok, rank 11.4)
+### SteamBootstrap — `Assets/Scripts/Multiplayer/SteamBootstrap.cs` (192 l, ~1921 tok, rank 9.7)
 Starts Steam when the game starts, runs its callbacks every frame and shuts it down at the end. Without a Steam client (or with useSteam off, or the -nosteam switch) it stays off and the game hosts and joins over IP (KCP).
 - types: SteamBootstrap (MonoBehaviour) · ns UnderPressure.Multiplayer
 - uses: SteamLobby, SteamSettings
@@ -28,7 +28,7 @@ Starts Steam when the game starts, runs its callbacks every frame and shuts it d
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran
 - last commit: 2026-11-28
 
-### SteamLobby — `Assets/Scripts/Multiplayer/SteamLobby.cs` (356 l, ~3700 tok, rank 11.8)
+### SteamLobby — `Assets/Scripts/Multiplayer/SteamLobby.cs` (356 l, ~3700 tok, rank 9.8)
 A room over Steam: the host opens a Steam lobby next to its Mirror host, a friend is invited to it, and accepting an invite (or "Join game" in the friends list) joins the lobby and connects to the host's Steam ID through FizzyStea…
 - types: SteamLobby (MonoBehaviour), Friend (struct) · ns UnderPressure.Multiplayer
 - uses: SteamBootstrap, SteamSettings, UPNetworkManager
@@ -37,7 +37,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran
 - last commit: 2026-11-28
 
-### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 78.3)
+### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 68.1)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
 - types: SteamSettings (ScriptableObject) · ns UnderPressure.Multiplayer
 - used by: SteamBootstrap, SteamLobby · tools/tests: 2
@@ -45,12 +45,12 @@ How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### UPNetworkManager — `Assets/Scripts/Multiplayer/UPNetworkManager.cs` (235 l, ~2286 tok, rank 6.0)
+### UPNetworkManager — `Assets/Scripts/Multiplayer/UPNetworkManager.cs` (236 l, ~2326 tok, rank 5.2)
 The game's Mirror manager. Two players, one scene (the cabin), no online/offline scenes.
 - types: UPNetworkManager (NetworkManager) · ns UnderPressure.Multiplayer
-- uses: SteamBootstrap, SteamLobby
+- uses: IntroDirector, SteamBootstrap, SteamLobby
 - used by: SteamLobby · tools/tests: 1
 - placed: SampleScene x1 (Network)
-- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:242 2026-11-28 — Oxygen pressure station (code) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking
-- worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran | WORKLOG.md:641 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code
+- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:242 2026-11-28 — Oxygen pressure station (code) | SYSTEM_MAP.md:262 2026-11-28 — Opening intro | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:179 2026-11-28 — Opening intro ("PROJECT SILENT")
+- worklog: WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran | WORKLOG.md:641 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code | WORKLOG.md:668 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.12-oxygen-station — Opening intro "PROJECT SILENT"
 - last commit: 2026-11-28

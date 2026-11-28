@@ -175,3 +175,10 @@ What is actually implemented today. Update it when an implementation is finished
 - Dev keys (debug builds, host): F6 pressure → 74 / 89 / 98 %; F5 stand-in partner (fills alone, one pump counts as two).
 - Not done: the submarine gliding during a vent (no submarine driving on this branch); the other player's hands on the pump.
 - Not tested: anything in Unity. The C# was compiled outside Unity against the 6000.6 and Mirror DLLs (0 errors, no Mirror weaver); the 37 pressure-rule tests ran under dotnet/NUnit, not the Unity Test Runner. Not seen: the swelling (the earlier model note says cylinder A did not bulge in one Play Mode test), the part names found at runtime, the restart over Steam, two players.
+
+## 2026-11-28 — Opening intro ("PROJECT SILENT")
+
+- The game now opens with a ~49 s in-engine intro before hosting: medal (original emblem, turns once on black, glint and ping, "PROJECT SILENT" + loading line) → green phosphor dossier screen → North Atlantic map with the route to the last contact → submarine from outside (from ahead of the bow, along the starboard side) → two agents in the cabin (helm, sonar screens) with flickering lamps → sonar boot with contacts astern → "UNDER PRESSURE". Sounds are synthesised.
+- Space / Enter / Esc skip it (0.45 s fade). It plays once per launch (not again after the oxygen restart). `UPNetworkManager` hosts only when it ends, so oxygen, mandatory events and spawning wait for it; a join that brings the local player in ends it. `-nointro` on the command line, or `IntroConfig › playIntro` / `playInEditor` off, skips it.
+- Seen in the Editor (Play Mode, game view captures): every shot renders; whole run 49.0 s, then hosting starts. Camera paths were set from measurements (canyon walls ~7 m from the hull, seabed ~4 m below the keel; aft bulkhead 0.5 m behind the sonar spawn).
+- Not tested: the skip keys by hand (the skip logic is unit tested), a join during the intro, a build, other aspect ratios than 16:9 (the screens are a centred 1920×1080 frame), how it sounds.

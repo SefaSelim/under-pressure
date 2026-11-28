@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 13:30 (UTC+3)
+**Son güncelleme:** 2026-11-28 14:25 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -182,9 +182,22 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen basıncının kuralları *Oksijen basınç istasyonu* bölümündedir.
 
+## Açılış introsu
+
+🟡 Oyun açılınca, kabine girmeden önce yaklaşık 49 saniyelik bir açılış introsu oynar. Oyunun kendi görüntüsüyle, oyunun içinde oynar (ayrı bir video dosyası değildir). Sırası:
+1. **Madalya (8 sn):** Simsiyah ekranda özgün bir “PROJECT SILENT” madalyası belirir. Kalay rengi metaldir: perçinli dış halka, “UNITED STATES NAVY” ve “SILENT SONAR PROGRAM” yazıları, lacivert mine zemin üstünde yandan denizaltı silüeti, pruvanın önünde sönerek kesilen üç sonar yayı (“sessiz” fikri), iki yaprak dalı ve pirinç bir yıldız. Madalya bir tam tur döner ve yüzü kameraya dönünce kenarında bir parlama ve metal bir çınlama olur. Altında “PROJECT SILENT” başlığı çıkar ve fosfor yeşili ince bir çizgi dolar.
+2. **Dosya ekranı (8,5 sn):** Yeşil fosfor bir ABD Donanması istihbarat veritabanı. “FILE 0417-S // PROJECT SILENT”, durum: **STOLEN**, son görülme Norfolk, iki kişi. İki şüphelinin kartı vardır; yüzleri ve adları karartılmıştır, kökenleri SSCB'dir. En altta “A> TRACE LAST CONTACT” yazılır.
+3. **Harita (7,5 sn):** Kuzey Atlantik takip haritası. Norfolk'tan GIUK geçidine noktalı rota çizilir, nişangâh son temasa kilitlenir, “LAST CONTACT” kutusu açılır ve tahmini rota Severomorsk'a (Sovyet suları) uzanır.
+4. **Dalış (8 sn):** Dışarıdan denizaltı. Kamera pruvanın önünden, projektörlerin ışığında başlar, kanyonun içinde gövdenin yanından kuleye doğru süzülür.
+5. **Kabin (7 sn):** İçeride, kıçtan bakılır. İki ajan arkadan görünür: biri dümende, biri sonar ekranlarının başındadır. Sonunda tavan lambaları titrer.
+6. **Sonar açılıyor (6 sn):** Tüp ısınır, açılış satırları akar, “U.S. NAVY · SILENT SONAR SYSTEM” yazısı çıkar. Dairesel tarama, kıçtan yaklaşan üç teması gösterir (görsel anlatım; yeni bir mekanik değildir).
+7. **Başlık (4 sn):** Siyah zeminde “UNDER PRESSURE”.
+
+🟡 Space, Enter ya da Esc introyu atlar (kısa bir karartma ile). Sağ altta “SPACE - SKIP” yazar. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
+
 ## Oyuncular ve bağlantı
 
-🟡 Oyun iki kişiliktir ve menüsüzdür: oyun açılınca oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır. Bağlantı koparsa kendi kabinine geri döner. Kabin en fazla iki kişiliktir.
+🟡 Oyun iki kişiliktir ve menüsüzdür: oyun açılınca açılış introsu oynar (yukarıda), ardından oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır. Bağlantı koparsa kendi kabinine geri döner. Kabin en fazla iki kişiliktir.
 
 🟡 F2 tuşu Steam arkadaş listesini açar; listeden DAVET ile çağrı gönderilir. Steam katmanı (Shift+Tab) açıksa oradan da davet edilebilir. Ekranın sol üstündeki küçük satır Steam adını ve bağlantı durumunu gösterir.
 
@@ -231,3 +244,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 12:19 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: periskop eklendi. Su altında, kesinti ve rota bulmada yardımcı; normalde baş hizasının üstünde, nişangâhla bakınca hafifçe iner ve E ister; E ile göz hizasına iner, oyuncu gözünü dayayıp kollardan tutar; yürüme kilitli, fareyle 360°, ön de görülür; kıça bakınca pervanenin dönüşü görünür; E ya da Esc ile çıkılır; diğer oyuncu kullanan oyuncuyu ve periskopun dönüşünü görür. Dürbün görüntüsü sonra eklenecek. İç periskop modeli eklendi, dış başı dönebilir yapıldı.
 - 2026-11-28 13:01 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: iç periskop kıç bölmeye, tavan lambası ile geçit kapısı arasında tavanın ortasına taşındı (yükseklikler aynı).
 - 2026-11-28 13:30 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: elektrik kesikken basınç barı aküden yanar; tek oyuncunun kolu hiç inmez ve ikinci oyuncu gerektiği uyarısı çıkar; sürekli dolan basınç sistemi kullanılır (eski ~90 sn alarm kuralı kalktı); %100’de “OKSİJEN BİTTİ” yazısı ve oyun baştan başlar. Oksijen istasyonu kodlandı (dolum, iki kişilik boşaltma, bar, ibre, şişme, kızarma, siren, buhar, patlama, yeniden başlama); sahneye kurulup denenmedi. Açık soru kapandı.
+- 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun, Unity içinde oynayan ve atlanabilen bir açılış introsuyla açılır (AI videosu yerine; liman sahnesi yok). Sıra: dönen özgün “PROJECT SILENT” madalyası, yeşil fosfor dosya ve harita ekranları, dışarıdan dalış, kabinde iki ajan, sonarın açılışı, “UNDER PRESSURE” başlığı. Space/Enter/Esc atlar; açılışta bir kez oynar; oyun intro bitince başlar. Menü/müzik sorusu açık kaldı.

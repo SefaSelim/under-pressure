@@ -10,8 +10,8 @@ namespace UnderPressure.Player
     /// Drives the Animator's <c>Speed</c>; <see cref="PlayerLookIK"/> turns the head and chest with the look.
     /// </summary>
     /// <remarks>
-    /// The character is one mesh, so the arms are a second SkinnedMeshRenderer (<see cref="armsRenderer"/>, an
-    /// arms-only copy of the mesh baked in the Editor) on the same bones, enabled only for the local player.
+    /// The arms are a separate first-person model (<see cref="armsRenderer"/>, Submariner_ViewArms under
+    /// CameraPivot, moved by <see cref="ViewArmsSway"/>), enabled only for the local player so they stay on screen.
     /// The camera is not parented to the player: it is moved in LateUpdate, so it survives the player object being
     /// destroyed when the host closes or a join switches rooms. Purely local visuals; nothing networked here.
     /// </remarks>
@@ -26,7 +26,7 @@ namespace UnderPressure.Player
         [Tooltip("The full body renderer(s): shadows only for the local player.")]
         public Renderer[] bodyRenderers;
 
-        [Tooltip("Arms-only renderer on the same bones: on only for the local player.")]
+        [Tooltip("First-person arms renderer (under CameraPivot): on only for the local player.")]
         public Renderer armsRenderer;
 
         [Tooltip("Smoothing for the remote walk speed, 1/s.")]

@@ -34,6 +34,8 @@ namespace UnderPressure.EditorTools
 
         const float TargetHeight = 1.75f;
         const float WalkSpeed = 2.0f;
+        const float RunSpeed = 4.0f;   // Sprint (Shift); the walk clip plays RunSpeed/WalkSpeed times faster
+        const string ViewArmsPath = Folder + "/Submariner_ViewArms.fbx";   // first-person arms, origin at the eye
 
         static readonly string[] ArmBones =
         {
@@ -324,7 +326,8 @@ namespace UnderPressure.EditorTools
             tree.useAutomaticThresholds = false;
             tree.children = new[] {
                 new ChildMotion { motion=idle, threshold=0f, timeScale=1f },
-                new ChildMotion { motion=walk, threshold=WalkSpeed, timeScale=1f }
+                new ChildMotion { motion=walk, threshold=WalkSpeed, timeScale=1f },
+                new ChildMotion { motion=walk, threshold=RunSpeed, timeScale=RunSpeed / WalkSpeed }
             };
             machine.defaultState = state;
             EditorUtility.SetDirty(tree);
@@ -332,7 +335,7 @@ namespace UnderPressure.EditorTools
             layers[0].iKPass = true;   // PlayerLookIK
             controller.layers = layers;
             AssetDatabase.SaveAssets();
-            return $"[3 controller] Idle@0, Walking@{WalkSpeed} m/s at the authored cadence";
+            return $"[3 controller] Idle@0, Walking@{WalkSpeed} m/s at the authored cadence, run@{RunSpeed} m/s (walk x{RunSpeed / WalkSpeed:F1})";
         }
 
         // ------------------------------------------------------------------ 4. player prefab
@@ -342,9 +345,10 @@ namespace UnderPressure.EditorTools
         {
             var modelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
             var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerPath);
-            var armsMesh = AssetDatabase.LoadAssetAtPath<Mesh>(ArmsMeshPath);
-            if (modelPrefab == null || controller == null || armsMesh == null)
-                return "[4 prefab] FAIL: run steps 1-3 first";
+            var viewArmsModel = AssetDatabase.LoadAssetAtPath<GameObject>(ViewArmsPath);
+            var bodyMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+            if (modelPrefab == null || controller == null || viewArmsModel == null || bodyMaterial == null)
+                return "[4 prefab] FAIL: run steps 1-3 first and build Submariner_ViewArms.fbx (Source~/build_view_arms.py)";
 
             var root = new GameObject("Player");
             try
@@ -376,18 +380,6 @@ namespace UnderPressure.EditorTools
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 var bodySmr = body.GetComponentInChildren<SkinnedMeshRenderer>();
 
-                var armsGo = new GameObject("ArmsFP");
-                armsGo.transform.SetParent(bodySmr.transform, false);
-                armsGo.transform.SetParent(body.transform, true);
-                var arms = armsGo.AddComponent<SkinnedMeshRenderer>();
-                arms.sharedMesh = armsMesh;
-                arms.bones = bodySmr.bones;
-                arms.rootBone = bodySmr.rootBone;
-                arms.sharedMaterials = bodySmr.sharedMaterials;
-                arms.localBounds = bodySmr.localBounds;
-                arms.updateWhenOffscreen = true;
-                arms.enabled = false;
-
                 // Eyes: a little in front of and above the head bone.
                 Transform head = animator.GetBoneTransform(HumanBodyBones.Head);
                 float eyeY = head != null ? head.position.y - root.transform.position.y + 0.1f : 1.62f;
@@ -398,6 +390,25 @@ namespace UnderPressure.EditorTools
                 var motor = root.AddComponent<PlayerMotor>();
                 motor.cameraPivot = pivot;
                 motor.walkSpeed = WalkSpeed;
+                motor.runSpeed = RunSpeed;
+
+                // First-person arms: a separate model (cut from the character in Blender, origin at the eye)
+                // under the camera pivot, so they stay on screen and follow the view; ViewArmsSway adds the bob.
+                var viewArms = new GameObject("ViewArms");
+                viewArms.transform.SetParent(pivot, false);
+                var armsModel = (GameObject)PrefabUtility.InstantiatePrefab(viewArmsModel, viewArms.transform);
+                armsModel.name = "Submariner_ViewArms";
+                armsModel.transform.localPosition = Vector3.zero;
+                // Exported with the axis conversion baked into the mesh (bake_space_transform): +Z forward, +Y up.
+                armsModel.transform.localRotation = Quaternion.identity;
+                armsModel.transform.localScale = Vector3.one;
+                var arms = armsModel.GetComponentInChildren<MeshRenderer>();
+                arms.sharedMaterial = bodyMaterial;
+                arms.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                arms.receiveShadows = true;
+                arms.enabled = false;   // PlayerAvatar turns it on for the local player only
+                var sway = viewArms.AddComponent<ViewArmsSway>();
+                sway.motor = motor;
                 motor.syncDirection = SyncDirection.ClientToServer;
                 motor.syncInterval = 0.05f;
 
@@ -421,10 +432,11 @@ namespace UnderPressure.EditorTools
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool ok);
                 AssetDatabase.ImportAsset(PrefabPath, ImportAssetOptions.ForceUpdate);
                 var saved = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-                var savedArms = saved != null ? saved.GetComponent<PlayerAvatar>().armsRenderer as SkinnedMeshRenderer : null;
-                if (savedArms == null || savedArms.sharedMesh == null)
-                    return "[4 prefab] FAIL: arms mesh reference missing after save";
-                return $"[4 prefab] {(ok ? "saved" : "FAIL")} {PrefabPath}, eye {eyeY:F2} m, arms tris {armsMesh.triangles.Length / 3}";
+                var savedArms = saved != null ? saved.GetComponent<PlayerAvatar>().armsRenderer : null;
+                var savedFilter = savedArms != null ? savedArms.GetComponent<MeshFilter>() : null;
+                if (savedFilter == null || savedFilter.sharedMesh == null)
+                    return "[4 prefab] FAIL: view arms mesh reference missing after save";
+                return $"[4 prefab] {(ok ? "saved" : "FAIL")} {PrefabPath}, eye {eyeY:F2} m, view arms tris {savedFilter.sharedMesh.triangles.Length / 3}, walk {WalkSpeed} / run {RunSpeed} m/s";
             }
             finally
             {

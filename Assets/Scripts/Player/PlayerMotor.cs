@@ -7,7 +7,7 @@ namespace UnderPressure.Player
 {
     /// <summary>
     /// First-person walking and looking for the local player: Move/Look from the project-wide Input System actions,
-    /// a CharacterController with gravity, no jump or sprint (the design only has walk, look, interact).
+    /// a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti).
     /// </summary>
     /// <remarks>
     /// Owner-driven: the owner moves itself and NetworkTransform (client to server) carries position and yaw;
@@ -20,6 +20,9 @@ namespace UnderPressure.Player
     {
         [Tooltip("Walking speed, m/s.")]
         public float walkSpeed = 2.0f;
+
+        [Tooltip("Running speed while Sprint (Shift) is held, m/s.")]
+        public float runSpeed = 4.0f;
 
         [Tooltip("Degrees per pixel of mouse movement.")]
         public float lookSensitivity = 0.1f;
@@ -38,9 +41,13 @@ namespace UnderPressure.Player
         /// <summary>Horizontal speed this frame, m/s (owner only; others measure it from their transform).</summary>
         public float PlanarSpeed { get; private set; }
 
+        /// <summary>True while the owner holds Sprint and moves (owner only).</summary>
+        public bool IsRunning { get; private set; }
+
         CharacterController controller;
         InputAction moveAction;
         InputAction lookAction;
+        InputAction sprintAction;
         float localPitch;
         float verticalSpeed;
 
@@ -61,6 +68,7 @@ namespace UnderPressure.Player
             {
                 moveAction = actions.FindAction("Player/Move", throwIfNotFound: false);
                 lookAction = actions.FindAction("Player/Look", throwIfNotFound: false);
+                sprintAction = actions.FindAction("Player/Sprint", throwIfNotFound: false);
                 actions.FindActionMap("Player", throwIfNotFound: false)?.Enable();
             }
             if (moveAction == null || lookAction == null)
@@ -100,7 +108,8 @@ namespace UnderPressure.Player
             // Walk.
             Vector2 move = !blocked && moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
             Vector3 planar = transform.right * move.x + transform.forward * move.y;
-            planar = Vector3.ClampMagnitude(planar, 1f) * walkSpeed;
+            IsRunning = !blocked && sprintAction != null && sprintAction.IsPressed() && move.sqrMagnitude > 0.01f;
+            planar = Vector3.ClampMagnitude(planar, 1f) * (IsRunning ? runSpeed : walkSpeed);
 
             if (controller.isGrounded && verticalSpeed < 0f)
                 verticalSpeed = -1f;

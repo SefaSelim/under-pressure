@@ -58,3 +58,13 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 ## 2026-11-28 — Submariner character source
 
 `Assets/Characters/Submariner/Source~/run_codex_build.py` runs Codex's character scripts (`codex_up_crew_1128/base, rig, cloth, gear, head, build.py`, unchanged) in background Blender and writes `Character_01.fbx`, `Animations/Sailor@Idle.fbx`, `Animations/Sailor@Walking.fbx`, the atlas PNGs and `Source~/Submariner.blend` into `Assets/Characters/Submariner/`. `adapt_setup.py` and `CrewVerify.cs` there are Codex's unfinished Unity wiring and test; not used yet.
+
+## 2026-11-28 — View arms and sprint
+
+| Script | Role |
+|---|---|
+| `Scripts/Player/ViewArmsSway.cs` | local cosmetic motion of the first-person arms under CameraPivot: step bob (distance-based), run scale, look-lag sway, breathing |
+| `Scripts/Player/PlayerMotor.cs` | + `runSpeed`, `IsRunning`, `Player/Sprint` |
+| `Scripts/Editor/UnderPressureSetup.cs` | + `RunSpeed`, run child in the blend tree, `ViewArms` (Submariner_ViewArms.fbx) instead of `ArmsFP` |
+
+`Assets/Characters/Submariner/Source~/build_view_arms.py` rebuilds `Submariner_ViewArms.fbx` from `Submariner.blend` (WRIST / FOREARM_DIR / HAND_DIR set the on-screen layout).

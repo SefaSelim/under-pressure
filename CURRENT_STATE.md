@@ -75,3 +75,10 @@ What is actually implemented today. Update it when an implementation is finished
 - `Assets/Prefabs/Player.prefab` now uses `Assets/Characters/Submariner` (Humanoid, 22 mapped bones, 1.767 m, body scale 0.9907, eye 1.62 m; `Sailor_Arms.asset` 4,390 of 36,046 tris; `Sailor.controller` Locomotion blend Idle@0 / Walking@2 m/s at the authored cadence; `Sailor.mat` URP Lit with the atlas and the surface map as metallic/smoothness). Built by Codex's version of *Under Pressure › Setup* (`UnderPressureSetup.cs`, patched with Codex's `adapt_setup.py`, folder → Submariner). Network code (`Scripts/Multiplayer`, `PlayerMotor`, `PlayerAvatar`, `PlayerLookIK`) unchanged.
 - Turan's `Assets/Characters/Sailor` is still in the project, unused.
 - Checked in the Editor: idle and walk sampled on a Player instance — feet at 0.001–0.005 m, head at 1.65–1.72 m; captures in the cabin. Not checked: Play Mode / two players, first-person arms on screen.
+
+## 2026-11-28 — First-person view arms and sprint
+
+- `Assets/Characters/Submariner/Submariner_ViewArms.fbx`: static arms model cut from the Submariner in Blender (`Source~/build_view_arms.py`; forearms + gloves only, 3,380 tris, origin at the eye, axis conversion baked so +Z is forward). On `Player/CameraPivot/ViewArms` (renderer on only for the local player, no shadows, body material) with `ViewArmsSway` (step bob tied to distance walked, stronger when running, look-turn lag sway, idle breathing; all values on the component).
+- The old body-baked `ArmsFP` renderer is no longer created (setup step 2 still bakes `Sailor_Arms.asset`, unused).
+- Sprint: `PlayerMotor.runSpeed` 4 m/s while `Player/Sprint` (Shift) is held and moving; `IsRunning` (owner only). `Sailor.controller` Locomotion: Idle@0, Walking@2 (x1), Walking@4 (x2 time scale). The remote player's run is measured from its synced movement, so it plays on both peers without new network code.
+- Checked: compile 0 errors; first-person captures at three cabin spots (arms in the lower corners, gloves forward). Not checked: Play Mode feel of the sway and run, two players.

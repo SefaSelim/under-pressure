@@ -1,13 +1,14 @@
 import bpy, bmesh, pathlib, math, json, shutil, os
 from mathutils import Vector, Matrix
 from math import pi,sin,cos
-T=pathlib.Path(r'C:/Users/Selim/AppData/Local/Temp/up_crew_1128')
-D=T/'Stage/Assets/Characters/Sailor'
+T=pathlib.Path(INPUTS)
+D=pathlib.Path(DESTINATION)
 SRC=D/'Source~'
 SRC.mkdir(exist_ok=True)
 SC=bpy.context.scene
 for o in list(bpy.data.objects): bpy.data.objects.remove(o,do_unlink=True)
 for c in list(bpy.data.collections):bpy.data.collections.remove(c)
+for a in list(bpy.data.actions): bpy.data.actions.remove(a)
 bpy.data.orphans_purge(do_recursive=True)
 bpy.context.preferences.filepaths.save_version=0
 SC.unit_settings.system='METRIC';SC.unit_settings.scale_length=1
@@ -16,6 +17,9 @@ colors=['888255','665f40','514c32','303435','928966','263334','9a4638','aba588',
 rough=[.58,.72,.86,.41,.34,.19,.69,.46,.72,.76,.54]
 metal=[.04,.01,.02,.02,.68,.48,.02,.07,.01,.06,.04]
 atlas=bpy.data.images.load(str(T/'Character_01.png'))
+packed=bpy.data.images.load(str(T/'Character_Surface.png'))
+packed.colorspace_settings.name='Non-Color'
+packed.alpha_mode='CHANNEL_PACKED'
 materials={}
 for key,h,r,m in zip(keys,colors,rough,metal):
     mat=bpy.data.materials.new(key)
@@ -24,6 +28,11 @@ for key,h,r,m in zip(keys,colors,rough,metal):
     bs.inputs['Roughness'].default_value=r;bs.inputs['Metallic'].default_value=m
     node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=atlas;node.interpolation='Linear'
     mat.node_tree.links.new(node.outputs['Color'],bs.inputs['Base Color']);materials[key]=mat
+    surf=mat.node_tree.nodes.new('ShaderNodeTexImage');surf.image=packed
+    separate=mat.node_tree.nodes.new('ShaderNodeSeparateColor')
+    invert=mat.node_tree.nodes.new('ShaderNodeMath');invert.operation='SUBTRACT';invert.inputs[0].default_value=1
+    link=mat.node_tree.links.new;link(surf.outputs['Color'],separate.inputs[0]);link(separate.outputs[0],bs.inputs['Metallic'])
+    link(surf.outputs['Alpha'],invert.inputs[1]);link(invert.outputs[0],bs.inputs['Roughness'])
 parts=[]
 def surface(name,verts,faces,mat,weights):
     me=bpy.data.meshes.new(name);me.from_pydata(list(verts),[],list(faces));me.update()
@@ -37,6 +46,7 @@ def surface(name,verts,faces,mat,weights):
     me.materials.append(materials[mat]);obj.parent=ARM
     mod=obj.modifiers.new('Suit deformation','ARMATURE');mod.object=ARM
     if isinstance(weights,str):weights=[{weights:1.}]*len(verts)
+    if isinstance(weights,dict):weights=[weights]*len(verts)
     assert len(me.vertices)==len(weights),name
     groups={}
     for i,wt in enumerate(weights):

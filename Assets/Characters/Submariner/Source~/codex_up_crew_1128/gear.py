@@ -40,14 +40,53 @@ def make_gear():
         if z<1.22:
             t=min(1,(z-1.07)/.15);return {'Spine':1-t,'Chest':t}
         t=min(1,(z-1.22)/.15);return {'Chest':1-t,'UpperChest':t}
+    from mathutils.bvhtree import BVHTree
+    jacket=next(o.data for o in parts if 'Gathered_Jacket' in o.name)
+    shell=BVHTree.FromPolygons([v.co for v in jacket.vertices],[face.vertices[:] for face in jacket.polygons])
+    def snug(x,y,z):
+        if abs(y)<.063:return y
+        side=1 if y>0 else -1
+        target,normal,face,dist=shell.ray_cast(Vector((x,.35*side,z)),Vector((0,-side,0)),.55)
+        if target is None:return y
+        return y+max(-.045,min(.045,target.y+side*(.003+(.003 if y>.11 and x>0 else 0))-y))
+    # Cast each strap vertex onto the garment, including its shoulder cap, and take
+    # the local skin weights from that contact. This keeps the top seated in idle.
+    shells=[]
+    for obj in parts:
+        if 'Gathered_Jacket' in obj.name or 'Articulated_Sleeve' in obj.name:
+            mesh=obj.data
+            shells.append((obj,BVHTree.FromPolygons([v.co for v in mesh.vertices],[p.vertices[:] for p in mesh.polygons])))
     def beltstrap(name,path,mat='Canvas',width=.032):
-        vs=[];fs=[]
-        for x,y,z in path:
-            for fac in (-1,1):vs.append((x+fac*width/2,y,z))
-        for j in range(len(path)-1): fs.append((j*2,j*2+1,j*2+3,j*2+2))
-        surface(name,vs,fs,mat,[torsow(v) for v in vs])
-        for fac in (-1,1):
-            tube(name+'_Selvedge',[(x+fac*(width/2-.002),y,z,.0014) for x,y,z in path],'Seam',torsow,5)
+        rows=[]
+        for a,b in zip(path,path[1:]):
+            a,b=Vector(a),Vector(b)
+            count=max(1,math.ceil((a-b).length/.009))
+            rows.extend(a.lerp(b,k/count) for k in range(count))
+        rows.append(Vector(path[-1]))
+        vs=[];fs=[];weights=[]
+        for i,point in enumerate(rows):
+            tangent=(rows[min(i+1,len(rows)-1)]-rows[max(i-1,0)]).normalized()
+            normal=Vector((1,0,0)).cross(tangent).normalized()
+            width_axis=tangent.cross(normal).normalized()
+            for k in (-1.,-.88,.88,1.):
+                q=point+k*width*.5*width_axis
+                hits=[]
+                for obj,tree in shells:
+                    hit,n,face,dist=tree.ray_cast(q+.16*normal,-normal,.29)
+                    if hit is not None:hits.append((dist,hit,n,face,obj))
+                if hits:
+                    _,h,n,face,obj=min(hits,key=lambda hit:hit[0])
+                    indices=obj.data.polygons[face].vertices
+                    v=min((obj.data.vertices[j] for j in indices),key=lambda v:(v.co-h).length_squared)
+                    w={obj.vertex_groups[g.group].name:g.weight for g in v.groups}
+                    height=(.0033 if abs(k)==1 else .0042)+(.003 if name.startswith('Left') and q.y>.075 else 0)
+                    pos=h+n*height
+                else:pos=q;w=torsow(pos)
+                vs.append(tuple(pos));weights.append(w)
+        for row in range(len(rows)-1):
+            for k in range(3):
+                a=4*row+k;fs.append((a,a+1,a+5,a+4))
+        surface(name,vs,fs,mat,weights)
     # Web belt follows the pinched waist rather than bridging the flared shirt.
     rings('Woven waist belt',[(.982,0,0,.178,.142,.137),(.986,0,0,.181,.146,.141),(1.018,0,0,.183,.145,.14),(1.022,0,0,.18,.142,.138)],'Canvas',torsow,38,.92,.92)
     for z in (.986,1.019):
@@ -60,8 +99,8 @@ def make_gear():
         # Set the web on top of the coat for a legible crossing on the back.
         path=[(s*x,y+(.007 if y>.11 and s>0 else 0),z) for x,y,z in front]
         beltstrap(side+' shoulder harness',path,width=.037)
-        for xoff in (-.017,.017):block(side+' adjuster side',(s*.168+xoff,-.127,1.325),(.0035,.009,.034),'Metal','UpperChest')
-        for z in (1.309,1.34,1.32):block(side+' strap keeper',(s*.168,-.127,z),(.039,.01,.004),'Metal','UpperChest')
+        for xoff in (-.017,.017):block(side+' adjuster side',(s*.168+xoff,snug(s*.168,-.106,1.325)-.004,1.325),(.0035,.009,.034),'Metal','UpperChest')
+        for z in (1.309,1.34,1.32):block(side+' strap keeper',(s*.168,snug(s*.168,-.106,z)-.004,z),(.039,.01,.004),'Metal','UpperChest')
         # Semi-rigid boot. The toe flexes across the ball and the shaft follows the shin.
         cx=s*.135
         def bootw(v):

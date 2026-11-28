@@ -46,6 +46,9 @@ namespace UnderPressure.Player
             // Crouch pose on the body (every peer: the others see this player crouch).
             if (animator != null && animator.GetComponent<PlayerCrouchPose>() == null)
                 animator.gameObject.AddComponent<PlayerCrouchPose>().motor = motor;
+            // One shadow per character: from the light that lights it most (every peer).
+            if (animator != null && animator.GetComponent<CharacterShadowLight>() == null)
+                animator.gameObject.AddComponent<CharacterShadowLight>();
         }
 
         public override void OnStartLocalPlayer()

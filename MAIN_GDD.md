@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 14:07 (UTC+3)
+**Son güncelleme:** 2026-11-28 18:30 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -249,11 +249,13 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Çömelme: Ctrl basılı tutulunca oyuncu çömelir (göz hizası ~0,7 m iner, yürüme 1 m/s'ye düşer, koşulamaz); bırakınca kalkar. Diğer oyuncu onu dizleri bükülmüş, ayakları yerde, gövdesi hafif öne eğik olarak çömelmiş görür.
 
+🟡 Karakter gölgesi: her karakter (oyuncular ve introdaki denizaltıcılar) yalnızca bir ışıktan gölge düşürür: o an onu en güçlü aydınlatan gölgeli ışıktan (genelde en yakın tavan lambası). Lamba sönerse sıradaki en güçlü ışığa geçer; iki lamba arasında gölge ileri geri zıplamaz. Karakter yine bütün ışıklarla aydınlanır, yalnızca gölge tektir.
+
 🟡 Yakınlaştırma: sağ fare tuşu basılı tutulunca görüş daralır (yaklaşık 2,4 kat yakınlaşma), uzaktaki şeyler daha iyi görünür; yakınlaştırılmışken fare daha yavaş döner.
 
 🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır. Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
-🟡 Oyuncu karakteri koruyucu tulumlu, kukuletalı ve iki camlı gaz maskeli bir Sovyet denizaltıcısıdır: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
+✅ Oyuncu karakteri, referanstaki gibi yıpranmış zeytin-haki tulum ve koyu camlı bir gaz maskesi giyen kukuletalı bir Sovyet denizaltıcısıdır. Ekipmanında şu ayrıntılar görülür: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
 
 ## Değişiklik geçmişi
 
@@ -320,3 +322,5 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimde telsiz ayarı ve mors kodu iki ayrı ders oldu (ayrı metinler); mors dersinde soldaki sonar ekranı ile sağdaki mors tablosu da aydınlanır.
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors dersinde telsizin ışığı da açık kalır (üç yere aynı anda spot).
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim replikleri kısaltıldı; ses kısa, öz ve sert konuşur.
+- 2026-11-28 17:10 (UTC+3) — Codex — Denizaltıcının giysisi ve ekipmanı karakter referansına göre yeniden işlendi. Dururken nefes hareketi, yürürken daha kısa kol salınımı kullanılıyor.
+- 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: karakterlerin gölgesi tek bir ışığa duyarlı (en güçlü aydınlatan ışık); oyuna ve introya yeni denizaltıcı modeli alındı.

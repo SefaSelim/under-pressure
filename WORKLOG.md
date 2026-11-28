@@ -933,3 +933,18 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Asked: shorten the lines; harsh, summary-like, short and to the point.
 - Changed: `TUTORIAL_LINES.md` (all 22 lines rewritten, same meaning, about half as long), placeholder WAVs regenerated (Turkish TTS), `TutorialConfig.asset` re-run (subtitles). Total placeholder speech 133 s.
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 17:10 (UTC+3) — Codex — branch v0.15-tutorial — Reference-based crew character revision
+- Asked: revise the masked crew member against the supplied turnaround and provide a picture.
+- Changed: `Assets/Characters/Submariner` model FBX, idle/walk FBXs, two runtime PNGs, generated arms mesh and editable Blender source. Updated source runner and modeling, animation and texture inputs under `Source~/codex_up_crew_1128`. Added packed equipment/fabric paint, surface fitting and UV baking, plus two Unity stills in `Source~/Previews`.
+- Updated `MAIN_GDD.md`, `CURRENT_STATE.md` and `SYSTEM_MAP.md`. No changes to gameplay/network scripts, scenes, prefabs, project settings or physics components.
+- Checks: Blender MCP built 154 editable parts, 83,714 triangles and 22 bones. A project copy using the current Player prefab imported the Humanoid and both looping clips, sampled foot motion and captured the cabin and studio views in Unity. No manual Editor steps.
+- Status: uncommitted.
+
+### 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Revised character in game and intro; one shadow per character
+- Asked: the character was edited in `Submariner.blend`; if it differs from the current one, update the intro and in-game characters; make the characters' shadows respond to one light only.
+- Helpers: `unity-rig-animation` skill (import/avatar checks), `unity-cli` skill (Editor). No agent: the export already existed and the shadow change is a small rendering script.
+- Character: compared the .blend with `Character_01.fbx` in Blender: identical (154 parts = 44,284 verts / 83,714 tris; 22 bones, 0 mm rest difference); the committed FBX was the older 19,310-vertex model, same skeleton and height. Reimported `Character_01.fbx`, `Sailor@Idle.fbx`, `Sailor@Walking.fbx`, `Character_01.png`, `Character_Surface.png`, `Sailor_Arms.asset` (Humanoid avatar valid, 64,193 Unity vertices). No import setting, prefab or IntroConfig change (both already reference the FBX). Committed Codex's uncommitted character work (17:10 entry) with this.
+- Added: `Assets/Scripts/Player/CharacterShadowLight.cs`. Changed: `PlayerAvatar.cs` (Awake adds it to the body), `IntroDirector.cs` (SpawnAgents adds it to each agent). At runtime it changes lights' URP additional data (renderingLayers, customShadowLayers, shadowRenderingLayers) and character renderers' renderingLayerMask; nothing saved in the scene. No scene, prefab, ProjectSettings, physics or Rigidbody change.
+- Checks: see CURRENT_STATE "2026-11-28: Revised crew model … one shadow per character". Project index rebuilt (FRESH).
+- Status: committed; pushed with branch v0.15-tutorial

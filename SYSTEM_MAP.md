@@ -57,7 +57,7 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 
 ## 2026-11-28 — Submariner character source
 
-`Assets/Characters/Submariner/Source~/run_codex_build.py` runs Codex's character scripts (`codex_up_crew_1128/base, rig, cloth, gear, head, build.py`, unchanged) in background Blender and writes `Character_01.fbx`, `Animations/Sailor@Idle.fbx`, `Animations/Sailor@Walking.fbx`, the atlas PNGs and `Source~/Submariner.blend` into `Assets/Characters/Submariner/`. `adapt_setup.py` and `CrewVerify.cs` there are Codex's unfinished Unity wiring and test; not used yet.
+The editable crew source and its packed paint panels live in `Assets/Characters/Submariner/Source~`. Run `run_codex_build.py` in background Blender to rebuild the rigged FBX, both locomotion clips, the 2048² game textures and the editable Blender file. Blender keeps the garments, mask fittings and webbing separate. Unity uses one skinned mesh and the existing URP material.
 
 ## 2026-11-28 — View arms and sprint
 
@@ -391,3 +391,9 @@ Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServe
 | `Scripts/Wire/WireCabinetStation.cs` | + `shortCircuitSuppressed` |
 
 Authority: the server runs the tutorial; every peer draws it from the SyncVars and the line RPCs.
+
+## 2026-11-28: Character shadow from one light
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Player/CharacterShadowLight.cs` | On each character (added by PlayerAvatar.Awake and IntroDirector.SpawnAgents): picks the strongest shadow-casting light at the character and sets the renderers' rendering layers so only that light draws its shadow; gives every shadow light a slot (rendering layers 2-7) and custom shadow layers. Local visuals on every peer; nothing networked. |

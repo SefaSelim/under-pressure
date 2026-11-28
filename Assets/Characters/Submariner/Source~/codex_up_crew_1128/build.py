@@ -1,5 +1,5 @@
 ARM=create_rig()
-make_cloth();make_gear();make_head()
+make_cloth();make_gear();make_head();finish_gear();dress_panels();paint_equipment()
 acts=make_actions(ARM)
 def bind(a):
     ARM.animation_data.action=a
@@ -54,13 +54,15 @@ for area in bpy.context.screen.areas if bpy.context.screen else []:
 ARM.show_in_front=False;ARM.data.display_type='STICK'
 bpy.ops.object.select_all(action='DESELECT');ARM.select_set(True);bpy.context.view_layer.objects.active=ARM
 bind(acts['Idle']);SC.frame_set(1)
-atlas.pack();atlas.filepath='//../Character_01.png'
+packed.pack();packed.filepath='//codex_up_crew_1128/Character_Surface.png'
+atlas.pack();atlas.filepath='//codex_up_crew_1128/Character_01.png'
 bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'Submariner.blend'),compress=True)
 # Export a single skin while retaining the separate tailored pieces in the .blend.
 bind(None);bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)
 bpy.context.view_layer.objects.active=parts[0];bpy.ops.object.join()
 skin=bpy.context.object;skin.name='Submariner_Skin';skin.data.name='Submariner_Skin'
+bake_uniform(skin)
 skin.data.materials.clear();skin.data.materials.append(materials['Suit'])
 for face in skin.data.polygons:face.material_index=0
 def choose(obs):
@@ -72,7 +74,7 @@ def fbx(file,anim):
 choose([skin,ARM]);fbx(D/'Character_01.fbx',False)
 for name,path in [('Idle','Idle'),('Walk','Walking')]:
     a=acts[name];bind(a);SC.frame_start=int(a.frame_range[0]);SC.frame_end=int(a.frame_range[1]);SC.frame_set(SC.frame_start)
-    choose([ARM]);fbx(D/'Animations'/('Sailor@'+path+'.fbx'),True)
-for f in ('Character_01.png','Character_Surface.png'):shutil.copyfile(T/f,D/f)
+    choose([skin,ARM]);fbx(D/'Animations'/('Sailor@'+path+'.fbx'),True)
+
 report={'mesh_vertices':len(skin.data.vertices),'triangles':sum(len(p.vertices)-2 for p in skin.data.polygons),'parts':len(parts),'bones':len(ARM.data.bones),'actions':{k:list(a.frame_range) for k,a in acts.items()}}
 (T/'blender_report.json').write_text(json.dumps(report))

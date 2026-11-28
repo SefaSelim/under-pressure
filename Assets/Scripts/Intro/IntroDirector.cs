@@ -668,6 +668,7 @@ namespace UnderPressure.Intro
                 if (config.agentController != null)
                     anim.runtimeAnimatorController = config.agentController;
                 anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                a.AddComponent<UnderPressure.Player.CharacterShadowLight>();   // one shadow, like the players
                 built.Add(a);
             }
         }

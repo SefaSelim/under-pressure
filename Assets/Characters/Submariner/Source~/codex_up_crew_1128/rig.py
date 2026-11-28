@@ -34,7 +34,7 @@ def _segments():
 def create_rig():
     data=bpy.data.armatures.new('Crew_Skeleton')
     rig=bpy.data.objects.new('CrewRig', data)
-    bpy.context.collection.objects.link(rig)
+    bpy.context.scene.collection.objects.link(rig)
     bpy.context.view_layer.objects.active=rig
     rig.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT')
@@ -68,15 +68,15 @@ def _ankle(phase):
     start=-.354
     if phase<duty:
         y=start+stride*phase
-        pitch=-9.*(1.-_smooth(0,.10,phase))+23.*_smooth(.34,duty,phase)
+        pitch=-9.*(1.-_smooth(0,.10,phase))+19.*_smooth(.33,duty,phase)
         clearance=0.
     else:
         v=(phase-duty)/(1.-duty)
         # Cubic Hermite with matching takeoff/touchdown tangents.
         y0=start+stride*duty
         y=(2*v**3-3*v*v+1)*y0+(-2*v**3+3*v*v)*start+(2*v**3-3*v*v+v)*(1.-duty)*stride
-        pitch=23.*(1.-_smooth(0,.62,v))-12.*_smooth(.28,.77,v)+3.*_smooth(.77,1,v)
-        clearance=.103*(math.sin(math.pi*v)**1.55)
+        pitch=19.*(1.-_smooth(0,.62,v))-12.*_smooth(.28,.77,v)+3.*_smooth(.77,1,v)
+        clearance=.085*(math.sin(math.pi*v)**1.55)
     ang=math.radians(pitch)
     pivot=-.179 if pitch>0 else .052
     z=.108*math.cos(ang)-pivot*math.sin(ang)+clearance
@@ -109,7 +109,7 @@ def _pose(rig, kind, phase, bones, rest, order, previous):
     S,C=math.sin(W),math.cos(W)
     iswalk=kind=='Walk'
     if iswalk:
-        hips_delta=Vector((.021*S,-.004*math.sin(2*W),-.071-.023*math.cos(2*W-.48)))
+        hips_delta=Vector((.015*S,-.004*math.sin(2*W),-.061-.014*math.cos(2*W-.48)))
         pel=_angles(1.7,1.8*S,-4.1*C)
         spine=_angles(2.1,.9*S,-1.75*C)
         chest=_angles(2.8+.40*math.sin(2*W),-.55*S,2.65*C)
@@ -119,13 +119,13 @@ def _pose(rig, kind, phase, bones, rest, order, previous):
     else:
         # Breathing and a small shift between the feet across 3.8 seconds.
         inhale=.68*S+.32*math.sin(W-.38)
-        hips_delta=Vector((.0053*math.sin(W+.31),.0014*C,-.019+.0018*inhale))
+        hips_delta=Vector((.0036*math.sin(W+.31),.0011*C,-.016+.0025*inhale))
         pel=_angles(.45,.48*math.sin(W+.31),.5*C)
         spine=_angles(.80+.36*inhale,-.32*S,.20*C)
-        chest=_angles(1.0-.58*inhale,-.45*S,.30*C)
-        upper=_angles(.7-.67*inhale,-.35*S,.48*C)
+        chest=_angles(1.1-.85*inhale,-.45*S,.30*C)
+        upper=_angles(.8-1.14*inhale,-.35*S,.48*C)
         neck=_angles(.4+.2*inhale,-.45*S,.95*math.sin(W+.5))
-        head=_angles(.28+.22*inhale,-.36*S,1.7*math.sin(W+.60))
+        head=_angles(.35+.25*inhale,-.32*S,2.3*math.sin(W+.60))
     orient={n:q@rest[n] for n,q in [('Hips',pel),('Spine',spine),('Chest',chest),('UpperChest',upper),('Neck',neck),('Head',head)]}
     hip=(bones['Hips'].head_local+hips_delta)
     for side,sgn in [('Left',1),('Right',-1)]:
@@ -133,15 +133,15 @@ def _pose(rig, kind, phase, bones, rest, order, previous):
         pend=math.cos(math.tau*ph)
         # Upper arm trail at contralateral heel strike, lower arm leads reversals.
         if iswalk:
-            arm_swing=19.*pend-3.4
-            fore_swing=22.*math.cos(math.tau*ph-.14)-19.
+            arm_swing=14.5*pend-4.2
+            fore_swing=17.*math.cos(math.tau*ph-.21)-17.
             clavroll=sgn*(.7+.60*math.cos(2*W))
         else:
             arm_swing=-3.+ 1.15*math.sin(W+.4*sgn)
             fore_swing=-15.5+1.5*math.sin(W+.35*sgn)
             clavroll=sgn*(.85+.72*S)
         orient[side+'Shoulder']=upper @ _angles(0,-clavroll,0) @ rest[side+'Shoulder']
-        arm_shapes=[('UpperArm',(.064*sgn,0,-.294),arm_swing),('LowerArm',(.012*sgn,0,-.229),fore_swing),('Hand',(.005*sgn,0,-.145),fore_swing*.70)]
+        arm_shapes=[('UpperArm',((.071 if iswalk else .095)*sgn,0,-.294),arm_swing),('LowerArm',((.015 if iswalk else .034)*sgn,0,-.229),fore_swing),('Hand',(.005*sgn,0,-.145),fore_swing*.70)]
         for part,neutral,angle in arm_shapes:
             nm=side+part
             source=(bones[nm].tail_local-bones[nm].head_local).normalized()
@@ -150,7 +150,7 @@ def _pose(rig, kind, phase, bones, rest, order, previous):
         if iswalk:
             y,z,pitch=_ankle(ph)
         else:
-            y,z,pitch=.001,.108,0.
+            y,z,pitch=.001+.018*sgn,.108,0.
         at=Vector((sgn*.135,y,z))
         h=hip+pel@(bones[side+'UpperLeg'].head_local-bones['Hips'].head_local)
         _leg(orient,bones,rest,side,sgn,h,at,pitch)

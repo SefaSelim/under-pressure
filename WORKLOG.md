@@ -367,3 +367,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `Assets/UI/Source~/make_hand_icon.py` (rewritten: one thick off-white marker outline, four knuckles, thumb on the left, round palm; same ink/halo recipe) → `Assets/Resources/UI/T_Icon_Hand.png` regenerated (same file and import settings). No code, scene, prefab or ProjectSettings change.
 - Checks: preview and Play Mode HUD capture with the crosshair on the rim.
 - Status: committed (Redraw the helm hand icon as an outlined grabbing fist); pushed with branch v0.8-helm-drive
+
+### 2026-11-28 06:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon replaces the crosshair dot, filled white
+- Asked: the dot disappears and the hand icon comes in its place; fill the hand white inside.
+- Changed: `Assets/UI/Source~/make_hand_icon.py` (dark outline, white flood-filled inside, soft shadow) → `Assets/Resources/UI/T_Icon_Hand.png`; `CrosshairHUD.cs` (hand centred in the dot's place, dot hidden while the hand shows); `PlayerInteractor.cs` (hand stays while dragging). No scene, prefab or ProjectSettings change.
+- Checks: compile 0 errors; Play Mode HUD capture on the rim. Not checked: real mouse, two peers.
+- Status: committed (Put the hand icon in place of the crosshair dot, filled white); pushed with branch v0.8-helm-drive

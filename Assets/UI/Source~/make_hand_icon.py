@@ -1,7 +1,7 @@
 # Generates the "can be grabbed" hand icon shown under the crosshair when it is on something the player can hold
 # (MAIN_GDD: the helm wheel). A closed, grabbing fist drawn as one thick outline (four knuckles on top, the thumb
-# folded across on the left, a round palm below), in the crosshair's felt-tip marker look: off-white ink, slightly
-# uneven stroke, fibre texture, a soft dark halo for contrast.
+# folded across on the left, a round palm below), in dark felt-tip marker ink with the inside filled white, so it
+# stands in for the crosshair dot when the crosshair is on the wheel.
 # Output: Assets/Resources/UI/T_Icon_Hand.png (256 px, drawn at 4x and downsampled).
 # Run: python Assets/UI/Source~/make_hand_icon.py
 import math, pathlib, random
@@ -67,22 +67,29 @@ for path in paths:
         px, py = P(x, y)
         d.ellipse([px - r, py - r, px + r, py + r], fill=255)
 
-cover = np.asarray(mask.resize((S, S), Image.LANCZOS), np.float32) / 255
+# Inside of the hand: flood-fill from the palm (the knuckle separators stop short, so fingers and thumb join it).
+filled = mask.copy()
+ImageDraw.floodfill(filled, (int(P(222, 300)[0]), int(P(222, 300)[1])), 128)
+inside = Image.fromarray(((np.asarray(filled) == 128) * 255).astype(np.uint8))
 
-# Felt texture, ink pooling along the edge, slight bleed, dark halo (same recipe as the crosshair).
+cover = np.asarray(mask.resize((S, S), Image.LANCZOS), np.float32) / 255      # the outline
+fill = np.asarray(inside.resize((S, S), Image.LANCZOS), np.float32) / 255     # the white inside
+
+# Outline in dark marker ink (fibre texture, slight bleed); inside filled with white; a faint soft shadow around
+# the whole hand so it also reads on dark water.
 noise = np.random.default_rng(11).random((S, S)).astype(np.float32)
 fibres = np.asarray(Image.fromarray((noise * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
-inner = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)), np.float32) / 255
-pool = np.clip(cover - inner, 0, 1)
-bleed = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32) / 255
-alpha = np.clip(cover * (0.82 + 0.18 * fibres) + bleed * 0.15 + pool * 0.10, 0, 1)
-halo = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
+bleed = np.asarray(Image.fromarray((cover * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
+ink_a = np.clip(cover * (0.90 + 0.10 * fibres) + bleed * 0.10, 0, 1)
+shape = np.clip(cover + fill, 0, 1)
+shadow = np.asarray(Image.fromarray((shape * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
 
-base = np.array([0.95, 0.93, 0.86]); pooled = np.array([0.88, 0.84, 0.74]); dark = np.array([0.06, 0.07, 0.07])
-mix = pool[..., None]
-inkc = base * (1 - mix) + pooled * mix
-rgb = inkc * alpha[..., None] + dark * (halo * 0.65 * (1 - alpha))[..., None]
-out_a = np.clip(alpha * 0.92 + halo * 0.40 * (1 - alpha), 0, 1)
-col = np.where(out_a[..., None] > 1e-4, rgb / np.maximum(out_a[..., None], 1e-4), 0)
+ink = np.array([0.08, 0.09, 0.09]); white = np.array([0.98, 0.97, 0.94])
+fill_only = np.clip(fill - cover, 0, 1)
+out_a = np.clip(np.maximum(ink_a, fill_only) + shadow * 0.25 * (1 - shape), 0, 1)
+w_ink = ink_a[..., None]
+rgb = ink * w_ink + white * (fill_only[..., None] * (1 - w_ink))
+col = np.where(out_a[..., None] > 1e-4, rgb / np.maximum(np.maximum(ink_a, fill_only)[..., None], 1e-4), ink)
+col = np.where((shape[..., None] < 1e-3), ink, col)                           # the shadow is dark
 Image.fromarray((np.dstack([np.clip(col, 0, 1), out_a]) * 255).astype(np.uint8), "RGBA").save(OUT)
 print("wrote", OUT)

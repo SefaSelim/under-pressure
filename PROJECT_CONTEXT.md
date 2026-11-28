@@ -23,3 +23,4 @@ The user's design decisions, in the order they were made. Add new decisions at t
 - 2026-11-28 — While the wheel is held the crosshair stays fixed in the centre and the view keeps turning with the mouse; the wheel follows where the crosshair points.
 - 2026-11-28 — A hand icon replaces the "hold left click" prompt text: it appears under the crosshair when the crosshair is on the wheel (same logic as the text).
 - 2026-11-28 — The hand icon follows the user's reference: a thick-outline closed (grabbing) fist with four knuckles on top and the thumb folded on the left, not an open hand.
+- 2026-11-28 — On the wheel the crosshair dot disappears and the hand icon takes its place (not under it); the hand icon is filled white inside.

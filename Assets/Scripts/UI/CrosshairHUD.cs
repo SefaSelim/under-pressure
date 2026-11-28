@@ -5,8 +5,8 @@ namespace UnderPressure.UI
 {
     /// <summary>
     /// Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the
-    /// centre; a marker-style hand icon under it when the crosshair is on something that can be grabbed, faded when
-    /// someone else holds it; a short prompt line for other uses). Created at runtime by
+    /// centre; while it is on something that can be grabbed the dot is replaced by a white-filled hand icon, faded
+    /// when someone else holds it; a short prompt line for other uses). Created at runtime by
     /// PlayerAvatar for the local player only; purely local.
     /// </summary>
     public sealed class CrosshairHUD : MonoBehaviour
@@ -17,7 +17,7 @@ namespace UnderPressure.UI
         [Tooltip("Crosshair size at 1080p, pixels (scales with screen height).")]
         public float crosshairSize = 80f;
         public Color promptColor = new Color(0.95f, 0.93f, 0.86f, 0.92f);
-        [Tooltip("Hand icon size at 1080p, pixels.")]
+        [Tooltip("Hand icon size at 1080p, pixels (it takes the crosshair dot's place).")]
         public float handSize = 64f;
         [Tooltip("Hand icon opacity when the thing is held by someone else.")]
         public float handBusyAlpha = 0.35f;
@@ -25,6 +25,7 @@ namespace UnderPressure.UI
         RawImage crosshair;
         RawImage hand;
         Text prompt;
+        bool crosshairWanted = true;
 
         public static CrosshairHUD Create()
         {
@@ -60,10 +61,9 @@ namespace UnderPressure.UI
             hand.texture = Resources.Load<Texture2D>(HandResource);
             hand.raycastTarget = false;
             var hrt = hand.rectTransform;
-            hrt.anchorMin = hrt.anchorMax = new Vector2(0.5f, 0.5f);
-            hrt.pivot = new Vector2(0.5f, 1f);
+            hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f);
             hrt.sizeDelta = new Vector2(handSize, handSize);
-            hrt.anchoredPosition = new Vector2(0f, -crosshairSize * 0.55f);
+            hrt.anchoredPosition = Vector2.zero;   // in the dot's place
             hand.enabled = false;
 
             var pr = new GameObject("Prompt", typeof(RectTransform));
@@ -88,18 +88,26 @@ namespace UnderPressure.UI
 
         public void SetCrosshairVisible(bool visible)
         {
-            if (crosshair != null && crosshair.enabled != visible)
-                crosshair.enabled = visible;
+            crosshairWanted = visible;
+            RefreshCrosshair();
         }
 
-        /// <summary>Shows the hand icon under the crosshair (something can be grabbed); <paramref name="available"/>
-        /// false draws it faded (someone else holds it).</summary>
+        void RefreshCrosshair()
+        {
+            bool show = crosshairWanted && (hand == null || !hand.enabled);
+            if (crosshair != null && crosshair.enabled != show)
+                crosshair.enabled = show;
+        }
+
+        /// <summary>Shows the hand icon in place of the crosshair dot (something can be grabbed);
+        /// <paramref name="available"/> false draws it faded (someone else holds it).</summary>
         public void SetHandIcon(bool visible, bool available = true)
         {
             if (hand == null)
                 return;
             if (hand.enabled != visible)
                 hand.enabled = visible;
+            RefreshCrosshair();
             Color c = hand.color;
             float a = available ? 1f : handBusyAlpha;
             if (!Mathf.Approximately(c.a, a))

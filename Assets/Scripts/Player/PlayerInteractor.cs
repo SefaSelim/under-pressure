@@ -8,7 +8,8 @@ namespace UnderPressure.Player
 {
     /// <summary>
     /// Local player's hands-free use of the helm wheel (MAIN_GDD: Sürüş): put the crosshair on any part of the wheel
-    /// (a hand icon appears under it, faded when someone else holds the wheel), hold the left mouse button and drag. The crosshair stays in the centre and the view keeps turning with the
+    /// (the crosshair dot turns into a hand icon, faded when someone else holds the wheel), hold the left mouse button
+    /// and drag; the hand stays while dragging. The crosshair stays in the centre and the view keeps turning with the
     /// mouse; the wheel turns so the grabbed point keeps pointing at where the crosshair meets the wheel's plane, up
     /// to the wheel's lock. Releasing leaves the wheel where it is. No seat, nothing is drawn of the player.
     /// </summary>
@@ -69,7 +70,7 @@ namespace UnderPressure.Player
                 else
                 {
                     Drag(cam, s);
-                    if (hud != null) hud.SetHandIcon(false);
+                    if (hud != null) hud.SetHandIcon(true);   // holding: the hand stays in the dot's place
                     return;
                 }
             }

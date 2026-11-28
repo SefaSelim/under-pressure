@@ -26,6 +26,8 @@ namespace UnderPressure.SubmarineSystems
     public sealed class SubmarineDrive : NetworkBehaviour
     {
         static readonly int WorldYawId = Shader.PropertyToID("_UP_WorldYaw");
+        static readonly int SubPosId = Shader.PropertyToID("_UP_SubPos");
+        static readonly int SubMotionId = Shader.PropertyToID("_UP_SubMotion");
         const int ControlCount = 3;
 
         public SubmarineDriveSettings settings;
@@ -503,6 +505,10 @@ namespace UnderPressure.SubmarineSystems
         void ApplyWorldPose()
         {
             Shader.SetGlobalFloat(WorldYawId, simHeading);
+            // Seaweed is pushed aside by the passing hull (Lit_Env_Underwater _SWAY). The submarine stays at the origin
+            // facing +Z here; only its speed changes.
+            Shader.SetGlobalVector(SubPosId, new Vector4(0f, 1f, -1.8f, 0f));
+            Shader.SetGlobalVector(SubMotionId, new Vector4(Mathf.Clamp01(simSpeed / Mathf.Max(0.1f, settings.MaxSpeed)), 0f, 0f, 1f));
             if (worldRoot == null)
                 return;
             // The world is drawn as seen from the submarine: the inverse of the submarine's pose.

@@ -6,7 +6,8 @@
 // hemispheric water ambient (faint teal from above, near-black below), plus the real punctual lights
 // (the submarine's searchlights), fog and simple wrap-diffuse.
 // Pipeline: URP 17 (Forward and Forward+ light loop), Unity 6000.6. Target: PC.
-// Keywords: _WIGGLE (fish swim sway, vertex), _PULSE (jellyfish bell pulse + glow). Plus URP's light,
+// Keywords: _WIGGLE (fish swim sway, vertex), _PULSE (jellyfish bell pulse + glow), _SWAY (seaweed: a slow current
+// sway plus being pushed aside by the passing submarine, from the globals _UP_SubPos / _UP_SubMotion). Plus URP's light,
 // shadow, fog and instancing variants. Meshes are expected to carry flat (split) normals and vertex colour.
 // Instancing: fish are drawn with Graphics.RenderMeshInstanced; the per-fish phase comes from the
 // instance's scale (each fish/jelly gets a random, fixed size), so no per-instance buffers are needed and
@@ -41,6 +42,14 @@ Shader "UnderPressure/Lit_Env_Underwater"
         _PulseAmp         ("Pulse amount", Range(0, 0.5)) = 0.18
         _PulseSpeed       ("Pulse speed", Range(0, 6)) = 1.6
         _GlowPulse        ("Glow change with pulse", Range(0, 1)) = 0.6
+
+        [Header(Seaweed sway)]
+        [Toggle(_SWAY)] _Sway ("Sway (seaweed)", Float) = 0
+        _SwayHeight       ("Height that bends fully (m, object space)", Range(0.5, 12)) = 6
+        _SwayAmp          ("Current sway at the tip (m)", Range(0, 2)) = 0.45
+        _SwaySpeed        ("Current sway speed", Range(0, 4)) = 0.8
+        _SwayWake         ("Push from the passing submarine (m at the tip)", Range(0, 4)) = 1.6
+        _SwayWakeRadius   ("Reach of the push (m)", Range(1, 30)) = 13
     }
 
     HLSLINCLUDE
@@ -51,7 +60,12 @@ Shader "UnderPressure/Lit_Env_Underwater"
         float _VertexColorAmount, _Wrap, _Sheen, _AmbientStrength;
         float _WiggleAmp, _WiggleFreq, _WiggleSpeed, _BodyLength;
         float _PulseAmp, _PulseSpeed, _GlowPulse;
+        float _SwayHeight, _SwayAmp, _SwaySpeed, _SwayWake, _SwayWakeRadius;
     CBUFFER_END
+
+    // The submarine in world space (the cabin stays at the origin) and how fast it moves (x: 0..1 of full speed,
+    // yzw: its forward direction in world space), set every frame by SubmarineDrive.
+    float4 _UP_SubPos, _UP_SubMotion;
 
     // Water colour of the sky in every direction (set from the sky material at runtime by UnderwaterFog), so far
     // geometry fades into exactly the water behind it instead of into one flat fog colour (no dark silhouettes).
@@ -78,6 +92,28 @@ Shader "UnderPressure/Lit_Env_Underwater"
             // Head at +Z stays almost still; sway grows toward the tail (-Z).
             float tail = saturate((-p.z + _BodyLength * 0.25) / _BodyLength);
             p.x += sin(p.z * _WiggleFreq - _Time.y * _WiggleSpeed + phase) * _WiggleAmp * tail * tail;
+        #endif
+        #if defined(_SWAY)
+        {
+            // Bend grows with height (squared: the root stays put). Current: two slow waves that differ per plant.
+            float bend = saturate(p.y / _SwayHeight); bend *= bend;
+            float3 rootWS = GetObjectToWorldMatrix()._m03_m13_m23;
+            float t = _Time.y * _SwaySpeed;
+            float3 d = float3(sin(t + rootWS.x * 0.21 + phase) + 0.4 * sin(t * 2.3 + rootWS.z * 0.37),
+                              0,
+                              sin(t * 0.77 + rootWS.z * 0.19 + phase * 1.7) + 0.4 * sin(t * 1.9 + rootWS.x * 0.29)) * (_SwayAmp * 0.5);
+            // Wake: water shoved aside and dragged back as the hull passes (stronger the faster it goes),
+            // with a quick flutter so the blades whip rather than lean.
+            float3 away = rootWS - _UP_SubPos.xyz; away.y = 0;
+            float dist = length(away);
+            float near = smoothstep(_SwayWakeRadius, 0.0, dist) * _UP_SubMotion.x;
+            float3 outward = dist > 1e-3 ? away / dist : float3(1, 0, 0);
+            float flutter = 0.75 + 0.25 * sin(_Time.y * 6.0 + phase * 3.0 + p.y * 1.3);
+            d += (outward - _UP_SubMotion.yzw * 0.6) * (_SwayWake * near * flutter);
+            d *= bend;
+            d.y -= length(d.xz) * 0.25 * bend;   // bending shortens the blade a little
+            p += mul((float3x3)GetWorldToObjectMatrix(), d);
+        }
         #endif
         #if defined(_PULSE)
             // Bell contracts and relaxes; the rim (low y) moves most.
@@ -106,6 +142,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma fragment Frag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -223,6 +260,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma fragment ShadowFrag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
@@ -270,6 +308,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma fragment DepthFrag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
 
             struct Attributes
@@ -302,6 +341,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
 
             struct Attributes

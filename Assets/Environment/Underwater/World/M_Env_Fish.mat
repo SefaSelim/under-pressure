@@ -33,6 +33,12 @@ Material:
     - _PulseAmp: 0.18
     - _PulseSpeed: 1.6
     - _Sheen: 1.4
+    - _Sway: 0
+    - _SwayAmp: 0.45
+    - _SwayHeight: 6
+    - _SwaySpeed: 0.8
+    - _SwayWake: 1.6
+    - _SwayWakeRadius: 13
     - _VertexColorAmount: 1
     - _Wiggle: 1
     - _WiggleAmp: 0.03

@@ -350,3 +350,15 @@ Preview pictures: `Assets/Models/Gemi/Source~/Previews/Periskop_*.png` (rest, ai
 
 
 Restart support (same task): `UPNetworkManager` clears `networkSceneName` in `OnServerSceneChanged` (a later joiner is not told to reload) and its `Start`/`Update` skip the duplicate copy in a reloaded scene; `MandatoryEventDirector` lets the newest instance take over `Instance`.
+
+## 2026-11-28 — Crouch, zoom, beams, seaweed
+
+| Script / asset | What it does |
+|---|---|
+| `Scripts/Player/PlayerCrouchPose.cs` | crouch body pose after the Animator from `PlayerMotor.CrouchAmount` (hips, two-bone legs, lean) |
+| `Scripts/Player/PlayerMotor.cs` | + Ctrl crouch (`crouching` SyncVar, client to server), right-mouse zoom (`ZoomAmount`) |
+| `Environment/Underwater/Beam_Env_Underwater.shader` | additive searchlight cone in the water |
+| `Environment/Underwater/Lit_Env_Underwater.shader` | + `_SWAY` (seaweed current and wake push) |
+| `Scripts/UI/CrosshairHUD.cs` | + drag-arrows icon (`SetStationHand(visible, adjusting)`) |
+
+Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServer); the pose is drawn locally on every peer.

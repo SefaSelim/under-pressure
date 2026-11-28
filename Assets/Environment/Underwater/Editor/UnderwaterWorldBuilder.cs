@@ -235,6 +235,10 @@ namespace UnderPressure.EditorTools
                 AddSpot(root.transform, "Searchlight_Starboard", new Vector3(1.3f, 0.6f, 6.9f), new Vector3(7f, 5f, 0f), 46f, 22f, 40f, LightShadows.None);
                 // Wide, weak fill so near rock passing the glass stays readable.
                 AddSpot(root.transform, "Bow_Wide_Fill", new Vector3(0f, 2.2f, 6.6f), new Vector3(2f, 0f, 0f), 130f, 4f, 16f, LightShadows.None);
+                // Visible light in the water in front of each searchlight (2026-11-28: the lit water near the bow
+                // should read): an additive cone, strongest at the lamp, gone after ~18 m.
+                AddBeam(root.transform.Find("Searchlight_Port"), 18f, 24f);
+                AddBeam(root.transform.Find("Searchlight_Starboard"), 18f, 24f);
 
                 var snowMat = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_MarineSnow.mat");
                 AddBubbles(root.transform, "Bubbles_BowPort", new Vector3(-1.4f, -0.6f, 7.3f), snowMat, 501);
@@ -260,6 +264,56 @@ namespace UnderPressure.EditorTools
             l.lightmapBakeType = LightmapBakeType.Realtime;
             var ad = go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
             ad.softShadowQuality = UnityEngine.Rendering.Universal.SoftShadowQuality.Medium;
+        }
+
+        static void AddBeam(Transform lamp, float length, float halfAngle)
+        {
+            if (lamp == null) return;
+            const string path = Root + "/M_Env_SearchlightBeam.mat";
+            var sh = Shader.Find("UnderPressure/Beam_Env_Underwater");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null) { mat = new Material(sh); AssetDatabase.CreateAsset(mat, path); }
+            mat.shader = sh;
+            mat.SetColor("_Color", new Color(0.55f, 0.78f, 0.85f));
+            mat.SetFloat("_Intensity", 0.32f);
+            mat.SetFloat("_Falloff", 2.2f);
+            mat.SetFloat("_EdgeSoftness", 2f);
+            EditorUtility.SetDirty(mat);
+            var go = new GameObject("Beam");
+            go.transform.SetParent(lamp, false);
+            float r = Mathf.Tan(halfAngle * Mathf.Deg2Rad) * length;
+            go.transform.localScale = new Vector3(r, r, length);
+            go.AddComponent<MeshFilter>().sharedMesh = Save(ConeMesh(24, 6), "Searchlight_Beam_" + lamp.name);
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat; mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
+        }
+
+        /// <summary>Open cone along +Z: apex at the origin, rim of radius 1 at z = 1; uv.y = distance share.</summary>
+        static Mesh ConeMesh(int seg, int rings)
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
+            for (int j = 0; j <= rings; j++)
+            {
+                float z = j / (float)rings;
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = i * Mathf.PI * 2f / seg;
+                    var dir = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f);
+                    v.Add(dir * z + Vector3.forward * z);
+                    n.Add((dir - Vector3.forward).normalized);
+                    uv.Add(new Vector2(i / (float)seg, z));
+                }
+            }
+            for (int j = 0; j < rings; j++)
+                for (int i = 0; i < seg; i++)
+                {
+                    int a = j * (seg + 1) + i, b = a + 1, c = a + seg + 1, d = c + 1;
+                    tri.Add(a); tri.Add(c); tri.Add(b); tri.Add(b); tri.Add(c); tri.Add(d);
+                }
+            var m = new Mesh();
+            m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetTriangles(tri, 0);
+            m.RecalculateBounds();
+            return m;
         }
 
         static void AddBubbles(Transform parent, string name, Vector3 pos, Material mat, uint seed)

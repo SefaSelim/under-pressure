@@ -351,7 +351,8 @@ namespace UnderPressure.Radio
             }
             bool aiming = (dragTarget is Object dto && dto != null) || dragging != null || hovered != null
                           || (aimTarget is Object ao && ao != null);
-            hud.SetStationHand(aiming && Cursor.lockState == CursorLockMode.Locked && !InviteOverlay.IsOpen);
+            bool shown = Cursor.lockState == CursorLockMode.Locked && !InviteOverlay.IsOpen;
+            hud.SetStationHand(aiming && shown, dragging != null && shown);   // a knob held and turned: double arrow
         }
 
         UnderPressure.UI.CrosshairHUD hud;

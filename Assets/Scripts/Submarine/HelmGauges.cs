@@ -52,6 +52,10 @@ namespace UnderPressure.SubmarineSystems
         public float wanderHz = 1.3f, flutterHz = 9f;
         [Tooltip("Extra tremble at full speed, as a multiple.")]
         public float jitterAtFullSpeed = 1.6f;
+        [Tooltip("Overall tremble strength on top of each gauge's jitter (2026-11-28: user asked for a harsher tremble).")]
+        public float jitterScale = 2.2f;
+        [Tooltip("Share of the fast flutter in the tremble (the rest is the slow wander).")]
+        public float flutterShare = 0.8f;
 
         public Gauge[] gauges =
         {
@@ -171,7 +175,7 @@ namespace UnderPressure.SubmarineSystems
                 // Tremble: a slow wander plus a small fast flutter (Perlin, so it never repeats exactly).
                 float wander = (Mathf.PerlinNoise(g.seed, t * wanderHz) - 0.5f) * 2f;
                 float flutter = (Mathf.PerlinNoise(g.seed + 5.1f, t * flutterHz) - 0.5f) * 2f;
-                target += (wander * g.jitter + flutter * g.jitter * 0.35f) * shake;
+                target += (wander * g.jitter + flutter * g.jitter * flutterShare) * shake * jitterScale;
 
                 // Critically damped follow.
                 float k = needleResponse;

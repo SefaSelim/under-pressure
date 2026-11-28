@@ -7,11 +7,13 @@ namespace UnderPressure.Player
 {
     /// <summary>
     /// First-person walking and looking for the local player: Move/Look from the project-wide Input System actions,
-    /// a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti).
+    /// a CharacterController with gravity, Sprint (Shift) to run, Ctrl held to crouch, right mouse button held to zoom;
+    /// no jump (MAIN_GDD: Oyuncular ve baglanti).
     /// </summary>
     /// <remarks>
     /// Owner-driven: the owner moves itself and NetworkTransform (client to server) carries position and yaw;
-    /// <see cref="pitch"/> is a client-to-server SyncVar so the other player sees where this one looks.
+    /// <see cref="pitch"/> and <see cref="crouching"/> are client-to-server SyncVars so the other player sees where this
+    /// one looks and that it crouches (the body pose is <see cref="PlayerCrouchPose"/>).
     /// Esc frees the cursor, a click locks it again; no input while the invite list or Steam overlay is open.
     /// </remarks>
     [RequireComponent(typeof(CharacterController))]
@@ -32,11 +34,36 @@ namespace UnderPressure.Player
 
         public float gravity = -9.81f;
 
+        [Header("Crouch (Ctrl held)")]
+        [Tooltip("How far the eyes come down when fully crouched, metres.")]
+        public float crouchDrop = 0.7f;
+        [Tooltip("Walking speed while crouched, m/s (no running).")]
+        public float crouchSpeed = 1.0f;
+        [Tooltip("How fast the body goes down and up, crouch amount per second.")]
+        public float crouchRate = 5f;
+
+        [Header("Zoom (right mouse button held)")]
+        [Tooltip("Field of view while zoomed, as a fraction of the normal one.")]
+        [Range(0.2f, 1f)] public float zoomFovFactor = 0.42f;
+        [Tooltip("How fast the view zooms in and out, 1/s.")]
+        public float zoomRate = 10f;
+        [Tooltip("Look sensitivity while zoomed, as a fraction of the normal one.")]
+        [Range(0.1f, 1f)] public float zoomLookFactor = 0.5f;
+
         [Tooltip("Turns up and down with the view; the camera follows it.")]
         public Transform cameraPivot;
 
         /// <summary>Up/down look angle in degrees (positive = down), owner to server to others.</summary>
         [SyncVar] public float pitch;
+
+        /// <summary>Ctrl held: the owner crouches (owner to server to others).</summary>
+        [SyncVar] public bool crouching;
+
+        /// <summary>0 standing … 1 fully crouched, eased on every peer from <see cref="crouching"/>.</summary>
+        public float CrouchAmount { get; private set; }
+
+        /// <summary>0 normal view … 1 fully zoomed (owner only).</summary>
+        public float ZoomAmount { get; private set; }
 
         /// <summary>Horizontal speed this frame, m/s (owner only; others measure it from their transform).</summary>
         public float PlanarSpeed { get; private set; }
@@ -62,9 +89,25 @@ namespace UnderPressure.Player
         static bool InputBlocked => !Application.isFocused || InviteOverlay.IsOpen || SteamBootstrap.OverlayOpen
                                     || Cursor.lockState != CursorLockMode.Locked;
 
+        float pivotBaseY;
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();
+            if (cameraPivot != null)
+                pivotBaseY = cameraPivot.localPosition.y;
+        }
+
+        void LateUpdate()
+        {
+            // Every peer eases the crouch so the eyes (owner) and the body pose (everyone) go down smoothly.
+            CrouchAmount = Mathf.MoveTowards(CrouchAmount, crouching ? 1f : 0f, crouchRate * Time.deltaTime);
+            if (cameraPivot != null)
+            {
+                Vector3 lp = cameraPivot.localPosition;
+                lp.y = pivotBaseY - crouchDrop * Mathf.SmoothStep(0f, 1f, CrouchAmount);
+                cameraPivot.localPosition = lp;
+            }
         }
 
         public override void OnStartLocalPlayer()
@@ -103,9 +146,13 @@ namespace UnderPressure.Player
             bool blocked = InputBlocked;
 
             // Look: yaw on the body, pitch on the camera pivot. Mouse delta is already per frame.
+            Mouse mouseNow = Mouse.current;
+            bool zoom = !blocked && mouseNow != null && mouseNow.rightButton.isPressed;
+            ZoomAmount = Mathf.MoveTowards(ZoomAmount, zoom ? 1f : 0f, zoomRate * Time.deltaTime);
+            float sens = lookSensitivity * Mathf.Lerp(1f, zoomLookFactor, ZoomAmount);
             Vector2 look = !blocked && !lookLocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
-            transform.Rotate(0f, look.x * lookSensitivity, 0f, Space.Self);
-            localPitch = Mathf.Clamp(localPitch - look.y * lookSensitivity, -pitchLimit, pitchLimit);
+            transform.Rotate(0f, look.x * sens, 0f, Space.Self);
+            localPitch = Mathf.Clamp(localPitch - look.y * sens, -pitchLimit, pitchLimit);
             if (cameraPivot != null)
                 cameraPivot.localRotation = Quaternion.Euler(localPitch, 0f, 0f);
             if (Mathf.Abs(localPitch - pitch) > 0.25f)
@@ -114,8 +161,12 @@ namespace UnderPressure.Player
             // Walk.
             Vector2 move = !blocked && moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
             Vector3 planar = transform.right * move.x + transform.forward * move.y;
-            IsRunning = !blocked && sprintAction != null && sprintAction.IsPressed() && move.sqrMagnitude > 0.01f;
-            planar = Vector3.ClampMagnitude(planar, 1f) * (IsRunning ? runSpeed : walkSpeed);
+            Keyboard kbNow = Keyboard.current;
+            bool crouch = !blocked && kbNow != null && (kbNow.leftCtrlKey.isPressed || kbNow.rightCtrlKey.isPressed);
+            if (crouch != crouching)
+                crouching = crouch;
+            IsRunning = !crouch && !blocked && sprintAction != null && sprintAction.IsPressed() && move.sqrMagnitude > 0.01f;
+            planar = Vector3.ClampMagnitude(planar, 1f) * (crouch ? crouchSpeed : IsRunning ? runSpeed : walkSpeed);
 
             if (controller.isGrounded && verticalSpeed < 0f)
                 verticalSpeed = -1f;

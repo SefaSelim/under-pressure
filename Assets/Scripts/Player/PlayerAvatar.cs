@@ -35,6 +35,7 @@ namespace UnderPressure.Player
         public CrosshairHUD Hud { get; private set; }
 
         Camera viewCamera;
+        float baseFov;
         SubmarineDrive drive;
         Vector3 lastPosition;
         float smoothedSpeed;
@@ -42,6 +43,9 @@ namespace UnderPressure.Player
         void Awake()
         {
             lastPosition = transform.position;
+            // Crouch pose on the body (every peer: the others see this player crouch).
+            if (animator != null && animator.GetComponent<PlayerCrouchPose>() == null)
+                animator.gameObject.AddComponent<PlayerCrouchPose>().motor = motor;
         }
 
         public override void OnStartLocalPlayer()
@@ -52,11 +56,15 @@ namespace UnderPressure.Player
             viewCamera = Camera.main;
             if (viewCamera == null)
                 Debug.LogError("[Player] no Main Camera in the scene to look through.");
+            else
+                baseFov = viewCamera.fieldOfView;
             Hud = CrosshairHUD.Create();
         }
 
         public override void OnStopLocalPlayer()
         {
+            if (viewCamera != null && baseFov > 0f)
+                viewCamera.fieldOfView = baseFov;
             viewCamera = null;
             if (Hud != null)
                 Destroy(Hud.gameObject);
@@ -111,6 +119,9 @@ namespace UnderPressure.Player
                     rot = rot * drive.impactFeel.ShakeRotation;   // hull impact shake, in view space
             }
             viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, rot);
+            // Right mouse button: zoom in (narrower field of view).
+            if (baseFov > 0f)
+                viewCamera.fieldOfView = baseFov * Mathf.Lerp(1f, motor.zoomFovFactor, Mathf.SmoothStep(0f, 1f, motor.ZoomAmount));
         }
     }
 }

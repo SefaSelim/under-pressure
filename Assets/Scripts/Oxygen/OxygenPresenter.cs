@@ -880,6 +880,7 @@ namespace UnderPressure.Oxygen
             float textA = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.2f, 2.0f, t));
             if (textA > 0f)
             {
+                GUI.color = Color.white;   // the dark overlay's tint above would otherwise turn the red title black
                 EnsureStyles(cfg);
                 float scale = Mathf.Max(1f, Screen.height / 1080f);
                 bigStyle.fontSize = Mathf.RoundToInt(92 * scale);

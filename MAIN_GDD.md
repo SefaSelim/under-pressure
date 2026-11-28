@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 10:47 (UTC+3)
+**Son güncelleme:** 2026-11-28 11:23 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -166,6 +166,8 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - Doğru yer: tek bir doğru yer vardır, ağın sağ üst köşesinde, tek bir dar geçitle girilen bir açıklıkta duran bir araştırma istasyonu (ayaklar üstünde platform, ışıklı pencereli kubbe, iki modül, tepesinde sıcak renkli bir işaret ışığı olan direk). En kısa doğru yol yaklaşık 900 m'dir (Tam hızla 3,5 dakika). ❓ AÇIK: istasyona varınca ne olacağı (kurtulma) henüz tasarlanmadı ve kurulmadı.
 - Minimap: ağın tepeden görünen bir haritası (yollar, açıklıklar, istasyon) ve denizaltının yeri ile yönü oyunun içinde hazırdır ama hiçbir yerde gösterilmez. ❓ AÇIK: nerede gösterileceğine kullanıcı karar verecek.
 - Uzaktaki kayalar suyun içinden yumuşakça belirir: görüş ~85 m'ye kadar kademeli açılır ve kayalar uzakta tam arkalarındaki suyun rengine karışır (sert kenarlı koyu siluetler yok).
+- 🟡 Canlılık: duvar diplerinde ve açıklıkların kenarında hafifçe parlayan mercan kümeleri vardır (pembe, turuncu, camgöbeği; bazıları çevresindeki kayayı ve tabanı da hafifçe renkli aydınlatır). Bazı yerlerde tabandan 5–11 m boyunda yosun kümeleri çıkar; akıntıyla yavaşça salınırlar, denizaltı yanlarından geçerken suyun itmesiyle dışarı ve geriye savrulup çırpınırlar (ne kadar hızlı geçilirse o kadar). Denizaltı mercan ve yosunlara takılmaz.
+- 🟡 Projektörler: denizaltının önündeki iki projektörün ışığı suyun içinde de görünür; burnun önünde yumuşak, giderek sönen bir ışık konisi (~18 m) suyu aydınlatır.
 - Balık sürüleri yollar boyunca, denizanaları ve büyük balıklar açıklıklarda tekrar eder. Kayalar, deniz tabanı ve kanyon duvarları denizaltıyı durdurur (bkz. Sürüş — çarpma); denizaltı ağın dışına çıkamaz; hasar henüz yoktur.
 
 🟡 Pruvada dışarıdaki suya bakan iki projektör ve geniş, zayıf bir dolgu ışığı vardır; dümenci önündeki kaya yüzlerini bu ışıkta görür. Pruvanın altından ve kıçtan arada bir kabarcık öbekleri yükselir.
@@ -197,6 +199,9 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 🟡 Denizaltı ilerlerken gövde hafifçe sağa-sola yalpalar ve burnu hafifçe iner-kalkar; durunca bu salınım çok azalır. Sağa dönerken sağa, sola dönerken sola doğru yatar (en fazla 6°). Oyuncunun başı yatışa karşı dik kaldığı için kabin dönüşe doğru yatıyormuş gibi görünür (burnun eğimi ise bakışa aynen yansır). Oyuncular kabinde yine düz zeminde yürür.
 
 🟡 Direksiyonun yanındaki göstergeler canlıdır: ibreler sürekli hafifçe titrer, değer değişince gecikip yerine oturur. KURS pusula gibi yönü gösterir (tam tur = tam dönüş), METR derinliği, sağdaki RUL direksiyon açısını, en soldaki saat (üzerinde yine RUL yazar) hızı gösterir. Hız arttıkça titreme biraz artar.
+🟡 Göstergelerin titremesi sertleşti (kullanıcı kararı): ibreler daha geniş ve daha hızlı titrer.
+
+🟡 Direksiyonun tam ortasında, göbeğin üstünde küçük bir merkez işareti vardır (koyu halka içinde fildişi nokta); direksiyonla birlikte döner ve ortayı belli eder.
 
 🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâh noktası kaybolur, yerine nişangâhla aynı keçeli kalem görünümünde (dış çizgisiz, kirli beyaz, yumuşak koyu haleli) kapalı, kavrayan bir yumruk ikonu gelir; yalnızca parmak araları ve başparmak ince koyu çizgiyle belirtilir; direksiyon tutulduğu sürece de bu ikon kalır. Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında Yarım hızda denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla ve hızla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa el ikonu soluk görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
 
@@ -213,6 +218,10 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 🟡 F2 tuşu Steam arkadaş listesini açar; listeden DAVET ile çağrı gönderilir. Steam katmanı (Shift+Tab) açıksa oradan da davet edilebilir. Ekranın sol üstündeki küçük satır Steam adını ve bağlantı durumunu gösterir.
 
 🟡 Oyuncular birinci şahıs bakışla kabinde yürür: WASD ile yürür, fare ile bakar. Shift basılı tutulursa koşar (yürüme 2 m/s, koşma 4 m/s); koşarken aynı yürüme animasyonu iki kat hızlı oynar. Zıplama yoktur. Esc imleci serbest bırakır, tıklayınca bakış geri gelir. Host sonarın yanında başlar, arkadaşı kural kitabının yanında.
+
+🟡 Çömelme: Ctrl basılı tutulunca oyuncu çömelir (göz hizası ~0,7 m iner, yürüme 1 m/s'ye düşer, koşulamaz); bırakınca kalkar. Diğer oyuncu onu dizleri bükülmüş, ayakları yerde, gövdesi hafif öne eğik olarak çömelmiş görür.
+
+🟡 Yakınlaştırma: sağ fare tuşu basılı tutulunca görüş daralır (yaklaşık 2,4 kat yakınlaşma), uzaktaki şeyler daha iyi görünür; yakınlaştırılmışken fare daha yavaş döner.
 
 🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır. Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
@@ -272,3 +281,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 13:01 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: iç periskop kıç bölmeye, tavan lambası ile geçit kapısı arasında tavanın ortasına taşındı (yükseklikler aynı).
 - 2026-11-28 13:30 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: elektrik kesikken basınç barı aküden yanar; tek oyuncunun kolu hiç inmez ve ikinci oyuncu gerektiği uyarısı çıkar; sürekli dolan basınç sistemi kullanılır (eski ~90 sn alarm kuralı kalktı); %100’de “OKSİJEN BİTTİ” yazısı ve oyun baştan başlar. Oksijen istasyonu kodlandı (dolum, iki kişilik boşaltma, bar, ibre, şişme, kızarma, siren, buhar, patlama, yeniden başlama); sahneye kurulup denenmedi. Açık soru kapandı.
 - 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — Birleştirme (v0.13-merge = v0.8-helm-drive + v0.12-oxygen-station). Kullanıcı kararı: nişangâh ve el ikonu v0.8'deki gibi; istasyonlarda (telsiz-sonar, sigorta panosu, kablo dolabı, oksijen pompaları) eski yeşil halka ve nokta kalktı, bir kontrolün üstüne gelince nokta yerine el ikonu çıkar; istasyonların nişangâh altındaki adları, ipuçları ve kırmızı uyarıları v0.12'deki gibi kalır. Diğer her şey iki daldaki haliyle birleşti.
+- 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: çevreye hafif parlayan mercanlar ve geçerken savrulan yosunlar; projektör ışığı suda görünür; el ikonu nişangâh boyutuna küçüldü; telsiz düğmesi tutulup çevrilirken el yerine iki yönlü ok (ortada halka) çıkar; Ctrl ile çömelme (daha derin, diğer oyuncu çömelmiş görür; eski C test kısayolu kalktı); sağ tıkla yakınlaştırma; göstergeler daha sert titrer; direksiyonun ortasında merkez işareti; OKSİJEN BİTTİ yazısı kırmızı görünür.

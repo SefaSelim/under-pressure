@@ -823,3 +823,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene/prefab/ProjectSettings: no change beyond the merge itself.
 - Checks: see CURRENT_STATE "Merge v0.8-helm-drive + v0.12-oxygen-station".
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
+- Asked: soft coral lights and seaweed that sways realistically as we pass; the bow searchlights should visibly light the near water; OXYGEN OUT title red; smaller hand icon (≈ crosshair); a white double-arrow-with-ring icon (user's sketch) while turning radio knobs; deeper crouch on Ctrl that looks right in multiplayer; harsher gauge tremble; right-click zoom; a centre mark on the helm wheel; commit and push.
+- Helpers: unity-rig-animation (crouch pose), unity-vfx-game-feel (beams, sway), unity-cli.
+- Added: `Assets/Scripts/Player/PlayerCrouchPose.cs`, `Assets/Environment/Underwater/Beam_Env_Underwater.shader`, `Assets/Environment/Underwater/M_Env_SearchlightBeam.mat`, `World/M_Env_Coral_0..2.mat`, `World/M_Env_Seaweed.mat`, `Assets/Resources/UI/T_Icon_DragArrows.png` (+ `Assets/UI/Source~/make_drag_icon.py`; import settings copied from T_Icon_Hand).
+- Changed: `PlayerMotor.cs` (crouch, zoom), `PlayerAvatar.cs` (adds PlayerCrouchPose, zoom FOV, FOV restore), `CrosshairHUD.cs` (handSize 64 → 38, drag icon), `StationInteractor.cs` (adjusting flag), `HelmGauges.cs` (+ jitterScale 2.2, flutterShare 0.8), `HelmWheel.cs` (centre mark), `SubmarineDrive.cs` (sway globals), `OxygenPresenter.cs` (GUI.color reset before the title), `MandatoryEventDevKeys.cs` (C-key crouch stand-in retired), `Lit_Env_Underwater.shader` (_SWAY), `UnderwaterWorldBuilder.cs` (AddBeam, ConeMesh), `UnderwaterWorldBuilder.Network.cs` (BuildCoralAndKelp, CoralMesh, KelpMesh). Rebuilt `Env_UnderwaterWorld.prefab`, `Env_SubExterior.prefab`, `Env_UnderwaterWorld_Meshes.asset`; the M_Env_* materials re-serialized with the new shader properties.
+- Scene/ProjectSettings: no change (the wheel mark is made at runtime; SampleScene only carries the user's own overrides, not committed). Unity re-serialized two font SDF assets and three teammate materials on import; reverted, not committed.
+- Checks: see CURRENT_STATE "Coral, seaweed, searchlight beams…".
+- Status: committed; pushed with branch v0.13-merge

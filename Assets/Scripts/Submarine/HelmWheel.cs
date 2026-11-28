@@ -22,6 +22,14 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Name of the submarine root in the scene.")]
         public string submarineName = "UnderPressure_Submarine";
         public string rimName = "Helm_Bakelite_Wheel_Rim";
+        [Header("Centre mark")]
+        [Tooltip("Hub part the centre mark sits on (its face toward the player).")]
+        public string hubName = "Helm_Wheel_Hub_Cap";
+        [Tooltip("Centre mark: ivory dot diameter and dark ring diameter, metres.")]
+        public float markDot = 0.022f, markRing = 0.036f;
+        [Tooltip("Materials for the mark, found by name on the console (the levers use them).")]
+        public string markDotMaterial = "UP_paper", markRingMaterial = "UP_ink";
+
         public string[] partNames =
         {
             "Helm_Bakelite_Wheel_Rim", "Helm_Wheel_Boss", "Helm_Wheel_Hub_Cap",
@@ -131,7 +139,79 @@ namespace UnderPressure.SubmarineSystems
             float thin = Mathf.Min(worldSize.x, Mathf.Min(worldSize.y, worldSize.z));
             float outer = Mathf.Max(worldSize.x, Mathf.Max(worldSize.y, worldSize.z)) * 0.5f;
             Radius = outer - thin * 0.5f;
+            BuildCentreMark(sub);
             Ready = true;
+        }
+
+        /// <summary>
+        /// A small inlaid mark on the hub's face (an ivory dot in a dark ring) so the wheel's centre reads at a glance
+        /// (user, 2026-11-28). It turns with the wheel; it has no collider.
+        /// </summary>
+        void BuildCentreMark(Transform sub)
+        {
+            Transform hub = null;
+            foreach (Part p in parts) if (p.t.name == hubName) hub = p.t;
+            float front = 0f;   // how far toward the player (along -Axis) the hub's face is from the centre
+            if (hub != null && hub.GetComponent<MeshFilter>() != null)
+            {
+                Bounds hb = hub.GetComponent<MeshFilter>().sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 c = hb.center + Vector3.Scale(hb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    front = Mathf.Max(front, -Vector3.Dot(hub.TransformPoint(c) - Center, Axis));
+                }
+            }
+            Material dotMat = null, ringMat = null;
+            var roots = new System.Collections.Generic.List<Transform> { sub };
+            if (drive != null && drive.speedLever != null) roots.Add(drive.speedLever.transform.root);
+            foreach (Transform root in roots)
+                foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+                    foreach (Material m in r.sharedMaterials)
+                    {
+                        if (m == null) continue;
+                        if (dotMat == null && m.name == markDotMaterial) dotMat = m;
+                        if (ringMat == null && m.name == markRingMaterial) ringMat = m;
+                    }
+            Mesh disc = DiscMesh(24);
+            Quaternion face = Quaternion.LookRotation(-Axis, Vector3.ProjectOnPlane(sub.up, Axis));   // disc normal toward the player
+            GameObject Make(string name, Material mat, float diameter, float lift)
+            {
+                var go = new GameObject(name);
+                go.transform.SetParent(hub != null ? hub : transform, true);
+                go.transform.SetPositionAndRotation(Center - Axis * (front + lift), face);
+                go.transform.localScale = Vector3.one;
+                go.transform.localScale = new Vector3(diameter / go.transform.lossyScale.x * go.transform.localScale.x,
+                                                      diameter / go.transform.lossyScale.y * go.transform.localScale.y,
+                                                      0.001f / go.transform.lossyScale.z * go.transform.localScale.z);
+                go.AddComponent<MeshFilter>().sharedMesh = disc;
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = mat != null ? mat : (hub != null ? hub.GetComponent<Renderer>()?.sharedMaterial : null);
+                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                return go;
+            }
+            Make("Helm_Wheel_CentreRing", ringMat, markRing, 0.0008f);
+            Make("Helm_Wheel_CentreDot", dotMat, markDot, 0.0016f);
+        }
+
+        /// <summary>A flat unit disc (diameter 1) in the XY plane, drawn from both sides, lit as facing +Z.</summary>
+        static Mesh DiscMesh(int seg)
+        {
+            var v = new Vector3[seg + 1];
+            var n = new Vector3[seg + 1];
+            var tri = new int[seg * 6];
+            v[0] = Vector3.zero; n[0] = Vector3.forward;
+            for (int i = 0; i < seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                v[i + 1] = new Vector3(Mathf.Cos(a) * 0.5f, Mathf.Sin(a) * 0.5f, 0f);
+                n[i + 1] = Vector3.forward;   // local +Z faces the player
+                int j = (i + 1) % seg + 1;
+                tri[i * 6] = 0; tri[i * 6 + 1] = i + 1; tri[i * 6 + 2] = j;      // one side
+                tri[i * 6 + 3] = 0; tri[i * 6 + 4] = j; tri[i * 6 + 5] = i + 1;  // the other side
+            }
+            var m = new Mesh { name = "HelmCentreDisc", vertices = v, normals = n, triangles = tri };
+            m.RecalculateBounds();
+            return m;
         }
 
         /// <summary>Where <paramref name="ray"/> meets the wheel plane (in front of the ray); false if it is parallel or behind.</summary>

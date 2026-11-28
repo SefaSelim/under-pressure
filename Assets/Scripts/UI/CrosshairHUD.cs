@@ -18,12 +18,16 @@ namespace UnderPressure.UI
         public float crosshairSize = 80f;
         public Color promptColor = new Color(0.95f, 0.93f, 0.86f, 0.92f);
         [Tooltip("Hand icon size at 1080p, pixels (it takes the crosshair dot's place).")]
-        public float handSize = 64f;
+        public float handSize = 38f;
+        [Tooltip("Adjusting icon size at 1080p, pixels (double arrow shown while a knob is held and turned).")]
+        public float dragIconSize = 42f;
         [Tooltip("Hand icon opacity when the thing is held by someone else.")]
         public float handBusyAlpha = 0.35f;
 
         RawImage crosshair;
         RawImage hand;
+        RawImage dragIcon;
+        const string DragResource = "UI/T_Icon_DragArrows";
         Text prompt;
         bool crosshairWanted = true;
 
@@ -66,6 +70,17 @@ namespace UnderPressure.UI
             hrt.anchoredPosition = Vector2.zero;   // in the dot's place
             hand.enabled = false;
 
+            var dg = new GameObject("DragIcon", typeof(RectTransform));
+            dg.transform.SetParent(transform, false);
+            dragIcon = dg.AddComponent<RawImage>();
+            dragIcon.texture = Resources.Load<Texture2D>(DragResource);
+            dragIcon.raycastTarget = false;
+            var drt = dragIcon.rectTransform;
+            drt.anchorMin = drt.anchorMax = drt.pivot = new Vector2(0.5f, 0.5f);
+            drt.sizeDelta = new Vector2(dragIconSize, dragIconSize);
+            drt.anchoredPosition = Vector2.zero;
+            dragIcon.enabled = false;
+
             var pr = new GameObject("Prompt", typeof(RectTransform));
             pr.transform.SetParent(transform, false);
             prompt = pr.AddComponent<Text>();
@@ -94,7 +109,7 @@ namespace UnderPressure.UI
 
         void RefreshCrosshair()
         {
-            bool show = crosshairWanted && (hand == null || !hand.enabled);
+            bool show = crosshairWanted && (hand == null || !hand.enabled) && (dragIcon == null || !dragIcon.enabled);
             if (crosshair != null && crosshair.enabled != show)
                 crosshair.enabled = show;
         }
@@ -112,21 +127,26 @@ namespace UnderPressure.UI
         /// The ship's stations (radio and sonar, fuse panel, wire cabinet, oxygen pumps) ask for the same hand icon
         /// while a control of theirs is under the crosshair or held; their own labels and warnings stay theirs.
         /// </summary>
-        public void SetStationHand(bool visible)
+        public void SetStationHand(bool visible, bool adjusting = false)
         {
             stationHand = visible;
+            stationAdjusting = adjusting;
             ApplyHand();
         }
 
-        bool helmHand, helmAvailable = true, stationHand;
+        bool helmHand, helmAvailable = true, stationHand, stationAdjusting;
 
         void ApplyHand()
         {
             if (hand == null)
                 return;
-            bool visible = helmHand || stationHand;
+            // A radio knob held and turned shows the double arrow instead of the hand.
+            bool adjusting = stationAdjusting && dragIcon != null;
+            bool visible = (helmHand || stationHand) && !adjusting;
             if (hand.enabled != visible)
                 hand.enabled = visible;
+            if (dragIcon != null && dragIcon.enabled != adjusting)
+                dragIcon.enabled = adjusting;
             RefreshCrosshair();
             Color c = hand.color;
             float a = helmHand && !helmAvailable && !stationHand ? handBusyAlpha : 1f;

@@ -14,9 +14,8 @@ namespace UnderPressure.Events
     /// build): F9 cuts the power now (bypasses the gap, still recorded), F10 makes the power cut due (waits for the gap),
     /// F11 makes the American sonar's code change due while it is open (waits for the gap), F8 starts the helm wire fault
     /// now (bypasses the gap, still recorded), F7 makes it due (waits for the gap and the power). F6 jumps the oxygen pressure to 74 / 89 / 98 %; F5 toggles a
-    /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). Holding C lowers the
-    /// local camera 0.4 m so the wire cabinet under the wheel can be tested; a stand-in until the game has crouching,
-    /// not a mechanic (user, 2026-11-28).
+    /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). The C-key crouch stand-in
+    /// is retired (2026-11-28): the game crouches with Ctrl (PlayerMotor).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MandatoryEventDevKeys : MonoBehaviour
@@ -33,7 +32,7 @@ namespace UnderPressure.Events
             Keyboard kb = Keyboard.current;
             if (kb == null)
                 return;
-            UpdateDevCrouch(kb);
+            // (The C-key crouch stand-in is retired: the game crouches with Ctrl now, PlayerMotor.)
             if (!NetworkServer.active)
                 return;
             if (kb.f8Key.wasPressedThisFrame)

@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 18:30 (UTC+3)
+**Son güncelleme:** 2026-11-28 18:36 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -227,7 +227,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Başlangıç eğitimi (telsizdeki ses)
 
-🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
+🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Normal elektrik kesintisinde yanık kalan dümen kablo dolabının lambası ve dümendeki durum ışığı da eğitim boyunca söner (yalnızca kablo dersi sırasında yanar, çünkü lamba rengi bulmacanın kendisidir); eğitim bitince eski hâllerine döner. Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
 
 🟡 Bulmacalar sırayla, birer kez tetiklenir: telsiz ayarı (iki düğme ve yön tuşu, mors sinyali gelene kadar; spot telsizde), mors kodu (kelimeyi duvardaki tebeşir tablosuyla çözüp sonarın klavyesine yazmak; spotlar aynı anda telsizde, soldaki sonar ekranı ve klavyede ve sağdaki mors tablosunda), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca onun parçalarına tavandan sıcak spot ışıkları düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
 
@@ -253,7 +253,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Yakınlaştırma: sağ fare tuşu basılı tutulunca görüş daralır (yaklaşık 2,4 kat yakınlaşma), uzaktaki şeyler daha iyi görünür; yakınlaştırılmışken fare daha yavaş döner.
 
-🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır. Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
+🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır; el ikonunun içi açık turuncudur (dış çizgisi koyu kalır). Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
 ✅ Oyuncu karakteri, referanstaki gibi yıpranmış zeytin-haki tulum ve koyu camlı bir gaz maskesi giyen kukuletalı bir Sovyet denizaltıcısıdır. Ekipmanında şu ayrıntılar görülür: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
 
@@ -324,3 +324,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim replikleri kısaltıldı; ses kısa, öz ve sert konuşur.
 - 2026-11-28 17:10 (UTC+3) — Codex — Denizaltıcının giysisi ve ekipmanı karakter referansına göre yeniden işlendi. Dururken nefes hareketi, yürürken daha kısa kol salınımı kullanılıyor.
 - 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: karakterlerin gölgesi tek bir ışığa duyarlı (en güçlü aydınlatan ışık); oyuna ve introya yeni denizaltıcı modeli alındı.
+- 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: el ikonu açık turuncu; eğitim boyunca dümen kablo dolabının lambası ve dümenin durum ışığı da söner, eğitim bitince geri yanar.

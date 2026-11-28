@@ -948,3 +948,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Added: `Assets/Scripts/Player/CharacterShadowLight.cs`. Changed: `PlayerAvatar.cs` (Awake adds it to the body), `IntroDirector.cs` (SpawnAgents adds it to each agent). At runtime it changes lights' URP additional data (renderingLayers, customShadowLayers, shadowRenderingLayers) and character renderers' renderingLayerMask; nothing saved in the scene. No scene, prefab, ProjectSettings, physics or Rigidbody change.
 - Checks: see CURRENT_STATE "2026-11-28: Revised crew model … one shadow per character". Project index rebuilt (FRESH).
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Orange hand icon; cabinet lamp and helm LED dark in the tutorial
+- Asked: make the interaction hand icon light orange; when the tutorial darkens the cabin, the wire cabinet and helm LED at the bow stay lit — turn them off during the tutorial and back on when it ends.
+- Helpers: none of the agents fit two small edits; `unity-cli` skill for the Play Mode check.
+- Changed: `CrosshairHUD.cs` (+ handColor, hand tinted), `WireCabinetPresenter.cs` (+ forcedDark: lamps drawn unpowered), `TutorialConfig.cs` (+ darkLightNames = Wire_Cabinet_Light), `TutorialPresenter.cs` (UpdateDarkExtras: off while the tutorial runs except the HelmWires lesson, restored at the end). Kept lit in the wire lesson because the LED colour is that puzzle's clue. No scene, prefab, ProjectSettings or physics change; TutorialConfig.asset not re-saved (field default applies).
+- Checks: see CURRENT_STATE "Orange hand icon; tutorial darkens the cabinet lamp and helm LED".
+- Status: committed; pushed with branch v0.15-tutorial

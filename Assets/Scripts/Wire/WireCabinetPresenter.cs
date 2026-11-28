@@ -315,6 +315,9 @@ namespace UnderPressure.Wire
 
         public bool Powered => station != null && station.Powered;
 
+        /// <summary>Set by the tutorial while the cabin is dark: the helm status light and the LEDs show unpowered.</summary>
+        [System.NonSerialized] public bool forcedDark;
+
         static uint LocalNetId => NetworkClient.localPlayer != null ? NetworkClient.localPlayer.netId : 0;
 
         public bool HeldByOther(int cable)
@@ -708,7 +711,7 @@ namespace UnderPressure.Wire
         void UpdateLamps(float now)
         {
             WireCabinetConfig cfg = Config;
-            bool powered = station.Powered;
+            bool powered = station.Powered && !forcedDark;
 
             if (statusMat != null)
             {

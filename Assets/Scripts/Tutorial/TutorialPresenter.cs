@@ -1,5 +1,6 @@
 using TMPro;
 using UnderPressure.Power;
+using UnderPressure.Wire;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -66,7 +67,32 @@ namespace UnderPressure.Tutorial
                     if (radio == null) radio = r.AddComponent<TutorialRadio>();
                 }
             }
+            wirePresenter = FindAnyObjectByType<WireCabinetPresenter>();
+            if (config != null && config.darkLightNames != null)
+                foreach (string n in config.darkLightNames)
+                {
+                    GameObject g = GameObject.Find(n);
+                    Light l = g != null ? g.GetComponent<Light>() : null;
+                    if (l != null) darkLights.Add((l, l.enabled));
+                    else Debug.LogWarning("[Tutorial] light to darken not found: " + n);
+                }
             BuildSubtitles();
+        }
+
+        // The wire cabinet's own lamp and the helm status LED stay lit in a power cut; while the tutorial runs they go
+        // dark too, except in the helm wires lesson (the LED colour is the puzzle). Restored when the tutorial ends.
+        WireCabinetPresenter wirePresenter;
+        readonly System.Collections.Generic.List<(Light light, bool wasOn)> darkLights =
+            new System.Collections.Generic.List<(Light, bool)>();
+
+        void UpdateDarkExtras(bool on)
+        {
+            TutorialConfig.Step s = director.CurrentStep;
+            bool hide = on && !(s != null && s.puzzle == TutorialConfig.Puzzle.HelmWires);
+            if (wirePresenter != null) wirePresenter.forcedDark = hide;
+            foreach (var d in darkLights)
+                if (d.light != null && d.light.enabled != (d.wasOn && !hide))
+                    d.light.enabled = d.wasOn && !hide;
         }
 
         // ------------------------------------------------------------------ lines
@@ -112,6 +138,8 @@ namespace UnderPressure.Tutorial
             if (director == null || config == null)
                 return;
             bool on = director.active && !ended;
+
+            UpdateDarkExtras(on);
 
             // Dark cabin: the power-cut look, re-applied if the fuse lesson's repair lights it up.
             if (on && shipPower != null && shipPower.IsPowered)

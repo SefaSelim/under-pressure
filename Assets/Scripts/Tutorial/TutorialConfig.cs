@@ -75,6 +75,9 @@ namespace UnderPressure.Tutorial
         [Header("Look")]
         [Tooltip("Scene object of the radio (the stand-in cube on the table); the voice comes from it.")]
         public string radioName = "Tutorial_Radio";
+        [Tooltip("Scene lights that stay on in a power cut but are turned off while the tutorial runs (back on at the end); " +
+                 "the helm status light goes dark too. Both stay on during the helm wires lesson.")]
+        public string[] darkLightNames = { "Wire_Cabinet_Light" };
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;
         public float spotAngle = 42f;

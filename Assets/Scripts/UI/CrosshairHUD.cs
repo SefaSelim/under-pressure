@@ -5,7 +5,7 @@ namespace UnderPressure.UI
 {
     /// <summary>
     /// Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the
-    /// centre; while it is on something that can be grabbed the dot is replaced by a white-filled hand icon, faded
+    /// centre; while it is on something that can be grabbed the dot is replaced by a light-orange hand icon, faded
     /// when someone else holds it; a short prompt line for other uses). Created at runtime by
     /// PlayerAvatar for the local player only; purely local.
     /// </summary>
@@ -21,6 +21,8 @@ namespace UnderPressure.UI
         public float handSize = 38f;
         [Tooltip("Adjusting icon size at 1080p, pixels (double arrow shown while a knob is held and turned).")]
         public float dragIconSize = 42f;
+        [Tooltip("Hand icon tint (the white fill takes this colour; the outline stays dark).")]
+        public Color handColor = new Color(1f, 0.78f, 0.52f, 1f);
         [Tooltip("Hand icon opacity when the thing is held by someone else.")]
         public float handBusyAlpha = 0.35f;
 
@@ -64,6 +66,7 @@ namespace UnderPressure.UI
             hand = hg.AddComponent<RawImage>();
             hand.texture = Resources.Load<Texture2D>(HandResource);
             hand.raycastTarget = false;
+            hand.color = handColor;
             var hrt = hand.rectTransform;
             hrt.anchorMin = hrt.anchorMax = hrt.pivot = new Vector2(0.5f, 0.5f);
             hrt.sizeDelta = new Vector2(handSize, handSize);
@@ -148,10 +151,10 @@ namespace UnderPressure.UI
             if (dragIcon != null && dragIcon.enabled != adjusting)
                 dragIcon.enabled = adjusting;
             RefreshCrosshair();
-            Color c = hand.color;
             float a = helmHand && !helmAvailable && !stationHand ? handBusyAlpha : 1f;
-            if (!Mathf.Approximately(c.a, a))
-                hand.color = new Color(c.r, c.g, c.b, a);
+            var want = new Color(handColor.r, handColor.g, handColor.b, handColor.a * a);
+            if (hand.color != want)
+                hand.color = want;
         }
 
         /// <summary>Shows a short prompt under the crosshair; null or empty hides it.</summary>

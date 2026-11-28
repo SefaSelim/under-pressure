@@ -342,3 +342,8 @@ The active Submariner asset uses 154 editable pieces in Blender, 83,714 triangle
 - `CharacterShadowLight` (players via PlayerAvatar, intro agents via IntroDirector): a character casts its shadow only from the shadow-casting light that lights it most strongly (intensity / distance², inside the spot cone; a new light must be 25% stronger to take over). Done with URP rendering layers: characters carry layer 1 + their light's slot (layers 2-7); every light lights Default + those layers, and each shadow light's custom shadow layers are Default + its slot. Lights made at runtime (tutorial spot) are found every 0.5 s.
 - Checked (Play Mode host): the player picks Bow_Water_Skylight while the tutorial darkens the cabin and Practical_Down_A (nearest) after it; a frozen test character's shadow isolated by screenshot difference shows two shadows with every light and one with the component.
 - Not checked: two peers, the intro sequence played through with the new model, a light switch while watching (the shadow changes light at once, no fade).
+
+## 2026-11-28: Orange hand icon; tutorial darkens the cabinet lamp and helm LED
+
+- Hand icon tint `CrosshairHUD.handColor` (1, 0.78, 0.52); the busy fade multiplies its alpha. Checked: the RawImage colour is that value when shown; not looked at on screen while aiming.
+- While the tutorial runs, `TutorialPresenter` turns off the lights in `TutorialConfig.darkLightNames` (`Wire_Cabinet_Light`) and sets `WireCabinetPresenter.forcedDark` (helm status light and LEDs drawn unpowered), except during the HelmWires lesson; both go back when the tutorial ends. Checked in Play Mode host: dark at the opening (picture), back on after ServerSkip.

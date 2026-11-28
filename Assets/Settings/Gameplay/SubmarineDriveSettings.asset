@@ -15,9 +15,10 @@ MonoBehaviour:
   forwardSpeed: 3
   maxTurnRate: 10
   wheelMax: 135
-  wheelPerPixel: 0.25
   steerSendInterval: 0.05
   interactDistance: 2.2
-  seatedPitch: 14
-  standBehindWheel: 0.55
+  grabReach: 1.25
+  minGrabRadius: 0.03
+  pointerSensitivity: 1
+  releaseDistance: 3
   correctionRate: 3

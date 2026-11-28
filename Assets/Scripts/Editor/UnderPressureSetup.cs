@@ -389,9 +389,8 @@ namespace UnderPressure.EditorTools
                 motor.walkSpeed = WalkSpeed;
                 motor.runSpeed = RunSpeed;
 
-                // No first-person limbs (MAIN_GDD): the local player sees only the crosshair; at the helm, the
-                // helm hands are drawn by HelmWheel. The other player sees the full body (hands on the wheel by
-                // PlayerHelmIK while steering).
+                // No first-person limbs (MAIN_GDD): the local player sees only the crosshair. The other player
+                // sees the full body.
                 motor.syncDirection = SyncDirection.ClientToServer;
                 motor.syncInterval = 0.05f;
 
@@ -403,10 +402,8 @@ namespace UnderPressure.EditorTools
                 avatar.animator = animator;
                 avatar.bodyRenderers = new Renderer[] { bodySmr };
 
-                // Helm: E at the helm takes it (PlayerInteractor), hands go to the wheel grips (PlayerHelmIK).
+                // Helm: hold the left mouse button on the wheel and drag to turn it (PlayerInteractor).
                 root.AddComponent<PlayerInteractor>();
-                var helmIK = body.AddComponent<PlayerHelmIK>();
-                helmIK.motor = motor;
 
                 var nt = root.AddComponent<NetworkTransformReliable>();
                 nt.target = root.transform;

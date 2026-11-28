@@ -83,3 +83,14 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 | `Environment/Underwater/Editor/UnderwaterWorldBuilder.Corridor.cs` | procedural 1.3 km canyon corridor, seabed tiles, route life |
 
 Authority: the server owns heading, position, wheel and the helm owner; the pilot sends wheel values (about 20 Hz, unreliable); every peer moves its own copy of the environment. Removed: `ViewArmsSway.cs`.
+
+## 2026-11-28 — Helm wheel drag
+
+| Script | What it does |
+|---|---|
+| `Scripts/Player/PlayerInteractor.cs` | local player: crosshair ray on the wheel plane, left mouse button grab, drag pointer (view locked), wheel angle from the swept angle, `CmdTakeHelm` / `CmdSteer` / `CmdLeaveHelm(finalWheel)` |
+| `Scripts/Submarine/HelmWheel.cs` | turns the wheel parts (positive = clockwise); `TryPlanePoint`, `Radial`; no grips, hands or stand point any more |
+| `Scripts/Player/PlayerMotor.cs` | `LookLocked`, `LookDelta` (seat mode removed) |
+| `Scripts/UI/CrosshairHUD.cs` | + `SetCrosshairOffset` (crosshair follows the drag pointer) |
+
+Removed: `PlayerHelmIK.cs`, `Submariner_HelmHands.fbx`. Authority unchanged: the server owns the wheel and its holder; `CmdTakeHelm` range-checks the sender; the host's null sender maps to its local player.

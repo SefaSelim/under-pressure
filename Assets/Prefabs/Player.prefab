@@ -138,7 +138,6 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  helmColliderName: HelmStation
 --- !u!114 &4261669043938138141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,9 +286,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5266727263430065884}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4920784089589587128}
   m_SourcePrefab: {fileID: 100100000, guid: 7f31652206448294089e160aa278b8cc, type: 3}
 --- !u!137 &93910015221989264 stripped
 SkinnedMeshRenderer:
@@ -323,22 +319,6 @@ MonoBehaviour:
   headWeight: 0.8
   clampWeight: 0.6
   followSpeed: 12
---- !u!114 &4920784089589587128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7229662291064279528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49668a7a4f632644c962ffaa302e4e72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Player.PlayerHelmIK
-  motor: {fileID: 2200458267932316114}
-  blendSpeed: 6
-  rotationWeight: 0.85
-  elbowHint: {x: 0.35, y: -0.35, z: -0.25}
 --- !u!4 &8007183672092134226 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7f31652206448294089e160aa278b8cc, type: 3}

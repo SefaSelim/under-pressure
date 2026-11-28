@@ -342,10 +342,6 @@ MonoBehaviour:
   - Helm_Wheel_Spoke_2
   - Helm_Wheel_Spoke_3
   - Helm_Wheel_Spinner
-  gripAngle: 60
-  fingerWrap: 40
-  handsModel: {fileID: 919132149155446097, guid: 71f7a43b010f26d4fb2d4581f2ebf19a, type: 3}
-  handsMaterial: {fileID: 2100000, guid: 4dde2d7631301214880b3d74744bfdb9, type: 2}
 --- !u!114 &124202399
 MonoBehaviour:
   m_ObjectHideFlags: 0

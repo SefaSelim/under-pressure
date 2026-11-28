@@ -5,7 +5,8 @@ namespace UnderPressure.UI
 {
     /// <summary>
     /// Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the
-    /// centre and a short marker-style prompt under it when something can be used). Created at runtime by
+    /// centre, which follows the drag pointer while the helm wheel is held, and a short marker-style prompt under it
+    /// when something can be used). Created at runtime by
     /// PlayerAvatar for the local player only; purely local.
     /// </summary>
     public sealed class CrosshairHUD : MonoBehaviour
@@ -71,6 +72,18 @@ namespace UnderPressure.UI
         {
             if (crosshair != null && crosshair.enabled != visible)
                 crosshair.enabled = visible;
+        }
+
+        /// <summary>
+        /// Moves the crosshair away from the screen centre by <paramref name="screenPixels"/> (the drag pointer while
+        /// the wheel is held); zero puts it back. The prompt stays centred.
+        /// </summary>
+        public void SetCrosshairOffset(Vector2 screenPixels)
+        {
+            if (crosshair == null)
+                return;
+            float toCanvas = Screen.height > 0 ? 1080f / Screen.height : 1f;
+            crosshair.rectTransform.anchoredPosition = screenPixels * toCanvas;
         }
 
         /// <summary>Shows a short prompt under the crosshair; null or empty hides it.</summary>

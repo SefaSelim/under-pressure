@@ -8,8 +8,8 @@ namespace UnderPressure.Player
     /// <summary>
     /// First-person walking and looking for the local player: Move/Look from the project-wide Input System actions,
     /// a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti). While
-    /// seated at the helm (EnterSeat/ExitSeat, driven by PlayerInteractor) walking stops and mouse X becomes
-    /// LookDeltaX for the wheel (MAIN_GDD: Sürüş).
+    /// <see cref="LookLocked"/> is set (the helm wheel is held, PlayerInteractor) the view stays still and the mouse
+    /// movement is only reported in <see cref="LookDelta"/> (MAIN_GDD: Sürüş).
     /// </summary>
     /// <remarks>
     /// Owner-driven: the owner moves itself and NetworkTransform (client to server) carries position and yaw;
@@ -46,17 +46,16 @@ namespace UnderPressure.Player
         /// <summary>True while the owner holds Sprint and moves (owner only).</summary>
         public bool IsRunning { get; private set; }
 
-        /// <summary>True while this player steers at the helm (owner only): no walking, view locked.</summary>
-        public bool Seated { get; private set; }
+        /// <summary>Owner only: while true the mouse does not turn the view (the helm wheel is being dragged).</summary>
+        public bool LookLocked { get; set; }
 
-        /// <summary>Raw horizontal look input this frame in pixels (owner only); the helm uses it to steer.</summary>
-        public float LookDeltaX { get; private set; }
+        /// <summary>Raw look input this frame in pixels (owner only; zero while input is blocked).</summary>
+        public Vector2 LookDelta { get; private set; }
 
         /// <summary>True when local input is blocked (window unfocused, overlay open, cursor free).</summary>
         public bool InputIsBlocked => InputBlocked;
 
         CharacterController controller;
-        Vector3 seatedFrom;
         InputAction moveAction;
         InputAction lookAction;
         InputAction sprintAction;
@@ -110,17 +109,9 @@ namespace UnderPressure.Player
 
             // Look: yaw on the body, pitch on the camera pivot. Mouse delta is already per frame.
             Vector2 look = !blocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
-            LookDeltaX = look.x;
-
-            if (Seated)
-            {
-                // At the helm the view is locked; the mouse turns the wheel (PlayerInteractor reads LookDeltaX).
-                PlanarSpeed = 0f;
-                IsRunning = false;
-                if (Mathf.Abs(localPitch - pitch) > 0.25f)
-                    pitch = localPitch;
-                return;
-            }
+            LookDelta = look;
+            if (LookLocked)
+                look = Vector2.zero;   // the mouse moves the wheel pointer instead (PlayerInteractor)
 
             transform.Rotate(0f, look.x * lookSensitivity, 0f, Space.Self);
             localPitch = Mathf.Clamp(localPitch - look.y * lookSensitivity, -pitchLimit, pitchLimit);
@@ -142,34 +133,6 @@ namespace UnderPressure.Player
             controller.Move((planar + Vector3.up * verticalSpeed) * Time.deltaTime);
             Vector3 v = controller.velocity;
             PlanarSpeed = new Vector3(v.x, 0f, v.z).magnitude;
-        }
-
-        /// <summary>
-        /// Owner only: stand at the helm facing the wheel, view locked at <paramref name="seatPitch"/>.
-        /// The owner-driven NetworkTransform carries the new position to the other player.
-        /// </summary>
-        public void EnterSeat(Vector3 standPoint, float yaw, float seatPitch)
-        {
-            if (Seated)
-                return;
-            seatedFrom = transform.position;
-            Seated = true;
-            controller.enabled = false;
-            transform.SetPositionAndRotation(standPoint, Quaternion.Euler(0f, yaw, 0f));
-            localPitch = seatPitch;
-            if (cameraPivot != null)
-                cameraPivot.localRotation = Quaternion.Euler(localPitch, 0f, 0f);
-            verticalSpeed = 0f;
-        }
-
-        /// <summary>Owner only: leave the helm and walk again from where the player stood before.</summary>
-        public void ExitSeat()
-        {
-            if (!Seated)
-                return;
-            Seated = false;
-            transform.position = seatedFrom;
-            controller.enabled = true;
         }
 
         void HandleCursor()

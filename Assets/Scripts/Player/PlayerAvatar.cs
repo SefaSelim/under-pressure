@@ -8,8 +8,7 @@ namespace UnderPressure.Player
     /// <summary>
     /// What each player looks like. The local player sees no limbs of their own (the full body still casts its
     /// shadow) and gets the crosshair HUD; the scene's Main Camera follows their eyes. The other player is drawn in
-    /// full. Drives the Animator's <c>Speed</c>; <see cref="PlayerLookIK"/> turns the head and chest with the look,
-    /// <see cref="PlayerHelmIK"/> puts the hands on the wheel while steering.
+    /// full. Drives the Animator's <c>Speed</c>; <see cref="PlayerLookIK"/> turns the head and chest with the look.
     /// </summary>
     /// <remarks>
     /// The camera is not parented to the player: it is moved in LateUpdate, so it survives the player object being
@@ -80,7 +79,7 @@ namespace UnderPressure.Player
                 Vector3 delta = transform.position - lastPosition;
                 delta.y = 0f;
                 float measured = Time.deltaTime > 0f ? delta.magnitude / Time.deltaTime : 0f;
-                // A jump to the helm (seat snap) is not walking.
+                // A teleport-sized jump (spawn, room switch) is not walking.
                 if (measured > 12f)
                     measured = 0f;
                 smoothedSpeed = Mathf.Lerp(smoothedSpeed, measured, 1f - Mathf.Exp(-speedSmoothing * Time.deltaTime));

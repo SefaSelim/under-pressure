@@ -1,13 +1,12 @@
-using Mirror;
 using UnderPressure.Sea;
 using UnityEngine;
 
 namespace UnderPressure.SubmarineSystems
 {
     /// <summary>
-    /// Turns the helm wheel model, keeps the two grip points on its rim, and draws the pilot's own hands
-    /// (wrist onward) on those grips (MAIN_GDD: Oyuncular — the pilot sees only their hands on the wheel; the other
-    /// player sees the full body, its hands put on the same grips by PlayerHelmIK).
+    /// Turns the helm wheel model by <see cref="SubmarineDrive.VisualWheel"/> and answers where a view ray meets the
+    /// wheel (MAIN_GDD: Sürüş — the wheel is grabbed anywhere with the left mouse button and dragged; no seat, no
+    /// hands are drawn).
     /// </summary>
     /// <remarks>
     /// The wheel parts in the submarine prefab were moved/tilted in the scene, so rotating their old pivot would
@@ -29,36 +28,18 @@ namespace UnderPressure.SubmarineSystems
             "Helm_Wheel_Spoke_0", "Helm_Wheel_Spoke_1", "Helm_Wheel_Spoke_2", "Helm_Wheel_Spoke_3", "Helm_Wheel_Spinner",
         };
 
-        [Header("Grips")]
-        [Tooltip("Grip angle from the top of the wheel, degrees (10 and 2 o'clock = 60).")]
-        public float gripAngle = 60f;
-        [Tooltip("How far the fingers wrap over the rim, degrees toward the front.")]
-        public float fingerWrap = 40f;
-
-        [Header("Pilot's hands (wrist onward)")]
-        [Tooltip("Submariner_HelmHands model; children named Hand_L and Hand_R, origin on the rim tube centre line (fingers curled around it), +Z fingers at the knuckles, +Y back of hand.")]
-        public GameObject handsModel;
-        [Tooltip("Wrist (hand bone) position in the grip frame; printed by build_helm_hands.py. The remote body's hand IK goes here.")]
-        public Vector3 wristOffset = new Vector3(0f, 0.0655f, -0.1017f);
-        public Material handsMaterial;
-
-        /// <summary>Rim centre in world space at rest.</summary>
+        /// <summary>Rim centre in world space.</summary>
         public Vector3 Center { get; private set; }
-        /// <summary>Wheel axis (normal of the rim plane), pointing away from the pilot.</summary>
+        /// <summary>Wheel axis (normal of the rim plane), pointing away from the player standing behind it.
+        /// Unity's positive angle about it is counter-clockwise as that player sees it, so a wheel angle (positive =
+        /// clockwise = steer right) is applied as a negative rotation.</summary>
         public Vector3 Axis { get; private set; }
+        /// <summary>Radius of the rim tube's centre line, metres.</summary>
         public float Radius { get; private set; }
-        public Transform LeftGrip { get; private set; }
-        public Transform RightGrip { get; private set; }
-        /// <summary>Where the pilot stands: on the floor behind the wheel, facing the wheel.</summary>
-        public Vector3 StandPoint { get; private set; }
-        public float StandYaw { get; private set; }
         public bool Ready { get; private set; }
 
         struct Part { public Transform t; public Vector3 pos; public Quaternion rot; }
         Part[] parts;
-        Vector3 restLeftPos, restRightPos;
-        Quaternion restLeftRot, restRightRot;
-        GameObject leftHand, rightHand;
 
         void Start()
         {
@@ -100,8 +81,7 @@ namespace UnderPressure.SubmarineSystems
                               : size.y <= size.z ? Vector3.up : Vector3.forward;
             Center = rim.TransformPoint(b.center);
             Vector3 axis = rim.TransformDirection(localAxis).normalized;
-            Vector3 pilotSide = sub.forward;   // the pilot stands behind the wheel, looking along the bow (+Z)
-            if (Vector3.Dot(axis, pilotSide) < 0f)
+            if (Vector3.Dot(axis, sub.forward) < 0f)   // the player stands behind the wheel, looking along the bow (+Z)
                 axis = -axis;
             Axis = axis;
 
@@ -111,98 +91,36 @@ namespace UnderPressure.SubmarineSystems
             float thin = Mathf.Min(worldSize.x, Mathf.Min(worldSize.y, worldSize.z));
             float outer = Mathf.Max(worldSize.x, Mathf.Max(worldSize.y, worldSize.z)) * 0.5f;
             Radius = outer - thin * 0.5f;
-
-            // Grips at 10 and 2 o'clock as the pilot sees it.
-            Vector3 top = Vector3.ProjectOnPlane(Vector3.up, Axis).normalized;
-            if (top.sqrMagnitude < 0.01f)
-                top = Vector3.ProjectOnPlane(sub.up, Axis).normalized;
-            Vector3 right = Vector3.Cross(top, Axis).normalized;    // points to the pilot's right
-            if (Vector3.Dot(right, sub.right) < 0f)
-                right = -right;
-            LeftGrip = MakeGrip("Helm_Grip_L", top, -right, out restLeftPos, out restLeftRot);
-            RightGrip = MakeGrip("Helm_Grip_R", top, right, out restRightPos, out restRightRot);
-
-            float standBack = drive != null && drive.settings != null ? drive.settings.standBehindWheel : 0.55f;
-            Vector3 flatAxis = Vector3.ProjectOnPlane(Axis, Vector3.up).normalized;
-            Vector3 stand = Center - flatAxis * standBack;
-            stand.y = sub.position.y;   // the deck is at the submarine root's height
-            StandPoint = stand;
-            StandYaw = Quaternion.LookRotation(flatAxis, Vector3.up).eulerAngles.y;
-
-            BuildHands();
             Ready = true;
         }
 
-        Transform MakeGrip(string name, Vector3 top, Vector3 side, out Vector3 restPos, out Quaternion restRot)
+        /// <summary>Where <paramref name="ray"/> meets the wheel plane (in front of the ray); false if it is parallel or behind.</summary>
+        public bool TryPlanePoint(Ray ray, out Vector3 point, out float distance)
         {
-            float a = gripAngle * Mathf.Deg2Rad;
-            Vector3 radial = (top * Mathf.Cos(a) + side * Mathf.Sin(a)).normalized;
-            float w = fingerWrap * Mathf.Deg2Rad;
-            // Fingers point out over the rim and wrap toward the front; the back of the hand faces the pilot.
-            Vector3 fingers = (radial * Mathf.Cos(w) + Axis * Mathf.Sin(w)).normalized;
-            Vector3 back = (-Axis * Mathf.Cos(w) + radial * Mathf.Sin(w)).normalized;
-            restPos = Center + radial * Radius;
-            restRot = Quaternion.LookRotation(fingers, back);
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, false);
-            go.transform.SetPositionAndRotation(restPos, restRot);
-            return go.transform;
+            point = default;
+            distance = 0f;
+            if (!Ready)
+                return false;
+            var plane = new Plane(Axis, Center);
+            if (!plane.Raycast(ray, out distance) || distance <= 0f)
+                return false;
+            point = ray.GetPoint(distance);
+            return true;
         }
 
-        void BuildHands()
-        {
-            if (handsModel == null)
-                return;
-            var model = Instantiate(handsModel, transform);
-            model.name = "Helm_Hands";
-            foreach (Transform child in model.GetComponentsInChildren<Transform>(true))
-            {
-                if (child.name.StartsWith("Hand_L"))
-                    leftHand = Attach(child, LeftGrip);
-                else if (child.name.StartsWith("Hand_R"))
-                    rightHand = Attach(child, RightGrip);
-            }
-            Destroy(model);
-            SetHandsVisible(false);
-        }
-
-        GameObject Attach(Transform hand, Transform grip)
-        {
-            hand.SetParent(grip, false);
-            hand.localPosition = Vector3.zero;
-            hand.localRotation = Quaternion.identity;
-            hand.localScale = Vector3.one;
-            foreach (Renderer r in hand.GetComponentsInChildren<Renderer>(true))
-            {
-                if (handsMaterial != null)
-                    r.sharedMaterial = handsMaterial;
-                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            }
-            return hand.gameObject;
-        }
-
-        void SetHandsVisible(bool visible)
-        {
-            if (leftHand != null) leftHand.SetActive(visible);
-            if (rightHand != null) rightHand.SetActive(visible);
-        }
+        /// <summary>Offset of a plane point from the centre, in the wheel plane.</summary>
+        public Vector3 Radial(Vector3 point) => Vector3.ProjectOnPlane(point - Center, Axis);
 
         void LateUpdate()
         {
             if (!Ready || drive == null)
                 return;
-            Quaternion turn = Quaternion.AngleAxis(drive.VisualWheel, Axis);
+            Quaternion turn = Quaternion.AngleAxis(-drive.VisualWheel, Axis);   // positive wheel = clockwise
             foreach (Part p in parts)
             {
                 if (p.t == null) continue;
                 p.t.SetPositionAndRotation(Center + turn * (p.pos - Center), turn * p.rot);
             }
-            LeftGrip.SetPositionAndRotation(Center + turn * (restLeftPos - Center), turn * restLeftRot);
-            RightGrip.SetPositionAndRotation(Center + turn * (restRightPos - Center), turn * restRightRot);
-
-            // Hands only for the local pilot.
-            NetworkIdentity local = NetworkClient.localPlayer;
-            SetHandsVisible(local != null && drive.helmOwner != 0 && drive.helmOwner == local.netId);
         }
     }
 }

@@ -877,3 +877,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Helpers: writer agent (reviewed the Russian and Turkish, fitted each line to its shot window).
 - Added: `Assets/Audio/Intro/Voice/VOICE_LINES.md` (11 lines VO_01…VO_11: shot, time window, Russian, Turkish subtitle, length; file naming and format). MAIN_GDD › Açılış introsu: planned voice-over (⬜). No code, scene or settings change.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 12:08 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice lines in MiniMax format
+- Asked: the user records the lines on minimax.io; the dashes and other marks in the script sometimes broke the output — follow MiniMax's rules.
+- Changed: `Assets/Audio/Intro/Voice/VOICE_LINES.md`: a "MiniMax text" column per line (dashes, guillemets and stress accents removed; pauses as `<#x#>`; optional `(breath)` / `(exhale)` sound tags for speech-2.8 models), the rules with sources. Wording unchanged.
+- Status: committed; pushed with branch v0.13-merge

@@ -75,15 +75,26 @@ namespace UnderPressure.Tutorial
         [Header("Look")]
         [Tooltip("Scene object of the radio (the stand-in cube on the table); the voice comes from it.")]
         public string radioName = "Tutorial_Radio";
-        [Tooltip("Scene lights that stay on in a power cut but are turned off while the tutorial runs (back on at the end); " +
-                 "the helm status light goes dark too. Both stay on during the helm wires lesson.")]
-        public string[] darkLightNames = { "Wire_Cabinet_Light" };
+        [Tooltip("Scene lights that stay on in a power cut but are turned off while the tutorial runs (back on at the end), " +
+                 "each kept on during its own lesson. The helm status light goes dark with the wire cabinet's lamp.")]
+        public DarkLight[] darkLights =
+        {
+            new DarkLight { name = "Wire_Cabinet_Light", litIn = Puzzle.HelmWires },
+            new DarkLight { name = "Fuse_Box_Light", litIn = Puzzle.FuseBox },
+            new DarkLight { name = "Fuse_Door_Light", litIn = Puzzle.FuseBox },
+        };
+
+        [System.Serializable]
+        public sealed class DarkLight
+        {
+            public string name;
+            [Tooltip("The lesson during which this light stays on.")]
+            public Puzzle litIn;
+        }
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;
         public float spotAngle = 42f;
         public float spotRange = 6f;
-        [Tooltip("Where the spotlight hangs over the radio during the opening, from the radio, metres.")]
-        public Vector3 radioLampOffset = new Vector3(0.8f, 1.6f, 0f);
 
         [Header("Radio sound")]
         public AudioClip clickClip;

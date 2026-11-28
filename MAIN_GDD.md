@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 19:00 (UTC+3)
+**Son güncelleme:** 2026-11-28 19:04 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -227,7 +227,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Başlangıç eğitimi (telsizdeki ses)
 
-🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Normal elektrik kesintisinde yanık kalan dümen kablo dolabının lambası ve dümendeki durum ışığı da eğitim boyunca söner (yalnızca kablo dersi sırasında yanar, çünkü lamba rengi bulmacanın kendisidir); eğitim bitince eski hâllerine döner. Eğitim süresince denizaltı yerinde durur (hız kolu ayarlanabilir ama tekne ilerlemez, dönmez, derinlik değiştirmez); eğitim bitince hız kolunun gösterdiği hıza çıkarak yola koyulur. Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
+🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Normal elektrik kesintisinde yanık kalan lambalar da eğitim boyunca söner: dümen kablo dolabının lambası ile dümendeki durum ışığı (yalnızca kablo dersinde yanar, çünkü lamba rengi bulmacanın kendisidir) ve sigorta panosunun küçük lambaları (yalnızca sigorta dersinde yanar); eğitim bitince eski hâllerine döner. Açılış konuşması sırasında hiçbir yere spot düşmez, kabin karanlıktır; spotlar ilk dersle başlar. Eğitim süresince denizaltı yerinde durur (hız kolu ayarlanabilir ama tekne ilerlemez, dönmez, derinlik değiştirmez); eğitim bitince hız kolunun gösterdiği hıza çıkarak yola koyulur. Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
 
 🟡 Bulmacalar sırayla, birer kez tetiklenir: telsiz ayarı (iki düğme ve yön tuşu, mors sinyali gelene kadar; spot telsizde), mors kodu (kelimeyi duvardaki tebeşir tablosuyla çözüp sonarın klavyesine yazmak; spotlar aynı anda telsizde, soldaki sonar ekranı ve klavyede ve sağdaki mors tablosunda), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca onun parçalarına tavandan sıcak spot ışıkları düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
 
@@ -326,3 +326,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: karakterlerin gölgesi tek bir ışığa duyarlı (en güçlü aydınlatan ışık); oyuna ve introya yeni denizaltıcı modeli alındı.
 - 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: el ikonu açık turuncu; eğitim boyunca dümen kablo dolabının lambası ve dümenin durum ışığı da söner, eğitim bitince geri yanar.
 - 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim boyunca denizaltı ilerlemez; eğitim bitince ilerlemeye başlar.
+- 2026-11-28 19:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimin açılışında telsize düşen spot kaldırıldı, kabin karanlık başlar; sigorta panosunun lambaları da eğitim boyunca söner (sigorta dersi hariç).

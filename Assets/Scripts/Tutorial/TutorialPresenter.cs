@@ -9,7 +9,7 @@ namespace UnderPressure.Tutorial
     /// <summary>
     /// What every player sees and hears of the tutorial (MAIN_GDD › Başlangıç eğitimi): the cabin lights go down (the
     /// power-cut look of <see cref="ShipPower"/>, dark but not black) while it runs, a warm spotlight from the ceiling
-    /// falls on the radio during the opening and then on the puzzle being taught, the radio speaks each line (with a
+    /// falls on the puzzle being taught (none during the opening), the radio speaks each line (with a
     /// Turkish subtitle at the bottom of the screen), and at the end the radio cuts out and the lights come back.
     /// </summary>
     /// <remarks>
@@ -24,7 +24,7 @@ namespace UnderPressure.Tutorial
         TutorialConfig config;
         ShipPower shipPower;
         TutorialRadio radio;
-        // One light per spot of the current lesson (pooled); the opening lights the radio.
+        // One light per spot of the current lesson (pooled); none during the opening.
         readonly System.Collections.Generic.List<Light> spots = new System.Collections.Generic.List<Light>();
         readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp)> targets =
             new System.Collections.Generic.List<(Transform, Vector3, Vector3)>();
@@ -68,31 +68,35 @@ namespace UnderPressure.Tutorial
                 }
             }
             wirePresenter = FindAnyObjectByType<WireCabinetPresenter>();
-            if (config != null && config.darkLightNames != null)
-                foreach (string n in config.darkLightNames)
+            if (config != null && config.darkLights != null)
+                foreach (TutorialConfig.DarkLight d in config.darkLights)
                 {
-                    GameObject g = GameObject.Find(n);
+                    GameObject g = d != null ? GameObject.Find(d.name) : null;
                     Light l = g != null ? g.GetComponent<Light>() : null;
-                    if (l != null) darkLights.Add((l, l.enabled));
-                    else Debug.LogWarning("[Tutorial] light to darken not found: " + n);
+                    if (l != null) darkLights.Add((l, l.enabled, d.litIn));
+                    else if (d != null) Debug.LogWarning("[Tutorial] light to darken not found: " + d.name);
                 }
             BuildSubtitles();
         }
 
-        // The wire cabinet's own lamp and the helm status LED stay lit in a power cut; while the tutorial runs they go
-        // dark too, except in the helm wires lesson (the LED colour is the puzzle). Restored when the tutorial ends.
+        // Lamps that stay lit in a power cut (the wire cabinet's lamp and the helm status LED, the fuse panel's lamps)
+        // go dark while the tutorial runs, each back on during its own lesson (its light is part of that puzzle).
+        // Restored when the tutorial ends.
         WireCabinetPresenter wirePresenter;
-        readonly System.Collections.Generic.List<(Light light, bool wasOn)> darkLights =
-            new System.Collections.Generic.List<(Light, bool)>();
+        readonly System.Collections.Generic.List<(Light light, bool wasOn, TutorialConfig.Puzzle litIn)> darkLights =
+            new System.Collections.Generic.List<(Light, bool, TutorialConfig.Puzzle)>();
 
         void UpdateDarkExtras(bool on)
         {
             TutorialConfig.Step s = director.CurrentStep;
-            bool hide = on && !(s != null && s.puzzle == TutorialConfig.Puzzle.HelmWires);
-            if (wirePresenter != null) wirePresenter.forcedDark = hide;
+            bool Hidden(TutorialConfig.Puzzle p) => on && !(s != null && s.puzzle == p);
+            if (wirePresenter != null) wirePresenter.forcedDark = Hidden(TutorialConfig.Puzzle.HelmWires);
             foreach (var d in darkLights)
-                if (d.light != null && d.light.enabled != (d.wasOn && !hide))
-                    d.light.enabled = d.wasOn && !hide;
+            {
+                bool want = d.wasOn && !Hidden(d.litIn);
+                if (d.light != null && d.light.enabled != want)
+                    d.light.enabled = want;
+            }
         }
 
         // ------------------------------------------------------------------ lines
@@ -149,7 +153,7 @@ namespace UnderPressure.Tutorial
                 darkened = true;
             }
 
-            // Spotlights: on the radio during the opening, then on what the lesson is about (fade in on a change).
+            // Spotlights: none during the opening, then on what the lesson is about (fade in on a change).
             if (on && director.step != shownStep)
             {
                 shownStep = director.step;
@@ -180,11 +184,8 @@ namespace UnderPressure.Tutorial
         {
             targets.Clear();
             TutorialConfig.Step s = director.CurrentStep;
-            if (director.step < 0)
-            {
-                if (radio != null) targets.Add((radio.transform, Vector3.zero, config.radioLampOffset));
-            }
-            else if (s != null && s.spots != null)
+            // The opening is fully dark (no spotlight); lights come only with the lessons.
+            if (director.step >= 0 && s != null && s.spots != null)
             {
                 foreach (TutorialConfig.Spot sp in s.spots)
                 {

@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_bakelite
+    second: {fileID: 2100000, guid: 261d40592d94e754bb4e57c3b6988e86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_brass
     second: {fileID: 2100000, guid: 949f5b4025e35024cb8ba5a4c25cd85d, type: 2}
   - first:
@@ -62,6 +67,36 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_led_blue
+    second: {fileID: 2100000, guid: 2ea974a91cedce74d8eb58651a2b61ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_led_green
+    second: {fileID: 2100000, guid: 40035f7929ff5bb4aacb80408fa1ce78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_led_red
+    second: {fileID: 2100000, guid: 24d29621d7fd10b46aa4b0281487b1fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_led_yellow
+    second: {fileID: 2100000, guid: e0f7dd6b50aecf745908af5369eb58c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_note_white
+    second: {fileID: 2100000, guid: 2a1c434446dcb9246b0bef6aa3b434d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_oldpaper
+    second: {fileID: 2100000, guid: 17ad83bdf0bb41c44a027501d0150380, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_olive
     second: {fileID: 2100000, guid: 41a039c1e351417458cb19c98577dc62, type: 2}
   - first:
@@ -87,6 +122,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_rust
+    second: {fileID: 2100000, guid: 811ea73396018e24aba406da3910c617, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_rustpaint
+    second: {fileID: 2100000, guid: f65bf5344257c8645be10d92223b3c05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_sage
     second: {fileID: 2100000, guid: b68287d5dd2d70d44a811edb25ea4877, type: 2}
   - first:
@@ -97,13 +142,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_smoked_glass
+    second: {fileID: 2100000, guid: 3fde070b12accf94c8f6f6b2232f9329, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_steel
     second: {fileID: 2100000, guid: 5d5b271eec329b545be9763e2a908a99, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_tape
+    second: {fileID: 2100000, guid: be22a2175a15c7a4287b850cd00e6761, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_white
     second: {fileID: 2100000, guid: 70d674c8b70aeb04b85ce18d07375d5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_wire_black
+    second: {fileID: 2100000, guid: 4b1fc9c853e6a5d45a458e935e8e66bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_wire_orange
+    second: {fileID: 2100000, guid: b2ddac63fcc7f8f4fa771ad602968c96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_wire_purple
+    second: {fileID: 2100000, guid: b7fe9166c11d0ef45957e81f1a21b16e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_wire_white
+    second: {fileID: 2100000, guid: f2cb97631868c114f8048865fa9cb09e, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

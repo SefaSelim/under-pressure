@@ -57,8 +57,10 @@ namespace UnderPressure.EditorTools
                 // 1. Radio: the two knobs and the direction keys (the radio case, port side, z 2.0).
                 Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f))),
-                // 2. Morse: the sonar screen and keyboard on the left (z 0.7-1.2) and the chalk Morse chart on the right (z 2.6-3.4).
+                // 2. Morse: the radio stays lit (the code comes from it), plus the sonar screen and keyboard on the left
+                //    (z 0.7-1.2) and the chalk Morse chart on the right (z 2.6-3.4): three lights at once.
                 Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
+                    Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
                     Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
                 // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light).

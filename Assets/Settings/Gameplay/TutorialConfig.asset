@@ -34,6 +34,9 @@ MonoBehaviour:
     - TUT_R3
   - puzzle: 0
     spots:
+    - target: Radio_Pressed_Case
+      aimOffset: {x: 0.25, y: 0, z: -0.05}
+      lampOffset: {x: 1.1, y: 1.3, z: -0.4}
     - target: Screen_Sonar_Code
       aimOffset: {x: 0.05, y: -0.12, z: -0.2}
       lampOffset: {x: 1.1, y: 1.3, z: -0.3}

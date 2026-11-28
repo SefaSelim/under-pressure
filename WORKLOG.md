@@ -923,3 +923,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `TutorialConfig.cs` (Puzzle.RadioTuning, Spot class, Step.spots), `TutorialDirector.cs` (RadioTuning solved when the radio leaves Locked; wrong codes count in SonarCode), `TutorialPresenter.cs` (several spotlights per lesson), `TutorialSetup.cs` (five lessons and their spots, CentreOffset for the chart), `TUTORIAL_LINES.md` (TUT_R0–R3 tuning, + TUT_M0–M3 Morse), regenerated placeholder WAVs (+ TUT_M0–M3), `TutorialConfig.asset` re-run. Scene unchanged (only config).
 - Checks: see CURRENT_STATE "Tutorial: radio tuning and Morse split".
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Morse lesson keeps the radio lit too
+- Asked: keep the light on the radio in the Morse lesson as well, three lights at once.
+- Changed: `TutorialSetup.cs` (SonarCode spots: + Radio_Pressed_Case), `TutorialConfig.asset` re-run. Checked in Play Mode: 3 spots on in the Morse lesson (picture).
+- Status: committed; pushed with branch v0.15-tutorial

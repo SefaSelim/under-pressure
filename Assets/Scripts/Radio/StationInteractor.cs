@@ -183,6 +183,9 @@ namespace UnderPressure.Radio
                 // The old helm block box stands in front of the wire cabinet and its card (SYSTEM_MAP); same.
                 if (h.collider.name == "HelmStation")
                     continue;
+                // The oxygen station's block box encloses both pump handles (SYSTEM_MAP); same.
+                if (h.collider.name == "OxygenStation")
+                    continue;
                 return null; // a wall or desk is in the way
             }
             return null;

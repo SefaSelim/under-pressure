@@ -28,11 +28,10 @@ namespace UnderPressure.Events
 
         void Awake()
         {
+            // The newest one wins: when the game restarts (scene reload) the new scene's director can wake before the
+            // old one is destroyed, and the old one's OnDestroy must not leave the slot empty.
             if (Instance != null && Instance != this)
-            {
-                Debug.LogWarning("[Events] a second MandatoryEventDirector was ignored.", this);
-                return;
-            }
+                Debug.Log("[Events] a newer MandatoryEventDirector takes over.", this);
             Instance = this;
             gate = new MandatoryEventGate(minGapSeconds);
         }

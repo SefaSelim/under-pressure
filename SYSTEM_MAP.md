@@ -238,3 +238,23 @@ Preview pictures: `Assets/Models/Gemi/Source~/Previews/Periskop_*.png` (rest, ai
 **Clicking and network.** Aim target on the body (`AimTriggerBox`, about 0.5 × 0.3 × 0.3 m around `Periscope_Body` and the handles; no collider yet). Aimed at → hover drop and an E prompt; E → in use (walking locked); E or Esc → leave. Follow the `PowerFuseStation` pattern; the server owns who uses the periscope and the yaw so the other player sees the turn, the drop and the pose; a disconnect frees it; late joiners draw from SyncVars. What happens when both players try it at once is open in the GDD.
 
 **Model rules.** Same FBX export settings as the oxygen station (Smoothing = Face). The tube stays hidden in the sleeve at full drop (tube top 2.68 m, sleeve bottom 2.62 m); do not lower it more than 0.40.
+
+## 2026-11-28 — Oxygen pressure station (code)
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (asmdef `UnderPressure.Oxygen.Logic`, no Unity refs) | `OxygenRules` + `OxygenPressure`: piecewise fill, vent start/stop/finish, `NeedsRelease`, burst; `Step(dt, filling, pumpA, pumpB)` returns `OxygenStep` flags |
+| `Assets/Scripts/Oxygen/OxygenConfig.cs` | Every tunable value; asset `Assets/Settings/Gameplay/OxygenConfig.asset` (made by the setup menu) |
+| `Assets/Scripts/Oxygen/OxygenStation.cs` | NetworkBehaviour on scene object `OxygenPressureStation` (at the middle of `Oxygen_Station`): runs the rules on the server, SyncVars (pressure, filling, venting + start time/duration, holders, exploded), `CmdPress`/`CmdRelease`, `RpcEvent`, restart via `ServerChangeScene` of the active scene; static `DevPartner` |
+| `Assets/Scripts/Oxygen/OxygenPresenter.cs` | Finds the model parts by name (SYSTEM_MAP hookup table above), adds `OxygenPumpControl` + trigger boxes on the pump pivots, client pressure prediction, needle/bar/swell/heat/alarm/pumps, steam/burst/shrapnel particles, blast light, game-over overlay (IMGUI) |
+| `Assets/Scripts/Oxygen/OxygenAudio.cs` | Procedural loops (two siren wails, valve hiss) and one-shots (pump engage/locked/release, valve open/close, groans, blast, ringing) |
+| `Assets/Scripts/Oxygen/OxygenPumpControl.cs` | `IAimDragTarget` on each pump: press = take hold, release = let go |
+| `Assets/Scripts/Radio/StationInteractor.cs` | Also: looks through the cabin's `OxygenStation` block collider |
+| `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | Also F6 (oxygen pressure 74/89/98 %), F5 (stand-in partner) |
+| `Assets/Scripts/Editor/OxygenStationSetup.cs` | Menu *Under Pressure/Setup/Oxygen Pressure Station*: config, `UP_o2_steam.mat` (alpha, soft dot), links `UP_wire_spark.mat` and VT323, creates/updates the station object, saves the scene |
+| `Assets/Tests/EditMode/Oxygen/` (asmdef `UnderPressure.Oxygen.Tests`) | 37 rule tests (timings, vent, refusals, burst) |
+
+**Authority:** the server owns the pressure, holders, vent and burst; clients only send press/release and draw. Pressure on a pure client is extrapolated along the same curve for up to 0.5 s between updates; a vent is drawn from its synced start time. A missed burst RPC is caught from the `exploded` SyncVar. Not a mandatory event.
+
+
+Restart support (same task): `UPNetworkManager` clears `networkSceneName` in `OnServerSceneChanged` (a later joiner is not told to reload) and its `Start`/`Update` skip the duplicate copy in a reloaded scene; `MandatoryEventDirector` lets the newest instance take over `Instance`.

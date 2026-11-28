@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 13:01 (UTC+3)
+**Son güncelleme:** 2026-11-28 13:30 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -67,9 +67,11 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ## Oksijen basınç istasyonu
 
-🟡 Model (sancak duvarı): yan yana iki oksijen tüpü; üzerlerinde plakasız, tüpün yüzeyine boyanmış **01-A** ve **02-B** yazıları. Her tüpün tepesinde lastik şişirme pompası gibi yukarıdan aşağı bastırılan bir T kollu pompa (ortada pirinç bağlantı bloğu, iki yanda kaburgalı kırmızı tutacak ve el durdurma diski) vardır; kolların arkasından boru geçmez. Ayrı bir tahliye ağzı yoktur. Ortada **PRESSURE** yazılı yuvarlak basınç ibresi (0–100; yeşil, sarı, kırmızı bölgeler), altında 20 dilimli dikey ışıklı basınç barı, en altta **PUSH BOTH HANDLES TOGETHER** uyarı şeridi bulunur. Pompaların üstünde “A PUSH” ve “B PUSH” plakaları vardır. Panelin sağ ve sol üst köşesinde birer kafesli siren ünitesi durur: altta sarı, üstte kırmızı dönen lamba, tabanda siren ağzı. Pompalar, ışıklar, şişme ve alarm henüz çalışmaz.
+🟡 Model (sancak duvarı): yan yana iki oksijen tüpü; üzerlerinde plakasız, tüpün yüzeyine boyanmış **01-A** ve **02-B** yazıları. Her tüpün tepesinde lastik şişirme pompası gibi yukarıdan aşağı bastırılan bir T kollu pompa (ortada pirinç bağlantı bloğu, iki yanda kaburgalı kırmızı tutacak ve el durdurma diski) vardır; kolların arkasından boru geçmez. Ayrı bir tahliye ağzı yoktur. Ortada **PRESSURE** yazılı yuvarlak basınç ibresi (0–100; yeşil, sarı, kırmızı bölgeler), altında 20 dilimli dikey ışıklı basınç barı, en altta **PUSH BOTH HANDLES TOGETHER** uyarı şeridi bulunur. Pompaların üstünde “A PUSH” ve “B PUSH” plakaları vardır. Panelin sağ ve sol üst köşesinde birer kafesli siren ünitesi durur: altta sarı, üstte kırmızı dönen lamba, tabanda siren ağzı.
 
-⬜ Basınç: iki tüp için tek ortak değerdir (%0–100) ve kendiliğinden sürekli dolar. Baştan hızlı, sonra orta, tehlike bölgesinde yavaş dolar:
+🟡 Aşağıdaki kuralların hepsi kodlandı; istasyon sahneye kurulup oyunda henüz denenmedi (iki oyuncuyla da denenmedi).
+
+🟡 Basınç: iki tüp için tek ortak değerdir (%0–100) ve kendiliğinden sürekli dolar. Baştan hızlı, sonra orta, tehlike bölgesinde yavaş dolar:
 
 | Basınç | Boştan itibaren | Saniyede artış |
 |---|---|---|
@@ -78,21 +80,25 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 | %75 → 90 | 94. saniye | %0,63 |
 | %90 → 100 | 110. saniye | %0,63 |
 
-Basınç yalnız **iki oyuncu bağlıyken** dolar.
+Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu sistemle işler; eski “oksijen alarmı yaklaşık 90 saniyede bir gelir” kuralı geçerli değildir (kullanıcı kararı).
 
-⬜ Boşaltma: basınç %50 ve üzerindeyken başlatılabilir. İki oyuncu ayrı pompalara nişangâhla bakıp sol tıkı **aynı anda basılı tutar**; kollar pompa gibi yavaşça içine iner, tüplerin vanalarının yanından “psss” sesiyle basınç atılır ve basınç sıfıra iner. Süre doluluğa göredir: 7 sn × basınç / 100 (%50’de 3,5 sn, %75’te yaklaşık 5 sn, %100’de 7 sn; en az 3 sn). Biri bırakırsa boşaltma durur, düşen basınç düşmüş kalır ve dolum yeniden başlar. Tek oyuncunun basması basıncı düşürmez. Boşaltma sırasında denizaltı son yönünde ve derinliğinde süzülür.
+🟡 Boşaltma: basınç %50 ve üzerindeyken başlatılabilir. İki oyuncu ayrı pompalara nişangâhla bakıp sol tıkı **aynı anda basılı tutar**; kollar pompa gibi yavaşça içine iner, tüplerin vanalarının yanından “psss” sesiyle basınç atılır ve basınç sıfıra iner. Süre doluluğa göredir: 7 sn × basınç / 100 (%50’de 3,5 sn, %75’te yaklaşık 5 sn, %100’de 7 sn; en az 3 sn). Biri bırakırsa boşaltma durur, düşen basınç düşmüş kalır ve dolum yeniden başlar. Tek oyuncunun basması basıncı düşürmez: tek başına basılan kol **hiç inmez**, kol tok bir sesle kilitli kalır ve oyuncunun nişangâhının altında **“İKİNCİ OYUNCU GEREKLİ — iki pompa aynı anda basılı tutulmalı”** uyarısı çıkar (kullanıcı kararı). Basınç %50’nin altındayken iki pompa birlikte basılırsa da kollar inmez ve “BASINÇ DÜŞÜK” uyarısı çıkar. Bir oyuncu tek pompa tutabilir; pompadan uzaklaşan ya da başka yere bakan oyuncunun eli kendiliğinden bırakır. Boşaltma bittikten sonra yeni boşaltma için pompaların bırakılıp yeniden basılması gerekir. Boşaltma sırasında denizaltı son yönünde ve derinliğinde süzülür.
 
-⬜ **%100:** tüpler patlar, oyun biter ve iki oyuncu baştan başlar. %100’den önce boşaltmaya başlamak yeter.
+🟡 **%100:** tüpler patlar ve oyun biter: güçlü bir patlama sesi, beyaz bir parlama, buhar bulutu ve kıvılcımlar, sert bir kamera sarsıntısı ve kulak çınlaması; ekran kararır ve ortasında büyük kırmızı harflerle **“OKSİJEN BİTTİ”** yazar, altında “oksijen tüpleri patladı” ve geri sayımla “oyun yeniden başlıyor…”. Yaklaşık 6 saniye sonra oyun iki oyuncu için de baştan başlar (her şey ilk haline döner) (kullanıcı kararı). %100’den önce boşaltmaya başlamak yeter.
 
-⬜ Basınç barı her dilimi %5’tir ve dolulukla alttan yukarı yanar: **%0–74 yeşil, %75–89 sarı, %90 ve üstü kırmızı.** İbre aynı değeri gösterir.
+🟡 Basınç barı her dilimi %5’tir ve dolulukla alttan yukarı yanar: **%0–74 yeşil, %75–89 sarı, %90 ve üstü kırmızı.** İbre aynı değeri gösterir.
 
-⬜ Tüpler %50’den sonra giderek şişer (en fazla yaklaşık %15; çelik kuşakların arası göbek yapar). %75’te çok hafif kızarmaya başlar, %85–99 arasında belirgin biçimde, **ısınmış demir** rengine döner (cırtlak kırmızı değil, koyu kor rengi).
+🟡 Tüpler %50’den sonra giderek şişer (en fazla yaklaşık %15; çelik kuşakların arası göbek yapar). %75’te çok hafif kızarmaya başlar, %85–99 arasında belirgin biçimde, **ısınmış demir** rengine döner (cırtlak kırmızı değil, koyu kor rengi).
 
-⬜ Alarm oksijen paneline özgüdür ve panelin iki üst köşesindeki siren ünitelerinden verilir. **%75–89:** iki ünitede **sarı** lambalar siren sesiyle dönerek yanar. **%90 ve üstü:** **sarılar söner, kırmızı** lambalar yanar ve siren hızlanır. Basınç %75’in altına inince lambalar söner, siren susar.
+🟡 Alarm oksijen paneline özgüdür ve panelin iki üst köşesindeki siren ünitelerinden verilir. **%75–89:** iki ünitede **sarı** lambalar siren sesiyle dönerek yanar. **%90 ve üstü:** **sarılar söner, kırmızı** lambalar yanar ve siren hızlanır. Basınç %75’in altına inince lambalar söner, siren susar.
 
-⬜ Elektrik kesikken ibre ve pompalar (mekanik) çalışmaya devam eder, alarm aküden çalar.
+🟡 Elektrik kesikken ibre ve pompalar (mekanik) çalışmaya devam eder; ışıklı basınç barı ve alarm **aküden** çalıştığı için yanmaya devam eder (kullanıcı kararı).
 
-❓ AÇIK — (1) Elektrik kesikken ışıklı basınç barının yanıp yanmayacağı. (2) Tek oyuncu basınca onun kolunun nasıl görüneceği (hiç inmez mi, biraz inip geri mi yaylanır). (3) Eski “oksijen alarmı düz bir kesitte gelir” kuralının, sürekli dolan basınçla geçerli kalıp kalmadığı. (4) “Baştan başlama”nın ekranda nasıl olacağı.
+🟡 His: basınç yükseldikçe tüplerden metal gıcırtıları gelir ve sıklaşır; %70’ten sonra ibre titrer, %85’ten sonra tüpler hafifçe “nefes alır”, çok yakındayken zemin hafifçe sarsılır. Boşaltmada iki vanadan buhar fışkırır ve “psss” sesi basınç düştükçe incelir; kollar basınç düştükçe aşağı iner, bırakılınca yayla yukarı fırlar.
+
+🧪 Geliştirici tuşları (yalnız deneme sürümü, host): F6 basıncı %74 / %89 / %98’e atlatır; F5 tek kişilik deneme için “yardımcı ortak”ı açar (basınç tek oyuncuyla da dolar, tek pompa iki pompa sayılır).
+
+⬜ Sonra bakılacak: boşaltma sırasında denizaltının son yönünde ve derinliğinde süzülmesi (denizaltı sürüşü bu dalda henüz yok).
 
 ## Dümen elektriği (kablo bulmacası)
 
@@ -224,3 +230,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar.
 - 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: dümen kablo bulmacası çalışır hale geldi. İlk arıza ~2. dakikada, sonrakiler tamirden ~6 dk sonra (zorunlu event); LED tamamen rastgele; yanlış kablo simgesini kırmızı yakar, 2 sn sonra fişler fırlar ve yeni LED yanar; ikinci hata kısa devre (kıvılcım, ses, sarsıntı, “KISA DEVRE” yazısı) ve elektrik kesintisi, 4 dk elektrik sayacı tamirden sonra baştan sayar; arıza yeni LED ile sürer. Fişler serbest nişangâhla basılı tutup sürüklenir; elektrik yokken tutulamaz. Süre sınırı, direksiyon davranışı ve kapak açık kaldı. Zorunlu eventlere kısa devre istisnası yazıldı (kesinti 1 dakikayı beklemez).
 - 2026-11-28 12:19 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: periskop eklendi. Su altında, kesinti ve rota bulmada yardımcı; normalde baş hizasının üstünde, nişangâhla bakınca hafifçe iner ve E ister; E ile göz hizasına iner, oyuncu gözünü dayayıp kollardan tutar; yürüme kilitli, fareyle 360°, ön de görülür; kıça bakınca pervanenin dönüşü görünür; E ya da Esc ile çıkılır; diğer oyuncu kullanan oyuncuyu ve periskopun dönüşünü görür. Dürbün görüntüsü sonra eklenecek. İç periskop modeli eklendi, dış başı dönebilir yapıldı.
 - 2026-11-28 13:01 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: iç periskop kıç bölmeye, tavan lambası ile geçit kapısı arasında tavanın ortasına taşındı (yükseklikler aynı).
+- 2026-11-28 13:30 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: elektrik kesikken basınç barı aküden yanar; tek oyuncunun kolu hiç inmez ve ikinci oyuncu gerektiği uyarısı çıkar; sürekli dolan basınç sistemi kullanılır (eski ~90 sn alarm kuralı kalktı); %100’de “OKSİJEN BİTTİ” yazısı ve oyun baştan başlar. Oksijen istasyonu kodlandı (dolum, iki kişilik boşaltma, bar, ibre, şişme, kızarma, siren, buhar, patlama, yeniden başlama); sahneye kurulup denenmedi. Açık soru kapandı.

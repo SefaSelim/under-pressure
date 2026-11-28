@@ -1,4 +1,5 @@
 using Mirror;
+using UnderPressure.Oxygen;
 using UnderPressure.Power;
 using UnderPressure.Player;
 using UnderPressure.Radio;
@@ -12,7 +13,8 @@ namespace UnderPressure.Events
     /// Developer keys for testing mandatory events (Editor and development builds, host only; does nothing in a release
     /// build): F9 cuts the power now (bypasses the gap, still recorded), F10 makes the power cut due (waits for the gap),
     /// F11 makes the American sonar's code change due while it is open (waits for the gap), F8 starts the helm wire fault
-    /// now (bypasses the gap, still recorded), F7 makes it due (waits for the gap and the power). Holding C lowers the
+    /// now (bypasses the gap, still recorded), F7 makes it due (waits for the gap and the power). F6 jumps the oxygen pressure to 74 / 89 / 98 %; F5 toggles a
+    /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). Holding C lowers the
     /// local camera 0.4 m so the wire cabinet under the wheel can be tested; a stand-in until the game has crouching,
     /// not a mechanic (user, 2026-11-28).
     /// </summary>
@@ -43,6 +45,21 @@ namespace UnderPressure.Events
             {
                 var wire = FindAnyObjectByType<WireCabinetStation>();
                 if (wire != null) { Debug.Log("[Dev] F7: helm wire fault made due."); wire.ServerMakeFaultDue(); }
+            }
+            if (kb.f6Key.wasPressedThisFrame)
+            {
+                var o2 = FindAnyObjectByType<OxygenStation>();
+                if (o2 != null)
+                {
+                    float p = o2.Pressure < 74f ? 74f : o2.Pressure < 89f ? 89f : 98f;
+                    Debug.Log($"[Dev] F6: oxygen pressure → {p} %.");
+                    o2.ServerSetPressure(p);
+                }
+            }
+            if (kb.f5Key.wasPressedThisFrame)
+            {
+                OxygenStation.DevPartner = !OxygenStation.DevPartner;
+                Debug.Log($"[Dev] F5: oxygen stand-in partner {(OxygenStation.DevPartner ? "ON (fills alone, one pump counts as two)" : "OFF")}.");
             }
             if (kb.f9Key.wasPressedThisFrame)
             {

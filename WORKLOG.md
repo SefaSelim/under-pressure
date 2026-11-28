@@ -637,3 +637,21 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene, prefab, ProjectSettings, Rigidbody, collider: none.
 - Not checked: in the Editor (no Unity MCP in this session); how it looks in Play Mode (F8 forces the fault for red).
 - Status: committed
+
+### 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code; scene setup pending)
+- **Asked (user):** answers to the four open oxygen questions (bar lit in a cut, on the battery; a lone player's pump does not move and they are told a second player is needed; use the current continuous system, drop the old rule; at 100 % "oxygen gone" text and the game restarts) and build the mechanic with game feel and polish.
+- Helpers: `gameplay-programmer` agent (pure rules + 37 tests), `unity-vfx-game-feel` skill (layered burst, steam, feedback timing), `network-programmer` agent (review of the netcode and the restart: 3 bugs found and fixed), `unity-yaml-merge` not needed, `unity-editor-mcp` skill (no Unity MCP tools in this session, so no Editor run), `project-docs-update` rules followed by hand.
+- Changed (code):
+  - New `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` + asmdef `UnderPressure.Oxygen.Logic` (no Unity refs): fill curve, vent, NeedsRelease, burst.
+  - New `Assets/Scripts/Oxygen/`: `OxygenConfig.cs`, `OxygenStation.cs` (NetworkBehaviour, server rules, SyncVars, Commands, Rpc, restart via `ServerChangeScene`), `OxygenPresenter.cs` (needle, bar, swell, heat, alarm lamps, pumps, steam, burst particles, blast light, game-over overlay), `OxygenAudio.cs` (synthesised siren, hiss, groans, pump, valve, blast, ringing), `OxygenPumpControl.cs` (`IAimDragTarget`).
+  - New `Assets/Scripts/Editor/OxygenStationSetup.cs`: menu *Under Pressure/Setup/Oxygen Pressure Station* (config asset, `UP_o2_steam.mat`, links spark material and VT323, creates `OxygenPressureStation` at the middle of `Oxygen_Station`, saves the scene).
+  - `Assets/Scripts/Radio/StationInteractor.cs`: the crosshair looks through the `OxygenStation` block collider.
+  - `Assets/Scripts/Events/MandatoryEventDevKeys.cs`: F6 oxygen pressure 74/89/98 %, F5 stand-in partner.
+  - `Assets/Scripts/Multiplayer/UPNetworkManager.cs`: `OnServerSceneChanged` clears `networkSceneName`; `Start`/`Update` skip a duplicate manager. `Assets/Scripts/Events/MandatoryEventDirector.cs`: newest instance takes over (scene reload order).
+  - New tests `Assets/Tests/EditMode/Oxygen/` (asmdef `UnderPressure.Oxygen.Tests`): 37.
+  - .meta files for the new scripts and folders (Unity had already made the folder and asmdef ones; GUIDs checked, no duplicates).
+- Scene, prefab, ProjectSettings, packages, Rigidbody, collider: none changed in this task. The setup menu, when run, adds a scene GameObject `OxygenPressureStation` (NetworkIdentity, OxygenStation, OxygenPresenter) and two assets; at runtime the presenter adds trigger BoxColliders on `Oxygen_Release_A/B_Pivot`.
+- Docs: `MAIN_GDD.md` (Oksijen basınç istasyonu ⬜ → 🟡, the four decisions, feel, dev keys, the ❓ line closed, Son güncelleme, history), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md`; project index rebuilt.
+- Checks: the new and changed C# compiled outside Unity with dotnet against the 6000.6 engine DLLs and the project's Mirror/Steam assemblies (0 errors, 0 warnings, no weaver); the open Editor also recompiled the first version with the Mirror weaver, no CS or weaver error in `Logs/Editor.log`. The 37 rule tests pass under dotnet/NUnit (not the Unity Test Runner).
+- Not checked: the setup menu, Play Mode, part names found at runtime, the swelling (one earlier test saw cylinder A not bulge), how the effects and sounds look and sound, two players, the restart over Steam, a build (`_EMISSION` variants).
+- Status: committed

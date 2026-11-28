@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 12:04 (UTC+3)
+**Son güncelleme:** 2026-11-28 12:25 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -212,16 +212,16 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Açılış introsu
 
-🟡 Oyun açılınca, kabine girmeden önce yaklaşık 49 saniyelik bir açılış introsu oynar. Oyunun kendi görüntüsüyle, oyunun içinde oynar (ayrı bir video dosyası değildir). Sırası:
-1. **Madalya (8 sn):** Simsiyah ekranda özgün bir “PROJECT SILENT” madalyası belirir. Kalay rengi metaldir: perçinli dış halka, “UNITED STATES NAVY” ve “SILENT SONAR PROGRAM” yazıları, lacivert mine zemin üstünde yandan denizaltı silüeti, pruvanın önünde sönerek kesilen üç sonar yayı (“sessiz” fikri), iki yaprak dalı ve pirinç bir yıldız. Madalya bir tam tur döner ve yüzü kameraya dönünce kenarında bir parlama ve metal bir çınlama olur. Altında “PROJECT SILENT” başlığı çıkar ve fosfor yeşili ince bir çizgi dolar.
-2. **Dosya ekranı (8,5 sn):** Yeşil fosfor bir ABD Donanması istihbarat veritabanı. “FILE 0417-S // PROJECT SILENT”, durum: **STOLEN**, son görülme Norfolk, iki kişi. İki şüphelinin kartı vardır; yüzleri ve adları karartılmıştır, kökenleri SSCB'dir. En altta “A> TRACE LAST CONTACT” yazılır.
-3. **Harita (7,5 sn):** Kuzey Atlantik takip haritası. Norfolk'tan GIUK geçidine noktalı rota çizilir, nişangâh son temasa kilitlenir, “LAST CONTACT” kutusu açılır ve tahmini rota Severomorsk'a (Sovyet suları) uzanır.
-4. **Dalış (8 sn):** Dışarıdan denizaltı. Kamera pruvanın önünden, projektörlerin ışığında başlar, kanyonun içinde gövdenin yanından kuleye doğru süzülür.
-5. **Kabin (7 sn):** İçeride, kıçtan bakılır. İki ajan arkadan görünür: biri dümende, biri sonar ekranlarının başındadır. Sonunda tavan lambaları titrer.
-6. **Sonar açılıyor (6 sn):** Tüp ısınır, açılış satırları akar, “U.S. NAVY · SILENT SONAR SYSTEM” yazısı çıkar. Dairesel tarama, kıçtan yaklaşan üç teması gösterir (görsel anlatım; yeni bir mekanik değildir).
-7. **Başlık (4 sn):** Siyah zeminde “UNDER PRESSURE”.
+🟡 Oyun açılınca, kabine girmeden önce yaklaşık 62 saniyelik bir açılış introsu oynar. Oyunun kendi görüntüsüyle, oyunun içinde oynar (ayrı bir video dosyası değildir). Sırası:
+1. **Madalya (11,8 sn):** Simsiyah ekranda özgün bir “PROJECT SILENT” madalyası belirir. Kalay rengi metaldir: perçinli dış halka, “UNITED STATES NAVY” ve “SILENT SONAR PROGRAM” yazıları, lacivert mine zemin üstünde yandan denizaltı silüeti, pruvanın önünde sönerek kesilen üç sonar yayı (“sessiz” fikri), iki yaprak dalı ve pirinç bir yıldız. Madalya bir tam tur döner ve yüzü kameraya dönünce kenarında bir parlama ve metal bir çınlama olur. Altında “PROJECT SILENT” başlığı çıkar ve fosfor yeşili ince bir çizgi dolar.
+2. **Dosya ekranı (10,5 sn):** Yeşil fosfor bir ABD Donanması istihbarat veritabanı. “FILE 0417-S // PROJECT SILENT”, durum: **STOLEN**, son görülme Norfolk, iki kişi. İki şüphelinin kartı vardır; yüzleri ve adları karartılmıştır, kökenleri SSCB'dir. En altta “A> TRACE LAST CONTACT” yazılır.
+3. **Harita (9,8 sn):** Kuzey Atlantik takip haritası. Norfolk'tan GIUK geçidine noktalı rota çizilir, nişangâh son temasa kilitlenir, “LAST CONTACT” kutusu açılır ve tahmini rota Severomorsk'a (Sovyet suları) uzanır.
+4. **Dalış (8,8 sn):** Dışarıdan denizaltı. Kamera pruvanın önünden, projektörlerin ışığında başlar, kanyonun içinde gövdenin yanından kuleye doğru süzülür.
+5. **Kabin (10 sn):** İçeride, kıçtan bakılır. İki ajan arkadan görünür: biri dümende, biri sonar ekranlarının başındadır. Sonunda tavan lambaları titrer.
+6. **Sonar açılıyor (6,5 sn):** Tüp ısınır, açılış satırları akar, “U.S. NAVY · SILENT SONAR SYSTEM” yazısı çıkar. Dairesel tarama, kıçtan yaklaşan üç teması gösterir (görsel anlatım; yeni bir mekanik değildir).
+7. **Başlık (5 sn):** Siyah zeminde “UNDER PRESSURE”.
 
-⬜ Seslendirme (kullanıcı kararı): intro boyunca bir Sovyet irtibat ajanı telsizden mürettebata durumu anlatır. Ses Rusça, altyazı Türkçedir; replikler sahnelere göre 11 ayrı parçadır (madalya: Project Silent nedir; dosya: çalındı, Norfolk'ta fark edildiniz; harita: donanma arıyor, rota Severomorsk; dalış: derinde ve sessiz kalın; kabin: cihaz huysuz — enerji, soğutma, güvenlik; tekne arıza verecek, birlikte kalın; sonar: arkanızdalar; başlık: iyi şanslar, vatan bekliyor). Metin `Assets/Audio/Intro/Voice/VOICE_LINES.md` dosyasındadır; ses kayıtlarını kullanıcı hazırlayacak. Oynatma ve altyazı henüz kurulmadı.
+🟡 Seslendirme (kullanıcı kararı): intro boyunca bir Sovyet irtibat ajanı telsizden mürettebata durumu anlatır. Ses Rusça, altyazı Türkçedir; replikler sahnelere göre 11 ayrı parçadır (madalya: Project Silent nedir; dosya: çalındı, Norfolk'ta fark edildiniz; harita: donanma arıyor, rota Severomorsk; dalış: derinde ve sessiz kalın; kabin: cihaz huysuz — enerji, soğutma, güvenlik; tekne arıza verecek, birlikte kalın; sonar: arkanızdalar; başlık: iyi şanslar, vatan bekliyor). Metin `Assets/Audio/Intro/Voice/VOICE_LINES.md` dosyasındadır; kayıtlar kullanıcının (MiniMax). Her replik kendi sahnesinin belli bir anında başlar ve çalarken ekranın altında, alt siyah bandın üstünde Türkçe altyazısı görünür; introyu atlamak sesi ve altyazıyı da söndürür. Sahne süreleri replikler sığacak şekilde uzatıldı (intro ~49 sn'den ~62 sn'ye).
 
 🟡 Space, Enter ya da Esc introyu atlar (kısa bir karartma ile). Sağ altta “SPACE - SKIP” yazar. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
 
@@ -301,3 +301,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 11:43 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.14-intro (açılış introsu) v0.13-merge'e katıldı; iki daldaki her şey korundu.
 - 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: açılış introsunun kabin sahnesindeki iki ajan, oyuncuların şimdiki karakteri (tulumlu, gaz maskeli denizaltıcı) ile değiştirildi.
 - 2026-11-28 12:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: introya Rusça anlatıcı (Sovyet irtibat ajanı) ve Türkçe altyazı gelecek; 11 replik yazıldı, kayıtlar kullanıcıdan; sistem sonra planlanacak.
+- 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — Intro seslendirildi: kullanıcının 11 Rusça kaydı sahnelere yerleşti, Türkçe altyazı eklendi; sahneler kayıtlara göre uzadı (intro ~62 sn).

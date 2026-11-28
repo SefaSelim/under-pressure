@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `133c074784` (2026-11-28).
+Index of commit `2d55159f30` (2026-11-28).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-13 scripts, 0 networked, 3874 lines.
+13 scripts, 0 networked, 3916 lines.
 
 ### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 9.8)
 (no summary comment; read the file header)
@@ -39,12 +39,13 @@ Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse
 - worklog: WORKLOG.md:630 2026-11-28 10:02 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Handwritten notes in Caveat Brush; 
 - last commit: 2026-11-28
 
-### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (165 l, ~1785 tok, rank 1.5)
+### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (207 l, ~2521 tok, rank 1.5)
 Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem texture import (the height map becomes a normal map), the medal's two materials, the config asset with its links, and the scene object Intro with IntroDire…
 - types: IntroSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Intro
-- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro
-- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:311 2026-11-28 — Intro agents use the current character | CURRENT_STATE.md:315 2026-11-28 — Intro voice-over and subtitles
+- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:862 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current charact | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis
+- last commit: 2026-11-28
 
 ### OxygenStationSetup — `Assets/Scripts/Editor/OxygenStationSetup.cs` (141 l, ~1661 tok, rank 1.5)
 Repeatable scene setup for the oxygen pressure station (MAIN_GDD › Oksijen basınç istasyonu): config asset, the soft steam material, and the networked OxygenPressureStation at the station model. Idempotent;

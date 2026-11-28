@@ -64,5 +64,29 @@ namespace UnderPressure.Intro
 
         [Header("Sound")]
         [Range(0f, 1f)] public float volume = 0.8f;
+
+        [Header("Voice-over (Russian, Turkish subtitles)")]
+        [Tooltip("The Soviet handler's lines, each starting at a time inside a shot (Assets/Audio/Intro/Voice).")]
+        public VoiceLine[] voiceLines = new VoiceLine[0];
+        [Range(0f, 1f)] public float voiceVolume = 1f;
+        [Tooltip("Show the Turkish subtitle while a line plays.")]
+        public bool subtitles = true;
+        [Tooltip("Subtitle font (needs the Turkish letters; PT Mono).")]
+        public TMP_FontAsset subtitleFont;
+        public Color subtitleColor = new Color(0.95f, 0.93f, 0.86f, 1f);
+        public float subtitleSize = 38f;
+
+        [System.Serializable]
+        public sealed class VoiceLine
+        {
+            public string id;
+            public AudioClip clip;
+            [Tooltip("Shot the line belongs to: 0 medal, 1 dossier, 2 map, 3 dive, 4 cabin, 5 sonar, 6 title.")]
+            [Range(0, 6)] public int shot;
+            [Tooltip("Seconds into that shot when the line starts.")]
+            public float offset;
+            [Tooltip("Turkish subtitle; \n breaks the line.")]
+            [TextArea] public string subtitle;
+        }
     }
 }

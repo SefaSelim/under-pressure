@@ -882,3 +882,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Asked: the user records the lines on minimax.io; the dashes and other marks in the script sometimes broke the output — follow MiniMax's rules.
 - Changed: `Assets/Audio/Intro/Voice/VOICE_LINES.md`: a "MiniMax text" column per line (dashes, guillemets and stress accents removed; pauses as `<#x#>`; optional `(breath)` / `(exhale)` sound tags for speech-2.8 models), the rules with sources. Wording unchanged.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkish subtitles
+- Asked: the user put the recordings in; voice the intro.
+- Added: the user's recordings `Assets/Audio/Intro/Voice/VO_01…VO_11.wav` (mono, 32 kHz, 3.8–7.4 s; speech 3.4–7.1 s).
+- Changed: `IntroConfig.cs` (+ voiceLines, voiceVolume, subtitles, subtitleFont, subtitleColor, subtitleSize, VoiceLine), `IntroDirector.cs` (voice source, UpdateVoice, skip fade, cleanup), `IntroScreens.cs` (subtitle text, SetSubtitle), `IntroSetup.cs` (VoiceTable, ApplyVoice, shot lengths); `Assets/Settings/Gameplay/IntroConfig.asset` › voiceLines (11), subtitleFont (PT Mono SDF), medalSeconds 8 → 11.8, dossierSeconds 8.5 → 10.5, mapSeconds 7.5 → 9.8, diveSeconds 8 → 8.8, cabinSeconds 7 → 10, sonarSeconds 6 → 6.5, titleSeconds 4 → 5. No scene, prefab or ProjectSettings change. Dynamic font atlases Unity grew during the test were reverted.
+- Checks: see CURRENT_STATE "Intro voice-over and subtitles".
+- Status: committed; pushed with branch v0.13-merge

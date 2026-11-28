@@ -311,3 +311,8 @@ What is actually implemented today. Update it when an implementation is finished
 ## 2026-11-28 — Intro agents use the current character
 
 - `IntroConfig.asset`: agentModel Sailor/Character_01.fbx → Submariner/Character_01.fbx, agentController Sailor/Sailor.controller → Submariner/Sailor.controller, agentScale 0.36 → 0.9906598 (the player prefab's Body scale). `IntroSetup.cs` and the `IntroConfig` default follow. Checked: the intro's cabin shot shows the two masked submariners at the helm and the sonar, 1.85 m tall, material Sailor (Submariner).
+
+## 2026-11-28 — Intro voice-over and subtitles
+
+- `IntroConfig.voiceLines` (11: id, clip, shot, offset, Turkish subtitle), `voiceVolume`, `subtitles`, `subtitleFont` (PT Mono: Turkish letters), colour and size. `IntroDirector.UpdateVoice` starts each clip at shotStart + offset on a 2D AudioSource, shows its subtitle (fade 0.2 s, held 0.25 s after the clip); a skip fades voice and subtitle; lines of shots skipped by `editorStartShot` stay silent. `IntroScreens.SetSubtitle`: bottom centre, above the letterbox bar, outlined. `IntroSetup.ApplyVoice` links clips/subtitles/font and sets the shot lengths 11.8 / 10.5 / 9.8 / 8.8 / 10 / 6.5 / 5 s (total 62.4, was 49) because the recordings run ~4 s a line.
+- Checked (Play Mode): every line played in its shot in order (VO_01 at 4.8 s … VO_11 at 59.6 s), no overlap, subtitles shown with the right text; screenshot of the dossier shot shows the Turkish subtitle rendered (ı). Not checked: listening, two peers (each peer plays its own intro).

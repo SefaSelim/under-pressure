@@ -16,13 +16,13 @@ MonoBehaviour:
   playInEditor: 1
   skipFade: 0.45
   editorStartShot: 0
-  medalSeconds: 8
-  dossierSeconds: 8.5
-  mapSeconds: 7.5
-  diveSeconds: 8
-  cabinSeconds: 7
-  sonarSeconds: 6
-  titleSeconds: 4
+  medalSeconds: 11.8
+  dossierSeconds: 10.5
+  mapSeconds: 9.8
+  diveSeconds: 8.8
+  cabinSeconds: 10
+  sonarSeconds: 6.5
+  titleSeconds: 5
   medalFront: {fileID: 2100000, guid: 144914fbab1adc14e84ef8061aaef41d, type: 2}
   medalBack: {fileID: 2100000, guid: e136185922db12a428fb7c1aed99be7a, type: 2}
   medalRadius: 1
@@ -47,3 +47,64 @@ MonoBehaviour:
   sonarSpot: {x: -0.72, y: 0, z: 1.18}
   sonarYaw: -90
   volume: 0.8
+  voiceLines:
+  - id: VO_01
+    clip: {fileID: 8300000, guid: ea00121d33c14e046936a8aaf909c1c5, type: 3}
+    shot: 0
+    offset: 0.5
+    subtitle: "Yolda\u015Flar. Amerikal\u0131lar buna\n\xABProject Silent\xBB diyor."
+  - id: VO_02
+    clip: {fileID: 8300000, guid: 741788d93fd2f054ea89a03ce70eadb1, type: 3}
+    shot: 0
+    offset: 7.2
+    subtitle: "Teknelerimizi duyuyor.\nBiz onu duyam\u0131yoruz."
+  - id: VO_03
+    clip: {fileID: 8300000, guid: e7a4338474cbcb644ae0caa8a572897a, type: 3}
+    shot: 1
+    offset: 0.6
+    subtitle: "Sesinden teknenin s\u0131n\u0131f\u0131n\u0131 tan\u0131r.\nBazen teknenin kendisini bile."
+  - id: VO_04
+    clip: {fileID: 8300000, guid: fc97d273d56674242b6497ba6256f8cb, type: 3}
+    shot: 1
+    offset: 5.9
+    subtitle: "Onu ald\u0131n\u0131z.\nAma Norfolk'ta fark edildiniz."
+  - id: VO_05
+    clip: {fileID: 8300000, guid: dfa94c380fd3e7d41904788bca4c7ebe, type: 3}
+    shot: 2
+    offset: 0.5
+    subtitle: "\u015Eimdi donanmalar\u0131 sizi ar\u0131yor.\nMuhripler denize a\xE7\u0131ld\u0131 bile."
+  - id: VO_06
+    clip: {fileID: 8300000, guid: 09fb8c54434f37541a9c2ccc7bab8302, type: 3}
+    shot: 2
+    offset: 5.2
+    subtitle: "Rotan\u0131z Severomorsk. Eve."
+  - id: VO_07
+    clip: {fileID: 8300000, guid: 7246f4b40e2a0c9449ce89b664a14d33, type: 3}
+    shot: 3
+    offset: 0.6
+    subtitle: "Derinde kal\u0131n. Sessiz gidin.\nHer ses, ard\u0131n\u0131zda bir iz."
+  - id: VO_08
+    clip: {fileID: 8300000, guid: 228c51a722d10dc49afd6001cb49e9ce, type: 3}
+    shot: 4
+    offset: 0.4
+    subtitle: "Cihaz huysuz:\nenerji, so\u011Futma, g\xFCvenlik."
+  - id: VO_09
+    clip: {fileID: 8300000, guid: ba811672e48361c45b15c98bbd29cc8f, type: 3}
+    shot: 4
+    offset: 5.5
+    subtitle: "Tekne ar\u0131za verecek.\nBirlikte kal\u0131n."
+  - id: VO_10
+    clip: {fileID: 8300000, guid: f4333335a52942843a00eaeff623d0e5, type: 3}
+    shot: 5
+    offset: 0.8
+    subtitle: "\u015Eimdiden arkan\u0131zdalar. Dinleyin."
+  - id: VO_11
+    clip: {fileID: 8300000, guid: 7087c0c5001749947bdf3d5ea9fbf374, type: 3}
+    shot: 6
+    offset: 0.4
+    subtitle: "\u0130yi \u015Fanslar, yolda\u015Flar.\nVatan bekliyor."
+  voiceVolume: 1
+  subtitles: 1
+  subtitleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  subtitleColor: {r: 0.95, g: 0.93, b: 0.86, a: 1}
+  subtitleSize: 38

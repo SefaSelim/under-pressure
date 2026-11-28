@@ -23,6 +23,7 @@ namespace UnderPressure.Intro
         RectTransform dossierRoot, mapRoot, sonarRoot;
         Image fade, barTop, barBottom;
         TextMeshProUGUI skipHint;
+        TextMeshProUGUI subtitle;
         readonly List<RawImage> glitchStrips = new List<RawImage>();
         readonly List<(TextMeshProUGUI text, RawImage back)> tags = new List<(TextMeshProUGUI, RawImage)>();
 
@@ -114,6 +115,14 @@ namespace UnderPressure.Intro
                 s.enabled = false;
                 glitchStrips.Add(s);
             }
+            // Subtitles sit above the bottom letterbox bar, under the fade (a skip fades them out with everything).
+            subtitle = Text(Child(canvasGo.transform), cfg.subtitleFont != null ? cfg.subtitleFont : cfg.titleFont, "",
+                new Rect(0, 60, W, 110), cfg.subtitleSize, TextAlignmentOptions.Bottom, cfg.subtitleColor);
+            subtitle.characterSpacing = 0f;
+            subtitle.lineSpacing = -8f;
+            subtitle.outlineWidth = 0.18f;
+            subtitle.outlineColor = new Color32(0, 0, 0, 220);
+            subtitle.alpha = 0f;
             fade = FullImage(canvasGo.transform, "Fade", Color.black);
             skipHint = Text(Child(canvasGo.transform), cfg.screenFont, "SPACE  -  SKIP", new Rect(W - 420, 24, 380, 30), 26,
                 TextAlignmentOptions.Right, cfg.phosphorDim);
@@ -149,6 +158,16 @@ namespace UnderPressure.Intro
         }
 
         public void SetSkipHint(float a) => skipHint.alpha = Mathf.Clamp01(a) * 0.8f;
+
+        /// <summary>The voice-over's Turkish subtitle (empty or alpha 0 hides it).</summary>
+        public void SetSubtitle(string text, float alpha)
+        {
+            if (subtitle == null)
+                return;
+            if (subtitle.text != text)
+                subtitle.text = text ?? "";
+            subtitle.alpha = Mathf.Clamp01(alpha);
+        }
 
         /// <summary>0 = off; above 0 the active screen jumps sideways and bright strips flash.</summary>
         public void SetGlitch(float k)

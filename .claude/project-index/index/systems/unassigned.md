@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `133c074784` (2026-11-28).
+Index of commit `2d55159f30` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-78 scripts, 5 networked, 17184 lines.
+78 scripts, 5 networked, 17283 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.5)
 (no summary comment; read the file header)
@@ -133,45 +133,50 @@ Something the local player's centre crosshair can aim at and left-click (the fus
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### IntroAudio — `Assets/Scripts/Intro/IntroAudio.cs` (138 l, ~1560 tok, rank 14.0)
+### IntroAudio — `Assets/Scripts/Intro/IntroAudio.cs` (138 l, ~1560 tok, rank 12.4)
 Synthesised sounds of the opening intro, made like the radio's (no audio files): a low drone, the medal's metal swell and ping, terminal ticks, the CRT power-on whine, sonar pings and the title hit. 2D, local only.
 - types: IntroAudio (MonoBehaviour) · ns UnderPressure.Intro
 - authority: local
 - used by: IntroDirector
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro
 - worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- last commit: 2026-11-28
 
-### IntroConfig — `Assets/Scripts/Intro/IntroConfig.cs` (69 l, ~769 tok, rank 30.4)
+### IntroConfig — `Assets/Scripts/Intro/IntroConfig.cs` (93 l, ~1053 tok, rank 34.1)
 Tuning and asset links for the opening intro (MAIN_GDD › Açılış introsu). Built by Under Pressure/Setup/Intro; every value can be changed in the asset.
-- types: IntroConfig (ScriptableObject) · ns UnderPressure.Intro
+- types: IntroConfig (ScriptableObject), VoiceLine · ns UnderPressure.Intro
 - used by: IntroDirector, IntroScreens · tools/tests: 1
-- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT")
-- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT") | CURRENT_STATE.md:315 2026-11-28 — Intro voice-over and subtitles
+- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:862 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current charact | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis
+- last commit: 2026-11-28
 
-### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (657 l, ~7153 tok, rank 2.8)
+### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (713 l, ~7835 tok, rank 2.6)
 The opening intro (MAIN_GDD › Açılış introsu), played once per launch before the game hosts: 0 medal on black, 1 dossier screen, 2 map screen, 3 the submarine outside, 4 the two agents in the cabin, 5 the sonar booting, 6 the game…
 - types: IntroDirector (MonoBehaviour), ShotId (enum) · ns UnderPressure.Intro
 - authority: local
-- uses: IntroAudio, IntroConfig, IntroScreens, IntroTimeline
+- uses: IntroAudio, IntroConfig, IntroScreens, IntroTimeline, VoiceLine
 - used by: UPNetworkManager · tools/tests: 1
 - placed: SampleScene x1 (Intro)
-- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro
-- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:306 2026-11-28 — Merge v0.14-intro into v0.13-merge | CURRENT_STATE.md:315 2026-11-28 — Intro voice-over and subtitles
+- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis
+- last commit: 2026-11-28
 
-### IntroScreens — `Assets/Scripts/Intro/IntroScreens.cs` (783 l, ~10129 tok, rank 2.2)
+### IntroScreens — `Assets/Scripts/Intro/IntroScreens.cs` (802 l, ~10371 tok, rank 2.0)
 The intro's screen-space overlay (MAIN_GDD › Açılış introsu): the medal title and loading line, the green phosphor dossier and map screens, the sonar boot, the game title, letterbox bars, the black fade and the skip hint.
 - types: IntroScreens (MonoBehaviour), Typed · ns UnderPressure.Intro
 - uses: IntroConfig
 - used by: IntroDirector, RadioModule, RadioModuleTests, RadioSonarPresenter, RadioSonarStation
-- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro
-- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:315 2026-11-28 — Intro voice-over and subtitles
+- worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis
+- last commit: 2026-11-28
 
-### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 22.4)
+### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 20.7)
 Pure timing of the opening intro (MAIN_GDD › Açılış introsu): a row of shots with lengths, the current shot and its local time, skipping, and a single "finished" moment. No Unity references, so it is unit tested.
 - types: IntroTimeline · ns UnderPressure.Intro.Logic
 - used by: IntroDirector, IntroTimelineTests
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro
 - worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- last commit: 2026-11-28
 
 ### OxygenPressure — `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (277 l, ~2722 tok, rank 57.0)
 What a Step call changed. One value per step (None when nothing notable happened).
@@ -593,6 +598,7 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 (no summary comment; read the file header)
 - types: IntroTimelineTests · ns UnderPressure.Intro.Tests
 - uses: IntroTimeline
+- last commit: 2026-11-28
 
 ### MorseCodeTests — `Assets/Tests/EditMode/MorseCodeTests.cs` (180 l, ~1584 tok, rank 1.5)
 MorseCode / MorseTimeline. MAIN_GDD › Radyo ve sonar.

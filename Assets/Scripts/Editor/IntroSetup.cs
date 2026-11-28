@@ -27,6 +27,47 @@ namespace UnderPressure.EditorTools
         const string AgentModelPath = "Assets/Characters/Submariner/Character_01.fbx";   // the current player character (2026-11-28)
         const string AgentControllerPath = "Assets/Characters/Submariner/Sailor.controller";
         const string RootName = "Intro";
+        const string SubtitleFontPath = "Assets/Fonts/PTMono/PT Mono SDF.asset";
+        const string VoiceFolder = "Assets/Audio/Intro/Voice/";
+
+        // Voice-over (Assets/Audio/Intro/Voice/VOICE_LINES.md): id, shot, seconds into the shot, Turkish subtitle.
+        // Shot lengths below give every shot room for its lines as recorded (2026-11-28, ~4 s per line).
+        static readonly (string id, int shot, float offset, string subtitle)[] VoiceTable =
+        {
+            ("VO_01", 0, 0.5f, "Yoldaşlar. Amerikalılar buna\n«Project Silent» diyor."),
+            ("VO_02", 0, 7.2f, "Teknelerimizi duyuyor.\nBiz onu duyamıyoruz."),
+            ("VO_03", 1, 0.6f, "Sesinden teknenin sınıfını tanır.\nBazen teknenin kendisini bile."),
+            ("VO_04", 1, 5.9f, "Onu aldınız.\nAma Norfolk'ta fark edildiniz."),
+            ("VO_05", 2, 0.5f, "Şimdi donanmaları sizi arıyor.\nMuhripler denize açıldı bile."),
+            ("VO_06", 2, 5.2f, "Rotanız Severomorsk. Eve."),
+            ("VO_07", 3, 0.6f, "Derinde kalın. Sessiz gidin.\nHer ses, ardınızda bir iz."),
+            ("VO_08", 4, 0.4f, "Cihaz huysuz:\nenerji, soğutma, güvenlik."),
+            ("VO_09", 4, 5.5f, "Tekne arıza verecek.\nBirlikte kalın."),
+            ("VO_10", 5, 0.8f, "Şimdiden arkanızdalar. Dinleyin."),
+            ("VO_11", 6, 0.4f, "İyi şanslar, yoldaşlar.\nVatan bekliyor."),
+        };
+        static readonly float[] VoicedShotSeconds = { 11.8f, 10.5f, 9.8f, 8.8f, 10f, 6.5f, 5f };
+
+        /// <summary>Links the recorded lines, their subtitles and the subtitle font, and fits the shot lengths to them.</summary>
+        public static string ApplyVoice(IntroConfig cfg)
+        {
+            var sb = new StringBuilder();
+            cfg.subtitleFont = Load<TMP_FontAsset>(SubtitleFontPath, "subtitle font", sb);
+            var lines = new System.Collections.Generic.List<IntroConfig.VoiceLine>();
+            foreach (var v in VoiceTable)
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceFolder + v.id + ".wav");
+                if (clip == null) sb.AppendLine("voice: MISSING " + v.id + ".wav");
+                lines.Add(new IntroConfig.VoiceLine { id = v.id, clip = clip, shot = v.shot, offset = v.offset, subtitle = v.subtitle.Replace("\\n", "\n") });
+            }
+            cfg.voiceLines = lines.ToArray();
+            cfg.medalSeconds = VoicedShotSeconds[0]; cfg.dossierSeconds = VoicedShotSeconds[1]; cfg.mapSeconds = VoicedShotSeconds[2];
+            cfg.diveSeconds = VoicedShotSeconds[3]; cfg.cabinSeconds = VoicedShotSeconds[4]; cfg.sonarSeconds = VoicedShotSeconds[5];
+            cfg.titleSeconds = VoicedShotSeconds[6];
+            EditorUtility.SetDirty(cfg);
+            sb.AppendLine("voice: " + lines.Count + " lines");
+            return sb.ToString();
+        }
 
         [MenuItem("Under Pressure/Setup/Intro")]
         public static string RunAll()
@@ -42,6 +83,7 @@ namespace UnderPressure.EditorTools
             cfg.titleFont = Load<TMP_FontAsset>(TitleFontPath, "title font", sb);
             cfg.agentModel = Load<GameObject>(AgentModelPath, "agent model", sb);
             cfg.agentController = Load<RuntimeAnimatorController>(AgentControllerPath, "agent controller", sb);
+            sb.Append(ApplyVoice(cfg));
             EditorUtility.SetDirty(cfg);
             sb.AppendLine(EnsureSceneObject(cfg));
             AssetDatabase.SaveAssets();

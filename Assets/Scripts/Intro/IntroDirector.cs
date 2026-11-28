@@ -161,6 +161,12 @@ namespace UnderPressure.Intro
             audioFx = gameObject.AddComponent<IntroAudio>();
             audioFx.Init(config.volume);
 
+            voice = gameObject.AddComponent<AudioSource>();
+            voice.playOnAwake = false;
+            voice.spatialBlend = 0f;
+            voice.volume = config.voiceVolume;
+            voicePlayed = new bool[config.voiceLines != null ? config.voiceLines.Length : 0];
+
             BuildMedal();
             FindSubmarine();
             StartShot(ShotId.Medal);
@@ -169,6 +175,9 @@ namespace UnderPressure.Intro
             {
                 int s = timeline.Advance(timeline.ShotStart(config.editorStartShot) + 0.001f);
                 if (s >= 0) StartShot((ShotId)s);
+                // Lines of the skipped shots stay silent.
+                for (int i = 0; i < voicePlayed.Length; i++)
+                    voicePlayed[i] = config.voiceLines[i] != null && config.voiceLines[i].shot < config.editorStartShot;
             }
             Debug.Log("[Intro] playing (Space / Enter / Esc skips)");
         }
@@ -197,6 +206,7 @@ namespace UnderPressure.Intro
             if (cam != null) Destroy(cam.gameObject);
             if (screens != null) Destroy(screens.gameObject);
             if (audioFx != null) Destroy(audioFx);
+            if (voice != null) Destroy(voice);
             Debug.Log($"[Intro] finished at {timeline?.Time ?? 0f:F1} s{(timeline != null && timeline.Skipping ? " (skipped)" : "")}");
             var run = waiting.ToArray();
             waiting.Clear();
@@ -233,16 +243,62 @@ namespace UnderPressure.Intro
             if (started >= 0)
                 StartShot((ShotId)started);
             UpdateShot((ShotId)timeline.Shot, timeline.ShotTime, timeline.ShotLength(timeline.Shot));
+            UpdateVoice();
 
             screens.SetSkipHint(Mathf.InverseLerp(1f, 2f, timeline.Time) * (1f - timeline.SkipProgress));
             if (timeline.Skipping)
             {
                 screens.SetFade(Mathf.Max(currentFade, timeline.SkipProgress));
                 audioFx.FadeAll(timeline.SkipProgress);
+                if (voice != null) voice.volume = config.voiceVolume * (1f - timeline.SkipProgress);
             }
         }
 
         float currentFade;
+
+        // ------------------------------------------------------------------ voice-over
+        // The Soviet handler's lines (MAIN_GDD › Açılış introsu — seslendirme): each starts at its shot's start plus an
+        // offset, plays once on a 2D source, and shows its Turkish subtitle until the clip ends (short fades).
+        AudioSource voice;
+        bool[] voicePlayed = new bool[0];
+        int voiceLine = -1;
+        float voiceEnds;
+        const float SubtitleFade = 0.2f, SubtitleHold = 0.25f;
+
+        void UpdateVoice()
+        {
+            IntroConfig.VoiceLine[] lines = config.voiceLines;
+            if (lines == null || voice == null)
+                return;
+            if (!timeline.Skipping)
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    IntroConfig.VoiceLine l = lines[i];
+                    if (voicePlayed[i] || l == null || l.clip == null || l.shot >= timeline.ShotCount)
+                        continue;
+                    float start = timeline.ShotStart(l.shot) + l.offset;
+                    if (timeline.Time < start)
+                        continue;
+                    voicePlayed[i] = true;
+                    voice.Stop();
+                    voice.clip = l.clip;
+                    voice.Play();
+                    voiceLine = i;
+                    voiceEnds = start + l.clip.length;
+                }
+            float a = 0f;
+            string text = "";
+            if (voiceLine >= 0 && config.subtitles)
+            {
+                IntroConfig.VoiceLine l = lines[voiceLine];
+                float begin = timeline.ShotStart(l.shot) + l.offset;
+                float t = timeline.Time;
+                a = Mathf.Min(Mathf.InverseLerp(begin, begin + SubtitleFade, t),
+                              1f - Mathf.InverseLerp(voiceEnds + SubtitleHold, voiceEnds + SubtitleHold + SubtitleFade, t));
+                text = l.subtitle;
+            }
+            screens.SetSubtitle(text, a * (1f - timeline.SkipProgress));
+        }
 
         void StartShot(ShotId s)
         {

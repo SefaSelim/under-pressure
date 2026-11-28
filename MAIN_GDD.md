@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 03:00 (UTC+3)
+**Son güncelleme:** 2026-11-28 03:22 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -32,6 +32,8 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 🟡 İstasyonun modeli hazırdır: radyoda geniş ekran, iki büyük döner düğme (soldaki 0–100, sağdaki 100–200 kadranlı; sayılar 20’şer, çizgiler 10’ar), dört yön düğmesi (K, D, G, B), kilit lambası ve sinyal ibresi; sonar konsolunda temas ekranının yanında kod ve giriş ekranları, altında A–Z, SİL ve GİR tuşlu klavye.
 
 ❓ AÇIK — Hedef aralığın iki düğmeyle nasıl girileceği (sol alt sınır, sağ üst sınır sayılırsa aralık 100’ü içermek zorundadır; örneğin 40–45 girilemez), kod kelimeleri (klavyede Ç, Ğ, İ, Ö, Ş, Ü yoktur) ve bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi.
+
+❓ AÇIK — Sahnedeki dümen konsolundan kapaklı torpido düğmesi, I ve II onarım düğmeleri, derinlik kolu ve arıza seçicisi kaldırıldı; dümen ve torpido ile ilgili aşağıdaki kuralların geçerli kalıp kalmadığı belli değildir.
 
 ## Kabin ve görüş
 
@@ -82,3 +84,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 02:29 (UTC+3) — Turan (Claude Code) — İki oyunculu bağlantı (menüsüz, açılışta kabinde host, Steam 480 arkadaş daveti, F2 davet listesi), birinci şahıs yürüme/bakış ve kendi kolların/diğer oyuncunun tam vücudu kaydedildi.
 - 2026-11-28 02:54 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Bulmacalar tek kişilik ve çok basit; radyo ve sonar yan yana: sonar aralık ve yön verir, radyo ayarlanır, kod klavyeden veya gemi klavyesinden girilir. Mors yerine sonar ekranındaki kod geçti. İstasyon modeli eklendi.
 - 2026-11-28 03:00 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Radyo düğmelerinin kadranı: soldaki 0–100, sağdaki 100–200; MIN/MAKS etiketleri kaldırıldı.
+- 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.

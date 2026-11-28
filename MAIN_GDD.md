@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 11:23 (UTC+3)
+**Son güncelleme:** 2026-11-28 11:32 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -166,7 +166,6 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - Doğru yer: tek bir doğru yer vardır, ağın sağ üst köşesinde, tek bir dar geçitle girilen bir açıklıkta duran bir araştırma istasyonu (ayaklar üstünde platform, ışıklı pencereli kubbe, iki modül, tepesinde sıcak renkli bir işaret ışığı olan direk). En kısa doğru yol yaklaşık 900 m'dir (Tam hızla 3,5 dakika). ❓ AÇIK: istasyona varınca ne olacağı (kurtulma) henüz tasarlanmadı ve kurulmadı.
 - Minimap: ağın tepeden görünen bir haritası (yollar, açıklıklar, istasyon) ve denizaltının yeri ile yönü oyunun içinde hazırdır ama hiçbir yerde gösterilmez. ❓ AÇIK: nerede gösterileceğine kullanıcı karar verecek.
 - Uzaktaki kayalar suyun içinden yumuşakça belirir: görüş ~85 m'ye kadar kademeli açılır ve kayalar uzakta tam arkalarındaki suyun rengine karışır (sert kenarlı koyu siluetler yok).
-- 🟡 Canlılık: duvar diplerinde ve açıklıkların kenarında hafifçe parlayan mercan kümeleri vardır (pembe, turuncu, camgöbeği; bazıları çevresindeki kayayı ve tabanı da hafifçe renkli aydınlatır). Bazı yerlerde tabandan 5–11 m boyunda yosun kümeleri çıkar; akıntıyla yavaşça salınırlar, denizaltı yanlarından geçerken suyun itmesiyle dışarı ve geriye savrulup çırpınırlar (ne kadar hızlı geçilirse o kadar). Denizaltı mercan ve yosunlara takılmaz.
 - 🟡 Projektörler: denizaltının önündeki iki projektörün ışığı suyun içinde de görünür; burnun önünde yumuşak, giderek sönen bir ışık konisi (~18 m) suyu aydınlatır.
 - Balık sürüleri yollar boyunca, denizanaları ve büyük balıklar açıklıklarda tekrar eder. Kayalar, deniz tabanı ve kanyon duvarları denizaltıyı durdurur (bkz. Sürüş — çarpma); denizaltı ağın dışına çıkamaz; hasar henüz yoktur.
 
@@ -282,3 +281,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 13:30 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: elektrik kesikken basınç barı aküden yanar; tek oyuncunun kolu hiç inmez ve ikinci oyuncu gerektiği uyarısı çıkar; sürekli dolan basınç sistemi kullanılır (eski ~90 sn alarm kuralı kalktı); %100’de “OKSİJEN BİTTİ” yazısı ve oyun baştan başlar. Oksijen istasyonu kodlandı (dolum, iki kişilik boşaltma, bar, ibre, şişme, kızarma, siren, buhar, patlama, yeniden başlama); sahneye kurulup denenmedi. Açık soru kapandı.
 - 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — Birleştirme (v0.13-merge = v0.8-helm-drive + v0.12-oxygen-station). Kullanıcı kararı: nişangâh ve el ikonu v0.8'deki gibi; istasyonlarda (telsiz-sonar, sigorta panosu, kablo dolabı, oksijen pompaları) eski yeşil halka ve nokta kalktı, bir kontrolün üstüne gelince nokta yerine el ikonu çıkar; istasyonların nişangâh altındaki adları, ipuçları ve kırmızı uyarıları v0.12'deki gibi kalır. Diğer her şey iki daldaki haliyle birleşti.
 - 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: çevreye hafif parlayan mercanlar ve geçerken savrulan yosunlar; projektör ışığı suda görünür; el ikonu nişangâh boyutuna küçüldü; telsiz düğmesi tutulup çevrilirken el yerine iki yönlü ok (ortada halka) çıkar; Ctrl ile çömelme (daha derin, diğer oyuncu çömelmiş görür; eski C test kısayolu kalktı); sağ tıkla yakınlaştırma; göstergeler daha sert titrer; direksiyonun ortasında merkez işareti; OKSİJEN BİTTİ yazısı kırmızı görünür.
+- 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mercanlar ve yosunlar kaldırıldı (kanyonda artık yok).

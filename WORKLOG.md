@@ -832,3 +832,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene/ProjectSettings: no change (the wheel mark is made at runtime; SampleScene only carries the user's own overrides, not committed). Unity re-serialized two font SDF assets and three teammate materials on import; reverted, not committed.
 - Checks: see CURRENT_STATE "Coral, seaweed, searchlight beams…".
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Remove coral and seaweed
+- Asked: delete the coral and the seaweed.
+- Removed: `BuildCoralAndKelp`, `CoralMesh`, `KelpMesh` (UnderwaterWorldBuilder.Network.cs), `_SWAY` and its properties/globals (Lit_Env_Underwater.shader), the sway globals in `SubmarineDrive.cs`, materials `M_Env_Coral_0..2`, `M_Env_Seaweed`. Rebuilt `Env_UnderwaterWorld.prefab`, `Env_SubExterior.prefab`, `Env_UnderwaterWorld_Meshes.asset`.
+- Scene/ProjectSettings: no change. Teammate assets Unity re-serialized on import were reverted, not committed.
+- Checks: compile 0 errors; rebuilt world has no Coral/Seaweed groups; console clean.
+- Status: committed; pushed with branch v0.13-merge

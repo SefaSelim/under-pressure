@@ -292,3 +292,7 @@ What is actually implemented today. Update it when an implementation is finished
 - Helm: centre mark on the hub (ink ring 36 mm + paper dot 22 mm, made at runtime by HelmWheel, turns with the wheel); gauges tremble × 2.2 with more fast flutter (`jitterScale`, `flutterShare`).
 - Fix: OXYGEN OUT title was drawn black (GUI.color left dark by the overlay); now red.
 - Checked (Play Mode host): no errors; crouch pose picture (knees bent, feet planted; head 1.50 → 0.93 m); zoom FOV 26.3°; wheel mark picture; cabin views show the searchlight cones; outside picture shows coral glow and seaweed. Not checked: the sway in motion by eye, two peers (crouch seen by the other player is a local pose from the synced flag), real mouse/keys (Editor unfocused).
+
+## 2026-11-28 — Coral and seaweed removed
+
+- At the user's request the coral clusters, their point lights and the seaweed are gone: `BuildCoralAndKelp`, the coral/seaweed meshes and materials, the `_SWAY` shader feature and the `_UP_SubPos`/`_UP_SubMotion` globals are removed; world prefab rebuilt (Life has no Coral/Seaweed). The searchlight beams and everything else from the previous change stay.

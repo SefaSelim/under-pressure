@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `b2652b7654` (2026-11-28).
+Index of commit `c8917efede` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-72 scripts, 5 networked, 15337 lines.
+72 scripts, 5 networked, 15331 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.6)
 (no summary comment; read the file header)
@@ -14,7 +14,7 @@ Add a pattern for these in systems.json.
 - worklog: WORKLOG.md:301 2026-11-28 04:45 (UTC+3) — SefaSelim (Claude Code) — branch v0.6-submariner-character — Codex's unfinished Sub
 - last commit: 2026-11-28
 
-### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (180 l, ~1963 tok, rank 35.4)
+### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (180 l, ~1963 tok, rank 35.3)
 The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with a half width), clearings, junctions, dead-end bulbs and the station.
 - types: CanyonMapData (ScriptableObject), NodeKind (enum), Node, Edge · ns UnderPressure.Sea
 - used by: CanyonLane, CanyonMinimap, SubmarineDrive · tools/tests: 1
@@ -62,7 +62,7 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb
 - last commit: 2026-11-28
 
-### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (73 l, ~830 tok, rank 63.6)
+### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (73 l, ~830 tok, rank 63.7)
 (no summary comment; read the file header)
 - types: SeaLifeUtil · ns UnderPressure.Sea
 - authority: presentation
@@ -457,7 +457,7 @@ Keeps the submarine's hull out of the rocks and the sea floor, and inside the ca
 - worklog: WORKLOG.md:399 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Nose travel, hull collision, imp | WORKLOG.md:409 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon bounds, hull never inside
 - last commit: 2026-11-28
 
-### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (622 l, ~7997 tok, rank 4.2)
+### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (616 l, ~7861 tok, rank 4.2)
 The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the speed, the wheel turns the heading, the nose lever tilts the bow up or down so the submarine climbs or dives (between depth limits).
 - types: SubmarineDrive (NetworkBehaviour) · ns UnderPressure.SubmarineSystems
 - authority: presentation, server
@@ -466,7 +466,7 @@ The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the 
 - used by: CanyonMinimap, HelmGauges, HelmLever, HelmWheel, PlayerAvatar, PlayerInteractor
 - placed: SampleScene x1 (SubmarineDrive)
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
-- worklog: WORKLOG.md:418 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hid | WORKLOG.md:436 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Soft distant rocks, wider passag | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c
+- worklog: WORKLOG.md:436 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Soft distant rocks, wider passag | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:836 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Remove coral and seaweed
 - last commit: 2026-11-28
 
 ### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (141 l, ~1656 tok, rank 45.5)

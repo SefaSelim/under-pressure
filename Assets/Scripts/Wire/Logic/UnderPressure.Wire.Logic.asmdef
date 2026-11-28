@@ -1,0 +1,14 @@
+{
+    "name": "UnderPressure.Wire.Logic",
+    "rootNamespace": "UnderPressure.Wire.Logic",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

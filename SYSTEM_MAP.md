@@ -69,6 +69,7 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 | `Assets/Scripts/Radio/RadioStationParts.cs` | Finds the station parts by name under `Station_Soviet_Listening` |
 | `Assets/Scripts/Editor/RadioSonarSetup.cs` | Menu *Under Pressure/Setup/Radio Sonar Station*: config, scene object, Player interactor, right dial 0–200, chalk chart (idempotent) |
 | `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` | Menu *Under Pressure/Setup/Handwritten Notes (Caveat Brush)*: hides the note text meshes (fuse door note, sonar note, wire card header and letters) and adds Caveat Brush TextMeshPro `Hand_<mesh>` under the same parent (idempotent, saves the scene) |
+| `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` | Menu *Under Pressure/Setup/Wire Cabinet Military Icons*: draws dog tag / medal / star / boot from SDF shapes into textures, hides the wire cabinet's shape meshes and adds `WireIcon_Note_*` (printed card) and `WireIcon_Socket_*` (brass badge) quads (idempotent, saves the scene) |
 | `Assets/Tests/EditMode/*` (asmdef `UnderPressure.Radio.Tests`) | 72 NUnit tests for the logic |
 
 Authority: the server owns all module state (target, word, knobs, pressed direction, typed text, state, timer start). Clients send knob values (throttled), direction presses, letters, backspace and submit; the server ignores senders farther than `serverRangeMeters` from the radio. Morse playback is derived on every peer from the `signalStart` NetworkTime SyncVar. Code results and button presses are ClientRpc events; late joiners draw from SyncVars. `PlayerMotor` gained `lookLocked` (no looking while a knob is dragged).
@@ -102,7 +103,7 @@ All under `ModelAlignment/UnderPressure_Submarine/Submarine_Assembly/Station_Hel
 | State LEDs | `Helm_Wire_Cabinet/Wire_Led_Red`, `_Green`, `_Blue`, `_Yellow` | light one the same way (keyword already on in `UP_led_*`; set `_EmissionColor`); off = black emission |
 | Cable | group `Wire_Cable_<c>` at the gland with children `Wire_<c>_Seg_00` … `_27`; c = `Orange`, `White`, `Black`, `Purple` | flat siblings, pose them from rope joints (below) |
 | Plug | `Wire_Plug_<c>_Pivot` (children: sleeve, `_Collar`, `_Tip`, `_Pins`) | sits on the last joint; the pins reach 0.065 beyond the pivot |
-| Socket | `Wire_Socket_<s>_Pivot`, s = `Triangle`, `Square`, `Star`, `Pentagon` | faces the pilot; insertion direction = `socket.up`; connected plug position = `socket.position - socket.up * 0.065f` |
+| Socket | `Wire_Socket_<s>_Pivot`, s = `Triangle`, `Square`, `Star`, `Pentagon` (shown as dog tag, medal, star, boot by `WireIcon_Socket_*`) | faces the pilot; insertion direction = `socket.up`; connected plug position = `socket.position - socket.up * 0.065f` |
 | Cover | `Wire_Cover_Pivot` (children `Wire_Cover`, `_Screws`, `_Handle`), `Wire_Cover_Closed_Pose` | lying on the deck. Closed: `pivot.SetPositionAndRotation(pose.position, pose.rotation)` and set every child's `localPosition` to zero (scene overrides moved some) |
 | Card | `Helm_Wire_Cabinet/Wire_Note_*` | static; header and K/Y/M/S letters shown by `Hand_Wire_Note_*` TextMeshPro (Caveat Brush), the meshes hidden by *Handwritten Notes* setup |
 
@@ -156,3 +157,24 @@ Light: `Helm_Wire_Cabinet/Wire_Cabinet_Light` (prefab-added point light, always 
 - `RadioSonarStation` asks the director before its code change (`radio-code-change`) and records forced changes. `RadioModule.Tick(dt, mayRotate)` holds the timer at 0 while waiting; new server hook `ServerMakeRotationDue`.
 - Nothing is held by a player, so a disconnect releases nothing.
 - Radio on ship power (2026-11-28): `RadioSonarStation.power` reads `PowerFuseStation.Powered` (a SyncVar, the same on every peer). Without power the server pauses `RadioModule`, refuses radio Commands and restarts the Morse `signalStart` when power returns. The presenter (`UpdatePower`, `ApplyScreenPower`) and `RadioAudio` (`powered` flag, PowerOff/PowerOn cues) show it locally.
+
+## 2026-11-28 — Helm wire fault (working cable puzzle)
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Wire/Logic/*` (asmdef `UnderPressure.Wire.Logic`, no Unity refs) | `WireSolution` (enums `WireCable` Orange/White/Black/Purple, `WireSocket` Triangle/Square/Star/Pentagon = dog tag/medal/star/boot, `WireLed` Red/Green/Blue/Yellow; the card table, Turkish names), `WirePuzzle` (StartFault with a random LED, TryInsert → Correct/Solved/Wrong/ShortCircuit/Ignored, PendingReset, ResetAfterWrong with a different LED, Unplug, PlugMask 4×3 bits), `RopeSim` (`Rope` + `RopeSim.Step`: Verlet, distance constraints, segment–segment contacts between cables, cabinet box (except `Rope.BoxFreeTail` last joints while the plug is held or plugged), floor friction, grid broadphase; `System.Numerics`) |
+| `Assets/Scripts/Wire/WireCabinetConfig.cs` | Every tunable value; asset `Assets/Settings/Gameplay/WireCabinetConfig.asset` (spark material `UP_wire_spark`) |
+| `Assets/Scripts/Wire/WireCabinetStation.cs` | NetworkBehaviour on scene object `WireCabinetStation` (at the cabinet): two `OutageSchedule`s (first 120 ± 15 s, then 360 ± 30 s from the repair) → director (`wire-fault`) → fault, only with power; Commands `CmdGrab`, `CmdHold` (unreliable), `CmdRelease` (range 3.5 m, power, fault, holder); 2 s reset after a wrong cable; short circuit calls `PowerFuseStation.ServerShortCircuit()`; `RpcEvent`; SyncVars + SyncLists `holders`, `heldPositions` (cabinet local); test hooks `ServerForceFault`, `ServerMakeFaultDue`, `ServerInsert`, `ServerCorrectSocket`, `ServerSolution` |
+| `Assets/Scripts/Wire/WireCabinetPresenter.cs` | Finds the cabinet parts by name, status lamp (own material instance, green/red/dark), lit LED (MPB emission), red badge (own material instances of `WireIcon_Socket_*`), local rope simulation of the four cables (fixed step, sleeps 3 s after the last change; pins: gland joints 0–1, plug + the joint behind it when held or plugged), plug drag on the plane of the socket mouths, short-circuit sparks/flash/kick/message; sounds through `PowerAudio` cues |
+| `Assets/Scripts/Wire/WirePlugControl.cs`, `Assets/Scripts/Interaction/IAimDragTarget.cs` | A plug as a hold-and-drag crosshair target; `StationInteractor` begins the drag on the press, feeds the ray while held, ends on release |
+| `Assets/Scripts/Power/PowerFuseStation.cs` › `ServerShortCircuit()` | Starts the normal outage now (skips the gap, still recorded); the next timed cut counts from the repair |
+| `Assets/Scripts/Radio/StationInteractor.cs` | Also: `IAimDragTarget` drag, `HelmStation` box looked through like `ListeningStation`, static `Flash(text, hint, seconds)` warning under the crosshair |
+| `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | Also F8 (force the wire fault), F7 (make it due), hold C = lower the local camera 0.4 m (debug builds; test stand-in until crouching exists) |
+| `Assets/Scripts/Editor/WireCabinetSetup.cs` | Menu *Under Pressure/Setup/Wire Cabinet Station* (idempotent): config, spark texture and material, station + presenter linked to `PowerFuseStation` and `PowerAudio`, saves the scene |
+| `Assets/Tests/EditMode/Wire/*` (asmdef `UnderPressure.Wire.Tests`) | Solution, puzzle and rope tests |
+
+**Authority:**
+- The server owns the puzzle, the schedules, the 2 s reset timer and who holds which plug; clients only ask.
+- Cable shapes are not synced: each peer simulates them from the synced pins (plugs in sockets, held positions sent at 15 Hz).
+- A holder who disconnects drops the plug (checked every server frame against `NetworkServer.spawned`).
+- The wire fault is a mandatory event (`wire-fault`); the short circuit's outage is recorded as `power-cut`.

@@ -207,6 +207,19 @@ namespace UnderPressure.Power
             ServerBeginOutage();
         }
 
+        /// <summary>
+        /// A short circuit elsewhere (the helm wire cabinet, MAIN_GDD › Dümen elektriği) trips the power now: the same
+        /// outage as the timed one, so it skips the gap (still recorded) and the next timed cut counts from the repair.
+        /// </summary>
+        [Server]
+        public void ServerShortCircuit()
+        {
+            if (puzzle == null || !puzzle.Powered)
+                return;
+            Debug.Log("[Power] short circuit: the power trips.");
+            ServerBeginOutage();
+        }
+
         /// <summary>Dev/test hook (server only): make the cut due now; it still waits for the mandatory-event gap.</summary>
         [Server]
         public void ServerMakeOutageDue()

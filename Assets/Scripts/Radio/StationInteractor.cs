@@ -21,6 +21,7 @@ namespace UnderPressure.Radio
         StationControl hovered;
         IAimTarget aimTarget;   // fallback target (fuse panel) when no radio control is aimed at
         StationControl dragging;
+        IAimDragTarget dragTarget; // a held plug of the wire cabinet
         float dragAccum;
         float wheelAccum;
 
@@ -49,6 +50,7 @@ namespace UnderPressure.Radio
                 SetHovered(null);
                 SetAimTarget(null);
                 EndDrag();
+                EndTargetDrag();
                 return;
             }
 
@@ -61,12 +63,31 @@ namespace UnderPressure.Radio
                 return;
             }
 
+            if (dragTarget != null)
+            {
+                // A held plug: it follows the crosshair until the button is let go, wherever the crosshair points.
+                if (mouse == null || !mouse.leftButton.isPressed || !(dragTarget is Object dt && dt != null))
+                    EndTargetDrag();
+                else if (Camera.main != null)
+                    dragTarget.DragTo(new Ray(Camera.main.transform.position, Camera.main.transform.forward));
+                return;
+            }
+
             SetHovered(Aim(out IAimTarget other));
             SetAimTarget(hovered == null ? other : null);
             if (aimTarget != null)
             {
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame)
-                    aimTarget.Click();
+                {
+                    if (aimTarget is IAimDragTarget d)
+                    {
+                        Camera cam = Camera.main;
+                        if (cam != null && d.BeginDrag(new Ray(cam.transform.position, cam.transform.forward)))
+                            dragTarget = d;
+                    }
+                    else
+                        aimTarget.Click();
+                }
                 return;
             }
             if (hovered == null || mouse == null)
@@ -159,6 +180,9 @@ namespace UnderPressure.Radio
                 // The old station block box encloses the screens and keys (CURRENT_STATE); look through it.
                 if (h.collider.name == "ListeningStation")
                     continue;
+                // The old helm block box stands in front of the wire cabinet and its card (SYSTEM_MAP); same.
+                if (h.collider.name == "HelmStation")
+                    continue;
                 return null; // a wall or desk is in the way
             }
             return null;
@@ -219,11 +243,43 @@ namespace UnderPressure.Radio
                 motor.lookLocked = false;
         }
 
+        void EndTargetDrag()
+        {
+            if (dragTarget == null)
+                return;
+            IAimDragTarget d = dragTarget;
+            dragTarget = null;
+            if (d is Object o && o != null)
+                d.EndDrag();
+        }
+
         void OnDisable()
         {
             EndDrag();
+            EndTargetDrag();
             SetHovered(null);
             SetAimTarget(null);
+        }
+
+        // ------------------------------------------------------------ short messages (e.g. KISA DEVRE)
+
+        static string flashText, flashHint;
+        static float flashUntil;
+
+        // Domain reload is off: clear the message between Play sessions (Time.time restarts at 0).
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            flashText = flashHint = null;
+            flashUntil = 0f;
+        }
+
+        /// <summary>Shows a short warning under the crosshair of the local player for a few seconds.</summary>
+        public static void Flash(string text, string hint, float seconds)
+        {
+            flashText = text;
+            flashHint = hint;
+            flashUntil = Time.time + Mathf.Max(0.1f, seconds);
         }
 
         // ------------------------------------------------------------ crosshair and hints
@@ -235,6 +291,38 @@ namespace UnderPressure.Radio
             EnsureGui();
             float cx = Screen.width * 0.5f, cy = Screen.height * 0.5f;
             float scale = Mathf.Max(1f, Screen.height / 1080f);
+
+            if (Time.time < flashUntil && !string.IsNullOrEmpty(flashText))
+            {
+                // Warnings win over the labels; red, larger, with a soft shake-free fade at the end.
+                float a = Mathf.Clamp01((flashUntil - Time.time) / 0.4f);
+                var warn = new GUIStyle(labelStyle) { fontSize = Mathf.RoundToInt(26 * scale) };
+                warn.normal.textColor = new Color(1f, 0.25f, 0.18f, a);
+                ShadowLabel(new Rect(cx - 260f * scale, cy + 18f * scale, 520f * scale, 36f * scale), flashText, warn, scale);
+                if (!string.IsNullOrEmpty(flashHint))
+                {
+                    var wh = new GUIStyle(hintStyle) { fontSize = Mathf.RoundToInt(14 * scale) };
+                    wh.normal.textColor = new Color(1f, 0.8f, 0.75f, 0.85f * a);
+                    ShadowLabel(new Rect(cx - 260f * scale, cy + 54f * scale, 520f * scale, 24f * scale), flashHint, wh, scale);
+                }
+                return;
+            }
+
+            if (dragTarget is Object dto && dto != null)
+            {
+                float r = 11f * scale;
+                GUI.color = new Color(1f, 0.85f, 0.45f, 0.95f);
+                GUI.DrawTexture(new Rect(cx - r, cy - r, r * 2f, r * 2f), ringTex);
+                GUI.DrawTexture(new Rect(cx - 2f * scale, cy - 2f * scale, 4f * scale, 4f * scale), dotTex);
+                GUI.color = Color.white;
+                labelStyle.fontSize = Mathf.RoundToInt(15 * scale);
+                ShadowLabel(new Rect(cx - 220f * scale, cy + 16f * scale, 440f * scale, 26f * scale), dragTarget.Label, labelStyle, scale);
+                hintStyle.fontSize = Mathf.RoundToInt(12 * scale);
+                string dl = dragTarget.DragLabel;
+                if (!string.IsNullOrEmpty(dl))
+                    ShadowLabel(new Rect(cx - 220f * scale, cy + 38f * scale, 440f * scale, 22f * scale), dl, hintStyle, scale);
+                return;
+            }
 
             StationControl shown = dragging != null ? dragging : hovered;
             bool targetShown = shown == null && aimTarget is Object ao && ao != null;

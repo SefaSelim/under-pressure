@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df4a143222138ce46b3da88cf3627a65, type: 3}
+  m_Name: WireCabinetConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Wire.WireCabinetConfig
+  firstFaultDelay: 120
+  firstFaultJitter: 15
+  faultInterval: 360
+  faultJitter: 30
+  wrongResetSeconds: 2
+  shortCircuitPopSeconds: 0.35
+  reachMeters: 2.2
+  serverRangeMeters: 3.5
+  snapDistance: 0.05
+  dragPlaneOffset: 0
+  holdSendRate: 15
+  iterations: 8
+  damping: 0.985
+  contactDistance: 0.024
+  gravity: {x: 0, y: -9.81, z: 0}
+  boxMin: {x: -0.43, y: 0.171, z: 3.955}
+  boxMax: {x: 0.3, y: 0.64, z: 4.15}
+  simStep: 0.016666668
+  statusGreen: {r: 0.25, g: 1, b: 0.3, a: 1}
+  statusRed: {r: 1, g: 0.12, b: 0.08, a: 1}
+  statusEmission: 8
+  ledEmission: 4
+  badgeRed: {r: 1, g: 0.08, b: 0.05, a: 1}
+  badgeEmission: 2.5
+  sparkMaterial: {fileID: 2100000, guid: 1709c0d02e0d15041805ecfcfddfb9a5, type: 2}
+  kickPitchVelocity: 30
+  kickRollVelocity: 26
+  kickRadius: 4
+  messageSeconds: 2.5

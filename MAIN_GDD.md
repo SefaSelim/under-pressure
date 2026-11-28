@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 10:29 (UTC+3)
+**Son güncelleme:** 2026-11-28 10:47 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -15,29 +15,144 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ⬜ Bulmacalar sistemlerin kilidini açar; çözülünce açılan sistem bundan sonra çalışmaya devam eder.
 
-⬜ Bulmacalar genel olarak iki oyuncunun ortak çözmesini gerektirmez; bir oyuncu tek başına çözebilir. Oyun jamde sunulacağı için bulmacalar çok basittir. Bulmacalar en fazla 6–8 dakikalık oynayışa yayılır.
+⬜ Bulmacalar genel olarak iki oyuncunun ortak çözmesini gerektirmez; bir oyuncu tek başına çözebilir. Tek istisna **oksijen basıncı**dır: iki oyuncunun ortak ve en önemli işidir (bkz. Oksijen basınç istasyonu). Oyun jamde sunulacağı için bulmacalar çok basittir. Bulmacalar en fazla 6–8 dakikalık oynayışa yayılır.
 
-❓ AÇIK — Kullanıcının örnek fikirleri: (1) Sonar açılınca hangi torpidoların güvenli olmadığı izlenir. (2) İki oyuncu aynı anda kolu çekince fazla oksijen atılır; bu 1,5 dakikada bir yapılmazsa patlama olur. Oksijenin, ortak çözülmeyen bulmaca kuralına istisna olup olmadığı belli değildir.
+❓ AÇIK — Kullanıcının örnek fikri: Sonar açılınca hangi torpidoların güvenli olmadığı izlenir.
 
 ## Radyo ve sonar
 
-⬜ Kod bulma (radyo) ve sonar sistemi yan yanadır; bir oyuncu sistemi tek başına çalıştırır.
+✅ Kod bulma (radyo) ve sonar sistemi yan yanadır; bir oyuncu sistemi tek başına çalıştırır.
 
-⬜ Sonar ekranı hedef frekans aralığını ve yönü yazar (örnek: 97–102 DOĞU). Dört yön vardır; frekanslar 0–200 arasındadır ve aralıklar dar seçilir. Oyuncu radyoyu bu aralığa ve yöne getirir.
+✅ Sonar şifre ekranı hedef frekansı ve yönü yazar (örnek: 98.176 KUZEY). Frekansın noktadan önceki kısmı 0–100, noktadan sonraki kısmı 0–200 arasındadır; dört yön vardır (KUZEY, DOĞU, GÜNEY, BATI). Her yeni hedef bir öncekinden belirgin farklıdır ve yönü değişir.
 
-⬜ Doğru aralık girilince sonar ekranında yazılacak kod görünür (örnek: SANCAK). Oyuncu kodu bilgisayar klavyesinden ya da sonar ekranının altındaki gemi klavyesinin tuşlarına fareyle basarak girer. Sonar açılır; arkadan gelen Amerikan torpidolarının canlı konumu görünür.
+✅ Sol düğme frekansın tam sayı kısmını (0–100), sağ düğme noktadan sonraki kısmını (0–200) ayarlar. Radyo ekranının üst satırı ayarlanan frekansı ve basılı yönü sayıyla gösterir; değer tam tutmalıdır. Oyuncu düğmeye nişangâhla bakıp fare tekerleğiyle 1’er adım (Shift ile 10’ar) ya da sol tık basılı sürükleyerek çevirir; her adımda düğme tıkırdar. Yön tuşları basılınca tok ve belirgin bir klik sesi çıkarır.
 
-⬜ Frekans ve radyo sistemi 2 dakikada bir değişir; frekans ayarı yeniden kurulur.
+✅ Frekans tutup doğru yön tuşuna (K, D, G, B) basılınca kilit lambası yanar ve radyo ekranında mors sinyali sağdan sola akar; aynı anda sesi de duyulur. Kısa ve uzun çizgiler okuma çizgisinden geçerken ton çalar. Harflerin arasında belirgin boşluk, kelime sonunda daha uzun bir boşluk ve ayraç vardır; kelime durmadan tekrarlanır. Bir birim 0,12 saniyedir: nokta 1, çizgi 3, harf içi boşluk 1, harf arası 12, kelime sonu 24 birim (harf arası kolay takip edilsin diye ilk denemedeki 4 birimin üç katı). Frekans doğru ama yön yanlışsa lamba yavaş yanıp söner ve ekranda “TAŞIYICI · YÖN SEÇ” yazar. Sinyal yokken ekranda ve hoparlörde parazit vardır.
 
-🟡 İstasyonun modeli hazırdır: radyoda geniş ekran, iki büyük döner düğme (soldaki 0–100, sağdaki 100–200 kadranlı; sayılar 20’şer, çizgiler 10’ar), dört yön düğmesi (K, D, G, B), kilit lambası ve sinyal ibresi; sonar konsolunda temas ekranının yanında kod ve giriş ekranları, altında A–Z, SİL ve GİR tuşlu klavye.
+🟡 İki oyuncu sinyali aynı anda görür ve duyar; düğmeleri, tuşları ve yazılan kodu ikisi de görür. (İki oyunculu deneme henüz yapılmadı.)
 
-❓ AÇIK — Hedef aralığın iki düğmeyle nasıl girileceği (sol alt sınır, sağ üst sınır sayılırsa aralık 100’ü içermek zorundadır; örneğin 40–45 girilemez), kod kelimeleri (klavyede Ç, Ğ, İ, Ö, Ş, Ü yoktur) ve bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi.
+✅ Oyuncu mors sinyalini iskele duvarında, radyonun yanındaki tebeşirle çizilmiş mors tablosuyla çözer (iki panelde A–M ve N–Z) ve kelimeyi sonar klavyesine girer: yalnızca oyundaki klavyenin tuşlarına nişangâhla bakıp fareyle tıklayarak. GİR gönderir, SİL son harfi siler. Gerçek bilgisayar klavyesi şifre yazmaz; böylece W A S D her zaman yürütür ve yanlışlıkla şifreye harf girmez. Yanlış kodda giriş ekranı kırmızı yanıp söner, “HATALI” yazar ve giriş silinir; doğru kodda “ERİŞİM ONAYLANDI” yazar, zil çalar ve sonar açılır. Kod en fazla 8 harftir.
+
+✅ İlk kelime SOLARK’tır. Sonar açıkken bir sayaç işler; 4 dakika dolunca ABD sistemi değişir: sonar yeniden kilitlenir, yeni frekans, yön ve kelime gelir, basılı yön bırakılır. Yeni kelime DALGA, KUTUP, RADAR, TAYFA, ROTOR arasından rastgele seçilir ve bir öncekiyle aynı olmaz. Sonar kapalıyken süre işlemez. Elektrik kesikken radyo ve sonar kapalıdır ve süre işlemez (bkz. Sigorta kutusu). Şifre değişimi bir zorunlu eventtir: başka bir zorunlu event 1 dakikadan kısa süre önce başladıysa değişim o 1 dakika dolana kadar bekler (bkz. Zorunlu eventler). Sonar açıkken şifre ekranında geri sayım yoktur: ortada düz duran, ekran noktalarından oluşan pikselli bir açık kilit simgesi, altında “SILENT SONAR SYSTEM”, üstünde “U.S. NAVY” yazar. Değişim anında ekran parazitle bozulur ve “SİSTEM DEĞİŞTİ” yazar.
+
+⬜ Sonar açılınca arkadan gelen Amerikan torpidolarının canlı konumu görünür. Şimdilik yalnızca temas ekranı açılır; torpido sistemi henüz yoktur.
+
+🟡 İstasyonun modeli hazırdır: radyoda geniş ekran, iki büyük döner düğme (soldaki 0–100, sayılar 20’şer; sağdaki 0–200, sayılar 40’ar; çizgiler her iki kadranda aynı yerde), dört yön düğmesi (K, D, G, B), kilit lambası ve sinyal ibresi; sonar konsolunda temas ekranının yanında şifre ve giriş ekranları, altında A–Z, SİL ve GİR tuşlu klavye. Sinyal ibresi ve ses düğmesi henüz çalışmaz.
+
+🟡 Ekranlar eski bir monokrom bilgisayar ekranı gibidir: koyu yeşil zemin, hafif parlayan açık yeşil yazı, eski terminal yazı tipi (VT323), kesikli çizgi ayraçlar ve giriş satırında “A>” istemi. Kadran rakamları Sovyet daktilo/teknik çizim havasındadır (PT Mono). Duvardaki mors tablosu tebeşirle elle yazılmış gibidir (Caveat Brush); yalnızca harfler ve işaretleri vardır, başlık ya da açıklama yoktur. Kilit lambası yeşil yanmaya devam eder.
+
+❓ AÇIK — Bu modülün aşağıdaki kıç cihaz soğutma bulmacasıyla ilişkisi. Ayrıca: kelimeyi bilen bir oyuncu frekansı ayarlamadan da girebilir; buna izin verilip verilmeyeceği.
 
 ❓ AÇIK — Sahnedeki dümen konsolundan kapaklı torpido düğmesi, I ve II onarım düğmeleri, derinlik kolu ve arıza seçicisi kaldırıldı; dümen ve torpido ile ilgili aşağıdaki kuralların geçerli kalıp kalmadığı belli değildir.
 
+## Sigorta kutusu
+
+🟡 Model: kıç basınç kapısının sancak yanındaki duvarda kapaklı, paslanmış boyalı çelik bir sigorta panosu vardır; altından iki zırhlı kablo iner. Kapak sağa, basınç kapısına doğru açılır. İçeride solda üstten alta 5 yuvarlak renk lambası (sönükken beyaz), yanında 4 satır × 5 sütun 20 şalterli sigorta bulunur. Her sigortanın altında etiketi vardır: Z1–Z5, S1–S5, A1–A5, F1–F5; satırlara karışık dağılır (modeldeki dizilim sabittir). Kapak yarı saydam koyudur; kapalıyken içerisi ve notun arkası hafifçe seçilir. Kapağın iç yüzüne bir parça bantla asılmış yapışkan notta **Yeşil = Z, Mavi = S, Turuncu = A, Mor = F** yazar (el yazısı, tebeşir tablosuyla aynı Caveat Brush yazı tipi, koyu kurşun kalem/mürekkep rengi). Elektrik kesikken notu ve sigortaları görmek için panoda hafif bir ışık yanar.
+
+🟡 Elektrik kesintisi bir **zorunlu event**tir (modül hatası değildir). Yaklaşık 4 dakikada bir (4 dk ± 30 sn; ilki oyun başlayınca, sonrakiler elektrik geri geldikten sonra sayılır) geminin içinde elektrik kesilir: kabin lambaları bir an parlayıp birkaç kez titreyerek söner, tavan lambaları ve ortam ışığı kararır, gemideki elektrik uğultusu susar. Ön camdan gelen deniz ışığı ve teknenin dış projektörleri sönmez ama belirgin şekilde kısılır (yaklaşık %40’a); duvardaki tebeşir mors tablosu ve kadran rakamları da kararır (yaklaşık %30), karanlıkta hâlâ seçilir. Panonun kendi küçük ışığı ve dümen kablo dolabının lambası yanık kalır. **Radyo ve sonar da elektriksiz kalır:** ekranları eski tüplü ekran gibi parlak bir çizgiye çekilip söner, radyo sesi ve mors kesilir, kilit lambası söner, düğmeler ve tuşlar çalışmaz (nişangâhta “elektrik yok” yazar). Elektrik gelince ekranlar birer birer ısınıp titreyerek açılır ve her şey kaldığı yerden devam eder: frekans, basılı yön ve yazılmış harfler korunur; sonar açıksa kesintide geçen süre sayılmaz; radyo mors alıyorsa kelime baştan çalmaya başlar. Süre sınırı yoktur. Dümen kablo dolabındaki kısa devre de aynı kesintiyi hemen başlatır (bkz. Dümen elektriği); her kesintide sonraki kesintinin sayacı elektrik geri geldiği andan sayılır.
+
+🟡 Kesinti başlayınca panodaki 5 lambadan bazıları aynı renkte, **rastgele yerlerde** yanar (ör. 1., 3. ve 5.; yukarıdan aşağı sıra şart değildir), lambalar tek tek yanar. Yanan rengin nottaki karşılığı harfi, yanan lamba sayısı rakamı verir (3 yeşil → Z3). Oyuncu önce kapağı nişangâhla bakıp sol tıkla açar (tekrar tıklayınca kapanır; nasıl bırakılırsa öyle kalır), sonra radyodaki gibi bakıp sol tıkla şalteri aşağı indirir.
+- **Doğru şalter:** şalter aşağıda kalır, elektrik takılarak geri gelir (titreme, güç sesi), ışıklar yanar. Bu şalter bir sonraki kesintide yaylanıp yukarı fırlar.
+- **Yanlış şalter:** elektrik cızırtılı bir sesle bir an gelip gider (ışıklar düzensiz titrer ve yine söner), şalter yukarı geri kalkar, lambalar söner ve yeni bir bulmaca (yeni renk, sayı ve yerler) yanar. Yeni kod bir öncekiyle aynı olmaz. Cızırtı süresince (~0,65 sn) panele tıklanmaz.
+- Şalteri indiren oyuncunun kamerası çok küçük bir tepme yapar (yanlışta hafif yana sarsılır).
+- İki oyuncu aynı kesintiyi, lambaları, kapağı ve şalterleri görür; kararı sunucu verir. Sonradan katılan oyuncu o anki durumu görür. (İki oyunculu oyun ve oyun derlemesi henüz denenmedi.)
+
+⬜ Sonra yapılacak: elektrik kesikken kırmızı acil ışık ambiyansı.
+
+❓ AÇIK — Etiket diziliminin her oyunda karışıp karışmayacağı (şimdilik modeldeki sabit dizilim kullanılır).
+
+## Zorunlu eventler
+
+🟡 Oyuncuları zorla bir işe çağıran eventler **zorunlu event**tir: şimdilik elektrik kesintisi ve Amerikan sonarının şifre değişimi; bundan sonra eklenen bu tür eventler de bu kurala uyar. Bir zorunlu event başladıktan sonra **en az 1 dakika** başka bir zorunlu event başlayamaz. Zamanı gelen event bekler ve 1 dakika dolunca başlar (ör. şifre değiştikten 20 sn sonra elektriğin kesilme zamanı gelirse kesinti 40 sn daha bekler). Böylece iki event üst üste binmez. İstisna: dümen kablo dolabındaki kısa devre elektriği beklemeden hemen keser (oyuncunun hatasının sonucudur, zamanlanmış bir event değildir); bu kesinti de başlamış sayılır ve sonraki zorunlu eventler ondan sonra en az 1 dakika bekler. **Oksijen basıncı bu kuralın dışındadır:** sürekli dolar ve alarmı bekletilmez.
+
+## Oksijen basınç istasyonu
+
+🟡 Model (sancak duvarı): yan yana iki oksijen tüpü; üzerlerinde plakasız, tüpün yüzeyine boyanmış **01-A** ve **02-B** yazıları. Her tüpün tepesinde lastik şişirme pompası gibi yukarıdan aşağı bastırılan bir T kollu pompa (ortada pirinç bağlantı bloğu, iki yanda kaburgalı kırmızı tutacak ve el durdurma diski) vardır; kolların arkasından boru geçmez. Ayrı bir tahliye ağzı yoktur. Ortada **PRESSURE** yazılı yuvarlak basınç ibresi (0–100; yeşil, sarı, kırmızı bölgeler), altında 20 dilimli dikey ışıklı basınç barı, en altta **PUSH BOTH HANDLES TOGETHER** uyarı şeridi bulunur. Pompaların üstünde “A PUSH” ve “B PUSH” plakaları vardır. Panelin sağ ve sol üst köşesinde birer kafesli siren ünitesi durur: altta sarı, üstte kırmızı dönen lamba, tabanda siren ağzı.
+
+🟡 Aşağıdaki kuralların hepsi kodlandı; istasyon sahneye kurulup oyunda henüz denenmedi (iki oyuncuyla da denenmedi).
+
+🟡 Basınç: iki tüp için tek ortak değerdir (%0–100) ve kendiliğinden sürekli dolar. Baştan hızlı, sonra orta, tehlike bölgesinde yavaş dolar:
+
+| Basınç | Boştan itibaren | Saniyede artış |
+|---|---|---|
+| %0 → 50 | 40. saniye | %1,25 |
+| %50 → 75 | 70. saniye (**alarm**) | %0,83 |
+| %75 → 90 | 94. saniye | %0,63 |
+| %90 → 100 | 110. saniye | %0,63 |
+
+Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu sistemle işler; eski “oksijen alarmı yaklaşık 90 saniyede bir gelir” kuralı geçerli değildir (kullanıcı kararı).
+
+🟡 Boşaltma: basınç %50 ve üzerindeyken başlatılabilir. İki oyuncu ayrı pompalara nişangâhla bakıp sol tıkı **aynı anda basılı tutar**; kollar pompa gibi yavaşça içine iner, tüplerin vanalarının yanından “psss” sesiyle basınç atılır ve basınç sıfıra iner. Süre doluluğa göredir: 7 sn × basınç / 100 (%50’de 3,5 sn, %75’te yaklaşık 5 sn, %100’de 7 sn; en az 3 sn). Biri bırakırsa boşaltma durur, düşen basınç düşmüş kalır ve dolum yeniden başlar. Tek oyuncunun basması basıncı düşürmez: tek başına basılan kol **hiç inmez**, kol tok bir sesle kilitli kalır ve oyuncunun nişangâhının altında **“İKİNCİ OYUNCU GEREKLİ — iki pompa aynı anda basılı tutulmalı”** uyarısı çıkar (kullanıcı kararı). Basınç %50’nin altındayken iki pompa birlikte basılırsa da kollar inmez ve “BASINÇ DÜŞÜK” uyarısı çıkar. Bir oyuncu tek pompa tutabilir; pompadan uzaklaşan ya da başka yere bakan oyuncunun eli kendiliğinden bırakır. Boşaltma bittikten sonra yeni boşaltma için pompaların bırakılıp yeniden basılması gerekir. Boşaltma sırasında denizaltı son yönünde ve derinliğinde süzülür.
+
+🟡 **%100:** tüpler patlar ve oyun biter: güçlü bir patlama sesi, beyaz bir parlama, buhar bulutu ve kıvılcımlar, sert bir kamera sarsıntısı ve kulak çınlaması; ekran kararır ve ortasında büyük kırmızı harflerle **“OKSİJEN BİTTİ”** yazar, altında “oksijen tüpleri patladı” ve geri sayımla “oyun yeniden başlıyor…”. Yaklaşık 6 saniye sonra oyun iki oyuncu için de baştan başlar (her şey ilk haline döner) (kullanıcı kararı). %100’den önce boşaltmaya başlamak yeter.
+
+🟡 Basınç barı her dilimi %5’tir ve dolulukla alttan yukarı yanar: **%0–74 yeşil, %75–89 sarı, %90 ve üstü kırmızı.** İbre aynı değeri gösterir.
+
+🟡 Tüpler %50’den sonra giderek şişer (en fazla yaklaşık %15; çelik kuşakların arası göbek yapar). %75’te çok hafif kızarmaya başlar, %85–99 arasında belirgin biçimde, **ısınmış demir** rengine döner (cırtlak kırmızı değil, koyu kor rengi).
+
+🟡 Alarm oksijen paneline özgüdür ve panelin iki üst köşesindeki siren ünitelerinden verilir. **%75–89:** iki ünitede **sarı** lambalar siren sesiyle dönerek yanar. **%90 ve üstü:** **sarılar söner, kırmızı** lambalar yanar ve siren hızlanır. Basınç %75’in altına inince lambalar söner, siren susar.
+
+🟡 Elektrik kesikken ibre ve pompalar (mekanik) çalışmaya devam eder; ışıklı basınç barı ve alarm **aküden** çalıştığı için yanmaya devam eder (kullanıcı kararı).
+
+🟡 His: basınç yükseldikçe tüplerden metal gıcırtıları gelir ve sıklaşır; %70’ten sonra ibre titrer, %85’ten sonra tüpler hafifçe “nefes alır”, çok yakındayken zemin hafifçe sarsılır. Boşaltmada iki vanadan buhar fışkırır ve “psss” sesi basınç düştükçe incelir; kollar basınç düştükçe aşağı iner, bırakılınca yayla yukarı fırlar.
+
+🧪 Geliştirici tuşları (yalnız deneme sürümü, host): F6 basıncı %74 / %89 / %98’e atlatır; F5 tek kişilik deneme için “yardımcı ortak”ı açar (basınç tek oyuncuyla da dolar, tek pompa iki pompa sayılır).
+
+⬜ Sonra bakılacak: boşaltma sırasında denizaltının son yönünde ve derinliğinde süzülmesi (denizaltı sürüşü bu dalda henüz yok).
+
+## Dümen elektriği (kablo bulmacası)
+
+🟡 Model: dümen konsolunun ortasında, kapağı sökülüp yere bırakılmış derin bir gömme dolap vardır. Üst plakada soldan sağa dört kare LED (kırmızı, yeşil, mavi, sarı) ve harfleri (K, Y, M, S); solda dört kablo girişi (üstten alta turuncu, beyaz, siyah, mor); sağda anahtarlı dört yuva (üstten alta künye, madalya, yıldız, asker botu) bulunur. Her yuvanın demir plakasında simgesi, koyu emaye üstünde kabartma, kenarları parlamış eskimiş pirinçten bir askerî rozet gibidir (yıldız Sovyet tarzı köşe çizgileriyle). Kablolar kalın, boydan boya bükülebilir parçalıdır; boşta dolabın tabanına sarkar ve birbirinin üstünden, altından geçer. Dolabın sağındaki kapağa bantla asılmış sararmış bakım kartı, yanan LED’e göre hangi simgeye hangi renk kablonun takılacağını simgelerle gösterir; simgeler eski bir Sovyet formu gibi basılmıştır: kalın koyu mürekkep kontur, içi kablo renginde, hafif kaymış ve yer yer aşınmış dolgu (siyah kablo kömür grisi ve kontur içinde ince kâğıt payıyla, beyaz kablo kâğıttan açık okunur); kartın başlığı (“POST 01 / RUL”) ve K, Y, M, S harfleri el yazısıdır (Caveat Brush). Dolabın ve kartın renkleri (LED’ler, kartın dört renk kutusu, kablolar, simge dolguları, sararmış kâğıt) parlak değil, koyu ve soluk Sovyet tonlarındadır; renkler yine birbirinden ayırt edilir. Direksiyonun arkasında kafesli bir durum lambası yükselir. Dolabın içinde zayıf bir servis lambası yanar.
+
+🟡 Kural (kablo hissi): oyuncu nişangâhı fişe getirip sol tuşu basılı tutar ve fişi sürükler; kamera kilitlenmez, oyuncu serbest nişangâhla çalışır. Fiş, yuvaların ağzı hizasında nişangâhı izler; bir yuvanın ağzına yakın bırakılırsa o yuvaya takılır, uzakta bırakılırsa kablo dolabın tabanına düşer. Takılı bir fiş yine basılı tutularak çıkarılıp taşınır. Kablo fizik tabanlı davranır: çekildikçe yerden kalkıp uzar, sarkar ve sallanır; kablolar birbirinin içinden geçmez, üstünden ya da altından dolanır. Bir fişi aynı anda tek oyuncu tutar; iki oyuncu aynı anda farklı fişlerle çalışabilir. Dolap direksiyonun altında olduğu için oyuncu ileride eğilerek çalışacaktır (eğilme henüz oyunda yok).
+
+🟡 Kural (Among Us kablo görevi gibi): durum lambası yeşilken dümen elektriği ve direksiyon aksamı çalışır. Lamba kırmızı yanarsa oyuncu açık dolaba gider, yanan LED’e bakar ve dört kabloyu nota göre simgeli yuvalara takar. Dört durumun her birinin tek ve sabit bir çözümü vardır. Kablo renkleri LED renklerinden farklıdır; not, çözümü renkli simgelerle gösterir. Simgeler askerî temalıdır (kullanıcı kararı): eski üçgenin yerine künye, karenin yerine madalya, yıldız yine yıldız, beşgenin yerine asker botu. Kullanıcının verdiği kırmızı durum örneği: beyaz kablo → künye (eski üçgen), siyah kablo → bot (eski beşgen); yıldız ve madalya (eski kare) kabloları (örnekte kırmızı ve yeşil denmişti) LED renkleriyle karışmasın diye başka renktedir.
+
+🟡 Kural (arıza zamanı, kullanıcı kararı): dümen elektriği arızası bir **zorunlu event**tir. İlk arıza oyun başladıktan yaklaşık 2 dakika sonra (2 dk ± 15 sn), sonrakiler arıza tamir edildikten yaklaşık 6 dakika sonra (6 dk ± 30 sn) çıkar; böylece elektrik kesintisi ve sonar şifre değişimiyle üst üste binmez (zorunlu event aralığı yine geçerlidir). Elektrik kesikken arıza başlamaz, elektrik gelince başlar. Arıza başlayınca durum lambası kırmızı yanar, takılı fişler yuvalardan fırlar ve dört LED’den biri tamamen rastgele yanar.
+
+🟡 Kural (yanlış kablo, kullanıcı kararı): her fiş takıldığı anda denetlenir. Yanlış takılan kablonun yuvasındaki simge kırmızı yanar; 2 saniye sonra bulmaca baştan başlar: bütün fişler yuvalardan fırlar ve **yeni, rastgele başka bir LED** yanar. Bu 2 saniyede kablolara dokunulamaz. Doğru takılan kablolar yerinde kalır; dördü de doğru takılınca durum lambası yeşile döner ve arıza biter.
+
+🟡 Kural (kısa devre, kullanıcı kararı): bulmaca baştan başladıktan sonra yine yanlış kablo takılırsa **kısa devre** olur: dolaptan kıvılcımlar saçılır, sert bir patlama/cızırtı sesi duyulur, dolabın yakınındakilerin kamerası sarsılır ve nişangâhın altında kırmızı “KISA DEVRE — elektrik kesildi” yazısı çıkar. Ardından geminin elektriği kesilir; bu, sigorta panosundaki normal elektrik kesintisidir (sigortayla tamir edilir). 4 dakikalık elektrik kesintisi sayacı sıfırlanır: elektrik tamir edildikten sonra yeniden 4 dakika sayar. Kablo arızası sürer: fişler fırlar, hata sayısı sıfırlanır ve elektrik gelince yeni bir LED ile yeniden yapılır.
+
+🟡 Kural (elektrik kesintisinde): elektrik yokken dolabın LED’leri ve durum lambası söner, fişler tutulamaz (nişangâhta “elektrik yok” yazar); dolabın servis lambası yanık kalır.
+
+❓ AÇIK (modelde yer tutucu, kullanıcı onayı bekliyor) — Yıldız ve madalya kabloları için seçilen turuncu ve mor, kabloların ve yuvaların sırası, kırmızı dışındaki üç satır ve notun tamamı:
+
+| LED | Künye | Madalya | Yıldız | Bot |
+|---|---|---|---|---|
+| Kırmızı (K) | beyaz | mor | turuncu | siyah |
+| Yeşil (Y) | turuncu | siyah | beyaz | mor |
+| Mavi (M) | siyah | turuncu | mor | beyaz |
+| Sarı (S) | mor | beyaz | siyah | turuncu |
+
+❓ AÇIK — Süre sınırı (şimdilik yok), arıza sırasında direksiyonun nasıl davranacağı (direksiyon henüz çalışmıyor; şimdilik yalnız lamba kırmızı yanar) ve dolap kapağının oyun içinde kapanıp açılıp açılmayacağı (şimdilik yerde durur).
+
+🟡 Görünüm: yeni modeller geminin 1980’ler dokusuna uyar — yıpranmış, yer yer paslı boya, bakalit, pirinç, soluk renkler, sararmış kâğıt.
+
+## Periskop
+
+🟡 Model: dış periskop kulenin üstündeki gözlem direğidir (başında pencereli kafa). İçeride, kıç bölmede, tavan lambası ile orta bölmeye açılan geçit kapısı arasında, tavanın ortasından bir periskop sarkar. Tavana cıvatalı flanşın altında pirinç salmastralı bir kılıf vardır. Kılıftan çelik boru iner. Borunun ucunda zeytin yeşili bir gövde bulunur: bir yüzünde pirinç halkalı, kauçuk göz kapaklı mercek ve alın yastığı; iki yanında kauçuk saplı yatay tutma kolları var. Tavandaki flanşın altında 36 çentikli bir yön halkası vardır; gövdenin üstündeki beyaz işaret bu halkaya göre yönü gösterir. İçteki periskop dış direğin yaklaşık 1,4 m kıç tarafındadır; görüntü yine dış başından alınır. Dış periskop başı içerideki periskopla birlikte dönecek şekilde ayrı parçadır. Henüz hiçbir şey çalışmaz.
+
+⬜ Periskop su üstüne çıkıp etrafa bakmak için değildir. Su altında ilerlerken elektrik kesintisinde ve rotayı bulmakta yardımcı olur.
+
+⬜ Kullanım:
+- Normalde periskop baş hizasının üstünde durur (gövdenin altı yerden yaklaşık 1,94 m); oyuncular altından geçerken çarpmaz, bakışın üst kısmında görünür.
+- Oyuncu nişangâhla periskopa bakınca periskop kısa bir animasyonla hafifçe aşağı kayar (yaklaşık 10 cm). Nişangâhta kullanmak için **E** tuşu istenir.
+- **E**'ye basınca periskop göz hizasına iner (mercek yerden yaklaşık 1,62 m). Oyuncu gözlerini merceğe dayar ve iki eliyle kollardan tutar.
+- Kullanırken oyuncu yürüyemez. Fareyle periskopu **360°** döndürür; oyuncu periskopla birlikte etrafında döner.
+- **E** ya da **Esc** ile çıkılır, periskop yukarı geri kalkar.
+
+⬜ Görüntü dış periskop başından alınır. Tam 360° bakılır; geminin önü de görülebilir. Kıça doğru bakınca, denizaltı ilerlerken arkadaki pervanenin dönüşü görünmelidir: bu açıdan pervanenin üst kanatları görünür, göbeği üst dümenin arkasında kalır.
+
+⬜ Diğer oyuncu periskopu kullanan oyuncuyu gözü merceğe dayalı, elleri kollarda görür. Periskopun inip kalkmasını ve döndükçe dönmesini de görür.
+
+⬜ Sonra eklenecek: dürbün görüntüsü sistemi, yani periskoptan bakınca ekranda ne görüneceği ve kesintide ya da rota bulmada nasıl yardım edeceği. Bu ayrı, ek bir mekanik olarak planlandı.
+
+❓ AÇIK — İki oyuncu aynı anda periskopa yanaşırsa ne olacağı; periskop kullanılırken elektrik kesintisinin görüntüyü etkileyip etkilemeyeceği.
+
 ## Kabin ve görüş
 
-🟡 Kabin yıpranmış zeytin yeşili metal, krem rengi borular, analog ibreler ve fosfor yeşili ekranlarla kurulur. Kıçtaki Amerikan cihazı kayışla bir masaya sabitlenmiştir. Karşısında resimli kural kitabı, ileride yan yana dinleme (sonar) konsolu ve radyo, çift kollu oksijen istasyonu ve dümen vardır. Oyuncular orta geçitten birbirlerini görebilir. Dümenci dik kayalıkları doğrudan ön camdan, yaklaşan torpidoları ise mürettebat analog ekrandan takip eder.
+🟡 Kabin yıpranmış zeytin yeşili metal, krem rengi borular, analog ibreler ve fosfor yeşili ekranlarla kurulur. Kıçtaki Amerikan cihazı kayışla bir masaya sabitlenmiştir. Karşısında resimli kural kitabı, ileride yan yana dinleme (sonar) konsolu ve radyo, iki pompalı oksijen basınç istasyonu ve dümen vardır. Oyuncular orta geçitten birbirlerini görebilir. Dümenci dik kayalıkları doğrudan ön camdan, yaklaşan torpidoları ise mürettebat analog ekrandan takip eder.
 
 🟡 Kabin ışığı Blender kabin renderını görsel hedef alır: tavandaki üç lambadan aşağı düşen sıcak, yumuşak ışık ve yumuşak gölgeler; tavana ve duvarlara sekmiş sıcak dolgu; kıçtaki sonar masasının arkasından hafif sıcak dolgu; ön camdan içeri sızan soğuk, camgöbeği su ışığı. Camın dışı gökyüzü değil, derin sudur.
 
@@ -61,6 +176,14 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Ön cam yansıma yapmaz; dümenci dışarıyı doğrudan görür. Camın ardındaki su hafifçe dalgalanır ve ışığı yavaşça değişir. Pruvanın önünde sürekli süzülen, yavaşça batan küçük deniz karı parçacıkları vardır; denizaltı ilerledikçe aralarından geçer. Yakındaki nesneler (dümen, eller) dalgalanmaz.
 
+## Ses ve ortam
+
+⬜ Denizaltının içinde, oyuncuları sürekli tedirgin eden bir derin su ortamı duyulur: derinliğin basınç uğultusu, basınç altında gerilen demirler, sıkışan ve oynayan vida ve perçinler, metalin genleşip büzülmesi. Bu sesler gerici olmalıdır.
+
+🟡 Radyo ve sonar istasyonunun, sigorta panosunun ve geminin elektriğinin sesleri vardır (yukarıdaki bölümler); henüz kulakla denenmedi. Ortam sesi, ayak sesi ve müzik yoktur.
+
+❓ AÇIK — Oyunda ana menü olacak mı (şu an oyun menüsüz açılır) ve müzik olacak mı; olacaksa nerede çalacağı.
+
 ## Sürüş, takip ve kısa arızalar
 
 🟡 Denizaltı gerçekten ilerler. Hızı, direksiyonun sağındaki kademeli hız şalteri (SKOR) belirler: Dur 0, Yavaş 1,5, Yarım 3, Tam 5 m/s. Şalter bırakılınca en yakın kademeye oturur; hız yeni kademeye yavaşça (saniyede 0,6 m/s) ulaşır. Oyun Yarım (3 m/s) ile başlar. Duran denizaltı direksiyonla dönmez; dönüş hızı hızla orantılıdır.
@@ -81,7 +204,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Dümenci yönü, hızı ve derinliği ayarlayarak kayalıkların arasından geçer (kayalar denizaltıyı durdurur; hasar henüz yoktur). Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
 
-⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen alarmı yaklaşık 90 saniyede bir, düz bir kesitte gelir. Denizaltı son yönünde ve derinliğinde süzülürken iki oyuncu ayrı kolları aynı anda tutarak tüpü boşaltır. Alarm ışığı ve ibre sonucu birlikte gösterir.
+⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen basıncının kuralları *Oksijen basınç istasyonu* bölümündedir.
 
 ## Oyuncular ve bağlantı
 
@@ -111,9 +234,18 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 02:54 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Bulmacalar tek kişilik ve çok basit; radyo ve sonar yan yana: sonar aralık ve yön verir, radyo ayarlanır, kod klavyeden veya gemi klavyesinden girilir. Mors yerine sonar ekranındaki kod geçti. İstasyon modeli eklendi.
 - 2026-11-28 03:00 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Radyo düğmelerinin kadranı: soldaki 0–100, sağdaki 100–200; MIN/MAKS etiketleri kaldırıldı.
 - 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.
+- 2026-11-28 04:31 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Sigorta kutusu kaydedildi: 4×5 beyaz buton, altlarında karışık 10 sayı ve 10 harf; model eklendi, mekanik açık.
 - 2026-11-28 04:48 (UTC+3) — SefaSelim (Claude Code, Codex'in yarım işiyle) — Oyuncu karakteri koruyucu tulumlu, gaz maskeli denizaltıcıyla değiştirildi; durma ve yürüme animasyonları yenilendi. Ağ altyapısı aynı.
+- 2026-11-28 05:03 (UTC+3) — Turan (Claude Code) — Radyo ve sonar modülü çalışır hale geldi ve kullanıcı kararlarıyla değişti: sol düğme frekansın tam sayısı (0–100), sağ düğme noktadan sonrası (0–200, kadran 0–200 yapıldı); yön tuşundan sonra radyo ekranında sağdan sola akan sesli mors; tebeşirle çizilmiş mors tablosu duvarda; ilk kelime SOLARK, sonrakiler 5 kelimelik havuzdan rastgele; sistem yalnız sonar açıkken sayılan 4 dakikada bir değişir (2 dakikanın yerine). Aralık ve kod kelimesi açık soruları kapandı; nişangâh ve yazı modu eklendi.
+- 2026-11-28 05:06 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Sigorta kutusu baştan tanımlandı (önceki 20 butonlu taslağın yerine): kapaklı pano, iç yüzde renk–harf notu, 5 renk lambası, Z/S/A/F × 1–5 etiketli 20 sigorta, elektrik kesintisi kuralı; yeni model ve hafif ışık eklendi.
+- 2026-11-28 05:23 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: sonar açıkken geri sayım yerine açık kilit ve “U.S. NAVY · SILENT SONAR SYSTEM”; mors harf arası 4’ten 12 birime (kelime sonu 24); ekran yazıları VT323, tebeşir ve kadran PT Mono; yön tuşlarının klik sesi daha tok ve yüksek.
 - 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: kollar her zaman ekranda ve yürürken sallanır (açık soru kapandı); Shift ile koşma eklendi (4 m/s, yürüme animasyonu 2 kat hızlı).
+- 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: ekranlar eski monokrom bilgisayar ekranı görünümüne geçti (gri-yeşil zemin, koyu yazı, kesikli ayraçlar, “A>” istemi); tebeşir tablosu Caveat Brush; açık kilit simgesi düzeltildi ve ortalandı. İki oyunculu senkron 🟡 (denenmedi).
+- 2026-11-28 05:42 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Dümen elektriği kablo bulmacası kaydedildi (durum lambası, 4 LED, 4 kablo, 4 şekil yuvası, not kâğıdı, dört sabit çözüm) ve modeli eklendi; sigorta kapağı yarı saydam oldu, not bantla asıldı, şalterler küçüldü.
+- 2026-11-28 05:49 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: ekran zemini koyu yeşil (yazı açık yeşil), tebeşir tablosundan “MORS” başlığı ve “kısa / uzun” açıklaması kaldırıldı, açık kilit simgesi pikselli (LCD noktaları) yapıldı.
+- 2026-11-28 05:55 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: şifre yalnızca oyundaki klavyeye fareyle tıklanarak yazılır; gerçek klavyeyle yazma ve yazı modu kaldırıldı (W A S D artık şifreye harf yazmaz, yürüme hiç kilitlenmez).
 - 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: birinci şahısta uzuvlar tamamen kaldırıldı, ortada keçeli kalem görünümlü yuvarlak nişangâh; denizaltı sabit 3 m/s ilerler, E ile dümene geçilip fareyle sağa-sola dönülür; dümende yalnızca eller direksiyonda görünür, diğer oyuncu tam vücudu aynı tutuşla görür; kanyon ileriye ~1,3 km uzatıldı. Koşma kalır. Kaya çarpışması henüz yok.
+- 2026-11-28 06:11 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kabloların fizik tabanlı davranışı kural olarak yazıldı; sigorta panosu ve kablo dolabı 1980’ler gemi dokusunda (paslı, soluk) yeniden modellendi, dolap derinleşti.
 - 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyondaki eller ve E ile dümene geçme (oturma) kaldırıldı. Direksiyon herhangi bir yerinden sol tıkla basılı tutulup sürüklenir; tutulan nokta fare imlecine doğru döner. Oyuncu hiçbir vücut parçasını görmez.
 - 2026-11-28 06:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyon tutulurken nişangâh ortada kalır, ekran (bakış) fareyle döner; direksiyon nişangâhın gösterdiği yere doğru döner.
 - 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyona bakınca yazı yerine nişangâhın altında el ikonu çıkar (başkası tutuyorsa soluk).
@@ -121,7 +253,22 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 06:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyona bakınca nişangâh noktası kaybolur, yerine el ikonu gelir (tutarken de kalır); el ikonunun içi beyaz dolu.
 - 2026-11-28 06:40 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: el ikonunun dış çizgisi kaldırıldı; dış görünüşü nişangâh noktasıyla aynı (kirli beyaz keçeli kalem, yumuşak koyu hale).
 - 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: ilerlerken hafif yalpalama ve dönüşe doğru yatma; direksiyonun yanındaki göstergeler değerlerine göre titreyerek oynar (en soldaki saat hızı gösterir); direksiyonun sağına iki şalter: kademeli hız (Dur/Yavaş/Yarım/Tam = 0/1,5/3/5 m/s) ve burun (±10°, derinlik −8…+3 m). Sahnedeki eski derinlik kolu sorusu (❓ AÇIK) yalnızca bu kadarıyla netleşti; torpido ve arıza kontrolleri açık kalır.
+- 2026-11-28 07:08 (UTC+3) — Turan (Claude Code) — Kullanıcı kararıyla sigorta kutusu çalışır hale geldi: modül hatası yerine yaklaşık 4 dakikada bir (± 30 sn) elektrik kesintisi eventi; lambalar rastgele yerlerde yanar; kapak tıklayarak açılır, şalter sol tıkla indirilir; doğru şalter aşağıda kalır ve elektriği getirir, yanlış şalter cızırtıyla elektriği bir an getirip götürür ve bulmacayı yeniler; süre sınırı yok; kesintide yalnız ışıklar söner, radyo/sonar çalışır; elektrik uğultusu ve kamera tepmesi eklendi. Yeni genel kural “Zorunlu eventler”: bir zorunlu event başladıktan sonra en az 1 dakika başka biri başlayamaz (sonar şifre değişimi de dahil). Sigorta kutusunun açık soruları kapandı (etiket karışması açık kaldı).
 - 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: denizaltı burnunun baktığı yöne gider (burun yukarı = tırmanır); kayalar ve deniz tabanı gövdeyi durdurur; çarpınca tüm oyuncular boğuk bir çarpma sesi duyar ve ekranları sallanır. Derinlik sınırı −8…+3 m'den taban…+15 m'ye genişletildi; bakış burnun eğimini artık sönümlemiyor.
 - 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: derinlik sınırı daraltıldı (−8…+5 m); denizaltı kanyonun dışına çıkamaz (duvar boşlukları, başlangıcın arkası ve koridor sonu kapalı); gövde kayaların içine asla girmez; sert çarpmada hafif geri tepme (geri vites yerine sıkışmayı önler).
+- 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: elektrik kesilince radyo ve sonar da kapanır (ekranlar tüp gibi söner, ses ve mors kesilir, kontroller çalışmaz), elektrik gelince ekranlar ısınarak açılır ve kaldığı yerden devam eder; sonar açık süresi kesintide işlemez, mors baştan başlar. (Önceki “yalnız ışıklar söner” kararının yerine.)
+- 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: elektrik kesikken tebeşir mors tablosu ve kadran rakamları da kararır (~%30), denizden gelen ışık ve dış projektörler kısılır (~%40); tamamen kararmaz.
+- 2026-11-28 10:02 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: sigorta kapağı notu, sonar notu ve kablo dolabı kartındaki el yazıları tebeşir tablosuyla aynı Caveat Brush yazı tipine geçti; kablo dolabı ve kartın renkleri (LED, renk kutuları, kablolar, şekil dolguları, kâğıt) koyu, soluk Sovyet tonlarına çekildi.
 - 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: harita, kullanıcının çizimine göre birbirine bağlanan çok yollu bir kanyon labirentine dönüştü (5 açıklık, 3 çıkmaz, sağ üstte tek doğru yer: istasyon; kurtulma sistemi henüz yok, ❓ AÇIK); minimap kuruldu ama gösterilmiyor (yeri ❓ AÇIK); duvar dibinden giderken sarsıntı ve çarpma sesi sürer; yandan çarpınca karşı tarafa atar.
+- 2026-11-28 10:28 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: gerici su altı ortam sesleri (basınç uğultusu, gerilen metal, sıkışan vidalar, genleşme ve büzülme) kaydedildi; ana menü ve müzik açık soru olarak yazıldı.
 - 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: uzaktaki kayalar yumuşakça ve daha erken belirsin (görüş 70 → 85 m, sis suyun rengine karışır); kayaların arası biraz açılsın, harita aynı kalsın (geçitler +5 m, açıklıklar +2 m yarıçap).
+- 2026-11-28 10:44 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen basınç istasyonu tanımlandı (tek ortak basınç, kademeli 110 sn dolum, %75’te alarm, iki oyuncunun pompayı basılı tutarak 3–7 sn’de boşaltması, %100’de patlama ve baştan başlama, yeşil/sarı/kırmızı bar, şişen ve ısınmış demir rengine dönen tüpler, zorunlu event kuralından muaf); eski “90 saniyede bir kol tutma” kuralının yerine geçti. İstasyonun modeli yenilendi.
+- 2026-11-28 11:04 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: kablo dolabındaki geometrik şekiller askerî simgelerle değişti (üçgen → künye, kare → madalya, yıldız → yıldız, beşgen → asker botu); kartta eski basılı form görünümü, yuvalarda pirinç kabartma rozet. Renk tablosu ve kurallar aynı.
+- 2026-11-28 11:04 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen alarmı tavandan ve istasyon üstünden alınıp panelin sağ ve sol üst köşesine taşındı; duruma göre sarı (%75’ten) ve kırmızı (%90’dan) siren lambaları (sarının %90’da sönmesi açık soru). Pompa kolları yeniden tasarlandı. Tavan lambası kalktığı için “kıça ikinci lamba” açık sorusu düştü.
+- 2026-11-28 11:37 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen tüplerindeki yana bakan tahliye ağızları kaldırıldı; basınç vanaların yanından çıkar.
+- 2026-11-28 11:43 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen alarmında %90’da kırmızı lambalar yanınca sarı lambalar söner.
+- 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: dümen kablo bulmacası çalışır hale geldi. İlk arıza ~2. dakikada, sonrakiler tamirden ~6 dk sonra (zorunlu event); LED tamamen rastgele; yanlış kablo simgesini kırmızı yakar, 2 sn sonra fişler fırlar ve yeni LED yanar; ikinci hata kısa devre (kıvılcım, ses, sarsıntı, “KISA DEVRE” yazısı) ve elektrik kesintisi, 4 dk elektrik sayacı tamirden sonra baştan sayar; arıza yeni LED ile sürer. Fişler serbest nişangâhla basılı tutup sürüklenir; elektrik yokken tutulamaz. Süre sınırı, direksiyon davranışı ve kapak açık kaldı. Zorunlu eventlere kısa devre istisnası yazıldı (kesinti 1 dakikayı beklemez).
+- 2026-11-28 12:19 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: periskop eklendi. Su altında, kesinti ve rota bulmada yardımcı; normalde baş hizasının üstünde, nişangâhla bakınca hafifçe iner ve E ister; E ile göz hizasına iner, oyuncu gözünü dayayıp kollardan tutar; yürüme kilitli, fareyle 360°, ön de görülür; kıça bakınca pervanenin dönüşü görünür; E ya da Esc ile çıkılır; diğer oyuncu kullanan oyuncuyu ve periskopun dönüşünü görür. Dürbün görüntüsü sonra eklenecek. İç periskop modeli eklendi, dış başı dönebilir yapıldı.
+- 2026-11-28 13:01 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: iç periskop kıç bölmeye, tavan lambası ile geçit kapısı arasında tavanın ortasına taşındı (yükseklikler aynı).
+- 2026-11-28 13:30 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: elektrik kesikken basınç barı aküden yanar; tek oyuncunun kolu hiç inmez ve ikinci oyuncu gerektiği uyarısı çıkar; sürekli dolan basınç sistemi kullanılır (eski ~90 sn alarm kuralı kalktı); %100’de “OKSİJEN BİTTİ” yazısı ve oyun baştan başlar. Oksijen istasyonu kodlandı (dolum, iki kişilik boşaltma, bar, ibre, şişme, kızarma, siren, buhar, patlama, yeniden başlama); sahneye kurulup denenmedi. Açık soru kapandı.
+- 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — Birleştirme (v0.13-merge = v0.8-helm-drive + v0.12-oxygen-station). Kullanıcı kararı: nişangâh ve el ikonu v0.8'deki gibi; istasyonlarda (telsiz-sonar, sigorta panosu, kablo dolabı, oksijen pompaları) eski yeşil halka ve nokta kalktı, bir kontrolün üstüne gelince nokta yerine el ikonu çıkar; istasyonların nişangâh altındaki adları, ipuçları ve kırmızı uyarıları v0.12'deki gibi kalır. Diğer her şey iki daldaki haliyle birleşti.

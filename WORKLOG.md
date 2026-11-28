@@ -442,3 +442,384 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: see CURRENT_STATE "Soft distant rocks, wider passages".
 - Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
 - Status: committed; pushed with branch v0.8-helm-drive
+### 2026-11-28 04:32 (UTC+3) — Turan (Claude Code, gameplay-programmer subagent) — branch v0.5-merge — EditMode tests for the radio logic
+- **Asked (user):** NUnit EditMode tests for the pure radio/sonar logic in `Assets/Scripts/Radio/Logic/` (no changes to the logic files).
+- Added `Assets/Tests/EditMode/UnderPressure.Radio.Tests.asmdef` (Editor only, references `UnderPressure.Radio.Logic` + test runner, `nunit.framework.dll`, `UNITY_INCLUDE_TESTS`).
+- Added `Assets/Tests/EditMode/MorseCodeTests.cs`, `RadioTargetTests.cs`, `WordRotationTests.cs`, `RadioModuleTests.cs` (namespace `UnderPressure.Radio.Tests`): Morse patterns, SOLARK timeline (18 marks, LoopUnits 76 with default timing), letter/symbol gaps, MarkAt wrap and gaps, invalid words; frequency text, exact matching, seeded random targets; word rotation rules and filtering; RadioModule transitions, typing, timer only while open, rotation, knob clamping.
+- Scenes, prefabs, physics, ProjectSettings and packages: none.
+- Checks: compiled and run outside Unity (scratchpad .NET 9 project, NUnit 3.14, same logic + test sources): 72/72 PASS. NOT run in the Unity Test Runner yet (main session runs it via the Unity CLI). `.meta` files for the new folder/files are created by Unity on import.
+- Status: committed (Add radio Morse sonar code module)
+
+### 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module
+- **Asked (user):** left knob = whole part 0–100, right knob = part after the dot 0–200 (e.g. 98.176 KUZEY from Screen_Sonar_Code); after the direction button, Morse scrolls right to left on Screen_Radio_Display with matching sound and clear letter gaps; the player decodes SOLARK and types it on the sonar; later words random from five 5-letter words; timer only while the sonar is open, every 4 minutes; chalk Morse table on Lining_Bay_05/06; crosshair + typing mode; polished game feel; rerun only the tests a fix can affect.
+- Helpers: `gameplay-programmer` agent (EditMode tests); skills `unity-editor-mcp` (the Unity CLI was used: the MCP relay is not connected in this session), `mirror-netcode`, `unity-vfx-game-feel`, `project-docs-update`.
+- Code added: `Assets/Scripts/Radio/` (Logic/* with asmdef `UnderPressure.Radio.Logic`, RadioSonarConfig, RadioSonarStation, RadioSonarPresenter, RadioAudio, StationControl, StationInteractor, RadioStationParts), `Assets/Scripts/Editor/RadioSonarSetup.cs`. Code changed: `Assets/Scripts/Player/PlayerMotor.cs` (station flags `walkLocked`, `lookLocked`, `escapeOwnedByStation`, `escapeConsumedFrame`; Esc does not free the cursor while a station owns it). Logic fixes from the test agent's review: `RadioModule.Rotate` re-draws against the old target; `RadioTarget.Random` picks the new direction uniformly from the other three.
+- Assets added: `Assets/Settings/Gameplay/RadioSonarConfig.asset` (letter gap 12, word gap 24, strip 72 units, dirButtonVolume 0.95); `Assets/TextMesh Pro/` (TMP Essential Resources imported from the ugui package); `Assets/Fonts/VT323/` (VT323-Regular.ttf + OFL.txt, downloaded from github.com/google/fonts with the user's OK, `VT323 SDF.asset`) and `Assets/Fonts/PTMono/` (PTM55FT.ttf + OFL.txt, same source, `PT Mono SDF.asset`); `Assets/Textures/Radio/Chalk_Noise.png`, `Chalk_PTMono.mat`.
+- `Assets/Scenes/SampleScene.unity` (through the setup menu, saved):
+  - added root `RadioSonarStation` at (−1.334, 1.215, 1.880): NetworkIdentity, RadioSonarStation (config = RadioSonarConfig), AudioSource (playOnAwake off), RadioAudio, RadioSonarPresenter (font = LiberationSans SDF);
+  - added root `Radio_Dial_Right_Labels` with 7 TextMeshPro children (`Dial_Right_0/40/80/120/160/200`, `Dial_Right_Caption` "0 – 200");
+  - added root `Morse_Chalk_Chart` with `Chalk_Bay_05` (A–M) and `Chalk_Bay_06` (N–Z) TextMeshPro on the port wall (x −2.054);
+  - UnderPressure_Submarine instance › `Radio_Knob_Right_Number_100…200` and `Radio_Knob_Right_Label` › GameObject active 1 → 0.
+- `Assets/Prefabs/Player.prefab` › root › added StationInteractor.
+- Physics: no Rigidbody; no saved collider. At runtime trigger BoxColliders are added to the knob, direction, key and input-screen parts (not saved). `ListeningStation` BoxCollider unchanged.
+- ProjectSettings (not intended; written when the setup saved assets, the Editor already held these values): `ProjectSettings.asset` › preloadedAssets: InputSystem_Actions removed → []; `VersionControlSettings.asset` › m_Mode: Visible Meta Files → Unity Version Control. Packages: none.
+- Checks: Unity EditMode `UnderPressure.Radio.Tests` 72/72 PASS (Test Runner through the CLI). Compile 0 errors. Play Mode (host only, CLI script calls): Locked → Signal (lamp, Morse strip, 18 marks / 76 units for SOLARK) → wrong code rejected → SOLARK accepted → Unlocked (timer counting) → forced change → Locked with a new target and word (KUTUP, DALGA); crosshair hover PASS on knob, key, Enter, direction and input screen; the server rejects input from 5.9 m (range check). Found and fixed during the run: knob value not re-sent after a rejected send; TMP `<alpha>` tag drawn as text in the input field; dial labels too small and dim; missing ▶ glyph. Screenshots in `Temp/radio_*.png` (not committed).
+- User feedback round (same session): open-sonar countdown and bar replaced by an open padlock icon + "U.S. NAVY / SILENT SONAR SYSTEM"; Morse letter gap 4 → 12 units, word gap 10 → 24; screen font LiberationSans → VT323, chalk and dial labels → PT Mono; new direction-button clack (snap + 105 Hz thock + latch) at its own volume 0.95 (was 0.5). Re-checked in Play Mode by screenshots (locked screen, Morse strip, padlock, chalk chart); console 0 warnings. Logic unchanged, so the EditMode tests were not re-run.
+- Second feedback round: screens restyled as an old monochrome screen (config colours phosphor/phosphorDim/screenBackground/errorTint changed to dark ink on grey-green; new `highlight`, `lampColor`, `textBleed`; TMP underlay "bleed" material; scanline 0.35 → 0.10, vignette tinted; dashed divider lines; "A>" prompt); chalk chart font PT Mono → Caveat Brush (`Assets/Fonts/CaveatBrush/` CaveatBrush-Regular.ttf + OFL.txt from github.com/google/fonts at the user's request, `Caveat Brush SDF.asset`, material `Assets/Textures/Radio/Chalk_CaveatBrush.mat`; the intermediate `Chalk_PTMono.mat` and `Chalk_LiberationSans.mat` were deleted again); open padlock made symmetric and centred between the dividers.
+- Fixes found while verifying: the CRT sweep turned about local Z (tilting out of the screen) → local Y; a knob turn was lost when a frame hitch outlasted the 0.6 s prediction window → a pending flag sends it anyway; RadioAudio refreshed its Morse marks only when the mark count changed → keyed on the timeline object.
+- Audio evidence (Play Mode, `AudioListener.GetOutputData`): Morse mark RMS ≈ 0.15, gap ≈ 0.007, locked static ≈ 0.04; direction-button clip 160 ms, peak 1.0, volume 0.95.
+- Scene check against HEAD: 56 → 103 objects, 0 removed; only the 7 active-flag overrides and the scene roots list changed on existing objects (the 139 "removed" diff lines are reordering).
+- Third feedback round: screen palette dark green background (0.04, 0.17, 0.08) with pale green ink (phosphor 0.62/0.93/0.62, dim 0.32/0.58/0.36, highlight 0.88/1/0.86, error 1/0.42/0.32) in `RadioSonarConfig.cs` and the config asset; chalk chart without the "MORS" title and the "kısa / uzun" legend; padlock redrawn as a 20×23 pixel bitmap drawn as LCD dots (point filter), sized 0.34 of the screen height and centred between the dividers. Found while checking: the dial labels and chalk chart drew nothing after a reload (dynamic atlas texture empty, glyph table full) → the presenter re-renders those fonts at start and the setup saves the atlases.
+- Fourth round (user decision): the real keyboard no longer types the code — typing mode, `onTextInput`, the input-screen control and the Enter/Backspace/Esc keyboard handling were removed from `StationInteractor`; only clicks on the in-game keys type. `PlayerMotor`: `walkLocked`, `escapeOwnedByStation`, `escapeConsumedFrame` and the Esc exception removed again (only `lookLocked` stays, for knob dragging); `StationControlKind.InputScreen` removed. Checked in Play Mode with queued Input System events: text "WASDwasd" → typed text stays empty; a mouse button down/up while aiming at the in-game S key → typed "S"; console 0 warnings.
+- ProjectSettings: the two files above are not ours to commit; leave the decision to the user.
+- Not tested: second player / late join / disconnect, sound by ear, real mouse and keyboard devices (driven by script calls and reflection), the full 4-minute timer.
+- Status: committed (Add radio Morse sonar code module) on branch v0.7-radio-morse; ProjectSettings changes left uncommitted
+
+### 2026-11-28 04:31 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.5-merge — Fuse box model on the aft wall (20 push buttons)
+- Asked: a 4 × 5 white-button fuse box on the aft wall beside the hatch.
+- Done then: 104 `Fuse_*` objects added to the submarine `.blend` and FBX; docs updated.
+- Status: discarded — the user asked to delete it and gave a new design; `.blend` and FBX restored from git (cf844af). Nothing of it remains; see the next entry.
+
+### 2026-11-28 05:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.5-merge — Fuse panel with door, note, lamps and 20 fuses
+- Asked: delete the earlier fuse box; build a distribution panel like the reference photo with a sideways door and sticky note (Yeşil = Z, Mavi = S, Turuncu = A, Mor = F), five white lamps, 20 fuses Z/S/A/F × 1–5, faint light for the power cut; models only, with notes for the programmers.
+- Changed (Blender 5.3, background; source `.blend`): new group `Station_Fuse_Box` under `Submarine_Assembly`, 169 objects (147 renderers, 7,634 tris), existing `UP_*` materials only. No existing object changed.
+- Unity: `UnderPressure_Submarine.fbx` overwritten and reimported (`.meta` unchanged). `UnderPressure_Submarine.prefab` › added under the model: `Station_Fuse_Box/Fuse_Box_Light` (Light none → point, colour 1/0.82/0.58, intensity 0.30, range 1.6, no shadows) and `Station_Fuse_Box/Fuse_Door_Pivot/Fuse_Door_Light` (same, intensity 0.10, range 0.9). `SampleScene.unity` not saved or edited; materials, ProjectSettings, packages unchanged; no collider or Rigidbody.
+- **Programmer note:** superseded; names for the fuse panel are in `SYSTEM_MAP.md` › *Fuse panel hookup*.
+- Checks: 1035 → 1204 FBX models, none removed or changed. Blender overlaps: only the case back with `Aft_Compartment_Endplate` (sunk 1 cm); door against the submarine 0 hits at 0/60/90/120/135°, against the panel only hinge parts; levers up and down touch neither door nor guards. Unity: 997 renderers in the scene instance, 0 non-project materials, 0 dangling overrides, 38 removed / 6 added intact. Preview scenes: door open and closed, cabin spots off, ambient black; note and 20 labels readable; lit-scene views with and without the new lights compared, no light artefacts. Not tested: Play Mode, two players, build.
+- Status: superseded before commit (rebuilt; see the weathered-rebuild entry below)
+- Notes / risks: the lights are on in normal lighting too (warm patch above the panel, faint glow with the door closed). `Fuse_Box_Light` has no fixture and sits about 45 cm in front of the wall at y 1.92, near head height of a player using the panel, so it may leave a warm hot spot on a player's head (not tested with a player). Dark-readability preview repeated with the saved prefab lights (0.30 / 0.10): pass. The open Editor still holds unsaved `SampleScene` changes not made by this task (`OrderCard_*`) and the unsaved `QualitySettings.asset`.
+
+### 2026-11-28 05:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.5-merge — Helm wire cabinet; see-through fuse door, taped note, smaller switches
+- Asked: a recessed cabinet in the helm console with a status lamp behind the wheel, four state LEDs, four cables, four shape sockets, the cover lying on the floor and a symbol note (Among Us style, models only, notes for the programmers); then the fuse door slightly see-through with a sticker so the note looks hung; then the fuse switches a little smaller.
+- Changed (Blender 5.3, background; source `.blend`): new `Helm_Wire_Cabinet`, `Helm_Status_Light`, `Wire_Cover_Pivot`, `Wire_Cover_Closed_Pose` under `Station_Helm` (113 objects, 97 renderers, 3,242 tris). Existing objects changed: `Helm_Angled_Console` (7.5 cm recess x ±0.49, height 0.155–0.775 cut into the front face); `Fuse_Door_Panel` material `UP_dark` → `UP_smoked_glass`; all 20 `Fuse_Switch_<code>` body, guard, screw, lever and pivot scaled to 0.82 about the base of each switch (object scales stay 1); added `Fuse_Door_Note_Tape`.
+- Unity: FBX overwritten and reimported; `UnderPressure_Submarine.fbx.meta` gains nine material remaps; new materials `Assets/Models/Gemi/Materials/UP_led_red`, `_green`, `_blue`, `_yellow` (URP Lit, `_EMISSION` on, emission black), `UP_wire_orange`, `_purple`, `_white`, `UP_smoked_glass` (transparent, alpha 0.55), `UP_tape` (transparent, 0.80). No change to the prefab in this task, `SampleScene.unity` not saved or edited, ProjectSettings and packages unchanged, no collider or Rigidbody.
+- **Programmer note:** superseded; the cables were rebuilt as segment chains. Use `SYSTEM_MAP.md` › *Helm wire puzzle hookup* and the entry below.
+- Checks: FBX 1204 → 1318 models, none removed; changed only the 100 fuse switch parts, the door panel and the console mesh. Console mesh 0 non-manifold edges. Blender overlaps: only mounted parts (frame, plate, post on the console, note on the right door) and parts that `SampleScene` moved or removed (`Helm_Wheel_Column`, `Helm_Depth_Lever_Bearing`). Switches up and down touch no guard, plate, case or door. Unity: 1095 renderers, 0 non-project materials, 0 dangling overrides, 38 removed / 6 added intact. Preview copies of the scene instance: three cables connected by the documented code and seen on their sockets in the `w_red_use` render, closed cover covers x ±0.51, y 0.13–0.80, fuse door see-through and open views rendered. Not tested: Play Mode, two players, build.
+- Status: superseded before commit (rebuilt; see the weathered-rebuild entry below)
+- Notes / risks: while this task ran the user moved `Wire_Cover` and `Wire_Cover_Handle` in the open scene (children of `Wire_Cover_Pivot`, local x −0.912, y 0.157; `Wire_Cover_Screws` not moved), unsaved, as are the earlier `OrderCard_*` moves and `QualitySettings.asset`; none saved or reverted here. Measured with the eye at height 1.6 looking at the cabinet: from 0.4–0.5 m in front of the console (z 3.54 and 3.45; the closest a player can stand is about 3.54) the wheel hides all four LEDs and the top (orange) cable; at about 0.7 m (z 3.25) the LEDs are partly hidden; from about 0.9 m (z 3.0) everything is visible. Not changed. Of the solution table only the red row's white → triangle and black → pentagon come from the user; orange and purple, the order and the other three rows are placeholders to confirm. The prefab still holds the middle service door that `SampleScene` removes.
+
+### 2026-11-28 06:11 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.5-merge — Weathered rebuild of the fuse panel and wire cabinet; physics-ready cables
+- Asked: cables more 3D, physics based (no passing through, over and under; programmers write the physics, remodel the parts for it, deeper and more realistic); both new stations were too bright and toy-like: redesign them in the ship's 1980s, old and rusty low-poly look.
+- Changed (Blender 5.3, background): `.blend` and FBX rebuilt from the committed (cf844af) model, so they replace the two superseded entries above. `Station_Fuse_Box` (153 renderers, same names, pivots, label layout; switches at 0.82; added rivets, two leads with fittings, tape). `Helm_Wire_Cabinet` + status lamp + cover (238 renderers): recess now 23 cm (x ±0.49, height 0.155–0.775) cut into `Helm_Angled_Console` (the only existing object changed), header with LEDs, glands, keyed sockets, four cables of 28 segments each settled by a script so they cross without touching, plugs, service lamp, junction box, caged status lamp, weathered card and cover.
+- Unity: FBX reimported; `.meta` gains 15 material remaps. New `Materials/UP_rustpaint`, `UP_rust`, `UP_bakelite`, `UP_oldpaper`, `UP_note_white`, `UP_led_red/green/blue/yellow`, `UP_wire_orange/white/black/purple`, `UP_smoked_glass`, `UP_tape`; new `Textures/UP_rustpaint`, `UP_rust`, `UP_bakelite`, `UP_oldpaper`, `UP_grime` (.png, generated, import settings copied from `UP_sage`). Existing materials and textures unchanged. `UnderPressure_Submarine.prefab` › added `Station_Helm/Helm_Wire_Cabinet/Wire_Cabinet_Light` (Light none → point, colour 1/0.80/0.54, intensity 0.08, range 0.9, no shadows); the two fuse lights from before stay. `SampleScene.unity` not saved or edited; ProjectSettings and packages unchanged; no collider or Rigidbody.
+- **Programmer note (yazılımcı için)** — tam tablo ve kod `SYSTEM_MAP.md` içinde (*Helm wire puzzle hookup*, *Fuse panel hookup*).
+  - Kablo: `Wire_Cable_<renk>/Wire_<renk>_Seg_00…27` (düz kardeşler), parça boyu 0.03429, yarıçap 0.012, parça yerel −X yönünde uzar; eklem i’den parça i’nin konumu ve `FromToRotation(Vector3.left, yön)`. Fiş `Wire_Plug_<renk>_Pivot` son eklemde; yuva `Wire_Socket_<şekil>_Pivot`, takma yönü `socket.up`, fiş konumu `socket.position - socket.up * 0.065`.
+  - Fizik: Verlet halat, parça-parça çarpışma (en az 0.024), dolap sınırları x −0.43…0.30, yükseklik 0.171…0.64, derinlik z 3.955…4.15 (yalnız serbest eklemler: takılı fişin ucu z 3.92’ye gelir, bu yüzden fişler takılıyken kapak kapatılamaz; kapak çakışması yalnız boştaki duruşta denendi). Boşta kalan boy tabanda durur, çekildikçe uzar.
+  - Durum lambası `Helm_Status_Lens`, LED’ler `Wire_Led_<renk>`: renderer başına `material`, `_EMISSION`.
+  - Sigorta: adlar ve açılar aynı (`Fuse_Door_Pivot` −135°, `Fuse_Switch_<kod>_Pivot` −64°, `Fuse_Lamp_1…5`).
+  - Kapak kapalı: `Wire_Cover_Pivot` = `Wire_Cover_Closed_Pose`, çocukların `localPosition` sıfır. Collider ve kod yok.
+- Checks: FBX against the committed model 1035 → 1464, none removed, only `Helm_Angled_Console` changed (0 non-manifold edges). Cables: nearest axes of different cables and of one cable 0.0248 m (diameter 0.024), no cross-colour mesh overlap, no cable in another colour’s gland or plug, 5 over/under crossings, all segments 0.0343 m. Fuse door 0 overlaps with the submarine at 0–135°; switches up and down clear; closed cover clear of the cabinet. Unity: 1240 renderers, 0 non-project materials, 0 dangling overrides. Preview copies of the scene instance: two cables posed with the documented code reach their sockets and cross without touching (nearest joints 0.0855 m); power cut with black ambient: fuse note and labels readable, cabinet readable by its light, the card beside it dark. Not tested: Play Mode, cable physics, two players, build.
+- Status: committed (Add fuse panel and helm wire cabinet models)
+- Notes / risks: the user's scene edits made during the work were saved afterwards (next entry). The wheel hides the upper cabinet from the closest standing spot. The prefab still holds the middle service door that `SampleScene` removes. Textures and models are stored with Git LFS.
+
+### 2026-11-28 06:20 (UTC+3) — Mahmut Berk Yaman (manual) + Claude Code (save, log, commit, push) — branch v0.5-merge — User's micro edits in SampleScene
+- Asked: save the small edits the user made, include them and push.
+- Changed: `Assets/Scenes/SampleScene.unity` only, overrides on the `UnderPressure_Submarine` instance (local values, prefab/old -> new; Unity local axes on the new parts: X = world −X, Y = world +Z, Z = up):
+  - `OrderCard_SteelFrame`, `_Header`, `_Clip`, `_Paper`, `_LineOne`, `_LineTwo`: pos x 0.68 -> 0.326
+  - `Wire_Cover`, `Wire_Cover_Handle`: pos (0, 0, 0) -> (-0.912, 0.157, 0)
+  - `Wire_Cabinet_Frame`: pos y 0 -> -0.0024
+  - `Wire_Cabinet_Header`: pos (0, 0, 0) -> (0.00273, -0.00026, -0.00456); scale (1, 1, 1) -> (1.018, 1.018, 1.018)
+  - `Wire_Socket_Panel`: pos y 0 -> -0.0712; scale y 1 -> 2.1122
+  - `Wire_Cabinet_Lamp_Housing`, `Wire_Cabinet_Lamp_Lens`: pos z 0 -> 0.1175
+  - removed (new): `Helm_Door_2_Bolt_01`, `OrderCard_Rivet.001`
+- Unity: scene saved with `EditorSceneManager.SaveScene`; no other object in the scene file changed. No collider, Rigidbody or ProjectSettings change; `M_Env_MarineSnow.mat` showed as dirty and saved without a file change.
+- Checks: scene file compared document by document with the last commit (only that prefab instance differs); scene clean after saving; helm and fuse views rendered. Seen, not changed: `Wire_Cover_Screws` was not moved with the cover, so its eight screws now sit alone about 2 cm above the deck at the old spot, and the moved cover reaches about 0.14 m under the console kick plinth. Not tested: Play Mode.
+- Status: committed (Add fuse panel and helm wire cabinet models)
+
+### 2026-11-28 06:30 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Merge v0.5-merge (fuse panel and helm wire cabinet)
+- **Asked (user):** merge the latest push of `v0.5-merge` into this branch without losing anything from either side.
+- Merged `origin/v0.5-merge` cf85a34 (Mahmut Berk Yaman: fuse panel and helm wire cabinet models, 15 materials, 5 textures, FBX/.blend, `UnderPressure_Submarine.prefab` lights, scene overrides, docs) into `v0.7-radio-morse` 2d1aaa9.
+- `Assets/Scenes/SampleScene.unity`: UnityYAMLMerge, 0 conflicts. Object check against base/ours/theirs: 103 objects, 47 new from ours, 0 deleted; one object changed on both sides (the UnderPressure_Submarine prefab instance): base 160 property overrides + ours 7 (right dial labels hidden) + theirs 31 (wire cabinet, cover, header positions and scales) = 198 in the merge, 0 conflicting properties, removed/added object lists merged.
+- Docs: MAIN_GDD *Son güncelleme* → 06:11 (the later); *Değişiklik geçmişi* lines of both sides kept in time order; PROJECT_CONTEXT, CURRENT_STATE, SYSTEM_MAP, WORKLOG: both sides kept (ours, then theirs). Line check: no line added by either side was lost (only the older Son güncelleme line).
+- Everything else (FBX, .blend, prefab, materials, textures) came only from v0.5-merge and merged automatically.
+- Checks in the Editor after reimport: compile 0 errors; SampleScene 12 roots, 1290 mesh renderers, 0 missing scripts; all radio parts found in the new FBX; RadioSonarStation, chalk chart, dial labels present and the old dial meshes still hidden; Station_Fuse_Box and Helm_Wire_Cabinet present. Play Mode (host): Locked → Signal → Unlocked, console 0 warnings. EditMode tests not re-run (logic untouched by the merge).
+- ProjectSettings drift stashed before the merge (`git stash` "pre-merge editor drift"), not committed.
+- Status: committed (Merge v0.5-merge into v0.7-radio-morse)
+
+### 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel, mandatory-event gap
+- **Asked (user):** no module fault: the power cut is an event that leaves no electricity inside the ship. The player finds the right fuse to bring it back. No time limit. A wrong fuse resets the lamps to a new puzzle, and the player hears the mistake because the power crackles back for a moment and goes again. The 5 lamps light at random positions. The door is opened first, then the fuse is pulled with a left click through the crosshair (as on the radio/sonar). Polished game feel. About every 4 min (chosen: ± 30 s). Only the lights go out. Electrical hum and a camera kick chosen as extras. New general rule: after a mandatory event starts, no other one may start for at least 1 minute (the sonar code change counts). The red emergency ambience comes later.
+- Helpers: `gameplay-programmer` agent (pure logic and EditMode tests); `unity-specialist` agent (code review); skills `unity-editor-mcp` (the Unity CLI was used, no MCP relay in this session), `mirror-netcode`, `unity-vfx-game-feel`, `code-review`, `project-docs-update`.
+- **Code added:**
+  - `Assets/Scripts/Events/` (Logic/MandatoryEventGate + asmdef `UnderPressure.Events.Logic`, MandatoryEventDirector, MandatoryEventDevKeys);
+  - `Assets/Scripts/Power/` (Logic/FuseCode, FusePuzzle, OutageSchedule + asmdef `UnderPressure.Power.Logic`; PowerFuseConfig, PowerFuseStation, PowerFusePresenter, ShipPower, PowerAudio, FuseControl);
+  - `Assets/Scripts/Interaction/` (IAimTarget, AimTriggerBox);
+  - `Assets/Scripts/Player/ViewKick.cs`, `Assets/Scripts/Editor/PowerFuseSetup.cs`;
+  - tests `Assets/Tests/EditMode/Power/` (asmdef `UnderPressure.Power.Tests`).
+- **Code changed:**
+  - `RadioModule.Tick(dt, mayRotate = true)` + `MakeRotationDue()`;
+  - `RadioSonarStation`: the code change asks `MandatoryEventDirector`; `ServerForceRotate` records it; new `ServerMakeRotationDue`;
+  - `StationControl.BuildTrigger` → `AimTriggerBox.Fit` (same box);
+  - `StationInteractor`: `IAimTarget` fallback after the radio controls (same crosshair, label and click);
+  - `PlayerAvatar.LateUpdate`: camera rotation × `ViewKick.Evaluate`;
+  - `RadioModuleTests`: 6 tests.
+- **Assets added:**
+  - `Assets/Settings/Gameplay/PowerFuseConfig.asset`;
+  - `Assets/Models/Gemi/Materials/UP_lamp_green.mat`, `UP_lamp_blue.mat`, `UP_lamp_orange.mat`, `UP_lamp_purple.mat`: copies of `UP_white`, URP Lit, `_EMISSION` on, Realtime emissive. Emission: green (0.35, 2.6, 0.45), blue (0.3, 0.85, 3.0), orange (3.0, 1.15, 0.12), purple (2.1, 0.35, 2.9). Existing materials unchanged.
+- **`Assets/Scenes/SampleScene.unity`** (through the setup menu, saved):
+  - added root `PowerFuseStation` at (1.340, 1.550, −4.348): NetworkIdentity, PowerFuseStation (config), AudioSource (playOnAwake off), ShipPower (config), PowerAudio (config, power), PowerFusePresenter (shipPower, powerAudio);
+  - added root `MandatoryEventDirector`: MandatoryEventDirector (minGapSeconds 60), MandatoryEventDevKeys.
+  - No existing object changed; the rest of the scene diff is Unity reordering.
+- **Physics:** no Rigidbody and no saved collider. At runtime, trigger BoxColliders are added to `Fuse_Door_Pivot` (1.094 × 0.049 × 0.854) and the 20 `Fuse_Switch_<code>_Body` (0.078 × 0.063 × 0.106, enclosing the body, the guard and the lever). Runtime only: cabin lights' intensity and enabled flag, the `UP_lamp` fixtures' emission through MaterialPropertyBlock, `RenderSettings` Trilight colours, and the lamp renderers' material. All of these are restored on destroy.
+- Prefabs, ProjectSettings and packages: not changed by this task.
+- **Seen in `git status`, not from this task** (Editor drift, left uncommitted for the user to decide):
+  - `Player.prefab` NetworkIdentity `_assetId` 0 → 554829900;
+  - `Caveat Brush SDF.asset` and `PT Mono SDF.asset` dynamic atlas data;
+  - `ProjectSettings.asset`, `VersionControlSettings.asset` (as before);
+  - `.vscode/`, `under-pressure.slnx`.
+- **Checks:**
+  - EditMode 123/123 in the Unity Test Runner (CLI); compile 0 errors, 0 warnings.
+  - Play Mode host via `unity command script eval` and game-view captures (`Temp/fuse_01…10_*.png`, not committed):
+    - outage → lamps match the code (S2: 2 blue, F3: 3 purple, S3: lamps 1-3-5);
+    - door opens;
+    - wrong fuse at 0.1× time: lever down, lamps dark, lights sputtering (spot 0.58), the new pattern only after;
+    - a lockout flip is ignored (puzzle 3 → 4 → 4);
+    - correct fuse: lights back to 12 / 3.5 and ambient 0.28, S3 latched, next cut 231 s;
+    - the latched lever released at the next cut;
+    - gate: radio change at 126.1, power made due waited 60.0 s, cut at 186.1;
+    - aim 105/105 from 5 spots with the door open; with it closed, the fuses are behind the door;
+    - radio regression OK (knob 50→53, North, S typed, aim on 4 control kinds);
+    - audio RMS: hum 0.015, outage 0.004, sputter 0.10;
+    - console 0 warnings or errors.
+- **Found and fixed during the run:**
+  - the light search started from the FBX child that has the same name as the scene instance (no cabin lights found) → search from the scene root;
+  - the ambient alpha was scaled;
+  - `UP_lamp_blue` had lost its `_EMISSION` keyword in memory after creation → re-enabled, reimported, flags set to Realtime emissive in the setup.
+- **Code review** (`code-review` skill + `unity-specialist` agent): no blocking defects; fixed after checking each finding against the code:
+  - `ShipPower` and `PowerFusePresenter` now restore lights, ambient and lamps in `OnDisable`, and the presenter re-snaps. Mirror deactivates scene objects on disconnect or stop, so a session ending during an outage left the cabin dark. Checked in Play Mode: the station was deactivated mid-outage (light back to 12, ambient 0.28, lamps off), reactivated (snaps to the live outage), and the correct fuse still works;
+  - the door hook is ignored before the first snap (it played a stray door sound on spawn);
+  - `PowerFuseStation.ServerAccepts` refuses a remote connection that has no player object (only the local connection passes);
+  - `ViewKick` statics reset at Play Mode start (domain reload is off);
+  - `ShipPower` keeps each light's original enabled flag;
+  - the fuse label is cached, and the lamp property block is dropped once the glow settles (0.8 s).
+  - Left as is: the radio's `ServerAccepts` has the same no-player bypass (older code, low impact); the director logs a single waiting id (only matters once a third event exists).
+- **Not tested:** two players (KCP/Steam), late join in practice, a Windows build (lamp emission variant), the sound by ear.
+- Status: uncommitted
+
+### 2026-11-28 09:40 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Chalk Morse chart and dial labels fell to the floor after a reload
+- **Asked (user):** the Morse code that was on the wall is gone.
+- Cause: `RadioSonarSetup` put each TextMeshPro directly on a new object under a plain Transform parent. That RectTransform saves x and y only as its anchored position, which was (0, 0), so once the Editor reloaded the scene from disk (after the crash at 09:26 that left `Assets/_Recovery/0.unity`) `Chalk_Bay_05/06` sat at x 0, y 0 (mid-floor) and the six `Dial_Right_*` labels and the caption left the knob. The committed scene (2d1aaa9 and later) already held the zeros; the earlier power-cut task did not touch these objects.
+- Changed: `Assets/Scripts/Editor/RadioSonarSetup.cs`: new `MakeWorldText`, a plain holder object carries the position and the TextMeshPro is a child `<name>_Text` at local zero; used by `MakeDialText` and `MakeChalk`.
+- `Assets/Scenes/SampleScene.unity` (setup menu rerun, saved): `Morse_Chalk_Chart › Chalk_Bay_05`, `Chalk_Bay_06` and `Radio_Dial_Right_Labels › Dial_Right_0/40/80/120/160/200`, `Dial_Right_Caption` rebuilt as holder (Transform) + `_Text` child (TextMeshPro, same text, font, size and material). Positions after reopening the scene from disk: chalk (−2.054, 1.260, 2.960) and (−2.054, 1.260, 3.720) (were (0, 0, z)); dial labels at x −1.346 on the knob. No collider, Rigidbody, prefab or ProjectSettings change.
+- Checks: compile 0 errors; scene reopened from disk with positions correct; Play Mode picture of the port wall shows the full A–M and N–Z chart (`Temp/chalk_fixed.png`, not committed).
+- Not changed: `Assets/_Recovery/` (the Editor's crash backup) is left for the user to keep or delete.
+- Status: uncommitted
+
+### 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power and come back with it
+- **Asked (user):** when the power is cut, the sonar and radio go off; when it returns, they come back.
+- Changed:
+  - `RadioSonarStation.cs`: `power` field (`PowerFuseStation`) and `Powered`; server `ServerTrackPower` (pause, shift unlockedAt, restart signalStart); `ServerAccepts` and `TurnKnob` refuse input without power; `TryGetMorse` false without power.
+  - `RadioSonarPresenter.cs`: CRT power-off / warm-up per screen (`UpdatePower`, `ApplyScreenPower`); lamp, lock pop and contact display off without power.
+  - `RadioAudio.cs`: static and Morse silent without power (`UpdateSignal(..., powered)`); new cues PowerOff, PowerOn.
+  - `StationInteractor.cs`: dead controls without power, hint "elektrik yok".
+  - `PowerFuseSetup.cs`: `LinkRadio`.
+- `Assets/Scenes/SampleScene.unity` (setup rerun, saved): `RadioSonarStation › RadioSonarStation › power` None → `PowerFuseStation`. The setup also re-saved the four lamp materials and the station and director objects with the same values. No collider, Rigidbody, prefab or ProjectSettings change.
+- Checks: compile 0 errors; EditMode 123/123; Play Mode host: screens off (alpha 0) in the outage; S, knob and direction input in the dark ignored; screens back and typing works after restore; Morse restarts (signalStart 120.2 → 130.5); console 0 warnings or errors. Pictures `Temp/radio_p1…p5_*.png` (not committed).
+- Not tested: two players, the open-timer pause over a real outage, the sounds by ear.
+- GDD: Sigorta kutusu and Radyo ve sonar updated; the "only the lights" decision replaced by the user's new one.
+- Status: uncommitted
+
+### 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Outage dims the sea light and darkens the chalk chart and dial numbers
+- **Asked (user):** darken the chalk Morse chart and dial labels in the outage (not too dark, but the lack of light must show), and turn down the strong light from the sea while the power is cut. The user tests the darkness themself.
+- Changed:
+  - `Assets/Scripts/Power/ShipPower.cs`: "dim" group (sea lights and reflector emission to a floor, TextMeshPro colours under the text roots), restored on disable or destroy; lights searched scene-wide.
+  - `PowerFuseConfig.cs`: new `outageSeaLight` 0.4 and `outageTextLevel` 0.3 (the asset takes the defaults).
+- Runtime only (restored afterwards): light intensities of `Bow_Water_Skylight` (4 → 1.6 in the outage), `Searchlight_Port/Starboard` (22 → 8.8), `Bow_Wide_Fill` (4 → 1.6); `Light_Reflector`/`.001` emission via property block; chalk and dial text colours. Scene, prefabs, ProjectSettings, colliders and Rigidbodies: no change.
+- Checks: compile 0 errors. Not checked in Play Mode: the user asked to test the darkness themself (one attempt ran before the host started and gave two "server not active" warnings from the test call, not from the code).
+- Status: uncommitted
+
+### 2026-11-28 10:02 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Handwritten notes in Caveat Brush; darker wire cabinet and card colours
+- **Asked (user):** the font used on the notes (fuse door note and the others) must be Caveat Brush like the chalk chart (which was already right); the wire cabinet and its instruction card, including the card's four colours, were far too bright: darker colours fitting a Soviet atmosphere.
+- Helpers: `unity-editor-mcp` skill (no Unity MCP tools in this session: Editor work NOT ASSESSED), `art-director` agent (palette), `project-docs-update` rules for paperwork.
+- Changed:
+  - New `Assets/Scripts/Editor/HandwrittenNotesSetup.cs`: menu *Under Pressure/Setup/Handwritten Notes (Caveat Brush)*, idempotent; hides 7 FBX text meshes and adds `Hand_<mesh>` holders with a Caveat Brush TextMeshPro child under the same parent; saves the font asset and the scene. Texts read from the Blender source (`Fuse_Door_Note_Text` body; the other meshes rendered from the FBX).
+  - Materials (`Assets/Models/Gemi/Materials`, `_BaseColor` and `_Color`, old → new): `UP_led_red` 0.55/0.09/0.07 → 0.42/0.08/0.06; `UP_led_green` 0.12/0.42/0.19 → 0.10/0.32/0.14; `UP_led_blue` 0.11/0.25/0.55 → 0.09/0.19/0.40; `UP_led_yellow` 0.78/0.60/0.08 → 0.58/0.44/0.07; `UP_wire_orange` 0.78/0.38/0.08 → 0.58/0.27/0.06; `UP_wire_white` 0.88/0.84/0.72 → 0.62/0.58/0.48; `UP_wire_black` 0.13/0.12/0.11 → 0.06/0.06/0.05; `UP_wire_purple` 0.47/0.21/0.52 → 0.34/0.15/0.38; `UP_note_white` 1/0.985/0.94 → 0.70/0.67/0.58; `UP_oldpaper` 1/1/1 → 0.60/0.54/0.42. These materials are used only by the wire cabinet, its card, cables and plugs, and (`UP_oldpaper`) the fuse sticky note.
+  - Docs: `MAIN_GDD.md` (Sigorta kutusu, Dümen elektriği, Son güncelleme, Değişiklik geçmişi), `CURRENT_STATE.md`, `SYSTEM_MAP.md`.
+- Scene / prefab / ProjectSettings: none changed by this task yet. When the user runs the menu, `SampleScene.unity` gets: `UnderPressure_Submarine` instance › `Fuse_Door_Note_Text`, `Sonar_Note_Hand`, `Wire_Note_Header`, `Wire_Note_Red/Green/Blue/Yellow_Letter` › active true → false; added `Hand_<same name>` › child `Hand_<name>_Text` › TextMeshPro (Caveat Brush SDF, colour 0.08/0.08/0.10/0.9, auto size) under `Fuse_Door_Pivot`, `Sonar_Crew_Note`, `Helm_Wire_Cabinet`. No collider or Rigidbody.
+- Checks: none in Unity (no Editor link, no Blender on this machine). Caveat Brush covers the Turkish letters and • —; it has no →, so the sonar note says "DIAL -> FAN". Not checked: compile, placement and facing of the new texts, readability in the outage and under the cabinet lamp, colour separation by eye.
+- Status: uncommitted
+
+### 2026-11-28 10:20 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Revert accidental ProjectSettings changes
+- **Asked (user):** the ProjectSettings changes pushed in 600e383 are not needed; restore them.
+- Changed (restored to 0d0510f): `ProjectSettings/ProjectSettings.asset` › PlayerSettings › preloadedAssets `[]` → `[InputSystem_Actions.inputactions]`; `ProjectSettings/VersionControlSettings.asset` › m_Mode `Unity Version Control` → `Visible Meta Files` (collab setting back as before).
+- Notes: the open Editor may write the same values again if it saves project settings; check `git status` before the next commit.
+- Status: committed
+
+### 2026-11-28 11:04 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Wire cabinet shapes become military icons
+- **Asked (user):** the triangle/square/star/pentagon on the wire cabinet sockets and on the card look out of place; replace them with the dog tag, medal, star and combat boot from the reference picture, polished and fitting the game.
+- Helpers: `art-director` agent (silhouettes, print and badge style), `unity-editor-mcp` skill (Editor work through the `unity` CLI), `project-docs-update` rules.
+- Mapping: Triangle → dog tag (künye), Square → medal, Star → star, Pentagon → combat boot. Card colour table unchanged (colours read from the old fill meshes' materials).
+- Changed:
+  - New `Assets/Scripts/Editor/WireCabinetIconsSetup.cs`: menu *Under Pressure/Setup/Wire Cabinet Military Icons*, idempotent. Draws the icons from signed distance shapes into textures; card = ink plate over a misregistered (0.04, −0.03 icon units), worn cable-colour fill with paper showing through; sockets = bevelled brass rim and one brass detail over dark enamel (normal + metallic/smoothness maps). Print colours: black fill → charcoal with a paper gap, white → cool off-white, orange lifted to stay apart from purple.
+  - New assets: `Assets/Models/Gemi/Textures/WireIcons/WireIcons_Card.png` (2048², 4×4), `WireIcons_Socket_Albedo/Normal/Mask.png` (2048×512), `WireCabinetIcons_Meshes.asset` (20 quads); materials `Assets/Models/Gemi/Materials/UP_wire_icons_card.mat` (URP Lit, transparent, no specular/reflections, out of depth/depth-normals/shadow passes) and `UP_wire_icons_socket.mat` (URP Lit, alpha clip 0.5, normal and metallic maps, no shadow pass).
+- `Assets/Scenes/SampleScene.unity` (setup run, saved): under `UnderPressure_Submarine` instance › `Station_Helm/Helm_Wire_Cabinet`:
+  - active true → false: `Wire_Note_<Red|Green|Blue|Yellow>_<Triangle|Square|Star|Pentagon>` and their `_Edge` (32), `Wire_Socket_<shape>_Shape` and `_Hole` (8);
+  - added 16 `WireIcon_Note_<row>_<DogTag|Medal|Star|Boot>` (MeshFilter + MeshRenderer, `UP_wire_icons_card`, 0.054 m quad, 0.4 mm in front of the paper) and 4 `WireIcon_Socket_<icon>` (`UP_wire_icons_socket`, 0.068 m quad, 1.5 mm in front of the iron plate); shadows off, receive on.
+  - No collider, Rigidbody, prefab or ProjectSettings change. Socket `_Pivot`, `_Base`, `_Plate` untouched.
+- Checks: compile 0 errors; edit-mode camera renders `Temp/wireicons_wide.png`, `_card.png`, `_sockets.png`, `_outage.png` (lights ×0.1 except cabinet/fuse lamps; icons stay readable), not committed. Found and fixed: pale squares behind each card icon (URP "preserve specular" on the transparent quad) → specular and reflections off.
+- Not checked: Play Mode, a real outage, Windows build, pixelation on.
+- Notes: the card's columns run triangle, star, square, pentagon (dog tag, star, medal, boot) while the sockets run triangle, square, star, pentagon top to bottom; this order comes from the model and was kept. Already modified before this task and not touched: font SDF assets, `UP_lamp_green.mat`, `ProjectSettings/VersionControlSettings.asset`, `under-pressure.slnx`.
+- Status: committed (Helm wire puzzle mechanic, branch v0.10-helm-wires)
+
+### 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
+- **Asked (user):** make the helm wire puzzle work: first fault around the 2nd minute, the next about 6 minutes later; random LED; a wrong cable lights its badge red and the puzzle restarts 2 s later (new random LED, chosen); a second mistake is a short circuit (sparks + sound + jolt + "KISA DEVRE", chosen) that cuts the power and restarts the 4-minute power timer; the fault goes on with a new LED after the short circuit (chosen); free crosshair, no puzzle camera; a test-only way to lower the view until crouching exists.
+- Helpers: `gameplay-programmer` agent (WirePuzzle/WireSolution + tests), `physics-programmer` agent (RopeSim + tests), skills `unity-vfx-game-feel` (sparks, flash, kick), `unity-editor-mcp` (the `unity` CLI drove the open Editor; no MCP relay in this session), `project-docs-update` rules.
+- Changed (code):
+  - New `Assets/Scripts/Wire/Logic/` (asmdef `UnderPressure.Wire.Logic`, no Unity refs): `WireSolution.cs`, `WirePuzzle.cs`, `RopeSim.cs`.
+  - New `Assets/Scripts/Wire/`: `WireCabinetConfig.cs`, `WireCabinetStation.cs` (NetworkBehaviour), `WireCabinetPresenter.cs`, `WirePlugControl.cs`.
+  - New `Assets/Scripts/Interaction/IAimDragTarget.cs`; new `Assets/Scripts/Editor/WireCabinetSetup.cs` (menu *Under Pressure/Setup/Wire Cabinet Station*).
+  - `Assets/Scripts/Power/PowerFuseStation.cs`: new `ServerShortCircuit()` (same outage path as `ServerForceOutage`; existing behaviour unchanged).
+  - `Assets/Scripts/Radio/StationInteractor.cs`: hold-and-drag for `IAimDragTarget`, `HelmStation` box looked through, static `Flash()` warning (reset at Play start, domain reload is off).
+  - `Assets/Scripts/Events/MandatoryEventDevKeys.cs`: F8 force wire fault, F7 make it due, hold C lowers the local camera pivot 0.4 m (debug builds only; not a mechanic).
+  - New tests `Assets/Tests/EditMode/Wire/` (asmdef `UnderPressure.Wire.Tests`): `WireSolutionTests`, `WirePuzzleTests`, `RopeSimTests`.
+- Changed (assets): new `Assets/Settings/Gameplay/WireCabinetConfig.asset`; `Assets/Models/Gemi/Textures/UP_spark_dot.png` (64², soft dot); `Assets/Models/Gemi/Materials/UP_wire_spark.mat` (URP Particles/Unlit, transparent additive).
+- `Assets/Scenes/SampleScene.unity` (setup run, saved): new root GameObject `WireCabinetStation` at (0, 0.465, 3.94) › NetworkIdentity (scene object), `WireCabinetStation` (config = WireCabinetConfig, power = PowerFuseStation), `WireCabinetPresenter` (powerAudio = PowerFuseStation's PowerAudio). At runtime only (not saved): trigger BoxColliders on the four `Wire_Plug_<c>_Pivot`, `WirePlugControl` on them, a spark ParticleSystem, a point light and a collision plane under `Helm_Wire_Cabinet`; material instances on `Helm_Status_Lens` and `WireIcon_Socket_*`. No Rigidbody, prefab or ProjectSettings change.
+- Docs: `MAIN_GDD.md` (Dümen elektriği rules ⬜ → 🟡, timing, wrong cable, short circuit, outage; Elektrik kesintisi cross-link; open questions narrowed to time limit, steering, cover), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md`.
+- Later in the same task: `RopeSim` got a grid broadphase (physics agent) and `Rope.BoxFreeTail` (main session): the last 6 joints of a held/plugged cable may leave the free-cable box, which ends short of the socket panel (x 0.39, z 3.92) and stretched the last segment to 11 cm. The presenter also pins the joint behind the plug so the cable leaves it straight, and the drag clamp now reaches the sockets. Config `iterations` 12 → 8 (asset too): 1.6 ms per step for the four cables in the Editor (2.5 ms at 12), only while the cables move (the simulation sleeps 3 s after the last change). Short-circuit light 7 → 3.5.
+- Checks: compile 0 errors; EditMode `UnderPressure.Wire.Tests` all pass in Unity (37 puzzle/solution + 10 rope). Play Mode host through server hooks: forced fault (Yellow LED, `Temp/wire_fault_yellow.png`); wrong cable → 2 s → new LED; second wrong → short circuit, `power-cut` recorded, outage, radio off, new LED (`Temp/wire_short.png`); insert in the dark refused; correct fuse → power back, next cut 253 s; four correct → solved, next fault 354 s. Through the presenter's drag path (the same calls the crosshair makes): grab (server holder = local player), drag, release onto the dog-tag socket → judged by the server; red medal badge while pending (`Temp/wire_badge_red.png`); plugged cables leave the plugs straight (`Temp/wire_plug_side2.png`, `Temp/wire_solved2.png`); short circuit in slow motion shows the flash and "KISA DEVRE / elektrik kesildi" (`Temp/wire_sparks.png`). Console: no new warnings or errors. Pictures not committed. Project index rebuilt.
+- Review fixes (same task): the server drops every held plug whenever the cabinet stops being workable (a timed power cut during a drag left the plug held for the other player); `CmdGrab`/`CmdHold` refuse NaN or positions more than 1.5 m from the cabinet; new test `BoxFreeTail_LetsTheLastJointsReachAPlugOutsideTheBox_WithoutStretch`; `MAIN_GDD.md` › Zorunlu eventler: the short-circuit outage starts at once (exception to the 1-minute gap, still recorded).
+- More checks: crosshair rays from the camera pivot to all four plugs, standing and 0.4 m lower, from 0.94 m and 0.59 m in front of the console: the first hit is the plug every time (1.1–1.7 m, reach 2.2 m), nothing solid in between. Grab then forced outage → holder 0, local hold cleared. Status lamp dark / red / green captured (`Temp/wire_lamp_states.png`). EditMode: all tests pass (Wire 48).
+- Not checked: a real mouse drag by a person (driven by code), the C key itself (the pivot drop was set by code), two players — NOT ASSESSED (needs a Windows build + KCP; the toolkit's MPPM scenarios are crewout's), a Windows build (emission variants), the sparks themselves.
+- Status: committed (Helm wire puzzle mechanic, branch v0.10-helm-wires)
+
+### 2026-11-28 10:34 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes (started on v0.10-oxygen-station, which another session then deleted without commits) — Sound list for the audio teammate; tense submarine ambience recorded
+- **Asked (user):** examine the project and list every sound the game should have (menu clicks, effects, music, tense submarine ambience) for the teammate doing audio, split into what Claude can produce and what must be found.
+- Helpers: `audio-director` agent (sound identity, ambience layers, music proposal, mix), `sound-designer` agent (event list), `project-docs-update` skill.
+- Changed: new `Docs/Ses/SES_LISTESI.md` (132 sounds: 22 existing synthesised, GDD status per row; Claude / mixed / find) and `Docs/Ses/Under_Pressure_Ses_Listesi.pdf` generated from it. `MAIN_GDD.md`: new section *Ses ve ortam* (tense ambience ⬜, main menu and music ❓), Son güncelleme, Değişiklik geçmişi. `PROJECT_CONTEXT.md`: the audio decision.
+- Scene / prefab / code / ProjectSettings / packages / colliders / Rigidbodies: none. `CURRENT_STATE.md` and `SYSTEM_MAP.md` unchanged (no implementation change).
+- Checks: the generator parsed every list row (unique ids, valid owner/status/priority/type values); its 22 existing sounds were matched by hand to the cues in `RadioAudio` and `PowerAudio`. Not checked: no sound was listened to; library licence notes come from a web search, not from each licence text.
+- Status: uncommitted
+
+### 2026-11-28 10:45 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Oxygen pressure station: rules in the GDD, new model, programmer notes
+- **Asked (user):** improve the oxygen dual-release model; paint 01-A / 02-B into the tanks; PRESSURE gauge and bar; two players push pump handles together to vent with a hiss; tanks swell and turn heated-iron red; green / yellow / red; alarm at 75 and a better placed warning; write the mechanic into the GDD with notes so teammates can continue. Five questions asked; the user accepted all recommendations.
+- Helpers: `quick-design` skill (questions), `level-designer` agent (beacon and horn placement), `blender-modeler` skill, Unity CLI per the `unity-editor-mcp` skill, `project-docs-update` skill.
+- Changed (Blender 5.3, background, scripted): `Source~/UnderPressure_Submarine.blend` and `UnderPressure_Submarine.fbx`. Only `Oxygen_Station` objects: removed 34 (old levers, hub nuts, pivot bosses, tank label plates, beacon and bracket, gauge ticks, unions), added 164 (pumps, hoses, nozzles, bar, gauge zones and numbers, rivets, ceiling beacon, klaxon, vent / horn / beacon empties). Rebuilt under the same names: bottles, bands, buckles, gauge, manifold, risers, tank lettering. Moved: `Oxygen_Release_A/B_Pivot` (now the pump slide, local height 1.16 → 1.42, 2.6 cm further from the board), needle pivot and `O2_SharedGauge`, release plates (+5.5 cm, text `A PUSH` / `B PUSH`), name plate (+1.8 cm), caution strip, stripes and toe rail (21.5 cm toward the aisle; text PULL → PUSH BOTH HANDLES TOGETHER); `O2_DeckPlinth` front extended to x 1.49.
+- Unity: FBX reimported; `UnderPressure_Submarine.fbx.meta` gains six material remaps. New `Materials/UP_o2_tank` (copy of `UP_sage`), `UP_o2_stencil` (of `UP_ink`), `UP_o2_seg_green/yellow/red` (of `UP_led_*`), `UP_o2_beacon_glass` (of `UP_smoked_glass`); tank, bar and glass have `_EMISSION` on with black emission. `UnderPressure_Submarine.prefab` › `O2_A/B_PressureBottle`, `_RetainingBand_0/1`, `_Buckle_0/1`, `_CylinderID_Print` (12 objects) › `MeshRenderer` + `MeshFilter` → `SkinnedMeshRenderer` (blend shape `Swell` 0, local bounds +8 cm); nothing else in the prefab changed. `SampleScene` not edited or saved. ProjectSettings, packages: none. Colliders and Rigidbodies: none (`OxygenStation` box unchanged and still encloses the station below the horn).
+- Added pictures `Source~/Previews/Oksijen_*.png`. Docs: `MAIN_GDD.md` (new section, three older lines, history), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md`, `TASKS.md`. No scripts changed, so the project index was not rebuilt.
+- Checks: re-export of the untouched `.blend` matched the shipped FBX (1464 objects, 0 differences) before editing; after: 1464 → 1594, no non-oxygen object removed, added or changed. Intersection scan (rest and swollen + pressed): only mounted parts, plinth / deck, old backboard / `Frame_05_Inner_Flange`. Unity: 0 missing materials, 0 dangling overrides, scene not dirty; needle, pump and swell checked numerically and in preview pictures. Play Mode (host, entered and stopped through the CLI): weight 90 on bottle B only bulged B and its lettering in the running scene, 0 console errors afterwards (the two older error entries are unknown-command calls from the CLI). Not tested: clicking, two players, build, alarm light, sound.
+- Notes / risks: another session worked in the same folder during this task (sound list; GDD *Ses ve ortam*, `Docs/Ses/`, its own log entry); its lines were not touched. An untracked `dev/` folder that was already there is left alone.
+- Status: uncommitted
+
+### 2026-11-28 11:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Oxygen station: new pump handles, alarm on the panel corners
+- **Asked (user):** (screenshot of a pump handle) the handles have problems, redesign them; the warning system ended up on the submarine's ceiling, it belongs to the oxygen panel: put it on the panel's top right and left corners, lighting yellow and red by state with a siren effect.
+- Helpers: `hard-surface` skill, Unity CLI per the `unity-editor-mcp` skill, `project-docs-update` skill.
+- Changed (Blender 5.3, background, rebuilt by script from the committed `.blend`): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. Handles: brass crosshead, steel bar and rod, two ribbed red grips with hand stops (rest height 1.42 → 1.43, travel 0.16 unchanged). The pipes behind the handles are gone (valves feed straight into the board; the gauge has two short stubs). Ceiling beacon and hull klaxon removed; new `O2_Alarm_L/R_*` units with pivots `Oxygen_Alarm_L/R_Yellow/Red_Pivot`; `Oxygen_Alarm_Horn_Point` moved to the top centre of the panel; the top rivets under the units removed. Against the committed model: 39 objects removed, 210 added, no non-oxygen object touched.
+- Unity: FBX reimported. `UnderPressure_Submarine.fbx.meta` › material remaps: `UP_o2_beacon_glass` out, `UP_o2_glass_yellow` and `UP_o2_glass_red` in. New `Materials/UP_o2_glass_yellow/red` (copies of `UP_smoked_glass`, `_EMISSION` on, emission black); the never-committed `UP_o2_beacon_glass.mat` deleted. Prefab not edited in this step (its 12 `SkinnedMeshRenderer` swaps still resolve). Scene, ProjectSettings, packages, Rigidbody and colliders: none.
+- Previews: `Source~/Previews/Oksijen_Basinc_020.png`, `_099.png`, `Oksijen_Alarm_Yeri.png` redone, `Oksijen_Kol.png` new (lamp and gauge states applied by hand in a preview copy).
+- Docs: `MAIN_GDD.md` (station model, alarm rule, open item about an aft lamp retired), `PROJECT_CONTEXT.md`, `SYSTEM_MAP.md`, `TASKS.md`, `CURRENT_STATE.md`.
+- Checks: intersection scan (rest and swollen + pressed) PASS apart from mounted parts, plinth / deck and the old backboard / `Frame_05_Inner_Flange`; Unity 1,412 renderers, 0 bad materials, 0 dangling overrides, scene not dirty, 0 console errors. Not tested: Play Mode, clicking, two players, a build, lamps and siren in play (no code yet).
+- Notes: the Editor asset save at 11:02 also rewrote `Assets/Fonts/CaveatBrush/Caveat Brush SDF.asset` and `PTMono/PT Mono SDF.asset` (dynamic glyph, kerning and atlas data only; both clean before this step); both restored to the committed version.
+- Status: uncommitted
+
+### 2026-11-28 11:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Oxygen station: hose joints raised into the model
+- **Asked (user):** apply the hose ferrule nudge made in the Editor to the model ("Evet, işle").
+- Changed (Blender 5.3 script, rebuilt from the committed `.blend`): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. `O2_A_HoseFerrule` z 1.0100 → 1.0180, `O2_B_HoseFerrule` z 1.0100 → 1.0162 (the values in the open scene); the start of `O2_A/B_FeedHose` raised by the same amount so hose and ferrule stay concentric. Nothing else differs from the previous export.
+- Unity: FBX reimported. `SampleScene` (open, not saved) › `O2_A/B_HoseFerrule` › Transform: the two unsaved `m_LocalPosition.z` instance overrides reverted, positions unchanged. Scene file on disk not modified; prefab, ProjectSettings, colliders: none.
+- Checks: FBX diff 4 objects changed, none added or removed; intersection scan unchanged; close-up renders of both joints; Unity 0 bad materials, 12 swelling parts, 205 overrides with 0 dangling. Not tested: Play Mode, a build.
+- Notes: the open scene also has six unsaved removals made in the Editor, not by this task: `O2_A/B_VentNeck`, `_VentHorn`, `_VentThroat` (blow-off nozzles). Left as they are; not applied to the model.
+- Status: uncommitted
+
+### 2026-11-28 11:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Oxygen station: blow-off nozzles removed
+- **Asked (user):** remove the vent nozzles deleted in the open scene from the model too ("Evet, kaldır").
+- Changed (Blender 5.3 script, rebuilt from the committed `.blend`): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. Removed `O2_A/B_VentNeck`, `_VentHorn`, `_VentThroat`; `Oxygen_Vent_A/B_Point` moved to the outer face of each valve block (station x ∓0.6435 in Blender, y −0.1873, z 1.027). Nothing else differs from the previous export.
+- Unity: `SampleScene` (open, not saved) › the six unsaved removed-GameObject entries reverted, then the FBX reimported without those parts. A copy of the open scene saved to `Temp/` is identical to the saved `SampleScene.unity` (copy deleted afterwards); the scene file on disk was not written. Prefab, ProjectSettings, colliders: none.
+- Previews: the four `Source~/Previews/Oksijen_*.png` redone.
+- Checks: FBX diff 6 removed, 2 moved, no non-oxygen change against the committed model; intersection scan unchanged; Unity 1,406 renderers, 0 bad materials, 12 swelling parts, 205 overrides with 0 dangling, 40 removed / 13 added as committed, 0 console errors. Not tested: Play Mode, a build.
+- Status: uncommitted
+
+### 2026-11-28 11:43 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Oxygen alarm: yellow goes out at 90
+- **Asked (user):** yellow lamps go out when the red ones light at 90 % ("Evet, sönsün").
+- Changed: `MAIN_GDD.md` (alarm rule, open item closed, history), `PROJECT_CONTEXT.md`, `SYSTEM_MAP.md`, `TASKS.md`.
+- Scene, prefab, model, ProjectSettings, Rigidbody and colliders: none.
+- Checks: documentation only; not tested (no lamp code yet).
+- Status: uncommitted
+
+### 2026-11-28 12:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Periscope: inner model, turning outer head, rules in the GDD
+- **Asked (user):** a periscope at the spot on the screenshot (in front of the passage door); the outer one already exists. Above head height, aimed at → slides down a little and asks for E; in use eyes to the eyepiece and both hands on it, no walking, 360° with the mouse (bow visible too), E or Esc to leave, the other player sees it; looking aft while moving the propeller must be seen turning; binocular view is a later mechanic. Model and GDD only, programmers implement from the GDD.
+- Helpers: `hard-surface` skill (model), Unity CLI per the `unity-editor-mcp` skill, `project-docs-update` skill. No design agent: the rules were dictated by the user.
+- Changed (Blender 5.3, background script on the current `.blend`): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. New collection and group `Station_Periscope` (35 objects: well flange, sleeve, gland, bolts, nuts, bearing ticks; `Periscope_Train_Pivot` > `Periscope_Lift_Pivot` > tube, collar, body, band, eyepiece ring, eye cup, lens, brow pad, pointer, ID plate, L/R handle bracket, arm, grip, knob; points `Periscope_Eye_Point`, `_Grip_L/R_Point`, `_Stand_Point`, `_Lift_Hover`, `_Lift_InUse`), column at Blender (0.45, −0.59), beside `Overhead_Fluorescent_02` (the mast line x 0 runs through that lamp). New `Periscope_Head_Train_Pivot` (0, −0.59, 6.42) and `Periscope_View_Point` under `Sail_And_Deck`; `Observation_Head`, `Optical_Glass`, `Mast_Tip` re-parented under the pivot, world transforms unchanged. Existing `UP_*` materials only.
+- Unity: FBX reimported only. `UnderPressure_Submarine.fbx.meta`, prefab, `SampleScene` (already dirty from earlier unsaved Editor edits, not saved), ProjectSettings, packages: none. Rigidbody and colliders: none (no collider for the periscope yet).
+- Previews: `Source~/Previews/Periskop_Kapidan.png`, `_Dinlenme.png`, `_Nisan.png`, `_Kullanimda.png`, `_Kic_Gorusu.png` (Eevee, poses set in the preview run only).
+- Docs: `MAIN_GDD.md` (new section *Periskop*, Son güncelleme, history), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md` (hookup table), `TASKS.md`. No scripts, index not rebuilt.
+- Checks: export settings confirmed first (re-export of the untouched file with Smoothing = Face matched the shipped FBX size to 16 bytes and object for object); FBX diff after: 35 added, 3 re-parented, nothing else changed. Intersection scan at 0/90/180/270° × rest / hover (−0.10) / in use (−0.40): only ceiling-mounted parts in `Crown_Sheet_03` and the tube passing up through its own flange. Line of sight from the outer head to the propeller: upper blades clear, hub behind `Tail_Stabilizer_1`. Unity: 1,455 renderers, 0 bad materials, 35 periscope transforms in the model and the prefab instance, pivot axes measured (local Z = up, local Y = bow), prefab / meta / scene files not modified, console errors only the CLI's unknown-command entries. Not tested: Play Mode, gameplay (none yet), two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 13:01 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Periscope moved to the aft compartment ceiling
+- **Asked (user):** (screenshot with a circle) move the periscope to the aft compartment ceiling between the lamp and the passage door.
+- Helpers: `hard-surface` skill (placement check), Unity CLI per the `unity-editor-mcp` skill, `project-docs-update` skill.
+- Changed (Blender 5.3, background script): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. `Station_Periscope` moved (0.45, −0.59, 0) → (0, −2.00, 0) with all its children; the six ceiling-mounted parts (flange, sleeve, gland, bolts, nuts, ticks) raised 1.5 cm because `Crown_Sheet_02` is higher there (3.00 at the centre vs 2.97). Pivot heights, travel and eye height unchanged. The outer head pivot stays on the mast. Nothing else differs from the previous export.
+- Unity: FBX reimported only. Prefab, `.meta`, `SampleScene`, ProjectSettings, packages: none. Rigidbody and colliders: none.
+- Previews: the five `Source~/Previews/Periskop_*.png` redone at the new spot.
+- Docs: `MAIN_GDD.md` (model line, Son güncelleme, history), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md` (my entries from this morning updated).
+- Checks: free ceiling there y −2.64 (lamp end) … −1.35 (bulkhead flange); intersection scan at 0/90/180/270° × rest / hover / in use finds only the flange in `Crown_Sheet_02` and the tube through its own flange; FBX diff: only periscope objects changed; Unity 1,455 renderers, 0 bad materials, 35 periscope transforms, prefab / meta / scene files not modified. Not tested: Play Mode, two players, a build.
+- Status: uncommitted
+
+### 2026-11-28 13:03 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes — Periscope: open tube ends closed (see-through in Unity)
+- **Asked (user):** (screenshot of the eyepiece) these parts are 2D, their back shows through in Unity.
+- Cause: `Periscope_Eye_Cup`, `Periscope_Well_Sleeve` and `Periscope_Well_Gland` were tubes with one end left open, so single-sided walls showed their culled back from that side.
+- Changed (Blender 5.3, background script): `Source~/UnderPressure_Submarine.blend`, `UnderPressure_Submarine.fbx`. The open end of each of the three tubes bridged with a ring of faces (open edges 32 / 40 / 40 → 0, all manifold, normals outward by signed volume); no other mesh had open edges or inverted normals. Nothing else differs from the previous export (FBX diff: face counts of the three parts only).
+- Unity: FBX reimported only. Prefab, `.meta`, `SampleScene`, ProjectSettings, packages: none. Rigidbody and colliders: none.
+- Previews: new `Source~/Previews/Periskop_GozKapagi.png`, `Periskop_Kilif.png` (close-ups).
+- Checks: Blender close-up render shows the eye cup solid from the side; Unity 1,455 renderers, 0 bad materials, 35 periscope transforms, prefab / meta / scene files not modified. Not checked in the Unity Game view.
+- Status: uncommitted
+
+### 2026-11-28 13:09 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Merge v0.11-o2-periskop into v0.10-helm-wires
+- **Asked (user):** merge `v0.11-o2-periskop` into `v0.10-helm-wires` without losing either side's work (wire cabinet symbols and puzzle from v0.10, oxygen station and periscope from v0.11).
+- Helpers: `unity-yaml-merge` skill (object-by-object rules, GUID checks), `unity-editor-mcp` skill (no Unity MCP tools connected in this session, so the Editor check was not run).
+- Branches: ours `e69df33` (v0.10, helm wire puzzle + military icons), theirs `adbfd02` (v0.11, oxygen station + periscope models, sound list); merge base `9fcea66`.
+- Overlap: only docs. No file under `Assets/` was changed on both sides: `SampleScene.unity`, scripts, wire assets come from v0.10 unchanged; `UnderPressure_Submarine.fbx/.fbx.meta/.prefab/.blend`, the `UP_o2_*` materials, previews, `Docs/Ses/*`, `TASKS.md` come from v0.11 unchanged.
+- Conflicts resolved (5 files, 7 hunks, nothing dropped):
+  - `MAIN_GDD.md`: *Son güncelleme* → the later one (13:01); the mandatory-event paragraph keeps v0.10's short-circuit exception and adds v0.11's "Oksijen basıncı bu kuralın dışındadır" sentence; the *Oksijen basınç istasyonu* section from v0.11 kept; *Değişiklik geçmişi* lines from both sides sorted by time.
+  - `CURRENT_STATE.md`, `SYSTEM_MAP.md`, `PROJECT_CONTEXT.md`, `WORKLOG.md`: both sides' entries kept (v0.10 first, then v0.11). v0.11's WORKLOG entries still say `Status: uncommitted`; they were committed in `adbfd02` (left as written, append-only rule).
+- Checks: no duplicate GUID among tracked `.meta` files; v0.11's prefab diff only adds (two empty lists replaced); v0.11's FBX change is 35 periscope objects added and 3 outer periscope head parts re-parented, none of them a wire cabinet object the scene overrides; `SampleScene` still references the submarine prefab by the same GUID.
+- Not checked: the merged project in the Unity Editor (reimport, compile, missing references in `SampleScene`, wire puzzle in Play Mode). Scene, prefab, ProjectSettings, Rigidbody, collider: no change made by the merge itself.
+- Status: committed (merge commit on v0.10-helm-wires)
+
+### 2026-11-28 13:12 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Brighter helm status lamp
+- **Asked (user):** the red/green status lamp in front of the wheel (fault / repaired) is hard to see; make it brighter.
+- Helpers: none called. A one-value tuning change; the `unity-vfx-game-feel` skill was not needed. The lamp's glow comes from the lens emission and the cabin's Bloom (`Cabin_Look_Profile`: threshold 0.95, intensity 0.35). No light was added, because the per-object additional light budget is already in use.
+- Changed: `Assets/Settings/Gameplay/WireCabinetConfig.asset` › `statusEmission` 2.2 → 8; `Assets/Scripts/Wire/WireCabinetConfig.cs` default 2.2f → 8f; `Assets/Scripts/Wire/WireCabinetPresenter.cs` fallback 2.2f → 8f. Colours unchanged.
+- Scene, prefab, ProjectSettings, Rigidbody, collider: none.
+- Not checked: in the Editor (no Unity MCP in this session); how it looks in Play Mode (F8 forces the fault for red).
+- Status: committed
+
+### 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code; scene setup pending)
+- **Asked (user):** answers to the four open oxygen questions (bar lit in a cut, on the battery; a lone player's pump does not move and they are told a second player is needed; use the current continuous system, drop the old rule; at 100 % "oxygen gone" text and the game restarts) and build the mechanic with game feel and polish.
+- Helpers: `gameplay-programmer` agent (pure rules + 37 tests), `unity-vfx-game-feel` skill (layered burst, steam, feedback timing), `network-programmer` agent (review of the netcode and the restart: 3 bugs found and fixed), `unity-yaml-merge` not needed, `unity-editor-mcp` skill (no Unity MCP tools in this session, so no Editor run), `project-docs-update` rules followed by hand.
+- Changed (code):
+  - New `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` + asmdef `UnderPressure.Oxygen.Logic` (no Unity refs): fill curve, vent, NeedsRelease, burst.
+  - New `Assets/Scripts/Oxygen/`: `OxygenConfig.cs`, `OxygenStation.cs` (NetworkBehaviour, server rules, SyncVars, Commands, Rpc, restart via `ServerChangeScene`), `OxygenPresenter.cs` (needle, bar, swell, heat, alarm lamps, pumps, steam, burst particles, blast light, game-over overlay), `OxygenAudio.cs` (synthesised siren, hiss, groans, pump, valve, blast, ringing), `OxygenPumpControl.cs` (`IAimDragTarget`).
+  - New `Assets/Scripts/Editor/OxygenStationSetup.cs`: menu *Under Pressure/Setup/Oxygen Pressure Station* (config asset, `UP_o2_steam.mat`, links spark material and VT323, creates `OxygenPressureStation` at the middle of `Oxygen_Station`, saves the scene).
+  - `Assets/Scripts/Radio/StationInteractor.cs`: the crosshair looks through the `OxygenStation` block collider.
+  - `Assets/Scripts/Events/MandatoryEventDevKeys.cs`: F6 oxygen pressure 74/89/98 %, F5 stand-in partner.
+  - `Assets/Scripts/Multiplayer/UPNetworkManager.cs`: `OnServerSceneChanged` clears `networkSceneName`; `Start`/`Update` skip a duplicate manager. `Assets/Scripts/Events/MandatoryEventDirector.cs`: newest instance takes over (scene reload order).
+  - New tests `Assets/Tests/EditMode/Oxygen/` (asmdef `UnderPressure.Oxygen.Tests`): 37.
+  - .meta files for the new scripts and folders (Unity had already made the folder and asmdef ones; GUIDs checked, no duplicates).
+- Scene, prefab, ProjectSettings, packages, Rigidbody, collider: none changed in this task. The setup menu, when run, adds a scene GameObject `OxygenPressureStation` (NetworkIdentity, OxygenStation, OxygenPresenter) and two assets; at runtime the presenter adds trigger BoxColliders on `Oxygen_Release_A/B_Pivot`.
+- Docs: `MAIN_GDD.md` (Oksijen basınç istasyonu ⬜ → 🟡, the four decisions, feel, dev keys, the ❓ line closed, Son güncelleme, history), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md`; project index rebuilt.
+- Checks: the new and changed C# compiled outside Unity with dotnet against the 6000.6 engine DLLs and the project's Mirror/Steam assemblies (0 errors, 0 warnings, no weaver); the open Editor also recompiled the first version with the Mirror weaver, no CS or weaver error in `Logs/Editor.log`. The 37 rule tests pass under dotnet/NUnit (not the Unity Test Runner).
+- Not checked: the setup menu, Play Mode, part names found at runtime, the swelling (one earlier test saw cylinder A not bulge), how the effects and sounds look and sound, two players, the restart over Steam, a build (`_EMISSION` variants).
+- Status: committed
+
+### 2026-11-28 13:43 (UTC+3) — Turan (Claude Code) — branch v0.12-oxygen-station — Oxygen station set up in the scene (by the user), new branch
+- **Asked (user):** open a new branch and push.
+- The user ran *Under Pressure/Setup/Oxygen Pressure Station* in the Editor. Committed its result:
+  - `Assets/Scenes/SampleScene.unity`: new root GameObject `OxygenPressureStation` (NetworkIdentity, OxygenStation › config = OxygenConfig, OxygenPresenter). No Rigidbody or collider.
+  - New `Assets/Settings/Gameplay/OxygenConfig.asset`, `Assets/Models/Gemi/Materials/UP_o2_steam.mat`.
+- Left out (Editor drift, not part of this task): the three font SDF assets, `UP_wire_spark.mat` (re-serialised by the Editor), `ProjectSettings/VersionControlSettings.asset`, `under-pressure.slnx`.
+- Not checked: Play Mode.
+- Status: committed, pushed (branch v0.12-oxygen-station)
+
+### 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.8-helm-drive with v0.12-oxygen-station
+- Asked: new merge branch, merge v0.8-helm-drive without losing anything; ask on conflicts; the crosshair (and hand icon) from v0.8, everything else from the other branch.
+- Branch: `v0.13-merge` from v0.8-helm-drive (53e6d27), merged `origin/v0.12-oxygen-station` (21564ea; contains v0.9-power-notes, v0.10-helm-wires, v0.11-o2-periskop). The user's own uncommitted Editor changes were stashed first (`stash@{0}`: SampleScene m_IsActive overrides, URP/Graphics settings, Build Profiles) and restored after.
+- Conflicts and how they were resolved:
+  - `Assets/Scenes/SampleScene.unity`: object-by-object (unity-yaml-merge): 52 objects identical, 17 only ours, 213 only theirs, 0 deleted; the only object both changed was SceneRoots → union (2 ours + 7 theirs). Dangling local references 0; NetworkIdentity sceneIds unique.
+  - `Assets/Scripts/Player/PlayerAvatar.cs`: both kept (ViewKick × lean × impact shake). `PlayerMotor.cs`: both members kept.
+  - `Assets/Settings/Gameplay.meta` (add/add folder meta): theirs (no asset references the folder GUID).
+  - `MAIN_GDD.md`: Son güncelleme set to now; change history lines from both sides in time order. `WORKLOG.md`, `CURRENT_STATE.md`, `PROJECT_CONTEXT.md`, `SYSTEM_MAP.md`: both sides kept (ours, then theirs).
+  - `.claude/project-index/index/*`: regenerated.
+  - Auto-merged: `Assets/Prefabs/Player.prefab` (PlayerInteractor and StationInteractor both on the player).
+- Changed for the crosshair decision: `Assets/Scripts/UI/CrosshairHUD.cs` (+ SetStationHand; hand = helm or station), `Assets/Scripts/Radio/StationInteractor.cs` (no own dot/ring; LateUpdate asks for the hand icon).
+- Scene/prefab/ProjectSettings: no change beyond the merge itself.
+- Checks: see CURRENT_STATE "Merge v0.8-helm-drive + v0.12-oxygen-station".
+- Status: committed; pushed with branch v0.13-merge

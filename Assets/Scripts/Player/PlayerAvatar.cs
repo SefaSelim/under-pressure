@@ -97,7 +97,8 @@ namespace UnderPressure.Player
         {
             if (!isLocalPlayer || viewCamera == null || motor == null || motor.cameraPivot == null)
                 return;
-            Quaternion rot = motor.cameraPivot.rotation;
+            // Station view kick (v0.12: oxygen burst etc.) on top of the head pose.
+            Quaternion rot = motor.cameraPivot.rotation * ViewKick.Evaluate(Time.deltaTime);
             if (drive == null)
                 drive = FindAnyObjectByType<SubmarineDrive>();
             if (drive != null && drive.settings != null)

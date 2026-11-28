@@ -47,6 +47,9 @@ namespace UnderPressure.Player
         /// <summary>True when local input is blocked (window unfocused, overlay open, cursor free).</summary>
         public bool InputIsBlocked => InputBlocked;
 
+        /// <summary>Set by a station while the player drags a knob: no looking.</summary>
+        [System.NonSerialized] public bool lookLocked;
+
         CharacterController controller;
         InputAction moveAction;
         InputAction lookAction;
@@ -100,7 +103,7 @@ namespace UnderPressure.Player
             bool blocked = InputBlocked;
 
             // Look: yaw on the body, pitch on the camera pivot. Mouse delta is already per frame.
-            Vector2 look = !blocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
+            Vector2 look = !blocked && !lookLocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
             transform.Rotate(0f, look.x * lookSensitivity, 0f, Space.Self);
             localPitch = Mathf.Clamp(localPitch - look.y * lookSensitivity, -pitchLimit, pitchLimit);
             if (cameraPivot != null)

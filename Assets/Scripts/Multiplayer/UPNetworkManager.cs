@@ -42,6 +42,8 @@ namespace UnderPressure.Multiplayer
         public override void Start()
         {
             base.Start();
+            if (singleton != this)
+                return; // the copy in a reloaded scene (restart): the kept manager already runs
             string ip = ArgumentValue(ConnectArgument);
             if (!string.IsNullOrEmpty(ip))
             {
@@ -61,6 +63,8 @@ namespace UnderPressure.Multiplayer
         public override void Update()
         {
             base.Update();
+            if (singleton != this)
+                return;
             if (rehostAt > 0f && Time.unscaledTime >= rehostAt)
             {
                 rehostAt = -1f;
@@ -168,6 +172,15 @@ namespace UnderPressure.Multiplayer
                     transport = ipTransport;
             }
             Transport.active = transport;
+        }
+
+        // ServerChangeScene (the oxygen burst restarts the game by reloading the cabin) leaves the static
+        // networkSceneName set; a client joining later would then be told to load the scene again after it already
+        // spawned, and get a second player. There is only one scene: forget the name once the reload is done.
+        public override void OnServerSceneChanged(string sceneName)
+        {
+            base.OnServerSceneChanged(sceneName);
+            networkSceneName = "";
         }
 
         // The host takes the first start position (by name), the friend the second.

@@ -103,13 +103,33 @@ namespace UnderPressure.UI
         /// <paramref name="available"/> false draws it faded (someone else holds it).</summary>
         public void SetHandIcon(bool visible, bool available = true)
         {
+            helmHand = visible;
+            helmAvailable = available;
+            ApplyHand();
+        }
+
+        /// <summary>
+        /// The ship's stations (radio and sonar, fuse panel, wire cabinet, oxygen pumps) ask for the same hand icon
+        /// while a control of theirs is under the crosshair or held; their own labels and warnings stay theirs.
+        /// </summary>
+        public void SetStationHand(bool visible)
+        {
+            stationHand = visible;
+            ApplyHand();
+        }
+
+        bool helmHand, helmAvailable = true, stationHand;
+
+        void ApplyHand()
+        {
             if (hand == null)
                 return;
+            bool visible = helmHand || stationHand;
             if (hand.enabled != visible)
                 hand.enabled = visible;
             RefreshCrosshair();
             Color c = hand.color;
-            float a = available ? 1f : handBusyAlpha;
+            float a = helmHand && !helmAvailable && !stationHand ? handBusyAlpha : 1f;
             if (!Mathf.Approximately(c.a, a))
                 hand.color = new Color(c.r, c.g, c.b, a);
         }

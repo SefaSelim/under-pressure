@@ -31,8 +31,11 @@ namespace UnderPressure.EditorTools
         const string ButtonMatPath = "Assets/Models/Helm/Materials/UP_torpedo_fire_button.mat";
         const string GemiMat = "Assets/Models/Gemi/Materials/";
         const string LabelFontPath = "Assets/Fonts/PTMono/PT Mono SDF.asset";
-        // on the joystick module plate, right of the stick's square box (plate top 0.012 in the module's local space)
-        static readonly Vector3 ButtonLocal = new Vector3(0.12f, 0.012f, -0.025f);
+        // On the joystick module plate, mirrored with the stick about the plate's centre (the stick's box is at local
+        // x -0.095, z 0.018; plate top at y 0.008). Twice its first size, with a wider base (user, 2026-11-29).
+        static readonly Vector3 ButtonLocal = new Vector3(0.095f, 0.008f, 0.018f);
+        const float ButtonScale = 2f;
+        const float ButtonBaseWiden = 1.3f;
 
         [MenuItem("Under Pressure/Setup/Torpedo Station")]
         public static string RunAll()
@@ -124,18 +127,20 @@ namespace UnderPressure.EditorTools
             var root = new GameObject(ButtonName);
             root.transform.SetParent(joystick.transform, false);
             root.transform.localPosition = ButtonLocal;
-            Part(root.transform, "Fire_Button_Base", PrimitiveType.Cylinder, new Vector3(0f, 0.006f, 0f), new Vector3(0.062f, 0.006f, 0.062f), iron);
+            root.transform.localScale = Vector3.one * ButtonScale;
+            Part(root.transform, "Fire_Button_Base", PrimitiveType.Cylinder, new Vector3(0f, 0.006f, 0f),
+                 new Vector3(0.062f * ButtonBaseWiden, 0.006f, 0.062f * ButtonBaseWiden), iron);
             Part(root.transform, "Fire_Button_Bezel", PrimitiveType.Cylinder, new Vector3(0f, 0.0145f, 0f), new Vector3(0.050f, 0.0025f, 0.050f), dark);
             var cap = new GameObject("Fire_Button_Cap");
             cap.transform.SetParent(root.transform, false);
             cap.transform.localPosition = new Vector3(0f, 0.017f, 0f);
             Part(cap.transform, "Fire_Button_Cap_Body", PrimitiveType.Cylinder, new Vector3(0f, 0.0045f, 0f), new Vector3(0.040f, 0.0045f, 0.040f), red);
             Part(cap.transform, "Fire_Button_Cap_Dome", PrimitiveType.Sphere, new Vector3(0f, 0.009f, 0f), new Vector3(0.040f, 0.013f, 0.040f), red);
-            Part(root.transform, "Fire_Button_Plate", PrimitiveType.Cube, new Vector3(0f, 0.00075f, -0.052f), new Vector3(0.052f, 0.0015f, 0.017f), paper);
+            Part(root.transform, "Fire_Button_Plate", PrimitiveType.Cube, new Vector3(0f, 0.00075f, -0.0475f), new Vector3(0.052f, 0.0015f, 0.017f), paper);
 
             var label = new GameObject("Fire_Button_Label");
             label.transform.SetParent(root.transform, false);
-            label.transform.localPosition = new Vector3(0f, 0.0017f, -0.052f);
+            label.transform.localPosition = new Vector3(0f, 0.0017f, -0.0475f);
             label.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);   // lies on the plate, read from the player's side
             var tmp = label.AddComponent<TextMeshPro>();
             tmp.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(LabelFontPath);

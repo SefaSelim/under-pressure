@@ -526,3 +526,9 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - No mandatory event starts while another is running (power out, wire fault, torpedo wave); after it ends a random 15–35 s calm, plus the old 60 s between starts. Each event's own timer is unchanged.
 - The American submarine fires every 45 s (was 30).
 - The red top-of-screen warning shows once for 2 s with one quiet beep per new stage.
+
+## 2026-11-29 02:39 (UTC+3) — Hidden event autopilot, joystick, fire button, voices and subtitles
+
+- While a mandatory event runs the sub is quietly steered toward the nearest passage (≤ 4 °/s extra turn; wheel and lean do not show it); manual again when it ends.
+- Torpedo joystick works like the wheel (view free, crosshair point drives the tilt); fire button twice as big, mirrored with the stick on a wider plate.
+- Intro voice normalised to the radio lines' loudness; tutorial subtitles are the user's texts, paged by sentence; torpedo warning shows once per detection, not every volley.

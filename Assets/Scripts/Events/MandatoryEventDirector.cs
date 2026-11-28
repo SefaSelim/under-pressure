@@ -88,6 +88,9 @@ namespace UnderPressure.Events
                 Debug.Log($"[Events] '{id}' is over; calm for {d.gate.CurrentCalm:F0} s before the next event.");
         }
 
+        /// <summary>True while any mandatory event is reported running (server).</summary>
+        public static bool AnyRunning => Instance != null && Instance.gate != null && Instance.gate.ActiveCount > 0;
+
         /// <summary>Records that a mandatory event started now (forced starts record too).</summary>
         public static void MarkBegun(string id)
         {

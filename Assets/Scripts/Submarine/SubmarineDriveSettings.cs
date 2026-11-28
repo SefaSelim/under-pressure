@@ -27,6 +27,16 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Heading change at full wheel lock and reference speed, degrees per second (scales with speed).")]
         public float maxTurnRate = 10f;
 
+        [Header("Quiet autopilot during events (not shown to the players)")]
+        [Tooltip("While a mandatory event runs, the submarine is gently steered along the nearest passage.")]
+        public bool autopilotDuringEvents = true;
+        [Tooltip("Largest extra turn the autopilot adds, degrees per second (full wheel is maxTurnRate).")]
+        public float autopilotMaxTurn = 4f;
+        [Tooltip("Extra turn per degree of heading error, per second.")]
+        public float autopilotGain = 0.6f;
+        [Tooltip("It aims at the point this far ahead on the nearest passage's centre line, metres.")]
+        public float autopilotLookAhead = 14f;
+
         [Header("Nose and depth")]
         [Tooltip("Nose angle at full nose lever, degrees.")]
         public float maxNoseAngle = 10f;
@@ -128,7 +138,7 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Torpedoes in every later volley (stage 4 on), min and max.")]
         public Vector2Int detectionLaterVolley = new Vector2Int(7, 8);
         [TextArea] public string detectionModuleWarning = "TESPİT EDİLDİK! Bir modül arızalandı — HEMEN DALIN (DIFF ileri)";
-        [TextArea] public string detectionTorpedoWarning = "TORPİDO ATEŞLENDİ ×{0}! — HEMEN DALIN";
+        [TextArea] public string detectionTorpedoWarning = "TORPİDO ATEŞLENDİ! — HEMEN DALIN";   // no volley count: shown once, not again every 10 s (user, 2026-11-29)
 
         [Header("Surfacing at the exit (MAIN_GDD: Kanyon ağı › Çıkış)")]
         [Tooltip("The submarine starts to surface by itself this far past the canyon's end (into the open ocean), metres.")]

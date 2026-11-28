@@ -89,6 +89,8 @@ namespace UnderPressure.SubmarineSystems
         /// <summary>Engine held (the start-of-game tutorial): the submarine stays still whatever the speed lever says;
         /// when released it speeds up to the lever's notch as usual. Set on the server.</summary>
         [SyncVar] public bool engineHeld;
+        /// <summary>Server-set: a mandatory event runs, so the quiet autopilot helps steer (never shown).</summary>
+        [SyncVar] public bool eventAssist;
         /// <summary>Past the canyon's end, in the open ocean: the submarine rises to the surface by itself and the
         /// controls no longer steer it (MAIN_GDD: Kanyon ağı › Çıkış). Set on the server.</summary>
         [SyncVar] public bool surfacing;
@@ -126,6 +128,10 @@ namespace UnderPressure.SubmarineSystems
         // ---- public read-outs (gauges, camera)
         public float SimHeading => simHeading;
         public float SimDepth => simDepth;
+
+        readonly HelmAutopilot autopilot = new HelmAutopilot();
+        /// <summary>Server: the quiet autopilot steered this frame (for checks only; never shown).</summary>
+        public bool AutopilotActive { get; private set; }
         public float SimSpeed => simSpeed;
         public float SimNose => simNose;
         /// <summary>The simulated position (x, depth, z), simulation space.</summary>
@@ -409,7 +415,18 @@ namespace UnderPressure.SubmarineSystems
             contactMemory = Mathf.Max(0f, contactMemory - dt);
             float steerSpeed = contactMemory > 0f ? Mathf.Max(simSpeed, settings.NotchSpeed(notch)) : simSpeed;
             yawRecoil *= Mathf.Exp(-settings.recoilDamping * dt);
-            simHeading += (TurnRate(wheelAngle, steerSpeed) + yawRecoil) * dt;
+            // While a mandatory event runs, a quiet autopilot nudges the bow along the nearest passage (the wheel and
+            // the hull's lean do not show it); manual only again the moment no event runs (MAIN_GDD: Sürüş).
+            if (isServer)
+            {
+                bool on = settings.autopilotDuringEvents && UnderPressure.Events.MandatoryEventDirector.AnyRunning;
+                if (eventAssist != on) eventAssist = on;   // synced so clients predict the same turn
+            }
+            float assist = 0f;
+            if (eventAssist && !surfacing && !engineHeld)
+                assist = autopilot.TurnRate(canyonMap, simPosition, simHeading, simSpeed, settings, (float)NetworkTime.time);
+            AutopilotActive = assist != 0f;
+            simHeading += (TurnRate(wheelAngle, steerSpeed) + yawRecoil + assist) * dt;
 
             // The submarine travels where its bow points: nose up climbs, nose down dives.
             Quaternion rot = HullRotation(simHeading, simNose);

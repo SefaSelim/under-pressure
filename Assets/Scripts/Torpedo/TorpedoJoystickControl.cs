@@ -2,21 +2,21 @@ using Mirror;
 using UnderPressure.Interaction;
 using UnderPressure.Player;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace UnderPressure.Torpedo
 {
     /// <summary>
     /// The joystick's aim target for the local player's crosshair (<see cref="Radio.StationInteractor"/>): hold the left
-    /// mouse button on the grip to take the stick; the view stays still and the mouse tilts the stick (forward = the
-    /// crosshair goes towards the bow). Letting go springs the stick back; the crosshair stays where it is. Firing is the
+    /// mouse button on the grip to take the stick. Like the helm wheel and levers, the view keeps turning and the
+    /// crosshair stays in the middle: the stick follows where the crosshair points on the stick's base plane, measured
+    /// from where it was grabbed (look up the console = forward, toward the bow; left/right = sideways; user,
+    /// 2026-11-29: the view used to lock). Letting go springs the stick back. Firing is the
     /// red button beside it (<see cref="TorpedoFireButton"/>, user decision 2026-11-28), not a mouse button.
     /// </summary>
     public sealed class TorpedoJoystickControl : MonoBehaviour, IAimDragTarget
     {
         TorpedoJoystick view;
         TorpedoStation station;
-        PlayerMotor motor;
         bool holding;
         Vector2 tilt;
         Vector2 lastSent = new Vector2(9f, 9f);
@@ -68,12 +68,8 @@ namespace UnderPressure.Torpedo
         {
             if (station == null || station.Sunk || HeldByOther)
                 return false;
-            NetworkIdentity local = NetworkClient.localPlayer;
-            motor = local != null ? local.GetComponent<PlayerMotor>() : null;
-            if (motor != null)
-            {
-                motor.lookLocked = true;
-            }
+            if (!PlanePoint(ray, out grabPoint, true))
+                return false;
             holding = true;
             grabAt = Time.unscaledTime;
             tilt = Vector2.zero;
@@ -100,12 +96,13 @@ namespace UnderPressure.Torpedo
                 tilt = Vector2.zero;
                 return;
             }
-            Mouse mouse = Mouse.current;
             TorpedoConfig cfg = station.config;
-            if (mouse != null)
+            if (PlanePoint(ray, out Vector3 p, false))
             {
-                float full = cfg != null ? cfg.pixelsForFullTilt : 260f;
-                tilt = Vector2.ClampMagnitude(tilt + mouse.delta.ReadValue() / Mathf.Max(1f, full), 1f);
+                float full = cfg != null ? cfg.metersForFullTilt : 0.12f;
+                Vector3 d = p - grabPoint;
+                tilt = Vector2.ClampMagnitude(new Vector2(Vector3.Dot(d, planeRight), Vector3.Dot(d, planeForward))
+                                              / Mathf.Max(0.01f, full), 1f);
             }
             float interval = cfg != null ? cfg.stickSendInterval : 0.033f;
             // the stick travels unreliably: send on change, and resend every 0.2 s so a lost last packet cannot leave the
@@ -130,11 +127,33 @@ namespace UnderPressure.Torpedo
                 station.RequestRelease();
         }
 
-        void Unlock()
+        void Unlock() { }   // the view is never locked any more (kept for the refusal path above)
+
+        Vector3 grabPoint, planeNormal, planeForward, planeRight;
+
+        /// <summary>
+        /// Where the crosshair ray meets the plane through the grab point that the stick stands on (its rest "up" as
+        /// the normal). <paramref name="setup"/> fixes the plane and its forward (toward the bow) and right axes.
+        /// </summary>
+        bool PlanePoint(Ray ray, out Vector3 point, bool setup)
         {
-            if (motor == null)
-                return;
-            motor.lookLocked = false;
+            point = default;
+            if (setup)
+            {
+                planeNormal = view != null ? view.BaseUp : Vector3.up;
+                planeForward = Vector3.ProjectOnPlane(Vector3.forward, planeNormal).normalized;   // the bow is +Z
+                planeRight = Vector3.Cross(planeNormal, planeForward).normalized;
+                Vector3 anchor = transform.position;
+                var grabPlane = new Plane(planeNormal, anchor);
+                if (grabPlane.Raycast(ray, out float g) && g > 0f) { point = ray.GetPoint(g); return true; }
+                point = anchor;
+                return true;
+            }
+            var plane = new Plane(planeNormal, grabPoint);
+            if (!plane.Raycast(ray, out float dist) || dist <= 0f)
+                return false;
+            point = ray.GetPoint(dist);
+            return true;
         }
 
         void OnDisable() => EndDrag();

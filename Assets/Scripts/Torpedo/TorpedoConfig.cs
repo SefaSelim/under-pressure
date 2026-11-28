@@ -23,8 +23,11 @@ namespace UnderPressure.Torpedo
         [Min(0.3f)] public float reachMeters = 1.6f;
         [Tooltip("The server ignores players farther than this from the joystick along the floor, metres.")]
         [Min(0.5f)] public float serverRangeMeters = 2.6f;
-        [Tooltip("Mouse pixels for a full tilt from the centre.")]
+        [Tooltip("Mouse pixels for a full tilt from the centre (old mouse-delta control, no longer used).")]
         [Min(10f)] public float pixelsForFullTilt = 260f;
+        [Tooltip("How far the crosshair point must move on the stick's base plane for a full tilt, metres (the view " +
+                 "turns freely while the stick is held, like the helm wheel).")]
+        [Min(0.01f)] public float metersForFullTilt = 0.12f;
         [Tooltip("Largest tilt of the stick, degrees.")]
         [Range(0f, 35f)] public float stickMaxAngle = 20f;
         [Tooltip("How fast the stick follows the hand or springs back, 1/s.")]

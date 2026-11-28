@@ -578,3 +578,12 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 |---|---|
 | `Scripts/Events/Logic/MandatoryEventGate.cs` | running events + random calm after the last ends |
 | `Scripts/Events/MandatoryEventDirector.cs` | `SetActive(id, running)`; calm range fields; stations Power, Wire, Torpedo report running |
+
+| Script (2026-11-29, batch) | What it does |
+|---|---|
+| `Scripts/Submarine/HelmAutopilot.cs` | hidden steering help during mandatory events: extra turn toward a point ahead on the nearest passage centre line |
+| `Scripts/Submarine/SubmarineDrive.cs` | + `eventAssist` SyncVar (server: any mandatory event running), assist added in Integrate |
+| `Scripts/Torpedo/TorpedoJoystickControl.cs` | tilt from the crosshair point on the stick's base plane (no view lock) |
+| `Scripts/Tutorial/TutorialPresenter.cs` | subtitles paged by sentence (≤ 120 chars) |
+
+**Authority:** `eventAssist` is server-written; clients use it in their own prediction so both peers turn alike.

@@ -67,6 +67,11 @@ namespace UnderPressure.Torpedo
                 station.Fx -= OnFx;
         }
 
+        /// <summary>The stick's upright direction at rest, in world space (the joystick's base plane normal).</summary>
+        public Vector3 BaseUp => stick != null
+            ? (stick.parent != null ? stick.parent.rotation : Quaternion.identity) * stickRest * Vector3.up
+            : Vector3.up;
+
         Transform Find(string n)
         {
             foreach (Transform t in GetComponentsInChildren<Transform>(true))

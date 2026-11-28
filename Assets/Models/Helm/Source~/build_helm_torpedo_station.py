@@ -220,7 +220,10 @@ def export(path):
 
 # ---------------------------------------------------------------------------------------------- torpedo joystick
 # File origin = centre of the module plate's back face (it sits flat on the instrument panel), +Z = panel normal.
-PLATE_X, PLATE_Y, PLATE_T = 0.340, 0.330, 0.008
+# Plate widened 0.34 -> 0.40 and the stick moved to one side (user, 2026-11-29): the red fire button (built in Unity,
+# twice its first size) sits on the other side, mirrored about the plate's centre. JOY_X is in Blender X (Unity -X).
+PLATE_X, PLATE_Y, PLATE_T = 0.400, 0.330, 0.008
+JOY_X = 0.095
 BOX = 0.104            # square housing under the flange
 BOX_H = 0.034
 FLANGE = 0.142
@@ -235,25 +238,25 @@ def joystick():
     base.plate(PLATE_X, PLATE_Y, 0.0, PLATE_T, 0.028, "UP_dark")
     for sx in (-1, 1):                                   # module screws in the plate's corners
         for sy in (-1, 1):
-            base.cylinder((sx * 0.143, sy * 0.138, PLATE_T + 0.0015), 0.0075, 0.004, "UP_steel", segments=8)
-            base.box((sx * 0.143, sy * 0.138, PLATE_T + 0.0037), (0.010, 0.0018, 0.0008), "UP_ink")
-    base.box((0, BOX_Y, PLATE_T + BOX_H / 2), (BOX, BOX, BOX_H), "UP_iron", bevel=0.004)
-    base.cylinder((0, BOX_Y + BOX / 2 + 0.001, PLATE_T + BOX_H * 0.48), 0.0105, 0.003, "UP_cream", axis='Y', segments=10)
-    base.cylinder((0, BOX_Y + BOX / 2 + 0.0028, PLATE_T + BOX_H * 0.48), 0.0035, 0.001, "UP_ink", axis='Y', segments=8)
+            base.cylinder((sx * (PLATE_X / 2 - 0.027), sy * 0.138, PLATE_T + 0.0015), 0.0075, 0.004, "UP_steel", segments=8)
+            base.box((sx * (PLATE_X / 2 - 0.027), sy * 0.138, PLATE_T + 0.0037), (0.010, 0.0018, 0.0008), "UP_ink")
+    base.box((JOY_X, BOX_Y, PLATE_T + BOX_H / 2), (BOX, BOX, BOX_H), "UP_iron", bevel=0.004)
+    base.cylinder((JOY_X, BOX_Y + BOX / 2 + 0.001, PLATE_T + BOX_H * 0.48), 0.0105, 0.003, "UP_cream", axis='Y', segments=10)
+    base.cylinder((JOY_X, BOX_Y + BOX / 2 + 0.0028, PLATE_T + BOX_H * 0.48), 0.0035, 0.001, "UP_ink", axis='Y', segments=8)
     top = PLATE_T + BOX_H
-    base.box((0, BOX_Y, top + FLANGE_T / 2), (FLANGE, FLANGE, FLANGE_T), "UP_dark", bevel=0.0018)
+    base.box((JOY_X, BOX_Y, top + FLANGE_T / 2), (FLANGE, FLANGE, FLANGE_T), "UP_dark", bevel=0.0018)
     for sx in (-1, 1):                                   # flange screws
         for sy in (-1, 1):
-            base.cylinder((sx * 0.057, BOX_Y + sy * 0.057, top + FLANGE_T + 0.0016), 0.0062, 0.0034, "UP_steel", segments=8)
-            base.cylinder((sx * 0.057, BOX_Y + sy * 0.057, top + FLANGE_T + 0.0036), 0.0022, 0.001, "UP_ink", segments=6)
+            base.cylinder((JOY_X + sx * 0.057, BOX_Y + sy * 0.057, top + FLANGE_T + 0.0016), 0.0062, 0.0034, "UP_steel", segments=8)
+            base.cylinder((JOY_X + sx * 0.057, BOX_Y + sy * 0.057, top + FLANGE_T + 0.0036), 0.0022, 0.001, "UP_ink", segments=6)
     # Boot seat: a low ring that hides the boot's foot while the stick tilts.
-    base.cylinder((0, BOX_Y, top + FLANGE_T + 0.003), 0.052, 0.006, "UP_iron", segments=16)
-    # Legend plate toward the player.
-    base.box((0, 0.108, PLATE_T + 0.0025), (0.128, 0.034, 0.005), "UP_paper", bevel=0.001)
+    base.cylinder((JOY_X, BOX_Y, top + FLANGE_T + 0.003), 0.052, 0.006, "UP_iron", segments=16)
+    # Legend plate toward the player, under the stick.
+    base.box((JOY_X, 0.108, PLATE_T + 0.0025), (0.128, 0.034, 0.005), "UP_paper", bevel=0.001)
     for sx in (-1, 1):
-        base.cylinder((sx * 0.056, 0.108, PLATE_T + 0.0054), 0.0028, 0.0014, "UP_steel", segments=6)
+        base.cylinder((JOY_X + sx * 0.056, 0.108, PLATE_T + 0.0054), 0.0028, 0.0014, "UP_steel", segments=6)
     base.object("Torpedo_Joystick_Base")
-    text_mesh("Torpedo_Joystick_Legend_Text", "TORPEDA", None, (0, 0.108, PLATE_T + 0.0054), 0.019)
+    text_mesh("Torpedo_Joystick_Legend_Text", "TORPEDA", None, (JOY_X, 0.108, PLATE_T + 0.0054), 0.019)
 
     # The tilting stick: its origin is the gimbal point. No root empty and no empty pivots: the baked-axis export
     # turns objects a quarter from the third level of a hierarchy down.
@@ -261,7 +264,7 @@ def joystick():
     # The first ring reaches down into the box: tilting the stick (about 20 degrees) never opens a gap at the foot.
     boot.lathe([(0.040, -0.022), (0.046, -0.003), (0.047, 0.003), (0.033, 0.010), (0.041, 0.017), (0.029, 0.024), (0.035, 0.031),
                 (0.024, 0.038), (0.029, 0.045), (0.019, 0.052), (0.019, 0.058)], "UP_rubber")
-    stick = boot.object("Torpedo_Joystick_Stick", location=(0, BOX_Y, PIVOT_Z))
+    stick = boot.object("Torpedo_Joystick_Stick", location=(JOY_X, BOX_Y, PIVOT_Z))
 
     grip = Part()
     grip.lathe([(0.0215, 0.055), (0.0215, 0.062)], "UP_iron")                              # clamp collar

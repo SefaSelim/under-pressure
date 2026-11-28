@@ -53,7 +53,7 @@ namespace UnderPressure.Power
         /// <summary>The power state changed (true = on).</summary>
         public event Action<bool> PoweredChanged;
 
-        enum Seq { None, Cut, Restore, Sputter }
+        enum Seq { None, Cut, Restore, Sputter, Jolt }
 
         struct Key
         {
@@ -217,6 +217,28 @@ namespace UnderPressure.Power
             k.Add(new Key(0.86f, peak * 0.2f, true));
             k.Add(new Key(1f, 0f));
             Begin(Seq.Sputter, Cfg(c => c.sputterSeconds, 0.55f), k.ToArray());
+        }
+
+        /// <summary>A torpedo hits the hull (MAIN_GDD › Karşı torpido): the lamps stutter hard and come back. Only while
+        /// powered; the power state does not change. <paramref name="strength"/> 0…1 deepens the dips.</summary>
+        public void PlayJolt(float strength)
+        {
+            if (!IsPowered || seq == Seq.Cut || seq == Seq.Sputter)
+                return;
+            Capture();
+            float d = Mathf.Clamp01(strength);
+            float j = Jitter(0.03f);
+            Begin(Seq.Jolt, 0.7f + 0.3f * d, new[]
+            {
+                new Key(0f, Level),
+                new Key(0.03f, 1.35f),                       // the shock surges the filaments
+                new Key(0.08f, Mathf.Lerp(0.5f, 0.05f, d), true),
+                new Key(0.18f + j, 0.85f, true),
+                new Key(0.26f + j, Mathf.Lerp(0.7f, 0.25f, d), true),
+                new Key(0.40f, 1.05f, true),
+                new Key(0.55f, 0.8f),
+                new Key(1f, 1f),
+            });
         }
 
         float Jitter(float range) => ((float)rng.NextDouble() * 2f - 1f) * range;

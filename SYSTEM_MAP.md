@@ -492,3 +492,22 @@ Design delivery only: no scripts.
 | `Assets/Tests/EditMode/Periscope/` (asmdef `UnderPressure.Periscope.Tests`) | 20 rule tests |
 
 **Authority:** the server owns who uses the periscope and the yaw. A client enters only after the `user` SyncVar names it (two simultaneous E presses cannot both get in); it predicts its own turn and sends it at most every 0.05 s, with the final yaw in the leave. Leaving is predicted locally (a `leavePending` flag stops a re-entry until the server clears `user`). Late joiners draw the lift, turn and pose from the two SyncVars. The local player's body is placed on the stand point every LateUpdate with the CharacterController off; NetworkTransform carries it to the others.
+
+## 2026-11-28 — Counter-torpedo (sonar scope + helm joystick)
+
+| Script | What it does |
+|---|---|
+| `Torpedo/Logic/TorpedoBattle.cs` | Pure rules (asmdef `UnderPressure.Torpedo.Logic`): contacts on the sea plane (world x/z), waves (1 torpedo → sub → 2 torpedoes → sub + torpedo), aim by stick tilt (tilt², unit disc, bow up), reload, own torpedo to the aim point + blast radius, homing with a turn limit, hull hits, sinking; `TorpedoMath` scope ↔ world. |
+| `Torpedo/TorpedoStation.cs` | Scene NetworkIdentity at the joystick. Server runs the battle against `SubmarineDrive.SimPosition3/SimHeading`; `SonarLive` = radio Unlocked and powered; waves through `MandatoryEventDirector` (`torpedo-wave`). SyncVars holder/aim/stick/reloadEndsAt/hits/sunk/sunkAt/waveActive; SyncList `TorpedoContactNet` (pos, velocity, own target, stamp); Commands grab/stick/fire/release; `RpcFx(TorpedoFx, pos, value)`; restart by `ServerChangeScene`. Dev: `ServerForceWave`, `ServerForceHullHit`, `ServerTestFire`. |
+| `Torpedo/TorpedoConfig.cs` | Asset `Assets/Settings/Gameplay/TorpedoConfig.asset`: battle numbers, joystick, scope colours/shader/font, helm screen textures, sound distances, end font. |
+| `Torpedo/TorpedoJoystick.cs` | On `Helm_Torpedo_Joystick`: tilts `Torpedo_Joystick_Stick` (±20°, local X forward / −Z right), presses `Torpedo_Joystick_Button` (+Z), launch jolt; builds `Torpedo_Joystick_AimBox`. |
+| `Torpedo/TorpedoJoystickControl.cs` | `IAimDragTarget` for `StationInteractor`: LMB held = holder, `PlayerMotor.lookLocked/zoomLocked`, mouse delta → tilt (`pixelsForFullTilt`), RMB → fire. |
+| `Torpedo/SonarScopePresenter.cs` | Builds the scope quad over `Listening_Contact_CRT_Phosphor_Glass` under `..._Display_Layers` (old layer renderers off), feeds `_C/_CD/_B` arrays, sweep afterglow, lock, labels (VT323 TMP). |
+| `Torpedo/TorpedoPresenter.cs` | Helm `Screen_Torpedo` emission (MPB `_EmissionMap/_EmissionColor`), `TorpedoAlarmLamps` `Alarm`, `HullImpactFeel.AddTrauma`, `ShipPower.PlayJolt`, `ViewKick`, warnings via `StationInteractor.Flash`, homing pings, BATTIK OnGUI. |
+| `Torpedo/TorpedoSound.cs` | Synthesised clips (launch, dry click, button, blips, American launch, wave alert, homing ping, far boom, kill chirp, hull hit, sink). |
+| `Torpedo/Shaders/CRT_Sonar_Contacts.shader` | Procedural scope (URP unlit, no textures): rings, sweep, contacts, crosshair, blasts, side panels, CRT look, power-on line. |
+| `Editor/TorpedoStationSetup.cs` | *Under Pressure/Setup/Torpedo Station*: config, `TorpedoStation` root, links, `TorpedoJoystick`. Idempotent, saves the scene. |
+
+Authority: server owns the battle; clients draw from SyncVars/SyncList and play `RpcFx` moments. Late join reads synced state. Holder released on leave/out of range (2.6 + 0.5 m flat).
+
+- 2026-11-28 follow-up: `Torpedo/TorpedoFireButton.cs` — IAimTarget on `Helm_Torpedo_Joystick/Torpedo_Fire_Button` (built by the setup from primitives; cap `Fire_Button_Cap` moves along local −Y; MPB `_EmissionColor` glow; runtime trigger box). `TorpedoStation.CmdFire` validates range only (any player beside the joystick). Shader global `_HitDir` (xy scope direction, z age) for the hit arc; `_CD.z` of American contacts = seconds since first seen (new-contact ring). Waves: subs only.

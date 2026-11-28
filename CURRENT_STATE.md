@@ -358,3 +358,9 @@ The active Submariner asset uses 154 editable pieces in Blender, 83,714 triangle
 - The opening line has no spotlight (the radio spot is gone, `TutorialConfig.radioLampOffset` removed); spots start with the first lesson.
 - `TutorialConfig.darkLights` (name + the lesson it stays on in) replaces darkLightNames: Wire_Cabinet_Light (HelmWires), Fuse_Box_Light and Fuse_Door_Light (FuseBox). The helm status LED still follows the HelmWires rule.
 - Checked (Play Mode host, pictures aft and bow, first lesson): the fuse panel area is dark; only the lesson's spot is on. The opening itself had passed before the capture (its code path adds no spotlight target).
+
+## 2026-11-28: Wire lesson lights the info card; softer bow searchlights (branch v0.16-light-polish)
+
+- Tutorial HelmWires lesson: a second spot on `Wire_Note_Paper` (the sign card right of the cables), aimed at its renderer centre. Checked in Play Mode host (lesson started by its own StartStep): 2 spots, the card lit (picture).
+- Searchlight beams (`Beam_Env_Underwater` + `M_Env_SearchlightBeam`): intensity 0.32 → 0.18, edge softness 2 → 3, fade-in from the lamp 0.06 → 0.25, new near-camera fade 5 m (the beam thins out close to the camera) and a slow drift 0.35 (brightness wavers along the beam). Searchlight lights (Env_SubExterior prefab): intensity 22 → 16, inner angle 20.7° → 8° (softer edge on the rocks).
+- Checked: same camera old vs new from in front of the sub (old washed the screen white, new shows the hull), from the side and from the cabin; intro played through (dive shot frames did not catch the beams head-on).

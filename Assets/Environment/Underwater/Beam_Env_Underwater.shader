@@ -12,7 +12,9 @@ Shader "UnderPressure/Beam_Env_Underwater"
         _Intensity       ("Intensity", Range(0, 2)) = 0.35
         _Falloff         ("Fade along the beam (power)", Range(0.5, 6)) = 2.2
         _EdgeSoftness    ("Soft sides (power)", Range(0.5, 6)) = 2.0
-        _StartFade       ("Fade-in from the lamp (share of the length)", Range(0.001, 0.3)) = 0.06
+        _StartFade       ("Fade-in from the lamp (share of the length)", Range(0.001, 0.6)) = 0.06
+        _NearFade        ("Fade out near the camera (metres)", Range(0, 10)) = 0
+        _Drift           ("Slow drifting shimmer (0 = steady)", Range(0, 1)) = 0
     }
     SubShader
     {
@@ -32,7 +34,7 @@ Shader "UnderPressure/Beam_Env_Underwater"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                float _Intensity, _Falloff, _EdgeSoftness, _StartFade;
+                float _Intensity, _Falloff, _EdgeSoftness, _StartFade, _NearFade, _Drift;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
@@ -54,7 +56,13 @@ Shader "UnderPressure/Beam_Env_Underwater"
                 // Seen face-on the cone is thick with lit water; at its silhouette it is thin: soft sides.
                 float edge = pow(saturate(abs(dot(normalize(i.normalWS), view))), _EdgeSoftness);
                 float along = pow(saturate(1.0 - i.along), _Falloff) * smoothstep(0.0, _StartFade, i.along);
-                return half4(_Color.rgb * (_Intensity * edge * along), 0);
+                // Close to the camera the beam thins out, so a camera in or by the beam is not washed out.
+                float dist = distance(GetCameraPositionWS(), i.positionWS);
+                float nearK = _NearFade > 0.0 ? smoothstep(0.0, _NearFade, dist) : 1.0;
+                // Slow, uneven drift of brightness along the beam, like light hanging in moving water.
+                float t = _Time.y;
+                float drift = 1.0 - _Drift * 0.5 * (1.0 + sin(i.along * 7.0 - t * 0.6) * sin(i.along * 3.1 + t * 0.37));
+                return half4(_Color.rgb * (_Intensity * edge * along * nearK * drift), 0);
             }
             ENDHLSL
         }

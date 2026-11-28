@@ -968,3 +968,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed (commit 046a2bb): `TutorialPresenter.cs` (no spotlight during the opening; dark lights per lesson), `TutorialConfig.cs` (− radioLampOffset; darkLightNames → darkLights with the lesson each stays on in; + Fuse_Box_Light, Fuse_Door_Light, which stay on in a power cut and lit the aft wall), `MAIN_GDD.md`. No scene, prefab, ProjectSettings or physics change; TutorialConfig.asset not re-saved (field defaults apply). This entry and CURRENT_STATE were added in a follow-up commit (the doc script stopped on a console encoding error).
 - Checks: see CURRENT_STATE "Tutorial opening without a spotlight".
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 19:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Wire lesson card lit; softer bow searchlights
+- Asked: in the wire lesson the info card right of the cables is dark — light it; the bow searchlights are too harsh and hit the camera in the cinematic — make them a soft light hanging in the ocean; then push to a new branch.
+- Helpers: `unity-vfx-game-feel` guidance (soft additive beam, near-camera fade); `unity-cli` for the Editor work. Branch: new `v0.16-light-polish` from v0.15-tutorial.
+- Changed: `TutorialSetup.cs` (HelmWires: + Spot Wire_Note_Paper), re-run → `TutorialConfig.asset` (+ spot; also serialized darkLights, − radioLampOffset). `Beam_Env_Underwater.shader` (+ _NearFade, _Drift). `M_Env_SearchlightBeam.mat` › _Intensity 0.32 → 0.18, _EdgeSoftness 2 → 3, _StartFade 0.06 → 0.25, + _NearFade 5, + _Drift 0.35.
+- Prefab `Env_SubExterior.prefab` › Searchlight_Port, Searchlight_Starboard › Light › Intensity (22 → 16), Inner Spot Angle (20.7 → 8).
+- Scene `SampleScene.unity` › SubmarineDrive › engineHeld (new field, serialized 0); it had been saved as 1 by a test and was reset (left at 1 the sub would never move without the tutorial).
+- Also committed: the user's own subtitle edit in `IntroConfig.asset` (VO_03 wording).
+- Checks: see CURRENT_STATE "Wire lesson lights the info card; softer bow searchlights".
+- Status: committed; pushed with branch v0.16-light-polish

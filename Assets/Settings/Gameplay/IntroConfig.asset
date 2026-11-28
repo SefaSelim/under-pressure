@@ -62,7 +62,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: e7a4338474cbcb644ae0caa8a572897a, type: 3}
     shot: 1
     offset: 0.6
-    subtitle: "Sesinden cihaz\u0131 tan\u0131yacaklar\nBazen arac\u0131n kendisini bile"
+    subtitle: "Sesinden \xE7ald\u0131\u011F\u0131n\u0131z cihaz\u0131 tan\u0131yacaklar\nBazen arac\u0131n kendisini bile"
   - id: VO_04
     clip: {fileID: 8300000, guid: fc97d273d56674242b6497ba6256f8cb, type: 3}
     shot: 1

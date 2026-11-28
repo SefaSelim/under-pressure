@@ -25,10 +25,12 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _EdgeSoftness: 2
+    - _Drift: 0.35
+    - _EdgeSoftness: 3
     - _Falloff: 2.2
-    - _Intensity: 0.32
-    - _StartFade: 0.06
+    - _Intensity: 0.18
+    - _NearFade: 5
+    - _StartFade: 0.25
     m_Colors:
     - _Color: {r: 0.55, g: 0.78, b: 0.85, a: 1}
   m_BuildTextureStacks: []

@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 19:04 (UTC+3)
+**Son güncelleme:** 2026-11-28 19:48 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -156,7 +156,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Kabin ışığı Blender kabin renderını görsel hedef alır: tavandaki üç lambadan aşağı düşen sıcak, yumuşak ışık ve yumuşak gölgeler; tavana ve duvarlara sekmiş sıcak dolgu; kıçtaki sonar masasının arkasından hafif sıcak dolgu; ön camdan içeri sızan soğuk, camgöbeği su ışığı. Camın dışı gökyüzü değil, derin sudur.
 
-🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez.
+🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez. Denizaltının iki ön projektörünün suda görünen hüzmeleri yumuşaktır: sönük, kenarları dağılan, lambadan uzaklaştıkça açılan ve suyun içinde yavaşça dalgalanan bir ışık; kamera hüzmenin içine ya da yakınına girince hüzme incelir, ekranı beyaza boğmaz (sinematik dahil).
 
 🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer.
 
@@ -229,7 +229,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Normal elektrik kesintisinde yanık kalan lambalar da eğitim boyunca söner: dümen kablo dolabının lambası ile dümendeki durum ışığı (yalnızca kablo dersinde yanar, çünkü lamba rengi bulmacanın kendisidir) ve sigorta panosunun küçük lambaları (yalnızca sigorta dersinde yanar); eğitim bitince eski hâllerine döner. Açılış konuşması sırasında hiçbir yere spot düşmez, kabin karanlıktır; spotlar ilk dersle başlar. Eğitim süresince denizaltı yerinde durur (hız kolu ayarlanabilir ama tekne ilerlemez, dönmez, derinlik değiştirmez); eğitim bitince hız kolunun gösterdiği hıza çıkarak yola koyulur. Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
 
-🟡 Bulmacalar sırayla, birer kez tetiklenir: telsiz ayarı (iki düğme ve yön tuşu, mors sinyali gelene kadar; spot telsizde), mors kodu (kelimeyi duvardaki tebeşir tablosuyla çözüp sonarın klavyesine yazmak; spotlar aynı anda telsizde, soldaki sonar ekranı ve klavyede ve sağdaki mors tablosunda), dümen kablo dolabı, sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca onun parçalarına tavandan sıcak spot ışıkları düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
+🟡 Bulmacalar sırayla, birer kez tetiklenir: telsiz ayarı (iki düğme ve yön tuşu, mors sinyali gelene kadar; spot telsizde), mors kodu (kelimeyi duvardaki tebeşir tablosuyla çözüp sonarın klavyesine yazmak; spotlar aynı anda telsizde, soldaki sonar ekranı ve klavyede ve sağdaki mors tablosunda), dümen kablo dolabı (spot dolapta ve kabloların sağındaki bilgi kâğıdında), sigorta kutusu (elektrik gerçekten kesilir), oksijen (iki kişilik boşaltma, basınç yüzde 62'den başlar). O an hangi bulmaca öğretiliyorsa yalnızca onun parçalarına tavandan sıcak spot ışıkları düşer. Periskopun oynanışı olmadığı için eğitimde yoktur.
 
 🟡 Her bulmacada telsiz önce görevi anlatır (hafifçe hikâyeye bağlayarak). Oyuncular 20 saniye içinde çözemezse ya da yanlış bir şey yaparsa (yanlış kod, yanlış kablo, yanlış sigorta, pompayı erken bırakmak) ses bir ipucu verir. Üç ipucu vardır: her biri öncekinden daha sert bir azarlamayla ve daha çok şey söyleyerek gelir; üçüncüsü bıkmış bir şekilde her şeyi adım adım anlatır. Üçüncüden sonra başka ipucu gelmez.
 
@@ -327,3 +327,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: el ikonu açık turuncu; eğitim boyunca dümen kablo dolabının lambası ve dümenin durum ışığı da söner, eğitim bitince geri yanar.
 - 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim boyunca denizaltı ilerlemez; eğitim bitince ilerlemeye başlar.
 - 2026-11-28 19:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimin açılışında telsize düşen spot kaldırıldı, kabin karanlık başlar; sigorta panosunun lambaları da eğitim boyunca söner (sigorta dersi hariç).
+- 2026-11-28 19:48 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: kablo dersinde bilgi kâğıdı da aydınlanır; denizaltının ön projektörleri yumuşatıldı (daha sönük, kenarları yumuşak, kameraya yaklaşınca hüzme incelir, suyun içinde hafifçe dalgalanır), sinematikte kameraya vurmaz.

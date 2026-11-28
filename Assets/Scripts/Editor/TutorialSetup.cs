@@ -63,9 +63,11 @@ namespace UnderPressure.EditorTools
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
                     Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
-                // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light).
+                // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light),
+                //    plus the paper card to the right of the cables (which sign goes in which socket).
                 Step(TutorialConfig.Puzzle.HelmWires, "TUT_W",
-                    Spot("WireCabinetStation", new Vector3(0f, 0.1f, -0.3f), new Vector3(0.2f, 0.9f, -1.7f))),
+                    Spot("WireCabinetStation", new Vector3(0f, 0.1f, -0.3f), new Vector3(0.2f, 0.9f, -1.7f)),
+                    Spot("Wire_Note_Paper", CentreOffset("Wire_Note_Paper"), new Vector3(-0.15f, 0.85f, -1.5f))),
                 // 4. Fuse box by the aft pressure door.
                 Step(TutorialConfig.Puzzle.FuseBox, "TUT_F",
                     Spot("PowerFuseStation", Vector3.zero, new Vector3(-1.1f, 0.95f, 0.9f))),

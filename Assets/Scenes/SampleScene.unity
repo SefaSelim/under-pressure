@@ -938,6 +938,7 @@ MonoBehaviour:
   speedOwner: 0
   noseOwner: 0
   scrape: 0
+  engineHeld: 0
 --- !u!114 &124202400
 MonoBehaviour:
   m_ObjectHideFlags: 0

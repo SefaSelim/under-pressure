@@ -714,7 +714,7 @@ namespace UnderPressure.Wire
             {
                 Color c = !powered ? Color.black : station.FaultActive ? (cfg != null ? cfg.statusRed : Color.red)
                                                                        : (cfg != null ? cfg.statusGreen : Color.green);
-                float e = cfg != null ? cfg.statusEmission : 2.2f;
+                float e = cfg != null ? cfg.statusEmission : 8f;
                 statusMat.SetColor(BaseColorId, powered ? c : statusOffColor);
                 statusMat.SetColor(EmissionId, c * e);
             }

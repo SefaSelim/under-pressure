@@ -50,7 +50,7 @@ namespace UnderPressure.Wire
         [Header("Lamps")]
         public Color statusGreen = new Color(0.25f, 1f, 0.3f);
         public Color statusRed = new Color(1f, 0.12f, 0.08f);
-        [Min(0f)] public float statusEmission = 2.2f;
+        [Min(0f)] public float statusEmission = 8f;
         [Tooltip("Emission multiplier of the lit state LED over its base colour.")]
         [Min(0f)] public float ledEmission = 4f;
         public Color badgeRed = new Color(1f, 0.08f, 0.05f);

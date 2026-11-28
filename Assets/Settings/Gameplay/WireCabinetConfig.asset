@@ -32,7 +32,7 @@ MonoBehaviour:
   simStep: 0.016666668
   statusGreen: {r: 0.25, g: 1, b: 0.3, a: 1}
   statusRed: {r: 1, g: 0.12, b: 0.08, a: 1}
-  statusEmission: 2.2
+  statusEmission: 8
   ledEmission: 4
   badgeRed: {r: 1, g: 0.08, b: 0.05, a: 1}
   badgeEmission: 2.5

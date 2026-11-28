@@ -629,3 +629,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: no duplicate GUID among tracked `.meta` files; v0.11's prefab diff only adds (two empty lists replaced); v0.11's FBX change is 35 periscope objects added and 3 outer periscope head parts re-parented, none of them a wire cabinet object the scene overrides; `SampleScene` still references the submarine prefab by the same GUID.
 - Not checked: the merged project in the Unity Editor (reimport, compile, missing references in `SampleScene`, wire puzzle in Play Mode). Scene, prefab, ProjectSettings, Rigidbody, collider: no change made by the merge itself.
 - Status: committed (merge commit on v0.10-helm-wires)
+
+### 2026-11-28 13:12 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Brighter helm status lamp
+- **Asked (user):** the red/green status lamp in front of the wheel (fault / repaired) is hard to see; make it brighter.
+- Helpers: none called. A one-value tuning change; the `unity-vfx-game-feel` skill was not needed. The lamp's glow comes from the lens emission and the cabin's Bloom (`Cabin_Look_Profile`: threshold 0.95, intensity 0.35). No light was added, because the per-object additional light budget is already in use.
+- Changed: `Assets/Settings/Gameplay/WireCabinetConfig.asset` › `statusEmission` 2.2 → 8; `Assets/Scripts/Wire/WireCabinetConfig.cs` default 2.2f → 8f; `Assets/Scripts/Wire/WireCabinetPresenter.cs` fallback 2.2f → 8f. Colours unchanged.
+- Scene, prefab, ProjectSettings, Rigidbody, collider: none.
+- Not checked: in the Editor (no Unity MCP in this session); how it looks in Play Mode (F8 forces the fault for red).
+- Status: committed

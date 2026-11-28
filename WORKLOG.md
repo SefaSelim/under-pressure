@@ -894,3 +894,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Asked: move the subtitle down a little.
 - Changed: `Assets/Scripts/Intro/IntroScreens.cs` › subtitle rect bottom 60 → 32 px (1080p frame). Compiles; not looked at in game.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 12:58 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Black Ops One font: Turkish letters
+- Asked: make `Assets/Fonts/Black_Ops_One/BlackOpsOne-Regular SDF.asset` support Turkish characters.
+- Cause: the TTF has every Turkish glyph, but the SDF asset was a static 512×512 atlas of 98 ASCII characters, already full.
+- Changed (the user's new font folder, committed with it): `BlackOpsOne-Regular SDF.asset` › m_SourceFontFile (none → BlackOpsOne-Regular.ttf), multi-atlas on, + 18 characters çÇğĞıİöÖşŞüÜâÂîÎûÛ (second atlas page), population mode back to Static (no growth at runtime). 98 → 116 characters.
+- Checks: HasCharacters(Turkish set) true, 0 missing; a TextMeshPro test string "ÇAĞRI İŞİ ŞÜPHELİ ÖĞÜN" resolves every letter (19/19 visible).
+- Not committed: `Assets/Fonts/Barlow_Semi_Condensed/` (the user's, not part of this request).
+- Status: committed; pushed with branch v0.13-merge

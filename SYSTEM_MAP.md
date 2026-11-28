@@ -178,3 +178,63 @@ Light: `Helm_Wire_Cabinet/Wire_Cabinet_Light` (prefab-added point light, always 
 - Cable shapes are not synced: each peer simulates them from the synced pins (plugs in sockets, held positions sent at 15 Hz).
 - A holder who disconnects drops the plug (checked every server frame against `NetworkServer.spawned`).
 - The wire fault is a mandatory event (`wire-fault`); the short circuit's outage is recorded as `power-cut`.
+
+## 2026-11-28 — Oxygen pressure station hookup (for the programmer)
+
+Rules and numbers: `MAIN_GDD.md` › *Oksijen basınç istasyonu*. Model only: no scripts, input, colliders, sound, particles or alarm light yet.
+All parts are under `ModelAlignment/UnderPressure_Submarine/Submarine_Assembly/Oxygen_Station`. **A** is the bow-side pump (the player's left), **B** the aft one.
+One value drives everything: `p` = pressure 0…100 (server-owned). Store each pivot's rest `localRotation` / `localPosition` in `Awake`.
+Preview pictures (states applied by hand, no code): `Assets/Models/Gemi/Source~/Previews/Oksijen_*.png`.
+
+| Part | Names | What the code does |
+|---|---|---|
+| Gauge needle | `O2_SharedGauge/Oxygen_Gauge_Needle_Pivot` | `localRotation = rest * Quaternion.Euler(0, -2.7f * p, 0)` (rest = 0 %, sweep 270°) |
+| Bar | `O2_BarSeg_01` (bottom) … `O2_BarSeg_20` | segment `i` lit when `p >= (i - 1) * 5`; per renderer `MaterialPropertyBlock` `_BaseColor` = c, `_EmissionColor` = c × 0.9; off = `SetPropertyBlock(null)`. c: 01–15 `(0.35, 0.88, 0.43)`, 16–18 `(1, 0.76, 0.15)`, 19–20 `(1, 0.22, 0.15)`. Materials `UP_o2_seg_*` already have `_EMISSION` on, emission black |
+| Swelling | `O2_<s>_PressureBottle`, `_RetainingBand_0/1`, `_Buckle_0/1`, `_CylinderID_Print` (12 parts) | `SkinnedMeshRenderer` (set up in the prefab), blend shape 0 `Swell`: `w = 90 * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(50, 100, p))` on all 12 (w 90 ≈ 15 % wider) |
+| Heating | the two `O2_<s>_PressureBottle` renderers only (`UP_o2_tank`, `_EMISSION` on) | heat from the points (70, 0) (75, 0.22) (85, 0.72) (90, 0.88) (99, 1); `_BaseColor = Color.Lerp(Color.white, new Color(0.46f, 0.25f, 0.22f), heat)`; `_EmissionColor = new Color(0.36f, 0.12f, 0.015f) * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(78, 99, p))` |
+| Pumps | `Oxygen_Release_A_Pivot`, `Oxygen_Release_B_Pivot` (children: `_Stem`, `_GripCrosshead`, `_GripClampBolt_0/1`, `_GripBar`, `_GripCollar_0/1`, `_RedTGrip_0/1`, `_GripStop_0/1`, `_GripButton_0/1`) | press: `localPosition = rest + new Vector3(0, 0, -0.16f * t)`, t 0…1. While both are held, t follows the drop (`t = 1 - p / pAtStart`); let go → spring back to 0 |
+| Vent (steam and "psss") | `Oxygen_Vent_A_Point`, `Oxygen_Vent_B_Point` | there is no nozzle model: the point sits on the outer face of each valve block. Particles and a 3D sound at the point; spray direction `point.TransformDirection(new Vector3(±0.85f, -0.53f, 0))`, + for A, − for B (outward, toward the player) |
+| Alarm lamps (4) | pivots `Oxygen_Alarm_<L\|R>_<Yellow\|Red>_Pivot` (children `O2_Alarm_<side>_<tier>Bulb` and `…<tier>Reflector`), static lenses `O2_Alarm_<side>_<tier>Lens` (`UP_o2_glass_yellow` / `_red`, `_EMISSION` on, black). L is the player's left | yellow on for `75 <= p < 90`, red on for `p >= 90` (never both). On: spin `rest * Quaternion.Euler(0, 0, angle)` (faster from 90) and per renderer `MaterialPropertyBlock` `_EmissionColor` = c × 1.1 (lens) / c × 3 (bulb), c yellow `(1, 0.66, 0.06)`, red `(1, 0.08, 0.04)`. Off: `SetPropertyBlock(null)`. A light, if added, points along the pivot's local −Y (away from the reflector) |
+| Siren | `Oxygen_Alarm_Horn_Point` (top centre of the panel, one 3D source for both sounders) | loud `AudioSource` from `p >= 75`, faster from 90, silent below 75 |
+
+**Clicking.** `IAimTarget` has only `Click()`: holding needs an addition (press / release, e.g. an `IHoldTarget`) in `StationInteractor`.
+Put an `AimTriggerBox` on each pump pivot (grip ≈ 0.35 × 0.07 × 0.07 m). The cabin `Interior_Collision/OxygenStation` BoxCollider
+(front face x 1.475) encloses both grips, so the crosshair ray hits it first: skip it in `StationInteractor.Aim` the way
+`ListeningStation` is skipped. One player must not hold both pumps.
+
+**Lights.** `PC_RPAsset` allows 4 additional lights per object and the cabin already uses them: at most one small light per
+unit, in the active colour only (or one shared light in front of the panel), enabled only during the alarm; check the cabin
+lamps do not drop out. Do not add it to `ShipPower` (the alarm runs on battery). Gauge and pumps ignore the power cut;
+whether the bar stays lit in a cut is open in the GDD.
+
+**Events and network.** Oxygen is exempt from `MandatoryEventDirector` (do not call it). Follow the `PowerFuseStation` pattern
+(scene `NetworkBehaviour`, presenter, config asset, setup menu, logic asmdef with tests). The server owns `p`, who holds which pump,
+the venting state and the explosion; pressure rises only with two connected players; a disconnect must release the held pump; late
+joiners draw from SyncVars. Check in a build that the `_EMISSION` variants are included.
+
+**Model rules.** Keep the part names: the prefab's `SkinnedMeshRenderer` swaps point at the FBX parts by id, so a renamed or removed
+swelling part needs the swap redone. FBX export from Blender 5.3: object types Empty + Mesh + Other, Apply Scalings = FBX Units Scale,
+Forward −Z, Up Y, Use Space Transform on, Apply Transform off, Smoothing = Face, no animation (a re-export of the untouched file with
+these settings matched the shipped FBX object for object).
+
+## 2026-11-28 — Periscope hookup (for the programmer)
+
+Rules: `MAIN_GDD.md` › *Periskop*. Model only: no scripts, input, collider, camera, sound or network yet; the binocular view is a later mechanic.
+Inner parts: `Submarine_Assembly/Station_Periscope` (aft compartment, centre of the ceiling between its lamp and the passage door; moved there at the user's request, about 1.4 m aft of the outer mast).
+Outer head: `Exterior_Hull/Sail_And_Deck/Periscope_Head_Train_Pivot` (children `Observation_Head`, `Optical_Glass`, `Mast_Tip` were re-parented under it, world positions unchanged).
+Axes in Unity (measured on the prefab): on every periscope pivot the local **Z** axis is world up and the local **Y** axis points to the bow (`transform.up` = view direction at rest). Store rest `localRotation` / `localPosition` in `Awake`; check the turn sign once (the submarine's Y angles come in mirrored).
+Preview pictures: `Assets/Models/Gemi/Source~/Previews/Periskop_*.png` (rest, aimed at, in use, from the aft door, the aft view with the propeller).
+
+| Part | Names | What the code does |
+|---|---|---|
+| Train (turn) | `Periscope_Train_Pivot` | `localRotation = rest * Quaternion.Euler(0, 0, yaw)`, yaw 0…360 from the mouse; turn `Periscope_Head_Train_Pivot` by the same yaw |
+| Lift (slide) | `Periscope_Lift_Pivot` (child of the train) | `localPosition = rest + new Vector3(0, 0, -drop)`: drop 0.10 while aimed at (target `Periscope_Lift_Hover`), 0.40 in use (`Periscope_Lift_InUse`, eyepiece at 1.62 m) |
+| User pose | `Periscope_Eye_Point` (eyes), `Periscope_Grip_L_Point`, `Periscope_Grip_R_Point` (hands, IK targets; all under the lift), `Periscope_Stand_Point` (floor spot, under the train, turns with it) | in use: the player stands on the stand point facing the eyepiece, head to the eye point, hands on the grips; the other player sees this pose |
+| View | `Periscope_View_Point` (under the outer head, in front of the glass) | camera at the point, `LookRotation(point.up, point.forward)`; full 360° |
+| Fixed | `Periscope_Well_Flange`, `_Sleeve`, `_Gland`, `_Bolts`, `_Gland_Nuts`, `Periscope_Bearing_Ticks` | do not move |
+
+**Propeller.** From the view point turned aft, the upper blades of `Propeller_Pivot` are in sight (the hub is behind the upper rudder), so the propeller must spin while the submarine moves.
+
+**Clicking and network.** Aim target on the body (`AimTriggerBox`, about 0.5 × 0.3 × 0.3 m around `Periscope_Body` and the handles; no collider yet). Aimed at → hover drop and an E prompt; E → in use (walking locked); E or Esc → leave. Follow the `PowerFuseStation` pattern; the server owns who uses the periscope and the yaw so the other player sees the turn, the drop and the pose; a disconnect frees it; late joiners draw from SyncVars. What happens when both players try it at once is open in the GDD.
+
+**Model rules.** Same FBX export settings as the oxygen station (Smoothing = Face). The tube stays hidden in the sleeve at full drop (tube top 2.68 m, sleeve bottom 2.62 m); do not lower it more than 0.40.

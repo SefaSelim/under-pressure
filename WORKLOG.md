@@ -995,3 +995,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Prefab `Env_UnderwaterWorld.prefab` › Life › School_A, School_B, School_C, School_D (FishSchool.travel false → true), Cruisers (FishCruisers.travel → true), Jellyfish (JellyfishField.travel → true); the new fields also serialized on the other life components (defaults). No scene, ProjectSettings or physics change.
 - Checks: see CURRENT_STATE "White fist icon; start-area sea life travels with the submarine". Play Mode font/material re-serialization reverted.
 - Status: committed; pushed with branch v0.16-light-polish
+
+### 2026-11-28 20:41 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Yellow fist icon, a little smaller
+- Asked: make the hand yellow, its shading a slightly darker yellow, and the icon a little smaller.
+- Changed: `Assets/Resources/UI/T_Icon_Hand.png` (same fist silhouette, fill (255, 206, 48), finger lines (226, 170, 22) instead of transparent gaps, 256 px), `CrosshairHUD.cs` › handSize (44 → 40 px at 1080p); handColor stays white so the texture's colours show. No scene, prefab or ProjectSettings change. Compiles; not looked at in game while aiming.
+- Status: committed; pushed with branch v0.16-light-polish

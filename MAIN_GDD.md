@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 20:11 (UTC+3)
+**Son güncelleme:** 2026-11-28 20:41 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -253,7 +253,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Yakınlaştırma: sağ fare tuşu basılı tutulunca görüş daralır (yaklaşık 2,4 kat yakınlaşma), uzaktaki şeyler daha iyi görünür; yakınlaştırılmışken fare daha yavaş döner.
 
-🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır; el ikonu dış çizgisiz, dümdüz beyaz, kavrayan bir yumruktur (parmak araları ince boşluklarla seçilir) ve nişangâhtan biraz büyüktür. Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
+🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; tutulabilir bir şeye bakınca nokta yerini el ikonuna bırakır; el ikonu dış çizgisiz, sarı, kavrayan bir yumruktur; parmak araları sarının biraz koyu tonuyla çizilidir. Nişangâh her zaman ekranın ortasındadır. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
 ✅ Oyuncu karakteri, referanstaki gibi yıpranmış zeytin-haki tulum ve koyu camlı bir gaz maskesi giyen kukuletalı bir Sovyet denizaltıcısıdır. Ekipmanında şu ayrıntılar görülür: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
 
@@ -330,3 +330,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 19:48 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: kablo dersinde bilgi kâğıdı da aydınlanır; denizaltının ön projektörleri yumuşatıldı (daha sönük, kenarları yumuşak, kameraya yaklaşınca hüzme incelir, suyun içinde hafifçe dalgalanır), sinematikte kameraya vurmaz.
 - 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: ileri daha rahat görünsün (projektörler ve kaya aydınlığı arttı); deniz dibine atmosfer: kabarcık sütunları, tortu bulutu, biyolüminesan plankton.
 - 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: el ikonu kullanıcının verdiği yumruk şekliyle değişti, dış çizgisiz dümdüz beyaz ve biraz daha büyük (turuncu kaldırıldı); başlangıçtaki deniz canlıları denizaltıyla birlikte yol alır (arkada kalan ileride yeniden belirir).
+- 2026-11-28 20:41 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: el ikonu sarı, parmak çizgileri biraz koyu sarı; ikon biraz küçültüldü.

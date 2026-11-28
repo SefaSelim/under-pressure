@@ -889,3 +889,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `IntroConfig.cs` (+ voiceLines, voiceVolume, subtitles, subtitleFont, subtitleColor, subtitleSize, VoiceLine), `IntroDirector.cs` (voice source, UpdateVoice, skip fade, cleanup), `IntroScreens.cs` (subtitle text, SetSubtitle), `IntroSetup.cs` (VoiceTable, ApplyVoice, shot lengths); `Assets/Settings/Gameplay/IntroConfig.asset` › voiceLines (11), subtitleFont (PT Mono SDF), medalSeconds 8 → 11.8, dossierSeconds 8.5 → 10.5, mapSeconds 7.5 → 9.8, diveSeconds 8 → 8.8, cabinSeconds 7 → 10, sonarSeconds 6 → 6.5, titleSeconds 4 → 5. No scene, prefab or ProjectSettings change. Dynamic font atlases Unity grew during the test were reverted.
 - Checks: see CURRENT_STATE "Intro voice-over and subtitles".
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 12:48 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro subtitles a little lower
+- Asked: move the subtitle down a little.
+- Changed: `Assets/Scripts/Intro/IntroScreens.cs` › subtitle rect bottom 60 → 32 px (1080p frame). Compiles; not looked at in game.
+- Status: committed; pushed with branch v0.13-merge

@@ -117,7 +117,7 @@ namespace UnderPressure.Intro
             }
             // Subtitles sit above the bottom letterbox bar, under the fade (a skip fades them out with everything).
             subtitle = Text(Child(canvasGo.transform), cfg.subtitleFont != null ? cfg.subtitleFont : cfg.titleFont, "",
-                new Rect(0, 60, W, 110), cfg.subtitleSize, TextAlignmentOptions.Bottom, cfg.subtitleColor);
+                new Rect(0, 32, W, 110), cfg.subtitleSize, TextAlignmentOptions.Bottom, cfg.subtitleColor);   // 32 px above the bottom (was 60)
             subtitle.characterSpacing = 0f;
             subtitle.lineSpacing = -8f;
             subtitle.outlineWidth = 0.18f;

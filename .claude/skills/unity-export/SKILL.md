@@ -15,9 +15,18 @@ metadata:
 
 > **Under Pressure project override (wins over everything below):** this project ships FBX, not GLB/glTF
 > (Unity does not import glTF natively). Use: Apply Scalings = FBX Units Scale, Forward = -Z, Up = Y,
-> Apply Unit ON, Use Space Transform ON, Apply Transform OFF (breaks parented/armature hierarchies), then
-> Bake Axis Conversion ON in the Unity import settings so rotation stays 0,0,0. Apply Rotation & Scale
-> (Ctrl+A) in Blender first. The submarine convention is bow +Z, deck at zero. For rigs, avatars and
+> Apply Unit ON, Use Space Transform ON, Apply Transform OFF (breaks parented/armature hierarchies). For a
+> new asset: Apply Rotation & Scale (Ctrl+A) in Blender first and turn Bake Axis Conversion ON in the Unity
+> import settings, then check the imported rotations once (on the submarine this did not give 0,0,0).
+> The submarine convention is bow +Z, deck at zero.
+> **Submarine exception (user decision 2026-11-28):** Bake Axis Conversion stays OFF; the prefab's
+> `ModelAlignment` child (Y 180) puts the bow on +Z and `Submarine_Assembly` keeps its -90° X. A pivot's
+> local Y and Z axes are Blender's local Y and Z (X is mirrored) and Y angles come in with the opposite
+> sign to Blender (X and Z angle signs not measured), so scripts store the rest `localRotation` and rotate
+> about a local axis. Turning the setting on only replaces the 180° (and flips pivot local X and Z);
+> Apply Transform breaks its nested rotated groups. Applying rotations is not needed there: pivot rest
+> angles carry meaning (Ctrl+A on it was not tested). Its `.blend` is authored in Blender 5.3: edit and
+> save it in 5.3. For rigs, avatars and
 > animation clips use the `unity-rig-animation` skill. The Blender connection here is the Blender Lab
 > MCP (`execute_blender_code` etc.), not ahujasid's blender-mcp.
 

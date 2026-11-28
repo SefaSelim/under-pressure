@@ -119,3 +119,39 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Why: continue the model-to-game work on one branch that has the lighting work and the Blender toolkit; `mby-rebuild` starts from this merge.
 - Status: committed (Merge origin/cabin-lighting into mby_blender_update)
 - Notes / risks: whoever pulls needs Git LFS for `Assets/VolFx/` and must let Unity resolve packages (see the VolFx entry). The Blender skills entries above still say `uncommitted`; they are now committed on this branch.
+
+### 2026-11-28 01:31 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Blender version and submarine axis decisions
+- Asked: audit the submarine model read-only, then settle the Blender version and the Unity axis setup.
+- Changed (docs only): `PROJECT_CONTEXT.md` (two user decisions: edit/save the submarine `.blend` in Blender 5.3; keep the current axis setup) and the Under Pressure override block in `.claude/skills/unity-export/SKILL.md` and `.claude/skills/export-pipeline/SKILL.md` (it said Bake Axis Conversion on gives 0,0,0 rotation, which is not true for this model). No Blender file, FBX, prefab, scene, ProjectSettings or package changes.
+- Checks (all outside the project, in a temporary folder): the `.blend` is file version 5.3.31 and Blender 5.1.2 warns on load; a 5.1.2 re-export with the documented settings matched the shipped FBX (888 models; parents, material names, local transforms, vertices, polygon indices, normals, UVs). Throwaway Unity 6000.6.0f1 project: shipped settings + Y 180 place 771/771 meshes within 5 mm of Blender; Bake Axis Conversion on places 771/771 without the 180 but `Submarine_Assembly` keeps a 90° X, rotations stay and pivot local X and Z flip; with Blender Apply Transform no mesh matched at an extra yaw of 0 or 180 and nested rotated groups moved (e.g. `Sonar_Fan_Rotor_Pivot`).
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: Blender 5.3 is not installed on this machine yet; the Blender Lab MCP add-on and the installed extensions are not tested on 5.3. `MAIN_GDD.md` unchanged (tooling decisions, no mechanic). `.claude/skills/unity-rig-animation/references/blender-to-unity.md` still describes Bake Axis Conversion for characters and was not re-checked.
+
+### 2026-11-28 01:59 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Gameplay loop recorded, puzzle design started
+- Asked: make the submarine interior fit a two-player, manual-driven puzzle game; propose puzzles and the modelling they need.
+- Changed (docs only): `MAIN_GDD.md` new section *Oynanış döngüsü ve kontrol kılavuzu* (user statements as ⬜, the two examples as ❓ AÇIK), Son güncelleme and history line; `PROJECT_CONTEXT.md` one decision. No scene, prefab, Blender, ProjectSettings or package changes.
+- Checks: documentation only. Puzzle proposals are drafted in chat by the `game-designer` agent and are not in the GDD until approved.
+- Status: committed (Add radio and sonar station to the submarine)
+
+### 2026-11-28 02:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Radio and sonar module flow recorded
+- Asked: design the first module (radio frequency, code, sonar login, live torpedo positions, 2-minute change) from a sketch, simple for everyone.
+- Changed (docs only): `MAIN_GDD.md` new section *Radyo ve sonar* (user flow as ⬜, details ❓), shortened example (1), Son güncelleme and history line; `PROJECT_CONTEXT.md` one decision. No scene, prefab, Blender, ProjectSettings or package changes.
+- Checks: documentation only; the proposed screens, tables and timings are in chat (`game-designer` agent), not in the GDD, and untested.
+- Status: committed (Add radio and sonar station to the submarine)
+
+### 2026-11-28 02:54 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Radio and sonar station model
+- Asked: per a sketch, model a code radio beside the sonar console with code screens, a mouse-clickable keyboard and suitable desks, and add them to the Unity submarine. Programmers do code and physics.
+- Changed (Blender 5.3, background; `Assets/Models/Gemi/Source~/UnderPressure_Submarine.blend`): added 135 objects (99 renderers, 4,435 tris, existing `UP_*` materials only): `Radio_Receiver` group (case, header, lock lamp, display, two knob pivots with ticks and MIN/MAKS labels, four direction button pivots), `Screen_Sonar_Code`, `Screen_Sonar_Input` and frames, `Keyboard_Assembly` (tray, 2 brackets, 28 key pivots with caps and labels), `Listening_Steel_Desk_Leg_20/21`.
+- Changed (existing parts): `Listening_Steel_Desk_Worktop` and `_Back_Stretcher` lengthened toward the bow (end y 1.38 → 2.58); `_Leg_10/11` and `_Side_Stretcher_1` moved +1.2 m; `Listening_Signal_Meter` (with needle), `Listening_Gain_Selector_Pivot` and `Listening_Gain_Caption` moved from the console to `Radio_Receiver` (parent and position changed, names kept). Nothing deleted or renamed.
+- Unity: `UnderPressure_Submarine.fbx` overwritten and reimported; `.meta`, prefab, scene, materials, ProjectSettings and packages unchanged; no collider or Rigidbody added or edited. The open `SampleScene` already had unsaved Editor changes and was neither saved nor reloaded.
+- Checks: before the edit, a 5.3 re-export of the untouched `.blend` matched the shipped FBX. After: 888 → 1023 models, none removed, only the listed existing models differ, no new material names, 11 mesh intersections, all between mounted parts (bolts, meter, lamp, case plate, keyboard brackets). Unity preview scene: 870 mesh renderers, 0 missing materials, glass override and hidden waveform intact, screen normals and UVs correct, console 0 errors. Not tested: Play Mode, clicking, collisions.
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: `ListeningStation` collider not resized (see CURRENT_STATE). Knob meaning (MIN/MAKS) and the letter set are assumptions to confirm. The Blender MCP add-on is not connected in 5.3; the live Blender window was not touched.
+
+### 2026-11-28 03:00 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-rebuild — Numbered radio dials
+- Asked: make the frequency readable on the radio: left knob 0–100, right knob 100–200.
+- Changed (Blender 5.3, background; source `.blend`): added `Radio_Knob_Left_Number_000…100` and `Radio_Knob_Right_Number_100…200` (12 text meshes, `UP_paper`); `Radio_Knob_Left/Right_Ticks` rebuilt (long every 20, short every 10); `_Label` text MIN/MAKS → `0 – 100` / `100 – 200`; knob groups moved 2 cm apart (left y 1.72 → 1.70, right 2.18 → 2.20); `Listening_Gain_Selector_Pivot` and `_Caption` moved 2 cm toward the bow.
+- Unity: `UnderPressure_Submarine.fbx` overwritten and reimported; `.meta`, prefab, scene, ProjectSettings and packages unchanged; no colliders. Open scene not saved.
+- Checks: 1023 → 1035 FBX models, none removed, only the listed ones differ; numbers intersect nothing; Unity preview scene 882 mesh renderers, 0 missing materials, console 0 errors; dial read from a rendered picture. Not tested: Play Mode.
+- Status: committed (Add radio and sonar station to the submarine)
+- Notes / risks: if left = lower and right = upper bound, every target range must contain 100 (open question in `MAIN_GDD.md`).

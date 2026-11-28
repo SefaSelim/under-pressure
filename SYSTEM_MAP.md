@@ -94,3 +94,7 @@ Authority: the server owns heading, position, wheel and the helm owner; the pilo
 | `Scripts/UI/CrosshairHUD.cs` | + `SetCrosshairOffset` (crosshair follows the drag pointer) |
 
 Removed: `PlayerHelmIK.cs`, `Submariner_HelmHands.fbx`. Authority unchanged: the server owns the wheel and its holder; `CmdTakeHelm` range-checks the sender; the host's null sender maps to its local player.
+
+## 2026-11-28 — Cabin particle kill volume
+
+`SubmarineDrive.BuildCabinKillVolume` makes the runtime trigger `UnderPressure_Submarine/Cabin_ParticleKill` from `Interior_Collision`; the streamed particle systems (`Outside_Water`, `Env_SubExterior`) kill particles that enter it. Purely local visuals on every peer.

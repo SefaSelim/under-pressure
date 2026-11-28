@@ -115,3 +115,8 @@ What is actually implemented today. Update it when an implementation is finished
 
 - `CrosshairHUD.SetHandIcon` now puts the hand in the dot's place (centre, 64 px at 1080p) and hides the dot while it is shown; it stays while the wheel is dragged. `T_Icon_Hand.png` is a dark marker outline of a grabbing fist filled white (`make_hand_icon.py`, flood-filled inside, faint soft shadow).
 - Checked: compile 0 errors; Play Mode HUD capture with the crosshair on the rim (dot hidden, hand in the centre). Not checked: real mouse, two peers.
+
+## 2026-11-28 — Outside particles no longer enter the cabin
+
+- Bug: since the water streams past the hull (custom simulation space on the moving world), marine snow and hull bubbles drifted through the cabin while driving. Fix: `SubmarineDrive` builds a trigger box `Cabin_ParticleKill` at runtime on the submarine root (union of `Interior_Collision` collider bounds + 5 cm, Ignore Raycast layer) and turns on the Trigger module (enter/inside = Kill) of every streamed particle system, so they die where they meet the cabin behind the glass.
+- Checked: Play Mode host after ~55 s of driving: 57 of 1,247 particles inside the cabin with the triggers off, 0 of 1,102 with them on. Not checked: two peers (each peer runs its own copy, same code).

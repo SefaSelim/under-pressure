@@ -32,6 +32,14 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("World-space particle systems to move into the environment's space (found by name when empty).")]
         public string[] streamingParticleRoots = { "Outside_Water", "Env_SubExterior" };
 
+        [Header("Cabin particle kill volume")]
+        [Tooltip("Submarine root; its cabin collider group gives the volume outside particles may not enter.")]
+        public string submarineName = "UnderPressure_Submarine";
+        [Tooltip("Child of the submarine whose colliders (floor, walls, ceiling) enclose the cabin.")]
+        public string cabinCollidersName = "Interior_Collision";
+        [Tooltip("Extra margin around the cabin volume, metres.")]
+        public float cabinKillMargin = 0.05f;
+
         /// <summary>Server heading, degrees (0 = the start direction, +Z).</summary>
         [SyncVar] public float heading;
         /// <summary>Server position on the sea floor plane (x, z), metres.</summary>
@@ -64,6 +72,7 @@ namespace UnderPressure.SubmarineSystems
         {
             if (worldRoot == null)
                 return;
+            BoxCollider cabinKill = BuildCabinKillVolume();
             foreach (string rootName in streamingParticleRoots)
             {
                 Transform t = FindAnywhere(rootName);
@@ -79,8 +88,66 @@ namespace UnderPressure.SubmarineSystems
                     ParticleSystem.VelocityOverLifetimeModule vel = ps.velocityOverLifetime;
                     if (vel.enabled && vel.space == ParticleSystemSimulationSpace.World)
                         vel.space = ParticleSystemSimulationSpace.Local;   // keep "up" as up; the root only yaws
+
+                    // The water now streams past the hull, so snow and bubbles would drift through the cabin:
+                    // they die where they meet the cabin volume (behind the glass).
+                    if (cabinKill != null)
+                    {
+                        ParticleSystem.TriggerModule trigger = ps.trigger;
+                        trigger.enabled = true;
+                        trigger.SetCollider(0, cabinKill);
+                        trigger.enter = ParticleSystemOverlapAction.Kill;
+                        trigger.inside = ParticleSystemOverlapAction.Kill;
+                        trigger.exit = ParticleSystemOverlapAction.Ignore;
+                        trigger.outside = ParticleSystemOverlapAction.Ignore;
+                        trigger.radiusScale = 1f;
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// A trigger box around the cabin interior (the union of the cabin collider group's bounds plus a margin),
+        /// made at runtime on the submarine root. Only the particle trigger modules use it; it is on the
+        /// Ignore Raycast layer and blocks nothing (triggers do not stop CharacterControllers).
+        /// </summary>
+        BoxCollider BuildCabinKillVolume()
+        {
+            Transform sub = SeaLifeUtil.FindRoot(submarineName);
+            Transform group = sub != null ? FindChild(sub, cabinCollidersName) : null;
+            if (group == null)
+            {
+                Debug.LogWarning("[Drive] cabin colliders not found: " + submarineName + "/" + cabinCollidersName);
+                return null;
+            }
+            bool any = false;
+            Bounds b = default;
+            foreach (Collider c in group.GetComponentsInChildren<Collider>(true))
+            {
+                if (c.isTrigger) continue;
+                if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds);
+            }
+            if (!any)
+                return null;
+            b.Expand(cabinKillMargin * 2f);
+
+            var go = new GameObject("Cabin_ParticleKill");
+            go.layer = 2;   // Ignore Raycast
+            go.transform.SetParent(sub, false);
+            go.transform.SetPositionAndRotation(b.center, Quaternion.identity);
+            go.transform.localScale = Vector3.one;
+            var box = go.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.size = new Vector3(b.size.x / sub.lossyScale.x, b.size.y / sub.lossyScale.y, b.size.z / sub.lossyScale.z);
+            return box;
+        }
+
+        static Transform FindChild(Transform root, string name)
+        {
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == name)
+                    return t;
+            return null;
         }
 
         static Transform FindAnywhere(string name)

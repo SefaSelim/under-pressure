@@ -379,3 +379,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `Assets/UI/Source~/make_hand_icon.py` (solid silhouette in the crosshair's ink recipe: off-white, fibres, edge pooling, bleed, soft dark halo; thin dark lines only for the finger gaps and thumb) → `Assets/Resources/UI/T_Icon_Hand.png`. No code, scene, prefab or ProjectSettings change.
 - Checks: preview next to the crosshair; Play Mode HUD capture on the rim.
 - Status: committed (Draw the helm hand icon in the crosshair's look, no outline); pushed with branch v0.8-helm-drive
+
+### 2026-11-28 06:43 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Outside particles kept out of the cabin
+- Asked: the water particles show up inside the submarine once it moves; fix it.
+- Cause: the streamed particle systems simulate on the moving environment root, so particles pass through the static cabin.
+- Changed: `Assets/Scripts/Submarine/SubmarineDrive.cs` (+ `submarineName`, `cabinCollidersName`, `cabinKillMargin`; runtime trigger `Cabin_ParticleKill` (BoxCollider, isTrigger, layer Ignore Raycast) under `UnderPressure_Submarine`, sized from `Interior_Collision`; Trigger module enter/inside = Kill on Marine_Snow_Motes, Marine_Snow_Fine, Bubbles_BowPort, Bubbles_BowStarboard, Bubbles_Aft at runtime). No saved scene, prefab or ProjectSettings change (all runtime).
+- Checks: compile 0 errors; Play Mode: 57 particles inside the cabin with triggers off vs 0 with them on.
+- Status: committed (Kill outside particles that drift into the cabin); pushed with branch v0.8-helm-drive

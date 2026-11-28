@@ -493,3 +493,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene / prefab / ProjectSettings: none changed by this task yet. When the user runs the menu, `SampleScene.unity` gets: `UnderPressure_Submarine` instance › `Fuse_Door_Note_Text`, `Sonar_Note_Hand`, `Wire_Note_Header`, `Wire_Note_Red/Green/Blue/Yellow_Letter` › active true → false; added `Hand_<same name>` › child `Hand_<name>_Text` › TextMeshPro (Caveat Brush SDF, colour 0.08/0.08/0.10/0.9, auto size) under `Fuse_Door_Pivot`, `Sonar_Crew_Note`, `Helm_Wire_Cabinet`. No collider or Rigidbody.
 - Checks: none in Unity (no Editor link, no Blender on this machine). Caveat Brush covers the Turkish letters and • —; it has no →, so the sonar note says "DIAL -> FAN". Not checked: compile, placement and facing of the new texts, readability in the outage and under the cabinet lamp, colour separation by eye.
 - Status: uncommitted
+
+### 2026-11-28 10:20 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Revert accidental ProjectSettings changes
+- **Asked (user):** the ProjectSettings changes pushed in 600e383 are not needed; restore them.
+- Changed (restored to 0d0510f): `ProjectSettings/ProjectSettings.asset` › PlayerSettings › preloadedAssets `[]` → `[InputSystem_Actions.inputactions]`; `ProjectSettings/VersionControlSettings.asset` › m_Mode `Unity Version Control` → `Visible Meta Files` (collab setting back as before).
+- Notes: the open Editor may write the same values again if it saves project settings; check `git status` before the next commit.
+- Status: committed

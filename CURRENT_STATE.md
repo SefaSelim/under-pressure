@@ -352,3 +352,9 @@ The active Submariner asset uses 154 editable pieces in Blender, 83,714 triangle
 
 - `SubmarineDrive.engineHeld` (SyncVar, server-set): while true, Integrate uses notch 0 and speed 0 (no travel, turn or depth change) on the server and in client prediction; the levers can still be set. `TutorialDirector` sets it in OnStartServer when the tutorial will play and clears it in ReleaseHolds (end, skip, server stop).
 - Checked (Play Mode host): during the tutorial speed 0.00, position (0, 0) over 8 s; after ServerSkip speed 3.00 m/s (Half) and the position advanced 10.5 → 27.5 → 47.6 m. Not checked with a second peer.
+
+## 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
+
+- The opening line has no spotlight (the radio spot is gone, `TutorialConfig.radioLampOffset` removed); spots start with the first lesson.
+- `TutorialConfig.darkLights` (name + the lesson it stays on in) replaces darkLightNames: Wire_Cabinet_Light (HelmWires), Fuse_Box_Light and Fuse_Door_Light (FuseBox). The helm status LED still follows the HelmWires rule.
+- Checked (Play Mode host, pictures aft and bow, first lesson): the fuse panel area is dark; only the lesson's spot is on. The opening itself had passed before the capture (its code path adds no spotlight target).

@@ -962,3 +962,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `SubmarineDrive.cs` (+ [SyncVar] engineHeld; Integrate forces notch 0 and speed 0 while held), `TutorialDirector.cs` (sets it at OnStartServer when the tutorial plays, clears it in ReleaseHolds). No scene, prefab, ProjectSettings or physics change.
 - Checks: see CURRENT_STATE "Submarine held still during the tutorial".
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 19:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial opening fully dark; fuse panel lamps off
+- Asked: when the tutorial starts a spotlight falls somewhere else; remove it, it should go straight to dark.
+- Changed (commit 046a2bb): `TutorialPresenter.cs` (no spotlight during the opening; dark lights per lesson), `TutorialConfig.cs` (− radioLampOffset; darkLightNames → darkLights with the lesson each stays on in; + Fuse_Box_Light, Fuse_Door_Light, which stay on in a power cut and lit the aft wall), `MAIN_GDD.md`. No scene, prefab, ProjectSettings or physics change; TutorialConfig.asset not re-saved (field defaults apply). This entry and CURRENT_STATE were added in a follow-up commit (the doc script stopped on a console encoding error).
+- Checks: see CURRENT_STATE "Tutorial opening without a spotlight".
+- Status: committed; pushed with branch v0.15-tutorial

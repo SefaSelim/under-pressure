@@ -362,3 +362,18 @@ Restart support (same task): `UPNetworkManager` clears `networkSceneName` in `On
 | `Scripts/UI/CrosshairHUD.cs` | + drag-arrows icon (`SetStationHand(visible, adjusting)`) |
 
 Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServer); the pose is drawn locally on every peer.
+## 2026-11-28 — Opening intro
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (asmdef `UnderPressure.Intro.Logic`, no Unity refs) | Shot lengths → current shot and local time, skip fade, single `Ended` event |
+| `Assets/Scripts/Intro/IntroConfig.cs` | Shot lengths, medal lights and materials, screen colours and fonts, agent model/controller/scale/spots, volume, `editorStartShot` for tuning; asset `Assets/Settings/Gameplay/IntroConfig.asset` |
+| `Assets/Scripts/Intro/IntroDirector.cs` | On scene object `Intro`. Plays the seven shots with its own camera (depth +50; Main Camera's culling mask is 0 meanwhile), builds the medal mesh, softbox reflection probe and two spot lights at (0, 5000, 0), the two agents, cabin lamp flicker; skip keys; restores fog, ambient, reflections, cursor and the camera mask; `DeferHost(Action)` for the network manager; statics reset on `SubsystemRegistration` (Play Mode without domain reload) |
+| `Assets/Scripts/Intro/IntroScreens.cs` | Screen-space overlay (sorting 30000, 1920×1080 reference): medal title and line, dossier, map (hand-drawn coastlines, plain lon/lat), sonar scope, title, letterbox, fade, glitch strips, skip hint; textures made in code |
+| `Assets/Scripts/Intro/IntroAudio.cs` | Synthesised drone, medal swell and ping, ticks, CRT on, sonar ping, title hit, glitch |
+| `Assets/Scripts/Multiplayer/UPNetworkManager.cs` | Also: `Start` asks `IntroDirector.DeferHost(HostNow)` before auto-hosting |
+| `Assets/Scripts/Editor/IntroSetup.cs` | Menu *Under Pressure/Setup/Intro*: imports the emblem (height map → normal map), `M_IntroMedalFront/Back.mat`, config links (VT323 SDF, LiberationSans SDF, `Character_01.fbx`, `Sailor.controller`), scene object `Intro`; saves the scene |
+| `Tools/Intro/make_emblem.py` | Draws `Assets/Art/Intro/Emblem_Albedo.png` and `Emblem_Height.png` (Pillow) |
+| `Assets/Tests/EditMode/Intro/` (asmdef `UnderPressure.Intro.Tests`) | 7 timeline tests |
+
+**Authority:** local only, nothing networked. Each peer plays its own intro; the host's server starts after it.

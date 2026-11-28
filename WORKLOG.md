@@ -839,3 +839,22 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene/ProjectSettings: no change. Teammate assets Unity re-serialized on import were reverted, not committed.
 - Checks: compile 0 errors; rebuilt world has no Coral/Seaweed groups; console clean.
 - Status: committed; pushed with branch v0.13-merge
+### 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT"
+- **Asked (user):** an opening intro (Cold War, two Soviet agents, stolen "Project Silent" sonar), opening with a medal that appears and turns like the reference picture; made in Unity, without the harbour scene, playing in game and skippable.
+- Helpers: `art-director` agent (emblem layout, colours, heights, medal lighting, screen palette), `unity-editor-mcp` skill (the `unity` CLI drove the open Editor: recompile, setup, tests, Play Mode, captures), `project-docs-update` skill. Plan deviation: no Cinemachine/Timeline; a scripted camera is simpler and avoids a Brain on the Main Camera that `PlayerAvatar` drives.
+- New: `Assets/Scripts/Intro/` (`IntroDirector`, `IntroScreens`, `IntroAudio`, `IntroConfig`, `Logic/IntroTimeline` + asmdef `UnderPressure.Intro.Logic`), `Assets/Scripts/Editor/IntroSetup.cs`, `Assets/Tests/EditMode/Intro/` (asmdef + 7 tests), `Tools/Intro/make_emblem.py`, `Assets/Art/Intro/` (`Emblem_Albedo.png`, `Emblem_Height.png` imported as a normal map, `M_IntroMedalFront.mat`, `M_IntroMedalBack.mat`), `Assets/Settings/Gameplay/IntroConfig.asset`, .meta files.
+- Changed: `Assets/Scripts/Multiplayer/UPNetworkManager.cs` › `Start`: auto-host waits for `IntroDirector.DeferHost(HostNow)`.
+- Scene: `Assets/Scenes/SampleScene.unity` › new root GameObject `Intro` (Transform at origin, `IntroDirector` › config = IntroConfig). Nothing else in the scene changed (46 added lines). At runtime only: intro camera, overlay canvas, medal, probe, two spot lights, two agents; cabin lamps `Practical_Down_*` dimmed for a moment and restored; RenderSettings fog/ambient/reflection and Main Camera culling mask changed and restored.
+- Prefab, ProjectSettings, packages, Rigidbody, collider: none (the intro agents' colliders are removed at spawn; the model has none in practice).
+- Checks: compile 0 errors; EditMode `UnderPressure.Intro.Tests` 7/7 pass in Unity; setup run twice (second run "updated", no duplicates); Play Mode: full run 49.0 s then "[Net] hosting over Steam"; captures of every shot reviewed (`Temp/intro/`, not committed); stopping Play Mode during the intro no longer tries to host. Fixed during checks: statics kept across Play Mode without domain reload (intro did not play the second time), dive camera inside the starboard canyon wall (measured: walls ~7 m from the hull), cabin camera behind the aft bulkhead, agents 4.8 m tall (now 0.36 like the player body), title over the cabin picture (now on black).
+- Not checked: skip keys pressed by hand, a join during the intro, a build, non-16:9 screens, the sound by ear.
+- Left out (Editor drift, not part of this task): font SDF assets, `UP_lamp_green.mat`, `UP_o2_steam.mat`, `UP_wire_spark.mat`, LiberationSans Fallback, `ProjectSettings/VersionControlSettings.asset`, `under-pressure.slnx`.
+- Docs: `MAIN_GDD.md` (new *Açılış introsu* 🟡, *Oyuncular ve bağlantı* first line, Son güncelleme, history), `CURRENT_STATE.md`, `SYSTEM_MAP.md`; project index rebuilt.
+- Status: committed, pushed (branch v0.14-intro, started from v0.12-oxygen-station)
+
+### 2026-11-28 11:43 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.14-intro
+- Asked: merge v0.14-intro into this branch.
+- Merged `origin/v0.14-intro` (c572f93, one commit on v0.12-oxygen-station: opening intro). The user's own uncommitted Editor changes were stashed first and restored after.
+- Conflicts: `SampleScene.unity` object by object (265 identical, 17 ours, 3 theirs; SceneRoots union +1 `Intro`; dangling refs 0; sceneIds unique). `MAIN_GDD.md` Son güncelleme set to now, history lines in time order; `WORKLOG.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md` both sides kept; project index regenerated. No code conflicts.
+- Checks: see CURRENT_STATE "Merge v0.14-intro into v0.13-merge".
+- Status: committed; pushed with branch v0.13-merge

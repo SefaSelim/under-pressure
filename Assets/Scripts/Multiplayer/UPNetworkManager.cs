@@ -56,7 +56,8 @@ namespace UnderPressure.Multiplayer
             // Started by Steam from an invite: SteamLobby joins the friend; hosting first would only race it.
             if (SteamBootstrap.Ready && SteamLobby.LaunchedFromInvite)
                 return;
-            if (autoHost)
+            // The opening intro plays first (MAIN_GDD › Açılış introsu); the cabin goes live when it ends.
+            if (autoHost && !Intro.IntroDirector.DeferHost(HostNow))
                 HostNow();
         }
 

@@ -296,3 +296,14 @@ What is actually implemented today. Update it when an implementation is finished
 ## 2026-11-28 — Coral and seaweed removed
 
 - At the user's request the coral clusters, their point lights and the seaweed are gone: `BuildCoralAndKelp`, the coral/seaweed meshes and materials, the `_SWAY` shader feature and the `_UP_SubPos`/`_UP_SubMotion` globals are removed; world prefab rebuilt (Life has no Coral/Seaweed). The searchlight beams and everything else from the previous change stay.
+## 2026-11-28 — Opening intro ("PROJECT SILENT")
+
+- The game now opens with a ~49 s in-engine intro before hosting: medal (original emblem, turns once on black, glint and ping, "PROJECT SILENT" + loading line) → green phosphor dossier screen → North Atlantic map with the route to the last contact → submarine from outside (from ahead of the bow, along the starboard side) → two agents in the cabin (helm, sonar screens) with flickering lamps → sonar boot with contacts astern → "UNDER PRESSURE". Sounds are synthesised.
+- Space / Enter / Esc skip it (0.45 s fade). It plays once per launch (not again after the oxygen restart). `UPNetworkManager` hosts only when it ends, so oxygen, mandatory events and spawning wait for it; a join that brings the local player in ends it. `-nointro` on the command line, or `IntroConfig › playIntro` / `playInEditor` off, skips it.
+- Seen in the Editor (Play Mode, game view captures): every shot renders; whole run 49.0 s, then hosting starts. Camera paths were set from measurements (canyon walls ~7 m from the hull, seabed ~4 m below the keel; aft bulkhead 0.5 m behind the sonar spawn).
+- Not tested: the skip keys by hand (the skip logic is unit tested), a join during the intro, a build, other aspect ratios than 16:9 (the screens are a centred 1920×1080 frame), how it sounds.
+
+## 2026-11-28 — Merge v0.14-intro into v0.13-merge
+
+- The opening intro "PROJECT SILENT" (v0.14-intro) is in, with everything from v0.13-merge. The game hosts after the intro ends (IntroDirector.DeferHost).
+- Checked (Play Mode host): no errors; the intro played (~50 s), then the host started; the submarine drives (3 m/s, z 39.6 → 59.4 in 4 s), the local player and the crosshair HUD are there, Main Camera is back. Not checked: two peers, real input.

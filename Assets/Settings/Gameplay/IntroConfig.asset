@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b2d6a584567a674b88c38aa6bce6a65, type: 3}
+  m_Name: IntroConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Intro.IntroConfig
+  playIntro: 1
+  playInEditor: 1
+  skipFade: 0.45
+  editorStartShot: 0
+  medalSeconds: 8
+  dossierSeconds: 8.5
+  mapSeconds: 7.5
+  diveSeconds: 8
+  cabinSeconds: 7
+  sonarSeconds: 6
+  titleSeconds: 4
+  medalFront: {fileID: 2100000, guid: 144914fbab1adc14e84ef8061aaef41d, type: 2}
+  medalBack: {fileID: 2100000, guid: e136185922db12a428fb7c1aed99be7a, type: 2}
+  medalRadius: 1
+  medalThickness: 0.08
+  keyLight: {r: 1, g: 0.96, b: 0.9, a: 1}
+  keyIntensity: 1.6
+  rimLight: {r: 0.55, g: 0.68, b: 1, a: 1}
+  rimIntensity: 2.5
+  medalTitle: PROJECT SILENT
+  screenFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
+  titleFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
+  phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
+  screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
+  titleColor: {r: 0.86, g: 0.88, b: 0.9, a: 1}
+  gameTitle: UNDER PRESSURE
+  agentModel: {fileID: 919132149155446097, guid: ea93b10a07199ae40acc291c8d5846ff, type: 3}
+  agentController: {fileID: 9100000, guid: 9e76e0438ec3fc74896ce2952a7e2d36, type: 2}
+  agentScale: 0.36
+  helmSpot: {x: 0, y: 0, z: 3.35}
+  helmYaw: 0
+  sonarSpot: {x: -0.72, y: 0, z: 1.18}
+  sonarYaw: -90
+  volume: 0.8

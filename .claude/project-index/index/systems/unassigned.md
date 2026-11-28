@@ -1,6 +1,6 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `4e43c3921c` (2026-11-28).
+Index of commit `92003abf02` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
@@ -375,7 +375,7 @@ The submarine's interior electric light (MAIN_GDD › Sigorta kutusu): one 0–1
 - used by: PowerAudio, PowerFusePresenter, RadioAudio, RadioSonarPresenter, StationControl, StationInteractor, TutorialPresenter · tools/tests: 1
 - placed: SampleScene x1 (PowerFuseStation)
 - docs: SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer) | SYSTEM_MAP.md:456 2026-11-28 — Cabin lamps hookup (for the programmer) | CURRENT_STATE.md:228 2026-11-28 — Outage darkens the sea light and the scene texts | CURRENT_STATE.md:410 2026-11-28 — Cabin dressing and warning lamps (design only)
-- worklog: WORKLOG.md:1092 2026-11-28 18:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Cabin decor: floating parts  | WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1183 2026-11-28 15:38 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope in a power cut: no special
+- worklog: WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1183 2026-11-28 15:38 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope in a power cut: no special | WORKLOG.md:1226 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Morse chalk chart grouped by sign co
 - last commit: 2026-11-28
 
 ### MorseCode — `Assets/Scripts/Radio/Logic/MorseCode.cs` (155 l, ~1388 tok, rank 43.1)
@@ -590,7 +590,7 @@ Tuning for the submarine drive and the helm controls (MAIN_GDD: Sürüş — the
 - worklog: WORKLOG.md:399 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Nose travel, hull collision, imp | WORKLOG.md:409 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon bounds, hull never inside | WORKLOG.md:418 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hid
 - last commit: 2026-11-28
 
-### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (141 l, ~1605 tok, rank 133.0)
+### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (141 l, ~1605 tok, rank 132.9)
 Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each puzzle once, in order, in a darkened cabin with a spotlight on the puzzle;
 - types: TutorialConfig (ScriptableObject), Puzzle (enum), Spot, Line, Step, DarkLight · ns UnderPressure.Tutorial
 - used by: CharacterShadowLight, FishCruisers, FishSchool, IntroDirector, IntroScreens, JellyfishField, OxygenPressure, OxygenPressureTests, OxygenStation, RopeSim, RopeSimTests, SeaLifeUtil +4 · tools/tests: 4

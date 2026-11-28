@@ -1222,3 +1222,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode host: medal front + Atlantic map captured, Codex's back-face still reviewed; crosshair yellow + label above on radio knob/direction/keyboard; radio lesson outlines on 6 pivots, keyboard lesson 28, previous cleared; `CmdSkip` → "[Tutorial] skipped", finished, engine and events released, outlines 0; oxygen restart (`ServerRestart`) → scene reloaded, tutorial not replayed, sub free; console 0 errors.
 - Not tested: a real Tab key hold (queued Input System events were overridden by the device; the hold logic is untested by hand), intro skip by a real key (code unchanged by Codex), a client skipping (two peers), fuse repair on skip while the lockout is active, 16:10 framing.
 - Status: committed
+
+### 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Morse chalk chart grouped by sign count
+- **Asked (user):** group the Morse chart by how many signs a letter has (2-, 3-, 4-sign letters as separate pieces, e.g. A N together) so letters are easier to find; put them side by side under one transform; the user does the alignment.
+- `Assets/Scripts/Editor/RadioSonarSetup.cs` › `BuildChalkChart`: instead of two panels (A–M, N–Z) it builds `Morse_Groups` (one transform at (-2.054, 0.999, 2.887), facing the cabin, scale 0.724) with four chalk blocks `Chalk_Group_1..4` (1 sign: E T; 2: A I M N; 3: D G K O R S U W; 4: B C F H J L P Q V X Y Z), 0.45 local (0.326 m) apart toward the bow, fixed font size 0.7 (the old auto size), small hand-drawn tilts. It now loads the chalk font itself when run outside RunAll (without it the text fell back to LiberationSans with the chalk material and came out scrambled). `MakeChalk`, `Bay05`, `Bay06` removed (unused).
+- Scene `SampleScene.unity` › `Morse_Chalk_Chart`: children `Chalk_Bay_05`, `Chalk_Bay_06` (+ `_Text`) removed → `Morse_Groups` › `Chalk_Group_1..4` (+ `_Text`, TextMeshPro, Caveat Brush SDF, Chalk_CaveatBrush). No other object changed (checked object by object). `ShipPower` finds the text under the same root name, so it still darkens in a power cut.
+- Also committed: Unity's URP sync of the seven Codex medal materials (`_MainTex` = base map, colour rounding). Font atlas churn reverted.
+- Prefabs, ProjectSettings, Rigidbody, colliders: none.
+- Checks: compile 0 errors; Edit Mode render of the wall shows the four blocks readable (a wall rib crosses the 2-sign block; left to the user's alignment).
+- Status: committed

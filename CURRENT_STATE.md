@@ -461,3 +461,7 @@ The opening shot loads a two-sided Blender medal with seven URP materials. The A
 - Tutorial: the objects of the current lesson blink with a white QuickOutline (knobs → keyboard → plugs → fuse door and switches → pumps). It plays once per launch (a restart after the oxygen burst skips it); any player holding Tab for 2 s skips it for both, and faults a lesson forced are repaired first.
 - The game is called PROJECT SILENT (title screen, product name). The intro uses Codex's two-sided medal model and the Natural Earth North Atlantic chart.
 - Not tested: real Tab hold, client-side skip with two peers, 16:10 intro framing.
+
+## 2026-11-28 23:26 (UTC+3) — Morse chart grouped
+
+The chalk Morse chart on the port wall is four blocks side by side under `Morse_Chalk_Chart/Morse_Groups`: 1-sign (E T), 2-sign (A I M N), 3-sign and 4-sign letters. Alignment on the wall is left to the user (a wall rib crosses the 2-sign block now).

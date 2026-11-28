@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-28 23:14 (UTC+3)
+**Son güncelleme:** 2026-11-28 23:26 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -31,7 +31,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 İki oyuncu sinyali aynı anda görür ve duyar; düğmeleri, tuşları ve yazılan kodu ikisi de görür. (İki oyunculu deneme henüz yapılmadı.)
 
-✅ Oyuncu mors sinyalini iskele duvarında, radyonun yanındaki tebeşirle çizilmiş mors tablosuyla çözer (iki panelde A–M ve N–Z) ve kelimeyi sonar klavyesine girer: yalnızca oyundaki klavyenin tuşlarına nişangâhla bakıp fareyle tıklayarak. GİR gönderir, SİL son harfi siler. Gerçek bilgisayar klavyesi şifre yazmaz; böylece W A S D her zaman yürütür ve yanlışlıkla şifreye harf girmez. Yanlış kodda giriş ekranı kırmızı yanıp söner, “HATALI” yazar ve giriş silinir; doğru kodda “ERİŞİM ONAYLANDI” yazar, zil çalar ve sonar açılır. Kod en fazla 8 harftir.
+✅ Oyuncu mors sinyalini iskele duvarında, radyonun yanındaki tebeşirle çizilmiş mors tablosuyla çözer (harfler aranınca kolay bulunsun diye işaret sayısına göre dört grupta, yan yana: 1 işaretli E T; 2 işaretli A I M N; 3 işaretli D G K O R S U W; 4 işaretli B C F H J L P Q V X Y Z; her grup kendi içinde alfabetik) ve kelimeyi sonar klavyesine girer: yalnızca oyundaki klavyenin tuşlarına nişangâhla bakıp fareyle tıklayarak. GİR gönderir, SİL son harfi siler. Gerçek bilgisayar klavyesi şifre yazmaz; böylece W A S D her zaman yürütür ve yanlışlıkla şifreye harf girmez. Yanlış kodda giriş ekranı kırmızı yanıp söner, “HATALI” yazar ve giriş silinir; doğru kodda “ERİŞİM ONAYLANDI” yazar, zil çalar ve sonar açılır. Kod en fazla 8 harftir.
 
 ✅ İlk kelime SOLARK’tır. Sonar açıkken bir sayaç işler; 4 dakika dolunca ABD sistemi değişir: sonar yeniden kilitlenir, yeni frekans, yön ve kelime gelir, basılı yön bırakılır. Yeni kelime DALGA, KUTUP, RADAR, TAYFA, ROTOR arasından rastgele seçilir ve bir öncekiyle aynı olmaz. Sonar kapalıyken süre işlemez. Elektrik kesikken radyo ve sonar kapalıdır ve süre işlemez (bkz. Sigorta kutusu). Şifre değişimi bir zorunlu eventtir: başka bir zorunlu event 1 dakikadan kısa süre önce başladıysa değişim o 1 dakika dolana kadar bekler (bkz. Zorunlu eventler). Sonar açıkken şifre ekranında geri sayım yoktur: ortada düz duran, ekran noktalarından oluşan pikselli bir açık kilit simgesi, altında “SILENT SONAR SYSTEM”, üstünde “U.S. NAVY” yazar. Değişim anında ekran parazitle bozulur ve “SİSTEM DEĞİŞTİ” yazar.
 
@@ -428,3 +428,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.15-periscope (Turan'ın periskobu) v0.18-merge'e katıldı; iki daldaki her şey korundu.
 - 2026-11-28 22:23 (UTC+3) — Codex — Açılış madalyasının arka yüz işlemesi, tırtıllı kenarı ve Kuzey Atlantik haritasındaki iz gösterimi güncellendi.
 - 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: oyunun adı Project Silent (başlık ekranı ve uygulama adı); el ikonu kalktı, kullanılabilir şeye bakınca nişangâh sarıya döner; nişangâh altındaki beyaz açıklama satırları kalktı, yeşil ad yazısı nişangâhın üstüne taşındı ve büyüyerek çıkar (uyarılar da); eğitimde kullanılacak eşyalar yanıp sönen beyaz dış çizgiyle parlar; eğitim oyun açılışında bir kez oynar (yeniden başlamada oynamaz) ve Tab basılı tutularak herkes için atlanabilir. Codex’in iki yüzlü madalyası ve gerçek kıyılı Kuzey Atlantik haritası introya katıldı.
+- 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: duvardaki tebeşir mors tablosu işaret sayısına göre gruplandı (1, 2, 3 ve 4 işaretli harfler ayrı bloklar, yan yana); blokların duvardaki hizasını kullanıcı elle ayarlayacak.

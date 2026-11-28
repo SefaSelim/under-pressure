@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `4e43c3921c` (2026-11-28).
+Index of commit `92003abf02` (2026-11-28).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-16 scripts, 0 networked, 4517 lines.
+16 scripts, 0 networked, 4528 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 1.3)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -79,12 +79,12 @@ Repeatable scene setup for the power-cut event and the fuse panel (MAIN_GDD › 
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:607 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power 
 - last commit: 2026-11-28
 
-### RadioSonarSetup — `Assets/Scripts/Editor/RadioSonarSetup.cs` (380 l, ~4798 tok, rank 1.3)
+### RadioSonarSetup — `Assets/Scripts/Editor/RadioSonarSetup.cs` (391 l, ~5025 tok, rank 1.3)
 Repeatable scene setup for the radio and sonar module (MAIN_GDD › Radyo ve sonar): config asset, the networked station object, the player's interactor, the right dial relabelled 0–200 and the chalk Morse chart on the port wall (Li…
 - types: RadioSonarSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Radio Sonar Station
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module
-- worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:598 2026-11-28 09:40 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Chalk Morse chart and dial labels f
+- worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:598 2026-11-28 09:40 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Chalk Morse chart and dial labels f | WORKLOG.md:1226 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Morse chalk chart grouped by sign co
 - last commit: 2026-11-28
 
 ### SteamBuildPostprocess — `Assets/Scripts/Editor/SteamBuildPostprocess.cs` (28 l, ~255 tok, rank 1.3)

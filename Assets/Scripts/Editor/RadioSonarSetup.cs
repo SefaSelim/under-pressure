@@ -35,8 +35,6 @@ namespace UnderPressure.EditorTools
         // Port wall inner face and the free areas of the two bays (measured 2026-11-28 from the panel renderers:
         // Port_Lower_Web_05/06 centre x −2.086, 0.056 thick; desk ends at z 2.58).
         const float WallX = -2.058f;
-        static readonly Rect Bay05 = new Rect(2.64f, 0.70f, 0.64f, 1.12f);  // x = z range, y = height range
-        static readonly Rect Bay06 = new Rect(3.40f, 0.70f, 0.64f, 1.12f);
 
         [MenuItem("Under Pressure/Setup/Radio Sonar Station")]
         public static string RunAll()
@@ -264,33 +262,40 @@ namespace UnderPressure.EditorTools
 
         static string BuildChalkChart()
         {
+            // Also safe when called on its own (outside RunAll): the chalk font asset must be loaded, or the text falls back
+            // to LiberationSans while keeping the chalk material, and the glyphs come out scrambled.
+            if (chalkFont == null) chalkFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(ChalkFontPath);
             Material chalk = EnsureChalkMaterial();
             GameObject root = GameObject.Find(ChalkRootName) ?? new GameObject(ChalkRootName);
             for (int i = root.transform.childCount - 1; i >= 0; i--)
                 Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
 
-            var left = new StringBuilder();
-            for (int c = 0; c < 13; c++)
-                left.Append(Line(c)).Append('\n');
-            var right = new StringBuilder();
-            for (int c = 13; c < 26; c++)
-                right.Append(Line(c)).Append('\n');
-
-            MakeChalk(root.transform, "Chalk_Bay_05", Bay05, left.ToString().TrimEnd('\n'), chalk, -1.2f);
-            MakeChalk(root.transform, "Chalk_Bay_06", Bay06, right.ToString().TrimEnd('\n'), chalk, 0.8f);
-            return "chalk: Morse chart on Lining_Bay_05 (A–M) and Lining_Bay_06 (N–Z)";
+            // Letters grouped by how many signs they have (user decision 2026-11-28: easier to find), each group one
+            // chalk block, the blocks side by side under one transform (Morse_Groups); the user lines them up by hand.
+            var holder = new GameObject("Morse_Groups");
+            holder.transform.SetParent(root.transform, false);
+            holder.transform.SetPositionAndRotation(GroupsOrigin, Quaternion.LookRotation(Vector3.left, Vector3.up));
+            holder.transform.localScale = Vector3.one * GroupsScale;
+            float[] tilt = { -1.2f, 0.8f, -0.6f, 1.0f };
+            for (int n = 1; n <= 4; n++)
+            {
+                var block = new StringBuilder();
+                for (int c = 0; c < 26; c++)
+                    if (Morse[c].Length == n)
+                        block.Append(Line(c)).Append('\n');
+                MakeChalkGroup(holder.transform, "Chalk_Group_" + n, (n - 1) * GroupSpacing,
+                    block.ToString().TrimEnd('\n'), chalk, tilt[n - 1]);
+            }
+            return "chalk: Morse chart in 4 groups by sign count (1: E T, 2: A I M N, 3, 4) side by side under Morse_Groups";
         }
 
-        static string Line(int i)
-        {
-            var s = new StringBuilder();
-            s.Append((char)('A' + i)).Append("   ");
-            foreach (char m in Morse[i])
-                s.Append(m == '.' ? "• " : "— ");
-            return s.ToString().TrimEnd();
-        }
+        // Where the grouped chart starts (the first block's centre, on the port wall) and how far apart the blocks are.
+        static readonly Vector3 GroupsOrigin = new Vector3(WallX + 0.004f, 0.999f, 2.887f);
+        const float GroupsScale = 0.724f;
+        const float GroupSpacing = 0.45f;     // local units (x GroupsScale = metres along the wall toward the bow)
+        const float GroupFontSize = 0.7f;     // the size the old two-panel chart auto-sized to
 
-        static void MakeChalk(Transform parent, string name, Rect area, string text, Material mat, float tiltDeg)
+        static void MakeChalkGroup(Transform parent, string name, float x, string text, Material mat, float tiltDeg)
         {
             TextMeshPro t = MakeWorldText(parent, name);
             GameObject go = t.transform.parent.gameObject;
@@ -302,14 +307,20 @@ namespace UnderPressure.EditorTools
             t.lineSpacing = -6f;
             t.fontStyle = FontStyles.Normal;
             t.color = new Color(0.93f, 0.93f, 0.88f, 0.95f);
-            t.enableAutoSizing = true;
-            t.fontSizeMin = 0.05f;
-            t.fontSizeMax = 3f;
-            t.rectTransform.sizeDelta = new Vector2(area.width, area.height);
-            // On the port wall, facing the cabin (+X); text runs toward the bow (+Z), a hand-drawn tilt.
-            Vector3 centre = new Vector3(WallX + 0.004f, area.y + area.height * 0.5f, area.x + area.width * 0.5f);
-            Quaternion face = Quaternion.LookRotation(Vector3.left, Vector3.up);
-            go.transform.SetPositionAndRotation(centre, face * Quaternion.Euler(0f, 0f, tiltDeg));
+            t.enableAutoSizing = false;
+            t.fontSize = GroupFontSize;
+            t.rectTransform.sizeDelta = new Vector2(0.34f, 1.12f);
+            go.transform.localPosition = new Vector3(x, 0f, 0f);
+            go.transform.localRotation = Quaternion.Euler(0f, 0f, tiltDeg);
+        }
+
+        static string Line(int i)
+        {
+            var s = new StringBuilder();
+            s.Append((char)('A' + i)).Append("   ");
+            foreach (char m in Morse[i])
+                s.Append(m == '.' ? "• " : "— ");
+            return s.ToString().TrimEnd();
         }
 
         static Material EnsureChalkMaterial()

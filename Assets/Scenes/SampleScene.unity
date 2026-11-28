@@ -815,9 +815,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 985053535115784183, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1046088431137271335, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
       propertyPath: m_Name
       value: UnderPressure_Submarine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1822745778880979453, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1345050098872896625, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
       propertyPath: m_IsActive

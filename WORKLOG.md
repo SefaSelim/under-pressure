@@ -864,3 +864,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `Assets/Settings/Gameplay/IntroConfig.asset` › agentModel (Sailor/Character_01.fbx → Submariner/Character_01.fbx), agentController (Sailor/Sailor.controller → Submariner/Sailor.controller), agentScale (0.36 → 0.9906598); `Assets/Scripts/Intro/IntroConfig.cs` (default scale, tooltip); `Assets/Scripts/Editor/IntroSetup.cs` (model/controller paths). No scene, prefab or ProjectSettings change.
 - Checks: Play Mode, the intro's cabin shot captured: both agents are the masked submariner, 1.85 m.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 11:59 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Commit the user's own Editor changes
+- Asked: push the user's own Editor changes that were kept local until now.
+- Scene `Assets/Scenes/SampleScene.unity` › UnderPressure_Submarine (prefab instance) › Cabin_Lights and Outside_Water › GameObject › m_IsActive (prefab value → 1, overrides).
+- Settings (Unity Editor, by the user): `Assets/Settings/DefaultVolumeProfile.asset`, `Assets/Settings/PC_RPAsset.asset`, `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`; added `Assets/Settings/Build Profiles/Windows.asset` (+ folder meta).
+- No collider/Rigidbody change. Checks: none needed beyond the files as the user saved them.
+- Status: committed; pushed with branch v0.13-merge

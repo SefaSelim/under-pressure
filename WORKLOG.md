@@ -955,3 +955,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Changed: `CrosshairHUD.cs` (+ handColor, hand tinted), `WireCabinetPresenter.cs` (+ forcedDark: lamps drawn unpowered), `TutorialConfig.cs` (+ darkLightNames = Wire_Cabinet_Light), `TutorialPresenter.cs` (UpdateDarkExtras: off while the tutorial runs except the HelmWires lesson, restored at the end). Kept lit in the wire lesson because the LED colour is that puzzle's clue. No scene, prefab, ProjectSettings or physics change; TutorialConfig.asset not re-saved (field default applies).
 - Checks: see CURRENT_STATE "Orange hand icon; tutorial darkens the cabinet lamp and helm LED".
 - Status: committed; pushed with branch v0.15-tutorial
+
+### 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Submarine does not move during the tutorial
+- Asked: the submarine must not move during the tutorial and start moving when it ends.
+- Helpers: `mirror-netcode` pattern (server-set SyncVar like the other holds); `unity-cli` for the check.
+- Changed: `SubmarineDrive.cs` (+ [SyncVar] engineHeld; Integrate forces notch 0 and speed 0 while held), `TutorialDirector.cs` (sets it at OnStartServer when the tutorial plays, clears it in ReleaseHolds). No scene, prefab, ProjectSettings or physics change.
+- Checks: see CURRENT_STATE "Submarine held still during the tutorial".
+- Status: committed; pushed with branch v0.15-tutorial

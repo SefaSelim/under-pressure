@@ -86,6 +86,9 @@ namespace UnderPressure.SubmarineSystems
 
         /// <summary>How hard the hull is grinding along rock right now, 0–1 (drives the scraping bumps and shake).</summary>
         [SyncVar] public float scrape;
+        /// <summary>Engine held (the start-of-game tutorial): the submarine stays still whatever the speed lever says;
+        /// when released it speeds up to the lever's notch as usual. Set on the server.</summary>
+        [SyncVar] public bool engineHeld;
 
         // ---- simulated (predicted on clients)
         float simHeading, simDepth, simSpeed, simNose;
@@ -351,6 +354,12 @@ namespace UnderPressure.SubmarineSystems
         {
             float oldHeading = simHeading, oldNose = simNose;
             Vector3 oldPos = new Vector3(simPosition.x, simDepth, simPosition.y);
+            if (engineHeld)
+            {
+                // Held still: no speed, so no travel, turning or depth change (the levers can still be set).
+                notch = 0;
+                simSpeed = 0f;
+            }
             simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
             float noseGoal = Mathf.Clamp(noseLever, -1f, 1f) * settings.maxNoseAngle;
             simNose = Mathf.MoveTowards(simNose, noseGoal, settings.noseChangeRate * dt);

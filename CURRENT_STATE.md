@@ -347,3 +347,8 @@ The active Submariner asset uses 154 editable pieces in Blender, 83,714 triangle
 
 - Hand icon tint `CrosshairHUD.handColor` (1, 0.78, 0.52); the busy fade multiplies its alpha. Checked: the RawImage colour is that value when shown; not looked at on screen while aiming.
 - While the tutorial runs, `TutorialPresenter` turns off the lights in `TutorialConfig.darkLightNames` (`Wire_Cabinet_Light`) and sets `WireCabinetPresenter.forcedDark` (helm status light and LEDs drawn unpowered), except during the HelmWires lesson; both go back when the tutorial ends. Checked in Play Mode host: dark at the opening (picture), back on after ServerSkip.
+
+## 2026-11-28: Submarine held still during the tutorial
+
+- `SubmarineDrive.engineHeld` (SyncVar, server-set): while true, Integrate uses notch 0 and speed 0 (no travel, turn or depth change) on the server and in client prediction; the levers can still be set. `TutorialDirector` sets it in OnStartServer when the tutorial will play and clears it in ReleaseHolds (end, skip, server stop).
+- Checked (Play Mode host): during the tutorial speed 0.00, position (0, 0) over 8 s; after ServerSkip speed 3.00 m/s (Half) and the position advanced 10.5 → 27.5 → 47.6 m. Not checked with a second peer.

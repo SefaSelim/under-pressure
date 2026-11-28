@@ -5,6 +5,7 @@ using UnderPressure.Power;
 using UnderPressure.Power.Logic;
 using UnderPressure.Radio;
 using UnderPressure.Radio.Logic;
+using UnderPressure.SubmarineSystems;
 using UnderPressure.Wire;
 using UnderPressure.Wire.Logic;
 using UnityEngine;
@@ -76,6 +77,9 @@ namespace UnderPressure.Tutorial
             }
             // Hold the stations' own timers from the start, so nothing breaks before the lesson does it on purpose.
             MandatoryEventDirector.Held = true;
+            // The submarine does not move until the tutorial is over (MAIN_GDD: Başlangıç eğitimi).
+            drive = FindAnyObjectByType<SubmarineDrive>();
+            if (drive != null) drive.engineHeld = true;
             if (radio != null) radio.CodeJudged += OnRadioJudged;
             if (fuse != null) fuse.PowerEvent += OnPowerEvent;
             if (wire != null) wire.WireEvent += OnWireEvent;
@@ -271,7 +275,10 @@ namespace UnderPressure.Tutorial
             MandatoryEventDirector.Held = false;
             MandatoryEventDirector.MarkBegun("tutorial");   // the first real event waits the usual gap
             if (wire != null) wire.shortCircuitSuppressed = false;
+            if (drive != null) drive.engineHeld = false;
         }
+
+        SubmarineDrive drive;
 
         /// <summary>Developer: skip the tutorial now (lights back, events on their timers).</summary>
         [Server]

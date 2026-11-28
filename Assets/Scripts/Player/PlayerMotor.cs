@@ -77,6 +77,15 @@ namespace UnderPressure.Player
         /// <summary>Set by a station while the player drags a knob: no looking.</summary>
         [System.NonSerialized] public bool lookLocked;
 
+        /// <summary>
+        /// Set while the player looks through the periscope (MAIN_GDD › Periskop): no walking, crouching or turning the
+        /// body, and Esc does not free the cursor (the periscope reads E / Esc to step away). The station moves the body.
+        /// </summary>
+        [System.NonSerialized] public bool stationLocked;
+
+        /// <summary>A station used Esc this frame (stepping away from the periscope): it does not free the cursor too.</summary>
+        [System.NonSerialized] public int escapeConsumedFrame = -1;
+
         CharacterController controller;
         InputAction moveAction;
         InputAction lookAction;
@@ -150,13 +159,24 @@ namespace UnderPressure.Player
             bool zoom = !blocked && mouseNow != null && mouseNow.rightButton.isPressed;
             ZoomAmount = Mathf.MoveTowards(ZoomAmount, zoom ? 1f : 0f, zoomRate * Time.deltaTime);
             float sens = lookSensitivity * Mathf.Lerp(1f, zoomLookFactor, ZoomAmount);
-            Vector2 look = !blocked && !lookLocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
+            Vector2 look = !blocked && !lookLocked && !stationLocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
             transform.Rotate(0f, look.x * sens, 0f, Space.Self);
             localPitch = Mathf.Clamp(localPitch - look.y * sens, -pitchLimit, pitchLimit);
             if (cameraPivot != null)
                 cameraPivot.localRotation = Quaternion.Euler(localPitch, 0f, 0f);
             if (Mathf.Abs(localPitch - pitch) > 0.25f)
                 pitch = localPitch;
+
+            if (stationLocked)
+            {
+                // At the periscope: the station places the body; nothing walks, crouches or falls here.
+                if (crouching)
+                    crouching = false;
+                IsRunning = false;
+                verticalSpeed = 0f;
+                PlanarSpeed = 0f;
+                return;
+            }
 
             // Walk.
             Vector2 move = !blocked && moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
@@ -183,7 +203,8 @@ namespace UnderPressure.Player
                 return;
             Keyboard kb = Keyboard.current;
             Mouse mouse = Mouse.current;
-            if (Cursor.lockState == CursorLockMode.Locked && kb != null && kb.escapeKey.wasPressedThisFrame)
+            if (Cursor.lockState == CursorLockMode.Locked && kb != null && kb.escapeKey.wasPressedThisFrame && !stationLocked
+                && Time.frameCount != escapeConsumedFrame)
                 LockCursor(false);
             else if (Cursor.lockState != CursorLockMode.Locked && mouse != null && mouse.leftButton.wasPressedThisFrame)
                 LockCursor(true);

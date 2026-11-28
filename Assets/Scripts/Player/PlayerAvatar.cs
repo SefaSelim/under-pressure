@@ -31,11 +31,20 @@ namespace UnderPressure.Player
         [Tooltip("Smoothing for the remote walk speed, 1/s.")]
         public float speedSmoothing = 10f;
 
+        /// <summary>
+        /// While set, the view is taken from this transform instead of the eyes (the periscope's outer head, MAIN_GDD ›
+        /// Periskop): position and rotation as they are, no head lean, at <see cref="viewOverrideFov"/>.
+        /// </summary>
+        [System.NonSerialized] public Transform viewOverride;
+        [System.NonSerialized] public float viewOverrideFov;
+        [System.NonSerialized] public float viewOverrideNearClip;
+
         /// <summary>The local player's crosshair/prompt overlay (null on remote players).</summary>
         public CrosshairHUD Hud { get; private set; }
 
         Camera viewCamera;
         float baseFov;
+        float baseNearClip;
         SubmarineDrive drive;
         Vector3 lastPosition;
         float smoothedSpeed;
@@ -49,6 +58,9 @@ namespace UnderPressure.Player
             // One shadow per character: from the light that lights it most (every peer).
             if (animator != null && animator.GetComponent<CharacterShadowLight>() == null)
                 animator.gameObject.AddComponent<CharacterShadowLight>();
+            // Periscope pose (eyes on the eyepiece, hands on the grips), driven by the periscope on every peer.
+            if (animator != null && animator.GetComponent<PlayerPeriscopePose>() == null)
+                animator.gameObject.AddComponent<PlayerPeriscopePose>();
         }
 
         public override void OnStartLocalPlayer()
@@ -60,14 +72,21 @@ namespace UnderPressure.Player
             if (viewCamera == null)
                 Debug.LogError("[Player] no Main Camera in the scene to look through.");
             else
+            {
                 baseFov = viewCamera.fieldOfView;
+                baseNearClip = viewCamera.nearClipPlane;
+            }
             Hud = CrosshairHUD.Create();
         }
 
         public override void OnStopLocalPlayer()
         {
+            viewOverride = null;
             if (viewCamera != null && baseFov > 0f)
+            {
                 viewCamera.fieldOfView = baseFov;
+                viewCamera.nearClipPlane = baseNearClip;
+            }
             viewCamera = null;
             if (Hud != null)
                 Destroy(Hud.gameObject);
@@ -108,6 +127,19 @@ namespace UnderPressure.Player
         {
             if (!isLocalPlayer || viewCamera == null || motor == null || motor.cameraPivot == null)
                 return;
+            float zoom = Mathf.SmoothStep(0f, 1f, motor.ZoomAmount);
+            if (viewOverride != null)
+            {
+                // Through the periscope: the outer head is fixed to the hull, so it rolls and pitches with it.
+                viewCamera.transform.SetPositionAndRotation(viewOverride.position, viewOverride.rotation);
+                float fov = viewOverrideFov > 0f ? viewOverrideFov : baseFov;
+                viewCamera.fieldOfView = fov * Mathf.Lerp(1f, motor.zoomFovFactor, zoom);
+                if (viewOverrideNearClip > 0f)
+                    viewCamera.nearClipPlane = viewOverrideNearClip;
+                return;
+            }
+            if (baseNearClip > 0f && !Mathf.Approximately(viewCamera.nearClipPlane, baseNearClip))
+                viewCamera.nearClipPlane = baseNearClip;
             // Station view kick (v0.12: oxygen burst etc.) on top of the head pose.
             Quaternion rot = motor.cameraPivot.rotation * ViewKick.Evaluate(Time.deltaTime);
             if (drive == null)
@@ -124,7 +156,7 @@ namespace UnderPressure.Player
             viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, rot);
             // Right mouse button: zoom in (narrower field of view).
             if (baseFov > 0f)
-                viewCamera.fieldOfView = baseFov * Mathf.Lerp(1f, motor.zoomFovFactor, Mathf.SmoothStep(0f, 1f, motor.ZoomAmount));
+                viewCamera.fieldOfView = baseFov * Mathf.Lerp(1f, motor.zoomFovFactor, zoom);
         }
     }
 }

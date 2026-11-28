@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 20:47 (UTC+3)
+**Son güncelleme:** 2026-11-28 21:03 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -198,24 +198,28 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Periskop
 
-🟡 Model: dış periskop kulenin üstündeki gözlem direğidir (başında pencereli kafa). İçeride, kıç bölmede, tavan lambası ile orta bölmeye açılan geçit kapısı arasında, tavanın ortasından bir periskop sarkar. Tavana cıvatalı flanşın altında pirinç salmastralı bir kılıf vardır. Kılıftan çelik boru iner. Borunun ucunda zeytin yeşili bir gövde bulunur: bir yüzünde pirinç halkalı, kauçuk göz kapaklı mercek ve alın yastığı; iki yanında kauçuk saplı yatay tutma kolları var. Tavandaki flanşın altında 36 çentikli bir yön halkası vardır; gövdenin üstündeki beyaz işaret bu halkaya göre yönü gösterir. İçteki periskop dış direğin yaklaşık 1,4 m kıç tarafındadır; görüntü yine dış başından alınır. Dış periskop başı içerideki periskopla birlikte dönecek şekilde ayrı parçadır. Henüz hiçbir şey çalışmaz.
+🟡 Model: dış periskop kulenin üstündeki gözlem direğidir (başında pencereli kafa). İçeride, kıç bölmede, tavan lambası ile orta bölmeye açılan geçit kapısı arasında, tavanın ortasından bir periskop sarkar. Tavana cıvatalı flanşın altında pirinç salmastralı bir kılıf vardır. Kılıftan çelik boru iner. Borunun ucunda zeytin yeşili bir gövde bulunur: bir yüzünde pirinç halkalı, kauçuk göz kapaklı mercek ve alın yastığı; iki yanında kauçuk saplı yatay tutma kolları var. Tavandaki flanşın altında 36 çentikli bir yön halkası vardır; gövdenin üstündeki beyaz işaret bu halkaya göre yönü gösterir. İçteki periskop dış direğin yaklaşık 1,4 m kıç tarafındadır; görüntü yine dış başından alınır. Dış periskop başı içerideki periskopla birlikte dönecek şekilde ayrı parçadır.
 
 ⬜ Periskop su üstüne çıkıp etrafa bakmak için değildir. Su altında ilerlerken elektrik kesintisinde ve rotayı bulmakta yardımcı olur.
 
-⬜ Kullanım:
+🟡 Kullanım (kodlandı, tek oyunculu oyunda denendi; iki oyuncuyla denenmedi):
 - Normalde periskop baş hizasının üstünde durur (gövdenin altı yerden yaklaşık 1,94 m); oyuncular altından geçerken çarpmaz, bakışın üst kısmında görünür.
-- Oyuncu nişangâhla periskopa bakınca periskop kısa bir animasyonla hafifçe aşağı kayar (yaklaşık 10 cm). Nişangâhta kullanmak için **E** tuşu istenir.
-- **E**'ye basınca periskop göz hizasına iner (mercek yerden yaklaşık 1,62 m). Oyuncu gözlerini merceğe dayar ve iki eliyle kollardan tutar.
-- Kullanırken oyuncu yürüyemez. Fareyle periskopu **360°** döndürür; oyuncu periskopla birlikte etrafında döner.
-- **E** ya da **Esc** ile çıkılır, periskop yukarı geri kalkar.
+- Oyuncu nişangâhla periskopa bakınca periskop kısa bir animasyonla hafifçe aşağı kayar (yaklaşık 10 cm). Nişangâhın altında “PERİSKOP” ve “E: bak” yazar.
+- **E**'ye basınca periskop göz hizasına iner (mercek yerden yaklaşık 1,62 m). Oyuncu merceğin önüne adım atar, gözlerini merceğe dayar ve iki eliyle kollardan tutar; göz merceğe giderken ekran kısa bir an kararır.
+- Kullanırken oyuncu yürüyemez, çömelemez. Fareyle periskopu **360°** döndürür (fare sağa = sağa bakar); oyuncu periskopla birlikte etrafında döner. Sağ tıkla yakınlaştırma periskopta da çalışır. Ekranın altında küçük “fare: çevir · E / Esc: bırak” yazısı vardır; nişangâh gizlenir.
+- **E** ya da **Esc** ile çıkılır (Esc burada imleci serbest bırakmaz), periskop yukarı geri kalkar ve bırakıldığı yöne bakar.
+- **Aynı anda tek oyuncu** (kullanıcı kararı): biri bakarken diğer oyuncu periskopa nişan alınca “PERİSKOP · DOLU — diğer oyuncu bakıyor” yazar ve E işe yaramaz. İki oyuncu aynı anda E'ye basarsa önce gelen girer. Bakan oyuncu oyundan çıkarsa ya da periskoptan uzaklaşırsa periskop boşalır.
+- **Elektrik kesintisi periskopu etkilemez** (kullanıcı kararı): kesintide periskop iner, döner ve görüntü verir; bakan oyuncu bakmaya aynen devam eder. Periskop için ayrıca bir şey yapılmaz: kesintide dışarıdaki ışık her zamanki gibi kısılır (projektörler ve ortam ışığı, bkz. Sigorta kutusu), bu yüzden periskop görüntüsü de kararır (kullanıcı kararı).
 
-⬜ Görüntü dış periskop başından alınır. Tam 360° bakılır; geminin önü de görülebilir. Kıça doğru bakınca, denizaltı ilerlerken arkadaki pervanenin dönüşü görünmelidir: bu açıdan pervanenin üst kanatları görünür, göbeği üst dümenin arkasında kalır.
+❓ AÇIK — Görüntünün sabit ~22° aşağı eğikliği bir öneridir (pervaneyi ve geminin önünü göstermek için); kullanıcı onayı bekliyor.
 
-⬜ Diğer oyuncu periskopu kullanan oyuncuyu gözü merceğe dayalı, elleri kollarda görür. Periskopun inip kalkmasını ve döndükçe dönmesini de görür.
+🟡 Görüntü dış periskop başından alınır. Tam 360° bakılır; geminin önü de görülebilir. Pervane ve geminin önü baş hizasının altında kaldığı için görüntü sabit olarak yaklaşık 22° aşağı eğiktir (fareyle yukarı-aşağı bakılmaz); görüş açısı 50°. Kıça doğru bakınca, denizaltı ilerlerken arkadaki pervanenin dönüşü görünmelidir: bu açıdan pervanenin üst kanatları görünür, göbeği üst dümenin arkasında kalır.
+
+🟡 Diğer oyuncu periskopu kullanan oyuncuyu gözü merceğe dayalı, elleri kollarda görür. Periskopun inip kalkmasını ve döndükçe dönmesini de görür.
 
 ⬜ Sonra eklenecek: dürbün görüntüsü sistemi, yani periskoptan bakınca ekranda ne görüneceği ve kesintide ya da rota bulmada nasıl yardım edeceği. Bu ayrı, ek bir mekanik olarak planlandı.
 
-❓ AÇIK — İki oyuncu aynı anda periskopa yanaşırsa ne olacağı; periskop kullanılırken elektrik kesintisinin görüntüyü etkileyip etkilemeyeceği.
+🟡 Pervane, denizaltının hızıyla döner (dururken durur); periskoptan kıça bakınca üst kanatlarının döndüğü görünür, göbeği üst dümenin arkasında kalır.
 
 ## Kabin ve görüş
 
@@ -394,6 +398,8 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors dersinde telsizin ışığı da açık kalır (üç yere aynı anda spot).
 - 2026-11-28 14:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitim replikleri kısaltıldı; ses kısa, öz ve sert konuşur.
 - 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun, Unity içinde oynayan ve atlanabilen bir açılış introsuyla açılır (AI videosu yerine; liman sahnesi yok). Sıra: dönen özgün “PROJECT SILENT” madalyası, yeşil fosfor dosya ve harita ekranları, dışarıdan dalış, kabinde iki ajan, sonarın açılışı, “UNDER PRESSURE” başlığı. Space/Enter/Esc atlar; açılışta bir kez oynar; oyun intro bitince başlar. Menü/müzik sorusu açık kaldı.
+- 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: periskopa aynı anda tek oyuncu bakar, diğerine “DOLU” yazar; elektrik kesintisi periskopu ve görüntüyü etkilemez. Periskop çalışır hale geldi: nişan alınca 10 cm iner ve E ister, E ile göz hizasına iner, oyuncu merceğe geçer, fareyle 360° döner, E / Esc ile çıkılır; görüntü dış başından, sabit ~22° aşağı eğik; diğer oyuncu gözü mercekte, elleri kollarda görür; pervane hızla döner. İki açık soru kapandı.
+- 2026-11-28 15:38 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: kesintide periskop için ayrıca bir şey yapılmaz; dışarıdaki ışık her zamanki gibi kısılır ve periskop görüntüsü de kararır (görüntüyü parlak tutma denemesi geri alındı). Açık soru kapandı; 22° eğik görüntü önerisi açık kaldı.
 - 2026-11-28 15:50 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararları: karşıdan gelen tehditlere karşı joystikle torpido ateşlenip yönlendirilecek, radarla bağlantılı olacak (arkadan gelenlerden manevrayla kaçılır); konsol yerleşimi değişti (dört küçük gösterge 2×2 solda, hız ve burun şalterleri direksiyonun yanında, en sağda torpido joystiği modeli); kablo dolabı koyu yarı saydam camlı kapakla kapatıldı. Mekanik henüz yok.
 - 2026-11-28 16:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: joystiğin üstüne torpido hazır ekranı tasarlandı (READY, LOADING, NO TORPEDO görünümleri). Yalnız görsel tasarım; davranışı yazılımcılar yapacak.
 - 2026-11-28 16:29 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: öğreticiler sonar konsolunun yanındaki masada duran bir telsizin hoparlöründen anlatılacak. Telsiz modeli (ahize, ahize yuvası, kıvırcık kablo) masaya yerleştirildi; çalışma kuralları açık.
@@ -415,3 +421,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 20:36 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: sonar haritası dalgalarla oluşur: dalga çıkarken harita çizilir, yankı dönerken (~2,2 sn) harita parça parça silinir, yalnız denizaltı kalır, 0,75 sn sonra yeni dalga. Önceki 3,2 sn'lik sönme döngüsünün yerine geçti.
 - 2026-11-28 20:41 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: el ikonu sarı, parmak çizgileri biraz koyu sarı; ikon biraz küçültüldü.
 - 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.17-sonar-map-decor (dümen sonar haritası, kabin dekoru, iki yönlü telsiz ve dümen modelleri) v0.16-light-polish üzerine v0.18-merge dalında katıldı; iki daldaki her şey korundu.
+- 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.15-periscope (Turan'ın periskobu) v0.18-merge'e katıldı; iki daldaki her şey korundu.

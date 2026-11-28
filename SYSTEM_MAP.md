@@ -473,3 +473,22 @@ Design delivery only: no scripts.
 | `Models/Helm/Shaders/Map_Helm_Sonar.shader` | terrain / sub mark (`_SONAR_MARKER`) / SUB tag (`_SONAR_LABEL`): grid and contour lines, ping front, afterglow, echo ring, optional station ring |
 | `Models/Helm/Shaders/CRT_Helm_Sonar.shader` | the tube face: barrel curve, scanlines, bloom ring, rolling band, flicker, vignette |
 | `Models/Helm/Source~/build_helm_sonar_screen.py` | Blender source of `Helm_Sonar_Screen.fbx` (imports helpers from `build_helm_torpedo_station.py`) |
+
+## 2026-11-28 — Periscope (code)
+
+| Script / asset | What it does |
+|---|---|
+| `Assets/Scripts/Periscope/Logic/PeriscopeSeat.cs` (asmdef `UnderPressure.Periscope.Logic`, no Unity refs) | One user at a time (`TryUse` → Accepted / Busy / AlreadyUsing / NoPlayer), `Leave`, `Release`, user-only `SetYaw`, `Wrap` / `Delta` / `Follow` (short way round) |
+| `Assets/Scripts/Periscope/PeriscopeConfig.cs` | Every tunable value; asset `Assets/Settings/Gameplay/PeriscopeConfig.asset` (hover 0.10 / use 0.40 m, yaw per pixel, sign, reach 2.4, server range 3.0, stand closer 0.2, FOV 50, tilt 22°, blink, propeller speed and axis) |
+| `Assets/Scripts/Periscope/PeriscopeStation.cs` | NetworkBehaviour on scene object `PeriscopeStation` (at the inner periscope): SyncVars `user` (netId) and `yaw`; `CmdUse` (range check), `CmdLeave(finalYaw)`, `CmdSetYaw` (unreliable, user only); releases a user who left or walked away; never asks the ship's power |
+| `Assets/Scripts/Periscope/PeriscopePresenter.cs` | Finds the parts by name (hookup table above), lift (SmoothDamp), train + outer head by yaw, camera anchor under `Periscope_View_Point` (tilted down), aim box `Periscope_AimBox` under the train pivot (grown down by the hover drop), local use loop (E / Esc, mouse yaw, throttled send, body on the stand point, motor lock, camera override, HUD), pose on the user's body on every peer, propeller spin, blink and hint (IMGUI) |
+| `Assets/Scripts/Periscope/PeriscopeControl.cs` | `IAimTarget` on the aim box: label PERİSKOP / DOLU, hint; E itself is read by the presenter |
+| `Assets/Scripts/Player/PlayerPeriscopePose.cs` | Hand IK to the grips, elbow hints, look-at into the eyecup, blend in/out; added at runtime by `PlayerAvatar` |
+| `Assets/Scripts/Player/PlayerMotor.cs` | + `stationLocked` (no walk/crouch/body look, Esc does not free the cursor), `escapeConsumedFrame` |
+| `Assets/Scripts/Player/PlayerAvatar.cs` | + `viewOverride` / `viewOverrideFov` / `viewOverrideNearClip` (camera from the periscope head), restores FOV and near clip |
+| `Assets/Scripts/Player/PlayerLookIK.cs` | stands down while the periscope pose is active (`HasLook`, `LookPosition` for its blend) |
+| `Assets/Scripts/Radio/StationInteractor.cs`, `Assets/Scripts/Player/PlayerInteractor.cs` | do nothing while `stationLocked` (their rays would start at the outer head) |
+| `Assets/Scripts/Editor/PeriscopeSetup.cs` | Menu *Under Pressure/Setup/Periscope*: config asset, scene object `PeriscopeStation` (NetworkIdentity, station, presenter) at the periscope mesh centre; saves the scene |
+| `Assets/Tests/EditMode/Periscope/` (asmdef `UnderPressure.Periscope.Tests`) | 20 rule tests |
+
+**Authority:** the server owns who uses the periscope and the yaw. A client enters only after the `user` SyncVar names it (two simultaneous E presses cannot both get in); it predicts its own turn and sends it at most every 0.05 s, with the final yaw in the leave. Leaving is predicted locally (a `leavePending` flag stops a re-entry until the server clears `user`). Late joiners draw the lift, turn and pose from the two SyncVars. The local player's body is placed on the stand point every LateUpdate with the CharacterController off; NetworkTransform carries it to the others.

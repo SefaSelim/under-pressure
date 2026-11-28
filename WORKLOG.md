@@ -1156,3 +1156,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Taken as is from their side (no conflict): their scripts (SonarMapScreen, CanyonMinimap), shaders, models, textures, prefabs, `ProjectSettings/TagManager.asset` (+ layer SonarMap; rendering layer names Light Layer 1-7 unchanged, still used by CharacterShadowLight).
 - Checks: compiles; Play Mode host: tutorial starts (dark, lesson spots), ServerSkip → the sub sails at 3 m/s; console: no game errors this session; helm picture with their new console and sonar map. Not checked: two peers; their new lamps (torpedo alarm, flicker lamps) during the tutorial darkness (they are not in ShipPower's lists); the TwoWayRadio model is placed at (-1.70, 0.79, -0.48) and is not wired as the tutorial radio (the stand-in cube still speaks).
 - Status: committed (merge commit); pushed with branch v0.18-merge
+
+### 2026-11-28 20:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Pull v0.15-periscope; push the final state
+- Asked: pull v0.15-periscope too and push the final state.
+- Result: origin/v0.15-periscope points at 1ea4e3a (2026-11-28 14:59, "Commit the user's own Editor changes…"), which is already in v0.18-merge's history: nothing new to merge (no periscope commits on that branch yet). Also already contained: v0.10-helm-wires, v0.11-o2-periskop, v0.12-oxygen-station, v0.14-intro, v0.17-sonar-map-decor.
+- Committed the local change left in the working copy: `Assets/Resources/UI/T_Icon_Hand.png` (saved 20:45 after the last commit, not by Claude Code; a few pixels differ in a 5×3 px area of the yellow fist).
+- Status: committed; pushed with branch v0.18-merge

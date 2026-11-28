@@ -50,6 +50,12 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Extra margin around the cabin volume, metres.")]
         public float cabinKillMargin = 0.05f;
 
+        [Header("Hull collision")]
+        [Tooltip("Groups under the environment root that get no collision (fish, volumes).")]
+        public string[] collisionSkipGroups = { "Life", "Env_Underwater_Volume" };
+        [Tooltip("Plays the hull impact sound and camera shake on every peer. Found on this object when empty.")]
+        public HullImpactFeel impactFeel;
+
         // ---- server state
         /// <summary>Heading, degrees (0 = the start direction, +Z; positive = turned right).</summary>
         [SyncVar] public float heading;
@@ -78,6 +84,12 @@ namespace UnderPressure.SubmarineSystems
         float simHeading, simDepth, simSpeed, simNose;
         Vector2 simPosition;
         float bankRoll;
+        readonly SubmarineCollision collision = new SubmarineCollision();
+        float nextImpactTime;
+        float lastTouchTime = -10f;
+        public SubmarineCollision Collision => collision;
+        /// <summary>True while the hull rests against rock (this peer's simulation).</summary>
+        public bool Touching { get; private set; }
 
         readonly bool[] hasPreview = new bool[ControlCount];
         readonly float[] previewValue = new float[ControlCount];
@@ -119,6 +131,10 @@ namespace UnderPressure.SubmarineSystems
             if (worldRoot == null)
                 worldRoot = SeaLifeUtil.FindRoot(worldRootName);
             MoveParticlesIntoWorldSpace();
+            if (impactFeel == null)
+                impactFeel = GetComponent<HullImpactFeel>();
+            if (worldRoot != null && settings != null)
+                collision.Build(worldRoot, SeaLifeUtil.FindRoot(submarineName), collisionSkipGroups, settings.hullMargin);
             if (Authoritative && settings != null && speedNotch < 0)
             {
                 speedNotch = Mathf.Clamp(settings.startNotch, 0, settings.NotchCount - 1);
@@ -240,7 +256,19 @@ namespace UnderPressure.SubmarineSystems
             {
                 if (isServer)
                     FreeLeftControls();
-                Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
+                SubmarineCollision.Result hit = Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
+                // Only a new contact is a hit: pressing on along the rock makes no more sounds.
+                // (Free of the rock for a moment before it; resting against it flickers in and out of contact.)
+                bool newContact = hit.touching && Time.time - lastTouchTime > settings.impactRearm;
+                if (hit.touching)
+                    lastTouchTime = Time.time;
+                if (newContact && hit.impactSpeed >= settings.impactMinSpeed && Time.time >= nextImpactTime)
+                {
+                    nextImpactTime = Time.time + settings.impactCooldown;
+                    float strength = Mathf.Clamp01(hit.impactSpeed / Mathf.Max(0.1f, settings.MaxSpeed));
+                    if (isServer) RpcHullImpact(strength);
+                    else if (impactFeel != null) impactFeel.Play(strength);   // offline
+                }
                 heading = simHeading;
                 position = simPosition;
                 depth = simDepth;
@@ -277,19 +305,50 @@ namespace UnderPressure.SubmarineSystems
             return steer * settings.maxTurnRate * speedScale;   // a stopped submarine does not turn
         }
 
-        void Integrate(float wheelAngle, int notch, float noseLever, float dt)
+        SubmarineCollision.Result Integrate(float wheelAngle, int notch, float noseLever, float dt)
         {
             simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
             float noseGoal = Mathf.Clamp(noseLever, -1f, 1f) * settings.maxNoseAngle;
             simNose = Mathf.MoveTowards(simNose, noseGoal, settings.noseChangeRate * dt);
 
-            simHeading += TurnRate(wheelAngle, simSpeed) * dt;
-            float noseRad = simNose * Mathf.Deg2Rad;
-            float h = simHeading * Mathf.Deg2Rad;
-            float horizontal = simSpeed * Mathf.Cos(noseRad);
-            simPosition += new Vector2(Mathf.Sin(h), Mathf.Cos(h)) * (horizontal * dt);
-            simDepth = Mathf.Clamp(simDepth - simSpeed * Mathf.Sin(noseRad) * dt, settings.minDepth, settings.maxDepth);
+            // Against rock the hull barely moves, but the screw still pushes water over the rudder: it can turn
+            // away at the lever's speed instead of being stuck.
+            float steerSpeed = Touching ? Mathf.Max(simSpeed, settings.NotchSpeed(notch)) : simSpeed;
+            simHeading += TurnRate(wheelAngle, steerSpeed) * dt;
+
+            // The submarine travels where its bow points: nose up climbs, nose down dives.
+            Quaternion rot = HullRotation(simHeading, simNose);
+            Vector3 forward = rot * Vector3.forward;
+            Vector3 velocity = forward * simSpeed;
+            Vector3 pos = new Vector3(simPosition.x, simDepth, simPosition.y) + velocity * dt;
+            pos.y = Mathf.Clamp(pos.y, settings.minDepth, settings.maxDepth);
+
+            // Rocks and the sea floor stop the hull; it slides along them.
+            SubmarineCollision.Result hit = collision.Resolve(ref pos, rot, velocity);
+            Touching = hit.touching;
+            if (hit.touching)
+            {
+                // Head-on the hull stops; at a glancing angle it keeps the part of its speed along the rock.
+                float into = Mathf.Clamp01(Vector3.Dot(forward, -hit.normal));
+                simSpeed = Mathf.Min(simSpeed, settings.NotchSpeed(notch) * Mathf.Sqrt(1f - into * into));
+            }
+            simPosition = new Vector2(pos.x, pos.z);
+            simDepth = Mathf.Clamp(pos.y, settings.minDepth, settings.maxDepth);
+            return hit;
         }
+
+        /// <summary>The hull's rotation in simulation space (heading, then nose; positive nose = bow down).</summary>
+        public static Quaternion HullRotation(float headingDeg, float noseDeg) =>
+            Quaternion.Euler(0f, headingDeg, 0f) * Quaternion.Euler(noseDeg, 0f, 0f);
+
+        [ClientRpc]
+        void RpcHullImpact(float strength)
+        {
+            if (impactFeel != null)
+                impactFeel.Play(strength);
+        }
+
+        void OnDestroy() => collision.Dispose();
 
         void UpdateAttitude(float dt)
         {

@@ -34,11 +34,24 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("How fast the nose tilts toward the lever's angle, degrees per second.")]
         public float noseChangeRate = 4f;
 
-        [Tooltip("Lowest the submarine can go, metres from the start height (negative = deeper).")]
-        public float minDepth = -8f;
+        [Tooltip("Lowest the submarine can go, metres from the start height (negative = deeper). The sea floor stops it first.")]
+        public float minDepth = -40f;
 
-        [Tooltip("Highest the submarine can go, metres from the start height.")]
-        public float maxDepth = 3f;
+        [Tooltip("Highest the submarine can go, metres from the start height (keeps it below the canyon rim).")]
+        public float maxDepth = 15f;
+
+        [Header("Hull collision")]
+        [Tooltip("Extra thickness added around the measured hull shape, metres.")]
+        public float hullMargin = 0.1f;
+
+        [Tooltip("Slower hits than this (m/s into the rock) make no sound or shake.")]
+        public float impactMinSpeed = 0.35f;
+
+        [Tooltip("Shortest time between two impact sounds, seconds.")]
+        public float impactCooldown = 0.8f;
+
+        [Tooltip("The hull must be clear of rock this long before touching again counts as a new hit, seconds.")]
+        public float impactRearm = 0.5f;
 
         [Header("Sway and banking (visual)")]
         [Tooltip("Roll into a turn at full lock and reference speed, degrees (also the most it ever banks).")]
@@ -58,6 +71,9 @@ namespace UnderPressure.SubmarineSystems
 
         [Tooltip("How much of the hull's roll/pitch the player's head keeps level (0 = the view rolls with the cabin, 1 = the view stays level and the cabin appears to lean).")]
         [Range(0f, 1f)] public float cameraLean = 0.6f;
+
+        [Tooltip("The same for the nose's pitch. 0 = the view tilts with the bow, so the player sees where the submarine climbs or dives.")]
+        [Range(0f, 1f)] public float cameraPitchLean = 0f;
 
         [Header("Wheel")]
         [Tooltip("Wheel lock each way, degrees of wheel rotation.")]

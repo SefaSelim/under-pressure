@@ -110,3 +110,13 @@ Removed: `PlayerHelmIK.cs`, `Submariner_HelmHands.fbx`. Authority unchanged: the
 | `Scripts/Player/PlayerAvatar.cs` | + camera lean against hull roll/pitch |
 
 Authority: the server owns speed notch, nose target, wheel and each control's holder, plus the integrated pose; sway/bank are computed on every peer from synced values and the network clock.
+
+## 2026-11-28 — Hull collision and impact feel
+
+| Script | What it does |
+|---|---|
+| `Scripts/Submarine/SubmarineCollision.cs` | separate physics scene with a still collision copy of the environment and the hull shapes; pushes the simulated hull out of rock (ComputePenetration) |
+| `Scripts/Submarine/HullImpactFeel.cs` | impact sound (2D AudioSource) and trauma camera shake, played on every peer |
+| `Scripts/Submarine/SubmarineDrive.cs` | + collision in `Integrate`, `RpcHullImpact`, travel along the nose |
+
+Authority: the server decides hits and sends `RpcHullImpact`; collision runs on every peer for prediction, the server's pose wins.

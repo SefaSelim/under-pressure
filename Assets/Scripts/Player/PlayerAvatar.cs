@@ -105,7 +105,9 @@ namespace UnderPressure.Player
                 // The cabin is the frame here; an upright head turns against the hull's roll and pitch.
                 float lean = drive.settings.cameraLean;
                 rot = Quaternion.AngleAxis(-drive.Roll * lean, Vector3.forward)
-                    * Quaternion.AngleAxis(-drive.Pitch * lean, Vector3.right) * rot;
+                    * Quaternion.AngleAxis(-drive.Pitch * drive.settings.cameraPitchLean, Vector3.right) * rot;
+                if (drive.impactFeel != null)
+                    rot = rot * drive.impactFeel.ShakeRotation;   // hull impact shake, in view space
             }
             viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, rot);
         }

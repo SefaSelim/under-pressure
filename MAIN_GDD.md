@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 07:04 (UTC+3)
+**Son güncelleme:** 2026-11-28 07:53 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -45,7 +45,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer.
 
-🟡 Kanyon ileriye doğru yaklaşık 1,3 km uzar (3 m/s ile 7 dakika kadar): yumuşak sol ve sağ kıvrımlarla dolanan, 18–34 m genişliğinde bir koridor. Arada bir 13–15 m'ye daralan boğazlar ve hemen ardından iki kaya payandasının oluşturduğu kapılar, dış kıvrımlarda yükselen uzun kaya silüetleri, gövdenin çok üstünde kalan kaya çıkıntıları ve dar şeridin dışında kalan kaya tarlaları vardır. Rotanın ortası boştur; doğru yöne gidilirse gövde hiçbir yerde kayaya değmez. Balık sürüleri, denizanaları ve büyük balıklar rota boyunca tekrar eder. Kayalara çarpma henüz yoktur: denizaltı kayanın içinden geçebilir (çarpışma ve hasar sonraki iş).
+🟡 Kanyon ileriye doğru yaklaşık 1,3 km uzar (3 m/s ile 7 dakika kadar): yumuşak sol ve sağ kıvrımlarla dolanan, 18–34 m genişliğinde bir koridor. Arada bir 13–15 m'ye daralan boğazlar ve hemen ardından iki kaya payandasının oluşturduğu kapılar, dış kıvrımlarda yükselen uzun kaya silüetleri, gövdenin çok üstünde kalan kaya çıkıntıları ve dar şeridin dışında kalan kaya tarlaları vardır. Rotanın ortası boştur; doğru yöne gidilirse gövde hiçbir yerde kayaya değmez. Balık sürüleri, denizanaları ve büyük balıklar rota boyunca tekrar eder. Kayalar, deniz tabanı ve kanyon duvarları denizaltıyı durdurur (bkz. Sürüş — çarpma); hasar henüz yoktur.
 
 🟡 Pruvada dışarıdaki suya bakan iki projektör ve geniş, zayıf bir dolgu ışığı vardır; dümenci önündeki kaya yüzlerini bu ışıkta görür. Pruvanın altından ve kıçtan arada bir kabarcık öbekleri yükselir.
 
@@ -59,11 +59,13 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Denizaltı gerçekten ilerler. Hızı, direksiyonun sağındaki kademeli hız şalteri (SKOR) belirler: Dur 0, Yavaş 1,5, Yarım 3, Tam 5 m/s. Şalter bırakılınca en yakın kademeye oturur; hız yeni kademeye yavaşça (saniyede 0,6 m/s) ulaşır. Oyun Yarım (3 m/s) ile başlar. Duran denizaltı direksiyonla dönmez; dönüş hızı hızla orantılıdır.
 
-🟡 Burun şalteri (DIFF, hız şalterinin sağında) burnu aşağı veya yukarı eğer: ileri itilince burun aşağı, geri çekilince yukarı; en fazla 10°. Burun yeni açıya yavaşça (saniyede 4°) gelir ve denizaltı o açıyla alçalır ya da yükselir. Derinlik başlangıca göre 8 m aşağı ile 3 m yukarı arasında sınırlıdır. Şalter bırakıldığı yerde kalır.
+🟡 Burun şalteri (DIFF, hız şalterinin sağında) burnu aşağı veya yukarı eğer: ileri itilince burun aşağı, geri çekilince yukarı; en fazla 10°. Burun yeni açıya yavaşça (saniyede 4°) gelir ve denizaltı burnunun baktığı yöne, o açıyla ilerler: burun yukarıdayken tırmanır, aşağıdayken dalar. Oyuncunun bakışı burunla birlikte eğilir, böylece pencereden gidilen yön görünür. Aşağıda deniz tabanı durdurur; yukarıda başlangıcın 15 m üstü (kanyon kenarının altı) sınırdır. Şalter bırakıldığı yerde kalır.
+
+🟡 Çarpma: denizaltının gövdesi kayalardan, deniz tabanından ve kanyon duvarlarından geçemez. Önden çarpınca durur, yan açıyla değince kayanın boyunca sürtünerek kayar; kayaya dayanmışken de direksiyonla dönüp kurtulabilir. Her yeni çarpmada kabindeki herkes gövdeden gelen boğuk bir çarpma sesi duyar ve ekranı kısa bir süre sallanır; ikisi de çarpma hızıyla güçlenir. Kayaya dayalı beklerken ses tekrar etmez; gövde kayadan yarım saniye ayrılıp yeniden değerse yeni çarpma sayılır. Hasar ve su alma henüz yoktur.
 
 🟡 İki şalter de direksiyon gibi tutulur: nişangâh şaltere gelince el ikonu çıkar, sol tuş basılı tutulup bakış yukarı kaldırılınca şalter ileri, aşağı indirilince geri gider. Her şalteri bir anda bir oyuncu tutar; başkası tutuyorsa el soluk görünür.
 
-🟡 Denizaltı ilerlerken gövde hafifçe sağa-sola yalpalar ve burnu hafifçe iner-kalkar; durunca bu salınım çok azalır. Sağa dönerken sağa, sola dönerken sola doğru yatar (en fazla 6°). Oyuncunun başı dik kaldığı için kabin dönüşe doğru yatıyormuş gibi görünür, dışarıdaki ufuk neredeyse düz kalır. Oyuncular kabinde yine düz zeminde yürür.
+🟡 Denizaltı ilerlerken gövde hafifçe sağa-sola yalpalar ve burnu hafifçe iner-kalkar; durunca bu salınım çok azalır. Sağa dönerken sağa, sola dönerken sola doğru yatar (en fazla 6°). Oyuncunun başı yatışa karşı dik kaldığı için kabin dönüşe doğru yatıyormuş gibi görünür (burnun eğimi ise bakışa aynen yansır). Oyuncular kabinde yine düz zeminde yürür.
 
 🟡 Direksiyonun yanındaki göstergeler canlıdır: ibreler sürekli hafifçe titrer, değer değişince gecikip yerine oturur. KURS pusula gibi yönü gösterir (tam tur = tam dönüş), METR derinliği, sağdaki RUL direksiyon açısını, en soldaki saat (üzerinde yine RUL yazar) hızı gösterir. Hız arttıkça titreme biraz artar.
 
@@ -71,7 +73,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Direksiyonu tutarken de oyuncu kendi elini, kolunu ya da gövdesini hiç görmez; yalnızca direksiyonun döndüğünü görür. Diğer oyuncu direksiyonun aynı açıyla döndüğünü görür.
 
-🟡 Dümenci yönü, hızı ve derinliği ayarlayarak kayalıkların arasından geçer (kayaya çarpma henüz yoktur). Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
+🟡 Dümenci yönü, hızı ve derinliği ayarlayarak kayalıkların arasından geçer (kayalar denizaltıyı durdurur; hasar henüz yoktur). Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
 
 ⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen alarmı yaklaşık 90 saniyede bir, düz bir kesitte gelir. Denizaltı son yönünde ve derinliğinde süzülürken iki oyuncu ayrı kolları aynı anda tutarak tüpü boşaltır. Alarm ışığı ve ibre sonucu birlikte gösterir.
 
@@ -113,3 +115,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 06:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyona bakınca nişangâh noktası kaybolur, yerine el ikonu gelir (tutarken de kalır); el ikonunun içi beyaz dolu.
 - 2026-11-28 06:40 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: el ikonunun dış çizgisi kaldırıldı; dış görünüşü nişangâh noktasıyla aynı (kirli beyaz keçeli kalem, yumuşak koyu hale).
 - 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: ilerlerken hafif yalpalama ve dönüşe doğru yatma; direksiyonun yanındaki göstergeler değerlerine göre titreyerek oynar (en soldaki saat hızı gösterir); direksiyonun sağına iki şalter: kademeli hız (Dur/Yavaş/Yarım/Tam = 0/1,5/3/5 m/s) ve burun (±10°, derinlik −8…+3 m). Sahnedeki eski derinlik kolu sorusu (❓ AÇIK) yalnızca bu kadarıyla netleşti; torpido ve arıza kontrolleri açık kalır.
+- 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: denizaltı burnunun baktığı yöne gider (burun yukarı = tırmanır); kayalar ve deniz tabanı gövdeyi durdurur; çarpınca tüm oyuncular boğuk bir çarpma sesi duyar ve ekranları sallanır. Derinlik sınırı −8…+3 m'den taban…+15 m'ye genişletildi; bakış burnun eğimini artık sönümlemiyor.

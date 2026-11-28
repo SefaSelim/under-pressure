@@ -395,3 +395,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: see CURRENT_STATE 2026-11-28 "Sway, banking…" (all through the code path in Play Mode host). Not checked: real mouse, two peers.
 - Not committed (user's own changes): `SampleScene.unity` `m_IsActive` overrides on Cabin_Lights / Outside_Water, `Assets/Settings/DefaultVolumeProfile.asset`, `PC_RPAsset.asset`, `UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`, `Assets/Settings/Build Profiles/`.
 - Status: committed (Add sway and banking, speed and nose levers, live helm gauges); pushed with branch v0.8-helm-drive
+
+### 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Nose travel, hull collision, impact sound and shake
+- Asked: the nose lever had no visible effect, the sub should go where its nose points; rocks and objects should block it (colliders); a muffled impact sound and screen shake for all players on a hit.
+- Cause of "no effect": depth limits -8…+3 m (top reached in seconds) and the camera hid 60 % of the pitch.
+- Added: `Assets/Scripts/Submarine/SubmarineCollision.cs`, `HullImpactFeel.cs`; `Assets/Audio/Submarine/SFX_Hull_Impact.wav` (+ `Source~/make_hull_impact.py`; import: Decompress On Load, Force To Mono).
+- Changed: `SubmarineDrive.cs` (travel along the nose, collision resolve, `RpcHullImpact`, impactFeel/collisionSkipGroups fields, turning while against rock), `SubmarineDriveSettings.cs` (+ cameraPitchLean, hullMargin, impactMinSpeed, impactCooldown, impactRearm; minDepth -8 → -40, maxDepth 3 → 15) and its asset (minDepth -8 → -40, maxDepth 3 → 15), `PlayerAvatar.cs` (pitch lean from cameraPitchLean, impact shake).
+- Scene `SampleScene.unity` › SubmarineDrive: + AudioSource (play on awake off, 2D), + HullImpactFeel (clip SFX_Hull_Impact); SubmarineDrive › impactFeel (new), collisionSkipGroups (new: Life, Env_Underwater_Volume). Physics: no collider added to the game scene; at runtime a separate local physics scene gets 918 MeshColliders plus the hull capsule/box. No Rigidbody, ProjectSettings or prefab change.
+- Checks: see CURRENT_STATE 2026-11-28 "Nose travel, hull collision…". Not checked: listening in game, two peers.
+- Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
+- Status: committed; pushed with branch v0.8-helm-drive

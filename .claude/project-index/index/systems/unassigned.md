@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `92003abf02` (2026-11-28).
+Index of commit `60e51f150e` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-90 scripts, 7 networked, 19924 lines.
+90 scripts, 7 networked, 20010 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.3)
 (no summary comment; read the file header)
@@ -515,24 +515,24 @@ The helm console's dials come alive (MAIN_GDD: Sürüş): each needle follows th
 - worklog: WORKLOG.md:1092 2026-11-28 18:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Cabin decor: floating parts  | WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
 - last commit: 2026-11-28
 
-### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (156 l, ~1624 tok, rank 1.5)
+### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (161 l, ~1702 tok, rank 1.5)
 A helm lever on the console right of the wheel (MAIN_GDD: Sürüş): SKOR is the notched speed lever (Stop / Slow / Half / Full), DIFF the nose lever (forward = nose down, back = nose up).
 - types: HelmLever (MonoBehaviour) · ns UnderPressure.SubmarineSystems
 - uses: HelmControlId, IHelmControl, SeaLifeUtil, SubmarineDrive, SubmarineDriveSettings
 - used by: SubmarineDrive
 - placed: SampleScene x2
 - docs: SYSTEM_MAP.md:102 2026-11-28 — Helm levers, gauges, sway | CURRENT_STATE.md:124 2026-11-28 — Sway, banking, speed and nose levers, live helm gauges
-- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose
+- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
-### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (247 l, ~3054 tok, rank 1.6)
+### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (301 l, ~3864 tok, rank 1.6)
 Turns the helm wheel model by VisualWheel and answers where a view ray meets the wheel (MAIN_GDD: Sürüş — the wheel is grabbed anywhere with the left mouse button and dragged; no seat, no hands are drawn).
 - types: HelmWheel (MonoBehaviour), Part (struct) · ns UnderPressure.SubmarineSystems
 - uses: HelmControlId, IHelmControl, SeaLifeUtil, SubmarineDrive, SubmarineDriveSettings
 - used by: SonarMapScreen, SubmarineDrive · tools/tests: 1
 - placed: SampleScene x1 (SubmarineDrive)
 - docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
-- worklog: WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c
+- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
 ### HullImpactFeel — `Assets/Scripts/Submarine/HullImpactFeel.cs` (115 l, ~1285 tok, rank 10.3)
@@ -544,13 +544,13 @@ What every player in the cabin feels when the hull hits rock (MAIN_GDD: Sürüş
 - worklog: WORKLOG.md:399 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Nose travel, hull collision, imp | WORKLOG.md:418 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hid
 - last commit: 2026-11-28
 
-### IHelmControl — `Assets/Scripts/Submarine/IHelmControl.cs` (36 l, ~397 tok, rank 4.2)
+### IHelmControl — `Assets/Scripts/Submarine/IHelmControl.cs` (39 l, ~433 tok, rank 4.2)
 The helm's grabbable controls (MAIN_GDD: Sürüş). The id is what travels in the drive's commands.
 - types: HelmControlId (enum, byte), IHelmControl (interface) · ns UnderPressure.SubmarineSystems
 - uses: SubmarineDriveSettings
 - used by: HelmLever, HelmWheel, PlayerInteractor, SubmarineDrive
 - docs: SYSTEM_MAP.md:102 2026-11-28 — Helm levers, gauges, sway | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | CURRENT_STATE.md:124 2026-11-28 — Sway, banking, speed and nose levers, live helm gauges
-- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose
+- worklog: WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
 ### SonarMapScreen — `Assets/Scripts/Submarine/SonarMapScreen.cs` (449 l, ~5675 tok, rank 1.3)
@@ -629,12 +629,12 @@ The radio on the table that the tutorial voice speaks from (a stand-in cube for 
 - worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial
 - last commit: 2026-11-28
 
-### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (253 l, ~2690 tok, rank 11.3)
+### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (277 l, ~2880 tok, rank 11.3)
 Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the centre that turns yellow while it is on something that can be used, faded yellow when someone else holds it;
 - types: CrosshairHUD (MonoBehaviour) · ns UnderPressure.UI
 - used by: PlayerAvatar, PlayerInteractor, StationInteractor
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:354 2026-11-28 — Crouch, zoom, beams, seaweed | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
-- worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:999 2026-11-28 20:41 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Yellow fist icon, a little sm | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
+- worklog: WORKLOG.md:999 2026-11-28 20:41 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Yellow fist icon, a little sm | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1235 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight
 - last commit: 2026-11-28
 
 ### RopeSim — `Assets/Scripts/Wire/Logic/RopeSim.cs` (505 l, ~6220 tok, rank 2.0)

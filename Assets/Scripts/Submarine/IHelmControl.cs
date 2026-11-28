@@ -20,6 +20,9 @@ namespace UnderPressure.SubmarineSystems
         HelmControlId ControlId { get; }
         bool Ready { get; }
 
+        /// <summary>Name shown above the crosshair while it is on this control (MAIN_GDD: Sürüş).</summary>
+        string Label { get; }
+
         /// <summary>Point used for reach and release distance checks.</summary>
         Vector3 GrabCenter { get; }
 

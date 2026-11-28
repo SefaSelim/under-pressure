@@ -189,10 +189,34 @@ namespace UnderPressure.UI
         /// </summary>
         public void SetLabel(string text, Color? color = null)
         {
+            stationLabel = text ?? string.Empty;
+            stationColor = color ?? labelColor;
+            ShowLabel();
+        }
+
+        /// <summary>
+        /// The helm's label (wheel and levers, set by PlayerInteractor). Shown when the stations have nothing to say,
+        /// so the two callers do not clear each other every frame.
+        /// </summary>
+        public void SetHelmLabel(string text)
+        {
+            helmLabel = text ?? string.Empty;
+            ShowLabel();
+        }
+
+        string stationLabel = string.Empty, helmLabel = string.Empty;
+        Color stationColor = Color.white;
+
+        void ShowLabel()
+        {
+            if (stationLabel.Length > 0) ApplyLabel(stationLabel, stationColor);
+            else ApplyLabel(helmLabel, labelColor);
+        }
+
+        void ApplyLabel(string t, Color c)
+        {
             if (label == null)
                 return;
-            string t = text ?? string.Empty;
-            Color c = color ?? labelColor;
             if (label.color != c)
                 label.color = c;
             if (t == labelText)

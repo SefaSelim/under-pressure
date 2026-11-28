@@ -45,6 +45,11 @@ namespace UnderPressure.SubmarineSystems
         float dragAngle;
 
         public HelmControlId ControlId => controlId;
+
+        [Tooltip("Name shown above the crosshair while it is on the lever (empty: by control, HIZ KOLU / YÜKSEKLİK KOLU).")]
+        public string label = "";
+        public string Label => !string.IsNullOrEmpty(label) ? label
+            : controlId == HelmControlId.Speed ? "HIZ KOLU" : "YÜKSEKLİK KOLU";
         public bool Ready { get; private set; }
         public Vector3 GrabCenter => Knob;
         public Vector3 Pivot => arm != null ? arm.position : transform.position;

@@ -71,7 +71,11 @@ namespace UnderPressure.Player
                 else
                 {
                     DragHeld(ray, s);
-                    if (hud != null) hud.SetHandIcon(true);   // holding: the hand stays in the dot's place
+                    if (hud != null)
+                    {
+                        hud.SetHandIcon(true);   // holding: the crosshair stays yellow
+                        hud.SetHelmLabel(held.Label);
+                    }
                     return;
                 }
             }
@@ -87,7 +91,10 @@ namespace UnderPressure.Player
             IHelmControl aimed = blocked ? null : Aimed(ray, s);
             bool free = aimed != null && (drive.Owner(aimed.ControlId) == 0 || drive.Owner(aimed.ControlId) == netId);
             if (hud != null)
+            {
                 hud.SetHandIcon(aimed != null, free);
+                hud.SetHelmLabel(aimed != null ? aimed.Label : null);   // DİREKSİYON / HIZ KOLU / YÜKSEKLİK KOLU
+            }
 
             if (aimed != null && free && mouse.leftButton.wasPressedThisFrame)
                 Grab(aimed, ray, s);

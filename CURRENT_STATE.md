@@ -465,3 +465,7 @@ The opening shot loads a two-sided Blender medal with seven URP materials. The A
 ## 2026-11-28 23:26 (UTC+3) — Morse chart grouped
 
 The chalk Morse chart on the port wall is four blocks side by side under `Morse_Chalk_Chart/Morse_Groups`: 1-sign (E T), 2-sign (A I M N), 3-sign and 4-sign letters. Alignment on the wall is left to the user (a wall rib crosses the 2-sign block now).
+
+## 2026-11-28 23:36 (UTC+3) — Helm labels, wheel straight-ahead band
+
+Looking at the wheel or the two helm levers shows DİREKSİYON / HIZ KOLU / YÜKSEKLİK KOLU above the crosshair with the same grow-up animation. A faint ivory band on the top of the rim (made at runtime) turns with the wheel and shows when it is straight. Lever labels were not seen on screen (Editor unfocused), only read back.

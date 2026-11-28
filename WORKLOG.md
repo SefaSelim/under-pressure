@@ -1231,3 +1231,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Prefabs, ProjectSettings, Rigidbody, colliders: none.
 - Checks: compile 0 errors; Edit Mode render of the wall shows the four blocks readable (a wall rib crosses the 2-sign block; left to the user's alignment).
 - Status: committed
+
+### 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Helm labels and the wheel's straight-ahead band
+- **Asked (user):** the green pop-up label also for the wheel ("Direksiyon"), the speed lever ("Hız kolu") and the depth lever ("Yükseklik kolu"); a mark showing the wheel's middle that does not stand out.
+- `IHelmControl.cs` + `string Label`; `HelmWheel.cs` + `label = "DİREKSİYON"`, `HelmLever.cs` + `label` (empty → "HIZ KOLU" for Speed, "YÜKSEKLİK KOLU" for Nose; nothing saved in the scene). Upper case like the stations' labels.
+- `CrosshairHUD.cs`: two label sources so the helm and the stations do not clear each other every frame: `SetLabel` (stations, wins) and new `SetHelmLabel` (helm); same grow-up animation. `PlayerInteractor.cs` sends the aimed or held control's label.
+- `HelmWheel.cs` + `BuildTopMark`: runtime `Helm_Wheel_TopMark` (cube, no collider, no shadow) on the rim at 12 o'clock when straight, parented to the rim so it turns with the wheel; 14 mm wide, wraps the tube (×1.06); material = copy of `UP_paper` at 0.45 brightness (`topMarkWidth`, `topMarkStrength`). The existing hub dot stays. Runtime only; scene, prefabs, ProjectSettings, Rigidbody, colliders: none.
+- Checks: compile 0 errors; Play Mode (host): crosshair on the wheel → yellow + "DİREKSİYON" above it (captured); camera render shows the band as a soft light strip at the top of the rim; lever `Label` values read back as HIZ KOLU / YÜKSEKLİK KOLU; console 0 errors.
+- Not tested on screen: the lever labels (the Editor window lost focus, so input-driven aiming stopped; same code path as the wheel).
+- Status: committed

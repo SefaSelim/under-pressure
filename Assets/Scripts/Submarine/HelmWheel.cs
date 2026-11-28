@@ -29,6 +29,14 @@ namespace UnderPressure.SubmarineSystems
         public float markDot = 0.022f, markRing = 0.036f;
         [Tooltip("Materials for the mark, found by name on the console (the levers use them).")]
         public string markDotMaterial = "UP_paper", markRingMaterial = "UP_ink";
+        [Tooltip("Straight-ahead mark: a faint worn band on the top of the rim (turns with the wheel), width along the rim, metres.")]
+        public float topMarkWidth = 0.014f;
+        [Tooltip("Band brightness: the hub dot's ivory times this (low = faint, worn).")]
+        [Range(0f, 1f)] public float topMarkStrength = 0.45f;
+
+        [Tooltip("Name shown above the crosshair while it is on the wheel.")]
+        public string label = "DİREKSİYON";
+        public string Label => label;
 
         public string[] partNames =
         {
@@ -140,6 +148,7 @@ namespace UnderPressure.SubmarineSystems
             float outer = Mathf.Max(worldSize.x, Mathf.Max(worldSize.y, worldSize.z)) * 0.5f;
             Radius = outer - thin * 0.5f;
             BuildCentreMark(sub);
+            BuildTopMark(sub, rim, thin);
             Ready = true;
         }
 
@@ -191,6 +200,51 @@ namespace UnderPressure.SubmarineSystems
             }
             Make("Helm_Wheel_CentreRing", ringMat, markRing, 0.0008f);
             Make("Helm_Wheel_CentreDot", dotMat, markDot, 0.0016f);
+        }
+
+        /// <summary>
+        /// A faint worn band across the top of the rim when the wheel is straight (user, 2026-11-28: show the wheel's
+        /// middle, but not loudly), like the tape mark on a car's wheel. Parented to the rim, so it turns with it and
+        /// its position tells how far the wheel is turned. No collider, no shadow.
+        /// </summary>
+        void BuildTopMark(Transform sub, Transform rim, float tube)
+        {
+            Renderer rimRenderer = rim.GetComponent<Renderer>();
+            Material rimMat = rimRenderer != null ? rimRenderer.sharedMaterial : null;
+            Material ivory = null;
+            foreach (Renderer r in sub.GetComponentsInChildren<Renderer>(true))
+            {
+                foreach (Material m in r.sharedMaterials)
+                    if (m != null && m.name == markDotMaterial) { ivory = m; break; }
+                if (ivory != null) break;
+            }
+            if (rimMat == null && ivory == null)
+                return;
+            // A muted, worn ivory: the hub dot's ivory darkened (the rim's own texture is dark with a white tint, so
+            // tinting the rim material would not give a soft light band).
+            var mat = new Material(ivory != null ? ivory : rimMat) { name = "Helm_Wheel_TopMark (runtime)" };
+            if (mat.HasProperty("_BaseColor"))
+            {
+                Color c = mat.GetColor("_BaseColor") * topMarkStrength;
+                c.a = 1f;
+                mat.SetColor("_BaseColor", c);
+            }
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.2f);
+
+            Vector3 up = Vector3.ProjectOnPlane(sub.up, Axis).normalized;      // 12 o'clock on the rim
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = "Helm_Wheel_TopMark";
+            Object.Destroy(go.GetComponent<Collider>());
+            go.transform.SetParent(rim, true);
+            go.transform.SetPositionAndRotation(Center + up * Radius, Quaternion.LookRotation(Axis, up));
+            // LookRotation(Axis, up): local x runs along the rim there, y outward, z along the axis. Slightly larger than
+            // the tube so it wraps it like a painted band (the rim's scale is uniform).
+            Vector3 world = new Vector3(topMarkWidth, tube * 1.06f, tube * 1.06f);
+            Vector3 ls = rim.lossyScale;
+            go.transform.localScale = new Vector3(world.x / Mathf.Max(1e-5f, ls.x), world.y / Mathf.Max(1e-5f, ls.y), world.z / Mathf.Max(1e-5f, ls.z));
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         /// <summary>A flat unit disc (diameter 1) in the XY plane, drawn from both sides, lit as facing +Z.</summary>

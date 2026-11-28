@@ -33,6 +33,7 @@ namespace UnderPressure.Tutorial
         {
             rest = transform.localPosition;
             voice = Source("Voice", true);
+            UnderPressure.Settings.AudioLevels.Route(voice, UnderPressure.Settings.AudioChannel.Voice);
             staticBed = Source("Static", false);
             staticBed.loop = true;
             fx = Source("Fx", false);

@@ -28,6 +28,9 @@ namespace UnderPressure.Intro
             drone.spatialBlend = 0f;
             drone.loop = true;
             drone.clip = MakeDrone();
+            // The intro's score (drone, swell, hits) counts as music for the volume wheels.
+            UnderPressure.Settings.AudioLevels.Route(oneShots, UnderPressure.Settings.AudioChannel.Music);
+            UnderPressure.Settings.AudioLevels.Route(drone, UnderPressure.Settings.AudioChannel.Music);
             drone.volume = 0f;
             drone.Play();
 

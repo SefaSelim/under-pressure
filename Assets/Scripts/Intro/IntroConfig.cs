@@ -17,6 +17,9 @@ namespace UnderPressure.Intro
         public bool playInEditor = true;
         [Tooltip("Seconds of the fade to black after Space / Enter / Esc.")]
         public float skipFade = 0.45f;
+        [Tooltip("Seconds Tab must be held to skip the intro (a bar fills at the top right).")]
+        public float skipHoldSeconds = 1.2f;
+        public string skipHintText = "TAB BASILI TUT  -  GEÇ";
         [Tooltip("Editor only, for tuning: start at this shot (0 medal, 1 dossier, 2 map, 3 dive, 4 cabin, 5 sonar, 6 title).")]
         [Range(0, 6)] public int editorStartShot;
 

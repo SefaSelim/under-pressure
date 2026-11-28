@@ -73,3 +73,4 @@ The user's design decisions, in the order they were made. Add new decisions at t
 - 2026-11-28 23:36 — User: green pop-up labels for the wheel (Direksiyon), speed lever (Hız kolu) and depth lever (Yükseklik kolu); a mark that shows the wheel's middle without standing out.
 - 2026-11-28 23:49 — User (sketch): instead of the band, three grip sleeves on the wheel 120° apart, red at the top, the other two yellow, slightly dark colours (not loud), modelled in Blender.
 - 2026-11-28 23:55 — User: the wheel label disappears after more than 2 s on the wheel; labels leave with the same animation they came with (reversed).
+- 2026-11-29 00:12 — User: no menu UI; holding E on the aft hatch wheel exits (the wheel turns, with a turning sound); smaller copies of it nearby set effects / music / speech volume, used like the helm wheel; holding Tab fills a bar at the top right and skips the intro when full.

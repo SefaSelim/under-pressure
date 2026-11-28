@@ -511,3 +511,15 @@ The intro config references `Art/Intro/Medal/ProjectSilent_Medal.fbx` and `Art/I
 |---|---|
 | `Scripts/Submarine/HelmWheel.cs` | + `BuildGrips`: three `Helm_Wheel_Grip` copies on the rim (red top, yellow sides), + `label`; `IHelmControl.Label` on wheel and levers feeds `CrosshairHUD.SetHelmLabel` |
 | `Models/Helm/Helm_Wheel_Grip.fbx` | grip sleeve built by `Source~/build_helm_wheel_grip.py` |
+
+## 2026-11-29 — Cabin settings (exit and volume wheels)
+
+| Script | What it does |
+|---|---|
+| `Scripts/Settings/AudioLevels.cs` | volume levels per channel (PlayerPrefs) → `Resources/Audio/UP_Mixer` exposed volumes; `Route`; `AudioRouter` sends unrouted sources to SFX |
+| `Scripts/Settings/CabinHandwheel.cs` | base for cabin handwheels: wheel model by name, centre/axis from the rim, aim box, turn about the centre, sounds; IAimTarget |
+| `Scripts/Settings/ExitHandwheel.cs` | hold E on the aft hatch wheel → turn → quit |
+| `Scripts/Settings/VolumeHandwheel.cs` | IAimDragTarget; drag like the helm wheel to set one channel's volume |
+| `Scripts/Editor/CabinSettingsSetup.cs` | menu *Under Pressure/Setup/Cabin Settings Wheels*: scene root `Cabin_Settings` with the exit holder and three wheel copies |
+
+**Authority:** none — all local to each player (their own volume and their own exit).

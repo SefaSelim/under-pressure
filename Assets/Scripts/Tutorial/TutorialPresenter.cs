@@ -305,10 +305,13 @@ namespace UnderPressure.Tutorial
                 skipText.alpha = Mathf.MoveTowards(skipText.alpha, a, Time.unscaledDeltaTime * 4f);
                 if (skipFill != null)
                 {
-                    skipFill.fillAmount = Mathf.Clamp01(skipHeld / need);
+                    skipFill.rectTransform.sizeDelta = new Vector2(SkipBarWidth * Mathf.Clamp01(skipHeld / need), 5f);
                     Color fc = skipFill.color;
                     fc.a = skipText.alpha;
                     skipFill.color = fc;
+                    Color tc = skipTrack.color;
+                    tc.a = skipText.alpha * 0.3f;
+                    skipTrack.color = tc;
                 }
             }
         }
@@ -333,22 +336,28 @@ namespace UnderPressure.Tutorial
             rt.anchoredPosition = new Vector2(-40f, -32f);
             rt.sizeDelta = new Vector2(700f, 34f);
 
-            // Thin bar under the hint that fills while Tab is held.
-            var bgo = new GameObject("SkipFill", typeof(RectTransform));
-            bgo.transform.SetParent(tgo.transform, false);
-            skipFill = bgo.AddComponent<Image>();
-            skipFill.raycastTarget = false;
-            skipFill.color = config.subtitleColor;
-            skipFill.type = Image.Type.Filled;
-            skipFill.fillMethod = Image.FillMethod.Horizontal;
-            skipFill.fillOrigin = (int)Image.OriginHorizontal.Right;
-            skipFill.fillAmount = 0f;
-            var brt = skipFill.rectTransform;
-            brt.anchorMin = new Vector2(0.4f, 0f);
-            brt.anchorMax = new Vector2(1f, 0f);
-            brt.pivot = new Vector2(1f, 1f);
-            brt.anchoredPosition = new Vector2(0f, -4f);
-            brt.sizeDelta = new Vector2(0f, 3f);
+            // Bar under the hint that fills while Tab is held: a dim track and a fill that grows from the left.
+            // (A "Filled" Image does nothing without a sprite, so the fill's width is set instead.)
+            skipTrack = MakeBar(tgo.transform, "SkipTrack", SkipBarWidth);
+            skipFill = MakeBar(tgo.transform, "SkipFill", 0f);
+        }
+
+        const float SkipBarWidth = 300f;
+        Image skipTrack;
+
+        Image MakeBar(Transform parent, string name, float width)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var img = go.AddComponent<Image>();
+            img.raycastTarget = false;
+            img.color = config.subtitleColor;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(-SkipBarWidth, -6f);
+            rt.sizeDelta = new Vector2(width, 5f);
+            return img;
         }
 
         void BuildSubtitles()

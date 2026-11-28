@@ -477,3 +477,10 @@ The wheel has three ridged rubber grips (Blender model `Helm_Wheel_Grip.fbx`) 12
 ## 2026-11-28 23:55 (UTC+3) — Helm label timeout, label exit animation
 
 The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s on the same control and return after looking away. Every crosshair label now leaves by shrinking back into the crosshair (the entrance reversed, 0.24 s).
+
+## 2026-11-29 00:12 (UTC+3) — Exit wheel, volume wheels, Tab skip bars
+
+- Holding E on the aft hatch's wheel turns it (creaking loop) and after 2.5 s closes the game (Editor: stops Play Mode); letting go spins it back.
+- Three smaller copies beside the hatch (top to bottom: effects, music, speech) set volume by dragging like the helm wheel; saved per computer; new mixer `Resources/Audio/UP_Mixer` with SFX / Music / Voice groups; every unrouted source goes to SFX.
+- Intro: hold Tab, a bar fills at the top right, skip when full. The tutorial skip bar now visibly fills.
+- Not tested with real key presses (Editor unfocused); the sounds were not listened to.

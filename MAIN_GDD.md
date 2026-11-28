@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-28 23:55 (UTC+3)
+**Son güncelleme:** 2026-11-29 00:12 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -299,7 +299,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Seslendirme (kullanıcı kararı): intro boyunca bir Sovyet irtibat ajanı telsizden mürettebata durumu anlatır. Ses Rusça, altyazı Türkçedir; replikler sahnelere göre 11 ayrı parçadır (madalya: Project Silent nedir; dosya: çalındı, Norfolk'ta fark edildiniz; harita: donanma arıyor, rota Severomorsk; dalış: derinde ve sessiz kalın; kabin: cihaz huysuz — enerji, soğutma, güvenlik; tekne arıza verecek, birlikte kalın; sonar: arkanızdalar; başlık: iyi şanslar, vatan bekliyor). Metin `Assets/Audio/Intro/Voice/VOICE_LINES.md` dosyasındadır; kayıtlar kullanıcının (MiniMax). Her replik kendi sahnesinin belli bir anında başlar ve çalarken ekranın altında, alt siyah bandın üstünde Türkçe altyazısı görünür; introyu atlamak sesi ve altyazıyı da söndürür. Sahne süreleri replikler sığacak şekilde uzatıldı (intro ~49 sn'den ~62 sn'ye).
 
-🟡 Space, Enter ya da Esc introyu atlar (kısa bir karartma ile). Sağ altta “SPACE - SKIP” yazar. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
+🟡 **Tab** basılı tutulunca sağ üstte bir bar dolar ve dolunca intro atlanır (yaklaşık 1,2 sn; kullanıcı kararı); Space, Enter ya da Esc de introyu hemen atlar (kısa bir karartma ile). Sağ üstte “TAB BASILI TUT - GEÇ” yazar, altında bar vardır. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
 
 ## Başlangıç eğitimi (telsizdeki ses)
 
@@ -311,7 +311,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Her bulmacada telsiz önce görevi anlatır (hafifçe hikâyeye bağlayarak). Oyuncular 20 saniye içinde çözemezse ya da yanlış bir şey yaparsa (yanlış kod, yanlış kablo, yanlış sigorta, pompayı erken bırakmak) ses bir ipucu verir. Üç ipucu vardır: her biri öncekinden daha sert bir azarlamayla ve daha çok şey söyleyerek gelir; üçüncüsü bıkmış bir şekilde her şeyi adım adım anlatır. Üçüncüden sonra başka ipucu gelmez.
 
-🟡 Tekrar ve atlama (kullanıcı kararı): eğitim oyun bir kez açıldığında bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz, oyun kapatılıp yeniden açılınca yine oynar. Herhangi bir oyuncu **Tab**’ı yaklaşık 2 saniye basılı tutarak eğitimi iki oyuncu için de atlayabilir; eğitim boyunca sağ üstte “TAB BASILI TUT · EĞİTİMİ ATLA” yazar ve basılı tutarken altındaki ince çizgi dolar. Atlanınca telsiz kesilir, ışıklar gelir, denizaltı yola çıkar ve zorunlu olaylar normal zamanlayıcılarıyla başlar; dersin bilerek bozduğu bir şey varsa (kablo arızası, elektrik kesintisi, yüksek oksijen basıncı) önce düzeltilir.
+🟡 Tekrar ve atlama (kullanıcı kararı): eğitim oyun bir kez açıldığında bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz, oyun kapatılıp yeniden açılınca yine oynar. Herhangi bir oyuncu **Tab**’ı yaklaşık 2 saniye basılı tutarak eğitimi iki oyuncu için de atlayabilir; eğitim boyunca sağ üstte “TAB BASILI TUT · EĞİTİMİ ATLA” yazar; altında soluk bir şerit vardır ve Tab basılı tutuldukça şeridin içinde bir bar soldan sağa dolar. Atlanınca telsiz kesilir, ışıklar gelir, denizaltı yola çıkar ve zorunlu olaylar normal zamanlayıcılarıyla başlar; dersin bilerek bozduğu bir şey varsa (kablo arızası, elektrik kesintisi, yüksek oksijen basıncı) önce düzeltilir.
 
 🟡 Eğitim boyunca güvenlik: zorunlu olayların kendi zamanlayıcıları bekler (elektrik kesintisi, kablo arızası, kod değişimi kendiliğinden başlamaz), dümen kablolarında ikinci yanlış kısa devre yapmaz (normal yanlış sayılır), oksijen basıncı tehlikeli bölgeye çıkmaz.
 
@@ -336,6 +336,17 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken de). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; kullanılabilir bir şeye bakınca nişangâh (el ikonu yerine) sarıya döner ve hafifçe bir kez büyüyüp küçülür; başkası tutuyorsa soluk sarıdır; bir düğme tutulup çevrilirken iki yönlü sarı ok görünür. Nişangâh her zaman ekranın ortasındadır. Bakılan şeyin adı (ör. “SAĞ DÜĞME · 100”, “PERİSKOP”) yeşil yazıyla nişangâhın **üstünde** durur: nişangâhtan yukarı doğru küçükten büyüğe büyüyerek çıkar, bakış başka yere gidince aynı animasyonun tersiyle küçülerek nişangâha geri iner; aynı düğmenin değeri değişirken yazı yeniden canlanmaz. Kırmızı uyarılar (KISA DEVRE, İKİNCİ OYUNCU GEREKLİ, BASINÇ DÜŞÜK) aynı yerde aynı animasyonla çıkar. Adın altındaki beyaz açıklama satırları (kullanım talimatları ve “elektrik yok”, “başkası tutuyor” gibi durumlar) kaldırıldı (kullanıcı kararı). Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
 ✅ Oyuncu karakteri, referanstaki gibi yıpranmış zeytin-haki tulum ve koyu camlı bir gaz maskesi giyen kukuletalı bir Sovyet denizaltıcısıdır. Ekipmanında şu ayrıntılar görülür: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
+
+## Ayarlar (ses çarkları ve çıkış)
+
+🟡 Oyunda menü arayüzü yoktur; ayarlar kabindeki çarklarla yapılır (kullanıcı kararı).
+
+🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) oyundan çıkıştır. Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **E** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar; yaklaşık 2,5 saniye basılı tutunca çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyun kapanır. Daha önce bırakılırsa çark geri döner. Yalnız çarkı çeviren oyuncu oyundan çıkar.
+
+🟡 **Ses çarkları:** kapının solunda, kapı ile ranza arasında, kapı çarkının küçük üç kopyası alt alta durur: üstte efekt sesi, ortada müzik sesi, altta konuşma sesi. Direksiyon gibi kullanılır: nişangâhla bakıp sol tuş basılı tutulur ve bakışla çevrilir; saat yönü sesi açar, ters yönü kısar. %0’dan %100’e yaklaşık 300° döner; çarkın dönüklüğü seviyeyi gösterir, her %5’te küçük bir cırcır tıkı duyulur. Nişangâhın üstünde ad ve seviye yazar (ör. “MÜZİK SESİ · %70”). Seviyeler oyuncunun kendi bilgisayarında saklanır, her oyuncu kendi sesini ayarlar.
+- Efekt: konuşma ve müzik dışındaki bütün sesler.
+- Müzik: introdaki müzik (uğultu, madalya çınlaması, başlık vuruşu). Oyun içinde henüz müzik yoktur.
+- Konuşma: introdaki Rusça seslendirme ve eğitim telsizinin sesi.
 
 ## Değişiklik geçmişi
 
@@ -432,3 +443,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 23:36 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: direksiyon, hız kolu ve yükseklik kolu için de nişangâh üstünde büyüyerek çıkan yeşil ad yazısı (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU); direksiyonun düz konumunu gösteren, jantın tepesinde göze batmayan soluk bir bant.
 - 2026-11-28 23:49 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: direksiyonun tepesindeki soluk bant kalktı; yerine jantta 120° aralıklı üç boğumlu lastik tutamaç geldi (üstte koyu kırmızı, iki yanda koyu hardal sarısı), direksiyonla birlikte döner.
 - 2026-11-28 23:55 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: direksiyon (ve kollar) üzerinde 2 saniyeden uzun kalınca ad yazısı kaybolur; nişangâh üstündeki yazılar geldikleri animasyonun tersiyle (küçülerek nişangâha inerek) gider.
+- 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: menü arayüzü yok; kıç kapının çarkı E basılı tutulunca dönerek (sesiyle) oyundan çıkarır; yanında küçük üç çark efekt, müzik ve konuşma sesini direksiyon gibi çevrilerek ayarlar; intro Tab basılı tutulup sağ üstteki bar dolunca atlanır; eğitimdeki Tab barı görünür hale getirildi.

@@ -125,9 +125,13 @@ namespace UnderPressure.Intro
             subtitle.outlineColor = new Color32(0, 0, 0, 220);
             subtitle.alpha = 0f;
             fade = FullImage(canvasGo.transform, "Fade", Color.black);
-            skipHint = Text(Child(canvasGo.transform), cfg.screenFont, "SPACE  -  SKIP", new Rect(W - 420, 24, 380, 30), 26,
+            // Top right: "hold Tab" with a bar under it that fills while Tab is held (user, 2026-11-29).
+            skipHint = Text(Child(canvasGo.transform), cfg.screenFont, cfg.skipHintText, new Rect(W - 560, H - 62, 520, 30), 26,
                 TextAlignmentOptions.Right, cfg.phosphorDim);
             skipHint.alpha = 0f;
+            skipTrack = Raw(canvasGo.transform, "SkipTrack", new Rect(W - 300, H - 74, SkipBarWidth, 5), cfg.phosphorDim);
+            skipFill = Raw(canvasGo.transform, "SkipFill", new Rect(W - 300, H - 74, 0, 5), cfg.phosphor);
+            SetSkipHint(0f);
 
             ShowOnly(null);
         }
@@ -158,7 +162,20 @@ namespace UnderPressure.Intro
             SetBar(barBottom.rectTransform, false, k);
         }
 
-        public void SetSkipHint(float a) => skipHint.alpha = Mathf.Clamp01(a) * 0.8f;
+        public void SetSkipHint(float a)
+        {
+            a = Mathf.Clamp01(a);
+            skipHint.alpha = a * 0.8f;
+            skipTrack.color = new Color(skipTrack.color.r, skipTrack.color.g, skipTrack.color.b, a * 0.35f);
+            skipFill.color = new Color(skipFill.color.r, skipFill.color.g, skipFill.color.b, a);
+        }
+
+        /// <summary>How full the hold-Tab bar is (0..1).</summary>
+        public void SetSkipProgress(float p) =>
+            skipFill.rectTransform.sizeDelta = new Vector2(SkipBarWidth * Mathf.Clamp01(p), skipFill.rectTransform.sizeDelta.y);
+
+        const float SkipBarWidth = 260f;
+        RawImage skipTrack, skipFill;
 
         /// <summary>The voice-over's Turkish subtitle (empty or alpha 0 hides it).</summary>
         public void SetSubtitle(string text, float alpha)

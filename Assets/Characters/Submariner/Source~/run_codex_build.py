@@ -45,4 +45,20 @@ for name in ORDER:
                 weights = [weights] * len(verts)
             return _orig(name, verts, faces, mat, weights)
         env["surface"] = surface
+# Post-fix (Codex's files unchanged): build.py exports the Idle/Walk FBXs with the ARMATURE only. Unity then
+# collapses the single armature root into the file root (Sailor@Idle > Hips, root rotated -90 deg X), while the
+# model is Character_01 > CrewRig > Hips. The clips copy the model's avatar, so the different hierarchy made
+# Humanoid root motion land ~336 m below the floor. Re-export both clips with the skin selected too, so the
+# animation files have exactly the model's hierarchy. Same export settings as build.py's fbx().
+import bpy
+scene = bpy.context.scene
+with bpy.context.temp_override(scene=scene, view_layer=scene.view_layers[0], collection=scene.collection):
+    for clip_name, file_name in [("Idle", "Idle"), ("Walk", "Walking")]:
+        act = env["acts"][clip_name]
+        env["bind"](act)
+        scene.frame_start = int(act.frame_range[0]); scene.frame_end = int(act.frame_range[1])
+        scene.frame_set(scene.frame_start)
+        env["choose"]([env["skin"], env["ARM"]])
+        env["fbx"](env["D"] / "Animations" / ("Sailor@" + file_name + ".fbx"), True)
+        print("REEXPORTED", clip_name, "with skin", flush=True)
 print("REPORT", (CODEX / "blender_report.json").read_text() if (CODEX / "blender_report.json").exists() else "none", flush=True)

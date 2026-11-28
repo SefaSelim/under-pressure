@@ -69,3 +69,9 @@ What is actually implemented today. Update it when an implementation is finished
 
 - `Assets/Characters/Submariner/`: hazmat-suit submariner by Codex — `Character_01.fbx` (36k tris, 22 bones, 1.86 m), `Animations/Sailor@Idle.fbx` (3.8 s) and `Sailor@Walking.fbx` (0.73 s, tuned to the 2 m/s walk), atlas textures, editable `Source~/Submariner.blend`. Rebuild with Blender: `blender -b --factory-startup --python Assets/Characters/Submariner/Source~/run_codex_build.py` (Codex's scripts are kept unchanged in `Source~/codex_up_crew_1128/`).
 - Not wired: the Player prefab still uses `Assets/Characters/Sailor` (Turan). Codex's `adapt_setup.py` (Humanoid import, arms, prefab) has not been run; the FBXs import as Generic.
+
+## 2026-11-28 — Submariner character wired into the Player
+
+- `Assets/Prefabs/Player.prefab` now uses `Assets/Characters/Submariner` (Humanoid, 22 mapped bones, 1.767 m, body scale 0.9907, eye 1.62 m; `Sailor_Arms.asset` 4,390 of 36,046 tris; `Sailor.controller` Locomotion blend Idle@0 / Walking@2 m/s at the authored cadence; `Sailor.mat` URP Lit with the atlas and the surface map as metallic/smoothness). Built by Codex's version of *Under Pressure › Setup* (`UnderPressureSetup.cs`, patched with Codex's `adapt_setup.py`, folder → Submariner). Network code (`Scripts/Multiplayer`, `PlayerMotor`, `PlayerAvatar`, `PlayerLookIK`) unchanged.
+- Turan's `Assets/Characters/Sailor` is still in the project, unused.
+- Checked in the Editor: idle and walk sampled on a Player instance — feet at 0.001–0.005 m, head at 1.65–1.72 m; captures in the cabin. Not checked: Play Mode / two players, first-person arms on screen.

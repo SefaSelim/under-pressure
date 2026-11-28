@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 03:22 (UTC+3)
+**Son güncelleme:** 2026-11-28 04:48 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -69,6 +69,8 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 ❓ AÇIK (kolların ekrandaki duruşu) — Oyuncu kendi gövdesini görmez, yalnızca kollarını görür; gövdesinin gölgesi yine düşer. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür. Diğer oyuncunun başı ve göğsü, baktığı yukarı-aşağı yöne doğru hafifçe döner. Şu an elimizde yalnızca durma ve yürüme animasyonları var ve bunlarda kollar yanlarda duruyor. Bu yüzden oyuncu normal bakışta kendi kollarını görmüyor; neredeyse dik aşağı bakınca tek kol ve kesik omuz kenarı görünüyor. Kolların ekranda nasıl duracağı (öne tutulmuş bir duruş ya da istasyon etkileşimleri) henüz kararlaştırılmadı.
 
+🟡 Oyuncu karakteri koruyucu tulumlu, kukuletalı ve iki camlı gaz maskeli bir Sovyet denizaltıcısıdır: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
+
 ## Değişiklik geçmişi
 
 - 2026-11-27 — SefaSelim (Claude Code) — boş GDD iskeleti oluşturuldu.
@@ -85,3 +87,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 02:54 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Bulmacalar tek kişilik ve çok basit; radyo ve sonar yan yana: sonar aralık ve yön verir, radyo ayarlanır, kod klavyeden veya gemi klavyesinden girilir. Mors yerine sonar ekranındaki kod geçti. İstasyon modeli eklendi.
 - 2026-11-28 03:00 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Radyo düğmelerinin kadranı: soldaki 0–100, sağdaki 100–200; MIN/MAKS etiketleri kaldırıldı.
 - 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.
+- 2026-11-28 04:48 (UTC+3) — SefaSelim (Claude Code, Codex'in yarım işiyle) — Oyuncu karakteri koruyucu tulumlu, gaz maskeli denizaltıcıyla değiştirildi; durma ve yürüme animasyonları yenilendi. Ağ altyapısı aynı.

@@ -19,9 +19,10 @@ namespace UnderPressure.EditorTools
     /// </summary>
     public static class UnderPressureSetup
     {
-        const string Folder = "Assets/Characters/Sailor";
+        const string Folder = "Assets/Characters/Submariner";   // Codex's submariner (was Sailor)
         const string ModelPath = Folder + "/Character_01.fbx";
         const string TexturePath = Folder + "/Character_01.png";
+        const string SurfacePath = Folder + "/Character_Surface.png";
         const string MaterialPath = Folder + "/Sailor.mat";
         const string IdlePath = Folder + "/Animations/Sailor@Idle.fbx";
         const string WalkPath = Folder + "/Animations/Sailor@Walking.fbx";
@@ -33,11 +34,10 @@ namespace UnderPressure.EditorTools
 
         const float TargetHeight = 1.75f;
         const float WalkSpeed = 2.0f;
-        const float InPlaceWalkPace = 1.35f;
 
         static readonly string[] ArmBones =
         {
-            "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand",
+            "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand",
         };
 
         [MenuItem("Under Pressure/Setup/Run All")]
@@ -60,52 +60,105 @@ namespace UnderPressure.EditorTools
         {
             var sb = new StringBuilder();
 
-            var tex = (TextureImporter)AssetImporter.GetAtPath(TexturePath);
-            tex.filterMode = FilterMode.Point;
-            tex.mipmapEnabled = true;
-            tex.textureCompression = TextureImporterCompression.Uncompressed;
-            tex.SaveAndReimport();
+            ConfigureTexture(TexturePath, true);
+            ConfigureTexture(SurfacePath, false);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+            if (!material)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(material, MaterialPath);
+            }
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath));
+            material.SetColor("_BaseColor", Color.white);
+            material.SetTexture("_MetallicGlossMap", AssetDatabase.LoadAssetAtPath<Texture2D>(SurfacePath));
+            material.SetFloat("_Metallic", 1f);
+            material.SetFloat("_Smoothness", 1f);
+            material.EnableKeyword("_METALLICSPECGLOSSMAP");
+            EditorUtility.SetDirty(material);
 
-            // The import stays at scale 1: changing globalScale after the avatar exists left the avatar's skeleton
-            // at a mixed scale (bones 100x long, then hips sunk 0.6 m into the floor). The 1.75 m height is set on
-            // the prefab's Body transform instead (BuildPlayerPrefab). The avatar is rebuilt from scratch here.
             var model = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
             model.globalScale = 1f;
             model.useFileScale = true;
             model.importAnimation = false;
+            model.optimizeGameObjects = false;
             model.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
-            model.animationType = ModelImporterAnimationType.Generic;
-            model.SaveAndReimport();
-            model.animationType = ModelImporterAnimationType.Human;
             model.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            model.animationType = ModelImporterAnimationType.Generic;
+            model.sourceAvatar = null;
             model.SaveAndReimport();
 
-            float height = MeasureHeight();
-            sb.AppendLine($"import height {height:F3} m -> body scale {BodyScale():F4}");
-
-            // Material: URP Lit with the PSX texture, remapped onto the FBX's material slot.
-            Material mat = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
-            if (mat == null)
-            {
-                mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                AssetDatabase.CreateAsset(mat, MaterialPath);
-            }
-            mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath));
-            mat.SetColor("_BaseColor", Color.white);
-            mat.SetFloat("_Smoothness", 0.1f);
-            EditorUtility.SetDirty(mat);
-            foreach (Material embedded in AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<Material>())
-                model.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), embedded.name), mat);
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
+            var renderers = source.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (renderers.Length != 1 || renderers[0].sharedMesh.subMeshCount != 1)
+                throw new System.InvalidOperationException("Expected one skinned sailor mesh using one atlas.");
+            var embeddedMaterials = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<Material>().ToArray();
+            foreach (var embedded in embeddedMaterials)
+                model.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), embedded.name), material);
+            var pose = ModelPose(source);
+            model.animationType = ModelImporterAnimationType.Human;
+            model.humanDescription = pose;
             model.SaveAndReimport();
 
             Avatar avatar = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<Avatar>().FirstOrDefault();
-            sb.AppendLine($"avatar: {(avatar == null ? "MISSING" : $"valid={avatar.isValid} human={avatar.isHuman}")}");
-
-            foreach (string clipPath in new[] { IdlePath, WalkPath })
-                sb.AppendLine(ImportClip(clipPath, avatar));
+            if (!avatar || !avatar.isValid || !avatar.isHuman)
+                throw new System.InvalidOperationException("The sailor Humanoid Avatar did not import.");
+            sb.AppendLine($"model {MeasureHeight():F3} m, body scale {BodyScale():F4}, {pose.human.Length} mapped bones");
+            sb.AppendLine(ImportClip(IdlePath, "Idle", avatar));
+            sb.AppendLine(ImportClip(WalkPath, "Walking", avatar));
 
             AssetDatabase.SaveAssets();
             return "[1 import]\n" + sb;
+        }
+
+        static void ConfigureTexture(string path, bool colorMap)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Default;
+            importer.sRGBTexture = colorMap;
+            importer.alphaSource = colorMap ? TextureImporterAlphaSource.None : TextureImporterAlphaSource.FromInput;
+            importer.alphaIsTransparency = false;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.mipmapEnabled = true;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+        }
+
+        // The artwork is skinned in a relaxed A-pose; Unity expects a T reference when translating
+        // authored joint curves into Humanoid muscles. Only the temporary bind-pose copy is straightened.
+        static HumanDescription ModelPose(GameObject source)
+        {
+            var copy = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            try
+            {
+                var nodes = copy.GetComponentsInChildren<Transform>(true);
+                var transforms = nodes.ToDictionary(t => t.name);
+                Vector3 right = (transforms["RightUpperArm"].position - transforms["LeftUpperArm"].position).normalized;
+                foreach (string side in new[] { "Left", "Right" })
+                {
+                    Vector3 outward = side == "Right" ? right : -right;
+                    Transform arm = transforms[side + "UpperArm"];
+                    Transform elbow = transforms[side + "LowerArm"];
+                    Transform hand = transforms[side + "Hand"];
+                    arm.rotation = Quaternion.FromToRotation(elbow.position - arm.position, outward) * arm.rotation;
+                    elbow.rotation = Quaternion.FromToRotation(hand.position - elbow.position, outward) * elbow.rotation;
+                }
+                var human = new List<HumanBone>();
+                for (int i = 0; i < (int)HumanBodyBones.LastBone; i++)
+                {
+                    string bone = ((HumanBodyBones)i).ToString();
+                    if (transforms.ContainsKey(bone))
+                        human.Add(new HumanBone { boneName = bone, humanName = HumanTrait.BoneName[i],
+                            limit = new HumanLimit { useDefaultValues = true } });
+                }
+                return new HumanDescription {
+                    human = human.ToArray(),
+                    skeleton = nodes.Select(t => new SkeletonBone { name=t.name, position=t.localPosition,
+                        rotation=t.localRotation, scale=t.localScale }).ToArray(),
+                    upperArmTwist=.5f, lowerArmTwist=.5f, upperLegTwist=.5f, lowerLegTwist=.5f,
+                    armStretch=.05f, legStretch=.05f
+                };
+            }
+            finally { Object.DestroyImmediate(copy); }
         }
 
         static float MeasureHeight()
@@ -115,7 +168,21 @@ namespace UnderPressure.EditorTools
             try
             {
                 var smr = go.GetComponentInChildren<SkinnedMeshRenderer>();
-                return smr != null ? smr.bounds.size.y : 0f;
+                var baked = new Mesh();
+                try
+                {
+                    smr.BakeMesh(baked);
+                    var vertices = baked.vertices;
+                    float min = float.PositiveInfinity, max = float.NegativeInfinity;
+                    foreach (Vector3 vertex in vertices)
+                    {
+                        float y = smr.transform.TransformPoint(vertex).y;
+                        min = Mathf.Min(min,y);
+                        max = Mathf.Max(max,y);
+                    }
+                    return max - min;
+                }
+                finally { Object.DestroyImmediate(baked); }
             }
             finally
             {
@@ -130,41 +197,35 @@ namespace UnderPressure.EditorTools
             return height > 0.01f ? TargetHeight / height : 1f;
         }
 
-        static string ImportClip(string path, Avatar avatar)
+        static string ImportClip(string path, string name, Avatar avatar)
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath(path);
-            // Each Mixamo clip uses an avatar of its own skeleton. Copying Character_01's avatar onto the X Bot
-            // files mixed their units (X Bot in metres, Character_01's skeleton ~100x), so the root height curve
-            // came out ~0 and the body sank 0.6 m into the floor.
             importer.animationType = ModelImporterAnimationType.Human;
-            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            importer.sourceAvatar = null;
+            importer.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+            importer.sourceAvatar = avatar;
             importer.importAnimation = true;
+            importer.globalScale = 1f;
+            importer.useFileScale = true;
             importer.materialImportMode = ModelImporterMaterialImportMode.None;
-
-            ModelImporterClipAnimation[] clips = importer.clipAnimations;
-            if (clips == null || clips.Length == 0)
-                clips = importer.defaultClipAnimations;
-            foreach (ModelImporterClipAnimation c in clips)
-            {
-                c.loopTime = true;
-                c.loopPose = true;
-                c.lockRootRotation = true;
-                c.keepOriginalOrientation = true;
-                c.lockRootHeightY = true;
-                c.keepOriginalPositionY = true;
-                c.lockRootPositionXZ = true;
-                c.keepOriginalPositionXZ = true;
-            }
-            importer.clipAnimations = clips;
+            importer.animationCompression = ModelImporterAnimationCompression.Off;
+            importer.clipAnimations = System.Array.Empty<ModelImporterClipAnimation>();
             importer.SaveAndReimport();
-            AnimationClip clip = LoadClip(path);
-            float rootY = 0f;
-            if (clip != null)
-                foreach (EditorCurveBinding binding in AnimationUtility.GetCurveBindings(clip))
-                    if (binding.propertyName == "RootT.y")
-                        rootY = AnimationUtility.GetEditorCurve(clip, binding).Evaluate(0f);
-            return $"clip {System.IO.Path.GetFileName(path)}: {(clip == null ? "MISSING" : $"{clip.name} {clip.length:F2}s human={clip.humanMotion} rootY={rootY:F3} (about 1 expected)")}";
+            var takes = importer.defaultClipAnimations;
+            if (takes.Length != 1)
+                throw new System.InvalidOperationException($"{path} contains {takes.Length} takes; expected one.");
+            var take = takes[0];
+            take.name = name;
+            take.loopTime = true;
+            take.loopPose = true;
+            take.lockRootRotation = take.keepOriginalOrientation = true;
+            take.lockRootHeightY = take.keepOriginalPositionY = true;
+            take.lockRootPositionXZ = take.keepOriginalPositionXZ = true;
+            importer.clipAnimations = new[] {take};
+            importer.SaveAndReimport();
+            var clip = LoadClip(path);
+            if (!clip || !clip.humanMotion || clip.name != name || clip.length <= 0)
+                throw new System.InvalidOperationException($"Invalid Humanoid take {name} in {path}");
+            return $"{name}: {clip.length:F3}s, frames {take.firstFrame}–{take.lastFrame}";
         }
 
         static AnimationClip LoadClip(string path) =>
@@ -185,7 +246,7 @@ namespace UnderPressure.EditorTools
                 string bone = smr.bones[i].name;
                 int colon = bone.LastIndexOf(':');
                 string shortName = colon >= 0 ? bone.Substring(colon + 1) : bone;
-                if (ArmBones.Any(a => shortName.StartsWith(a)))
+                if (ArmBones.Contains(shortName))
                     armIndices.Add(i);
             }
 
@@ -222,11 +283,17 @@ namespace UnderPressure.EditorTools
                 arms.SetTriangles(keep, s);
             }
 
-            // Always a fresh asset: copying over the old one in place left the old (differently scaled) mesh on
-            // the GPU, and the arms drew small at knee height. The prefab is rebuilt after this step.
-            AssetDatabase.DeleteAsset(ArmsMeshPath);
-            AssetDatabase.CreateAsset(arms, ArmsMeshPath);
+            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(ArmsMeshPath);
+            if (existing)
+            {
+                EditorUtility.CopySerialized(arms, existing);
+                EditorUtility.SetDirty(existing);
+                Object.DestroyImmediate(arms);
+            }
+            else
+                AssetDatabase.CreateAsset(arms, ArmsMeshPath);
             AssetDatabase.SaveAssets();
+            AssetDatabase.ImportAsset(ArmsMeshPath, ImportAssetOptions.ForceUpdate);
             return $"[2 arms] arm bones {armIndices.Count}, triangles kept {kept}/{total}";
         }
 
@@ -240,31 +307,32 @@ namespace UnderPressure.EditorTools
             if (idle == null || walk == null)
                 return "[3 controller] FAIL: clips missing";
 
-            AssetDatabase.DeleteAsset(ControllerPath);
-            AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
-            controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
-
-            AnimatorState state = controller.CreateBlendTreeInController("Locomotion", out BlendTree tree, 0);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+            if (!controller)
+                controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            if (!controller.parameters.Any(p => p.name == "Speed"))
+                controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            var machine = controller.layers[0].stateMachine;
+            var state = machine.states.Select(child => child.state).FirstOrDefault(child => child.name == "Locomotion");
+            if (!state)
+                state = controller.CreateBlendTreeInController("Locomotion", out _, 0);
+            var tree = state.motion as BlendTree;
+            if (!tree)
+                throw new System.InvalidOperationException("Locomotion must contain a blend tree.");
             tree.blendType = BlendTreeType.Simple1D;
             tree.blendParameter = "Speed";
             tree.useAutomaticThresholds = false;
-            // The walk clip plays at the rate that matches the walking speed (no foot sliding).
-            // The Mixamo walk is in place (no root travel), so its stride speed is the usual Mixamo walk pace.
-            float clipSpeed = walk.averageSpeed.magnitude;
-            if (clipSpeed < 0.1f)
-                clipSpeed = InPlaceWalkPace;
-            float walkRate = WalkSpeed / clipSpeed;
-            tree.AddChild(idle, 0f);
-            tree.AddChild(walk, WalkSpeed);
-            ChildMotion[] children = tree.children;
-            children[1].timeScale = walkRate;
-            tree.children = children;
-            controller.layers[0].stateMachine.defaultState = state;
+            tree.children = new[] {
+                new ChildMotion { motion=idle, threshold=0f, timeScale=1f },
+                new ChildMotion { motion=walk, threshold=WalkSpeed, timeScale=1f }
+            };
+            machine.defaultState = state;
+            EditorUtility.SetDirty(tree);
             AnimatorControllerLayer[] layers = controller.layers;
             layers[0].iKPass = true;   // PlayerLookIK
             controller.layers = layers;
             AssetDatabase.SaveAssets();
-            return $"[3 controller] Idle@0, Walk@{WalkSpeed} (clip {clipSpeed:F2} m/s, rate {walkRate:F2})";
+            return $"[3 controller] Idle@0, Walking@{WalkSpeed} m/s at the authored cadence";
         }
 
         // ------------------------------------------------------------------ 4. player prefab
@@ -300,12 +368,17 @@ namespace UnderPressure.EditorTools
                 if (animator == null)
                     animator = body.AddComponent<Animator>();
                 animator.runtimeAnimatorController = controller;
+                var toes = animator.GetBoneTransform(HumanBodyBones.LeftToes);
+                var foot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                if (toes && foot && Vector3.Dot(toes.position-foot.position, root.transform.forward) < 0f)
+                    body.transform.localRotation = Quaternion.Euler(0f,180f,0f);
                 animator.applyRootMotion = false;
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 var bodySmr = body.GetComponentInChildren<SkinnedMeshRenderer>();
 
                 var armsGo = new GameObject("ArmsFP");
-                armsGo.transform.SetParent(body.transform, false);
+                armsGo.transform.SetParent(bodySmr.transform, false);
+                armsGo.transform.SetParent(body.transform, true);
                 var arms = armsGo.AddComponent<SkinnedMeshRenderer>();
                 arms.sharedMesh = armsMesh;
                 arms.bones = bodySmr.bones;
@@ -346,9 +419,6 @@ namespace UnderPressure.EditorTools
 
                 System.IO.Directory.CreateDirectory("Assets/Prefabs");
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool ok);
-                // The arms mesh asset was just recreated: reimport it and the prefab so the loaded prefab does not
-                // keep pointing at the deleted in-memory mesh (spawned players had no arms mesh until a reimport).
-                AssetDatabase.ImportAsset(ArmsMeshPath, ImportAssetOptions.ForceUpdate);
                 AssetDatabase.ImportAsset(PrefabPath, ImportAssetOptions.ForceUpdate);
                 var saved = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
                 var savedArms = saved != null ? saved.GetComponent<PlayerAvatar>().armsRenderer as SkinnedMeshRenderer : null;

@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `615f670412` (2026-11-28).
+Index of commit `341f25c77c` (2026-11-28).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-15 scripts, 0 networked, 4410 lines.
+15 scripts, 0 networked, 4413 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 1.4)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -14,6 +14,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - menu: Tools/Under Pressure/Build Seabed Atmosphere
 - docs: SYSTEM_MAP.md:401 2026-11-28: Seabed atmosphere
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
+- last commit: 2026-11-28
 
 ### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 9.1)
 (no summary comment; read the file header)
@@ -27,15 +28,15 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 The network as map data (also saved as an asset).
 - types: UnderwaterWorldBuilder (partial), NetNode (struct), NetEdge (struct) · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:150 2026-11-28 — Canyon maze, station, hidden minimap; scraping and side-hit fixes
-- worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:836 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Remove coral and seaweed | WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
+- worklog: WORKLOG.md:836 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Remove coral and seaweed | WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
-### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (658 l, ~9909 tok, rank 1.4)
+### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (661 l, ~9980 tok, rank 1.4)
 Open cone along +Z: apex at the origin, rim of radius 1 at z = 1; uv.y = distance share.
 - types: UnderwaterWorldBuilder (partial), Kind (enum), Piece (struct) · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater World
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
-- worklog: WORKLOG.md:436 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Soft distant rocks, wider passag | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
+- worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
 ### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 9.1)

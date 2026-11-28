@@ -60,6 +60,23 @@ namespace UnderPressure.Sea
             return (cam.transform.position - worldPos).sqrMagnitude > distance * distance;
         }
 
+        // Travelling life (MAIN_GDD: Çevre): a field marked to travel stays fixed in the water, so the submarine passes
+        // it, but once its centre is `behind` metres behind the bow it is moved `ahead` metres in front (a little to
+        // one side, same height). Returns true when it moved, so the caller can fade it in. Play Mode only.
+        public static bool Recycle(Transform field, Transform hull, float behind, Vector2 ahead, float side)
+        {
+            if (!Application.isPlaying || field == null || hull == null) return false;
+            Vector3 rel = field.position - hull.position;
+            if (Vector3.Dot(rel, hull.forward) > -behind) return false;
+            float up = Vector3.Dot(rel, hull.up);
+            field.position = hull.position + hull.forward * Random.Range(ahead.x, ahead.y)
+                           + hull.right * Random.Range(-side, side) + hull.up * up;
+            return true;
+        }
+
+        // Wraps an offset into a box of the given size centred on zero (toroidal), axis by axis.
+        public static float Wrap(float v, float size) => size > 0f ? Mathf.Repeat(v + size * 0.5f, size) - size * 0.5f : v;
+
         // Time step that also works in edit mode (where Time.deltaTime is not meaningful).
         public static float Step(ref double lastTime)
         {

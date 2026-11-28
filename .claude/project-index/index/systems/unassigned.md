@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `615f670412` (2026-11-28).
+Index of commit `341f25c77c` (2026-11-28).
 
 Add a pattern for these in systems.json.
 
-83 scripts, 6 networked, 18165 lines.
+83 scripts, 6 networked, 18219 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.4)
 (no summary comment; read the file header)
@@ -21,24 +21,24 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - worklog: WORKLOG.md:418 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hid | WORKLOG.md:429 2026-11-28 10:17 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Fix: submarine stopped where the
 - last commit: 2026-11-28
 
-### FishCruisers — `Assets/Environment/Scripts/FishCruisers.cs` (79 l, ~979 tok, rank 1.7)
+### FishCruisers — `Assets/Environment/Scripts/FishCruisers.cs` (88 l, ~1118 tok, rank 1.7)
 (no summary comment; read the file header)
 - types: FishCruisers (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: - · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
-- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb
+- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
+- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
-### FishSchool — `Assets/Environment/Scripts/FishSchool.cs` (126 l, ~1404 tok, rank 1.7)
+### FishSchool — `Assets/Environment/Scripts/FishSchool.cs` (134 l, ~1536 tok, rank 1.7)
 (no summary comment; read the file header)
 - types: FishSchool (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: - · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
-- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only)
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb
+- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
+- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
 ### FollowTarget — `Assets/Environment/Scripts/FollowTarget.cs` (28 l, ~281 tok, rank 1.6)
@@ -51,24 +51,24 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e
 - last commit: 2026-11-28
 
-### JellyfishField — `Assets/Environment/Scripts/JellyfishField.cs` (85 l, ~900 tok, rank 1.7)
+### JellyfishField — `Assets/Environment/Scripts/JellyfishField.cs` (105 l, ~1251 tok, rank 1.7)
 (no summary comment; read the file header)
 - types: JellyfishField (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: - · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
-- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb
+- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
+- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
-### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (73 l, ~830 tok, rank 8.6)
+### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (90 l, ~1123 tok, rank 8.6)
 (no summary comment; read the file header)
 - types: SeaLifeUtil · ns UnderPressure.Sea
 - authority: presentation
 - uses: Step
 - used by: FishCruisers, FishSchool, FollowTarget, HelmGauges, HelmLever, HelmWheel, JellyfishField, SubmarineDrive
-- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb
+- docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
+- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
 ### SeabedAtmosphere — `Assets/Environment/Scripts/SeabedAtmosphere.cs` (66 l, ~758 tok, rank 10.8)
@@ -79,6 +79,7 @@ On Env_SeabedAtmosphere: follows the moving underwater world's pose; fades each 
 - placed: prefabs Env_SeabedAtmosphere; SampleScene via Env_SeabedAtmosphere
 - docs: SYSTEM_MAP.md:401 2026-11-28: Seabed atmosphere | CURRENT_STATE.md:368 2026-11-28: Clearer view ahead; seabed atmosphere
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
+- last commit: 2026-11-28
 
 ### UnderwaterFog — `Assets/Environment/Scripts/UnderwaterFog.cs` (48 l, ~591 tok, rank 10.6)
 Hands the underwater sky's colours to the environment shader (Lit_Env_Underwater) as globals, so distant rock, seabed and fish fade into exactly the water colour behind them (lighter above the horizon, darker below) instead of one…
@@ -571,12 +572,12 @@ The radio on the table that the tutorial voice speaks from (a stand-in cube for 
 - worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial
 - last commit: 2026-11-28
 
-### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (171 l, ~1877 tok, rank 12.4)
+### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (171 l, ~1869 tok, rank 12.4)
 Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the centre;
 - types: CrosshairHUD (MonoBehaviour) · ns UnderPressure.UI
 - used by: PlayerAvatar, PlayerInteractor, StationInteractor
-- docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:87 2026-11-28 — Helm wheel drag | SYSTEM_MAP.md:354 2026-11-28 — Crouch, zoom, beams, seaweed | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:346 2026-11-28: Orange hand icon; tutorial darkens the cabinet lamp and helm LED
-- worklog: WORKLOG.md:812 2026-11-28 10:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Merge v0.8-helm-drive with v0.12-oxy | WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:952 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Orange hand icon; cabinet lamp an
+- docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:87 2026-11-28 — Helm wheel drag | SYSTEM_MAP.md:354 2026-11-28 — Crouch, zoom, beams, seaweed | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
+- worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c | WORKLOG.md:952 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Orange hand icon; cabinet lamp an | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
 - last commit: 2026-11-28
 
 ### RopeSim — `Assets/Scripts/Wire/Logic/RopeSim.cs` (505 l, ~6220 tok, rank 2.2)

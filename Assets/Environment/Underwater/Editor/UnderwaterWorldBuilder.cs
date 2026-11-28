@@ -172,12 +172,14 @@ namespace UnderPressure.EditorTools
                 cruisers.transform.SetParent(life, false);
                 cruisers.transform.localPosition = new Vector3(0, 1.5f, 28);
                 cruisers.fishMesh = fishMesh; cruisers.material = bigFishMat; cruisers.count = 3; cruisers.seed = 7;
+                cruisers.travel = true;   // the start-area life travels with the submarine (moved ahead once left behind)
 
                 var jellies = new GameObject("Jellyfish").AddComponent<JellyfishField>();
                 jellies.transform.SetParent(life, false);
                 jellies.transform.localPosition = new Vector3(0, 4, 30);
                 jellies.jellyMesh = jellyMesh; jellies.material = jellyMat; jellies.count = 9;
                 jellies.areaSize = new Vector3(14, 10, 50); jellies.seed = 21;
+                jellies.travel = true;
 
                 // Distant geometry fades into the sky's water colour (shader globals from the sky material).
                 world.AddComponent<UnderwaterFog>().sky = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_UnderwaterSky.mat");
@@ -452,6 +454,7 @@ namespace UnderPressure.EditorTools
             s.transform.SetParent(parent, false);
             s.transform.localPosition = pos;
             s.fishMesh = mesh; s.material = mat; s.count = count; s.areaSize = area; s.seed = seed;
+            s.travel = parent.name == "Life";   // start-area schools travel with the submarine; clearing schools stay
         }
 
         // ---------- noise ----------

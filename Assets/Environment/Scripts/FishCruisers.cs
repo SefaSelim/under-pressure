@@ -20,6 +20,12 @@ namespace UnderPressure.Sea
         public int seed = 7;
         [Tooltip("Not drawn farther than this from the camera, metres (loops are up to ~30 m across).")]
         public float cullDistance = 140f;
+        [Tooltip("Travels with the submarine: once this far behind the bow the loops are moved ahead and fade in.")]
+        public bool travel;
+        public float travelBehind = 45f;
+        public Vector2 travelAhead = new Vector2(50f, 60f);
+        public float travelSide = 3f;
+        float _appear = 1f;
 
         float[] _radiusX, _radiusZ, _period, _phase, _size, _height, _dir;
         Vector3[] _offset;
@@ -59,9 +65,12 @@ namespace UnderPressure.Sea
         void Update()
         {
             if (fishMesh == null || material == null || _size == null || _size.Length != count) return;
-            _time += SeaLifeUtil.Step(ref _lastTime);
-            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
+            float dt = SeaLifeUtil.Step(ref _lastTime);
+            _time += dt;
             Transform h = SeaLifeUtil.FindHull(hull);
+            if (travel && SeaLifeUtil.Recycle(transform, h, travelBehind, travelAhead, travelSide)) _appear = 0f;
+            _appear = Mathf.MoveTowards(_appear, 1f, dt / 3f);
+            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             var rp = new RenderParams(material) { shadowCastingMode = ShadowCastingMode.On, receiveShadows = true, layer = gameObject.layer };
             for (int i = 0; i < count; i++)
             {
@@ -71,7 +80,7 @@ namespace UnderPressure.Sea
                 p += SeaLifeUtil.HullPush(h, p, 4f) * 4f;
                 Vector3 v = ahead - p;
                 Quaternion rot = Quaternion.LookRotation(v.sqrMagnitude > 1e-5f ? v.normalized : transform.forward, transform.up);
-                Graphics.RenderMesh(rp, fishMesh, 0, Matrix4x4.TRS(p, rot, Vector3.one * _size[i]));
+                Graphics.RenderMesh(rp, fishMesh, 0, Matrix4x4.TRS(p, rot, Vector3.one * (_size[i] * Mathf.SmoothStep(0f, 1f, _appear))));
             }
         }
     }

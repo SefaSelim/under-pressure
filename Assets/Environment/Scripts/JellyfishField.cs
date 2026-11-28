@@ -19,6 +19,11 @@ namespace UnderPressure.Sea
         public int seed = 21;
         [Tooltip("Not drawn farther than this from the camera, metres.")]
         public float cullDistance = 120f;
+        [Tooltip("Travels with the submarine: each jelly stays put in the water, and one that falls out of the area " +
+                 "around the submarine comes back on the far side (fading in from small), so there are always jellies to pass.")]
+        public bool travel;
+        [Tooltip("Width of the fade at the edge of the area while travelling, metres.")]
+        public float travelFade = 6f;
 
         Vector3[] _home;
         float[] _size, _noise;
@@ -47,14 +52,29 @@ namespace UnderPressure.Sea
         {
             if (jellyMesh == null || material == null || _home == null || _home.Length != count) return;
             _time += SeaLifeUtil.Step(ref _lastTime);
-            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             Transform h = SeaLifeUtil.FindHull(hull);
+            bool around = travel && Application.isPlaying && h != null;
+            if (!around && SeaLifeUtil.Culled(transform.position, cullDistance)) return;
+            // Travelling: the area is centred on the submarine (in this object's axes) and each jelly's home wraps
+            // around inside it, so the ones left behind reappear ahead.
+            Vector3 sub = around ? transform.InverseTransformPoint(h.position) : Vector3.zero;
             float t = _time * driftSpeed;
             for (int i = 0; i < count; i++)
             {
                 float n = _noise[i];
                 // Slow wandering a few metres around home, with a gentle up-down bob.
-                Vector3 local = _home[i] + new Vector3(
+                Vector3 home = _home[i];
+                float fade = 1f;
+                if (around)
+                {
+                    Vector3 d = home - sub;
+                    d.x = SeaLifeUtil.Wrap(d.x, areaSize.x);
+                    d.z = SeaLifeUtil.Wrap(d.z, areaSize.z);
+                    home = new Vector3(sub.x + d.x, home.y, sub.z + d.z);
+                    float edge = Mathf.Min(areaSize.x * 0.5f - Mathf.Abs(d.x), areaSize.z * 0.5f - Mathf.Abs(d.z));
+                    fade = Mathf.SmoothStep(0f, 1f, edge / Mathf.Max(0.01f, travelFade));
+                }
+                Vector3 local = home + new Vector3(
                     (Mathf.PerlinNoise(n, t) - 0.5f) * 6f,
                     (Mathf.PerlinNoise(t, n + 3f) - 0.5f) * 3f + Mathf.Sin(_time * 0.6f + n) * 0.25f,
                     (Mathf.PerlinNoise(n + 7f, t) - 0.5f) * 6f);
@@ -62,14 +82,14 @@ namespace UnderPressure.Sea
                 p += SeaLifeUtil.HullPush(h, p, 2f) * 2f;
                 // Slight tilt as it drifts.
                 Quaternion rot = Quaternion.Euler(Mathf.Sin(_time * 0.3f + n) * 12f, n * 37f, Mathf.Cos(_time * 0.25f + n) * 12f);
-                _matrices[i] = Matrix4x4.TRS(p, rot, Vector3.one * _size[i]);
+                _matrices[i] = Matrix4x4.TRS(p, rot, Vector3.one * (_size[i] * fade));
             }
             var rp = new RenderParams(material)
             {
                 shadowCastingMode = ShadowCastingMode.Off,
                 receiveShadows = false,
                 layer = gameObject.layer,
-                worldBounds = new Bounds(transform.position, areaSize + Vector3.one * 10f)
+                worldBounds = new Bounds(around ? transform.TransformPoint(sub) : transform.position, areaSize + Vector3.one * 10f)
             };
             Graphics.RenderMeshInstanced(rp, jellyMesh, 0, _matrices, count);
         }

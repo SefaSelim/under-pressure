@@ -28,6 +28,12 @@ namespace UnderPressure.Sea
         public int seed = 1;
         [Tooltip("Not drawn (and not simulated) farther than this from the camera, metres.")]
         public float cullDistance = 110f;
+        [Tooltip("Travels with the submarine: once this far behind the bow the school is moved ahead and fades in.")]
+        public bool travel;
+        public float travelBehind = 35f;
+        public Vector2 travelAhead = new Vector2(40f, 55f);
+        public float travelSide = 5f;
+        float _appear = 1f;
 
         Vector3[] _pos, _vel;
         float[] _size, _speed;
@@ -63,8 +69,10 @@ namespace UnderPressure.Sea
         {
             if (fishMesh == null || material == null || _pos == null || _pos.Length != count) return;
             float dt = SeaLifeUtil.Step(ref _lastTime);
-            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             Transform h = SeaLifeUtil.FindHull(hull);
+            if (travel && SeaLifeUtil.Recycle(transform, h, travelBehind, travelAhead, travelSide)) _appear = 0f;
+            _appear = Mathf.MoveTowards(_appear, 1f, dt / 3f);
+            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
 
             // A slowly wandering goal inside the area (smooth noise), which the school chases.
             _wanderT += dt * wanderSpeed;
@@ -102,7 +110,7 @@ namespace UnderPressure.Sea
                 Vector3 v = _vel[i].sqrMagnitude > 1e-4f ? _vel[i] : Vector3.forward;
                 // Keep mostly level like real fish.
                 Quaternion rot = transform.rotation * Quaternion.LookRotation(v.normalized, Vector3.up);
-                _matrices[i] = Matrix4x4.TRS(transform.TransformPoint(_pos[i]), rot, Vector3.one * _size[i]);
+                _matrices[i] = Matrix4x4.TRS(transform.TransformPoint(_pos[i]), rot, Vector3.one * (_size[i] * Mathf.SmoothStep(0f, 1f, _appear)));
             }
 
             var rp = new RenderParams(material)

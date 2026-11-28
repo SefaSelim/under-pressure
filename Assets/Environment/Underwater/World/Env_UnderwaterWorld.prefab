@@ -3563,6 +3563,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 21
   cullDistance: 120
+  travel: 1
+  travelFade: 6
 --- !u!1 &170389812233234918
 GameObject:
   m_ObjectHideFlags: 0
@@ -4339,6 +4341,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 515
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &213926577910126521
 GameObject:
   m_ObjectHideFlags: 0
@@ -8265,6 +8271,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 517
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &407935600297670464
 GameObject:
   m_ObjectHideFlags: 0
@@ -14746,6 +14756,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 530
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &742071082389840759
 GameObject:
   m_ObjectHideFlags: 0
@@ -25152,6 +25166,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 504
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &1284282578824539721
 GameObject:
   m_ObjectHideFlags: 0
@@ -28538,6 +28556,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 528
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &1452778544651672392
 GameObject:
   m_ObjectHideFlags: 0
@@ -31913,6 +31935,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 544
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &1586772315355801539
 GameObject:
   m_ObjectHideFlags: 0
@@ -33499,6 +33523,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 532
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &1662775849036740386
 GameObject:
   m_ObjectHideFlags: 0
@@ -34184,6 +34212,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 537
   cullDistance: 140
+  travel: 0
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &1682380232214172637
 GameObject:
   m_ObjectHideFlags: 0
@@ -34780,6 +34812,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 514
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &1712517602631724337
 GameObject:
   m_ObjectHideFlags: 0
@@ -42766,6 +42802,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 520
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &2057113996872336366
 GameObject:
   m_ObjectHideFlags: 0
@@ -48572,6 +48612,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 535
   cullDistance: 140
+  travel: 0
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &2293849349659049138
 GameObject:
   m_ObjectHideFlags: 0
@@ -48808,6 +48852,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 304
   cullDistance: 110
+  travel: 1
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &2306602956726674517
 GameObject:
   m_ObjectHideFlags: 0
@@ -51384,6 +51432,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 509
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &2407176393009328306
 GameObject:
   m_ObjectHideFlags: 0
@@ -53780,6 +53832,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 507
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &2560030277370820553
 GameObject:
   m_ObjectHideFlags: 0
@@ -55545,6 +55601,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 7
   cullDistance: 140
+  travel: 1
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &2651404493711680875
 GameObject:
   m_ObjectHideFlags: 0
@@ -64691,6 +64751,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 518
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &3084626171601146959
 GameObject:
   m_ObjectHideFlags: 0
@@ -66727,6 +66791,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 521
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &3183592283134877887
 GameObject:
   m_ObjectHideFlags: 0
@@ -71641,6 +71709,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 539
   cullDistance: 140
+  travel: 0
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &3456983165294311814
 GameObject:
   m_ObjectHideFlags: 0
@@ -72324,6 +72396,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 534
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &3483495246159288850
 GameObject:
   m_ObjectHideFlags: 0
@@ -76697,6 +76771,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 542
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &3629940465958338756
 GameObject:
   m_ObjectHideFlags: 0
@@ -84043,6 +84119,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 301
   cullDistance: 110
+  travel: 1
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &3975646528227680482
 GameObject:
   m_ObjectHideFlags: 0
@@ -85809,6 +85889,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 522
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &4069727091276715329
 GameObject:
   m_ObjectHideFlags: 0
@@ -90219,6 +90303,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 541
   cullDistance: 140
+  travel: 0
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &4294223594835634372
 GameObject:
   m_ObjectHideFlags: 0
@@ -97565,6 +97653,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 512
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &4610483677015949235
 GameObject:
   m_ObjectHideFlags: 0
@@ -99598,6 +99690,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 536
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &4725196401709025452
 GameObject:
   m_ObjectHideFlags: 0
@@ -103344,6 +103438,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 510
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &4889908355669094920
 GameObject:
   m_ObjectHideFlags: 0
@@ -104660,6 +104758,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 506
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &4980858159632980588
 GameObject:
   m_ObjectHideFlags: 0
@@ -107866,6 +107968,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 501
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5151285581062055677
 GameObject:
   m_ObjectHideFlags: 0
@@ -109362,6 +109468,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 302
   cullDistance: 110
+  travel: 1
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5244188462775782562
 GameObject:
   m_ObjectHideFlags: 0
@@ -111128,6 +111238,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 519
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5324333467806170236
 GameObject:
   m_ObjectHideFlags: 0
@@ -113433,6 +113547,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 543
   cullDistance: 140
+  travel: 0
+  travelBehind: 45
+  travelAhead: {x: 50, y: 60}
+  travelSide: 3
 --- !u!1 &5433960977554838078
 GameObject:
   m_ObjectHideFlags: 0
@@ -114566,6 +114684,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 538
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &5472714520403152675
 GameObject:
   m_ObjectHideFlags: 0
@@ -115972,6 +116092,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 513
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5523847066635404768
 GameObject:
   m_ObjectHideFlags: 0
@@ -116118,6 +116242,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 505
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5526052735240330176
 GameObject:
   m_ObjectHideFlags: 0
@@ -121495,6 +121623,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 508
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &5793953896312682987
 GameObject:
   m_ObjectHideFlags: 0
@@ -131991,6 +132123,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 500
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6276960170226256378
 GameObject:
   m_ObjectHideFlags: 0
@@ -132137,6 +132273,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 303
   cullDistance: 110
+  travel: 1
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6284727132281050252
 GameObject:
   m_ObjectHideFlags: 0
@@ -134324,6 +134464,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 511
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6439701751811526266
 GameObject:
   m_ObjectHideFlags: 0
@@ -136177,6 +136321,8 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 540
   cullDistance: 120
+  travel: 0
+  travelFade: 6
 --- !u!1 &6548201826792457727
 GameObject:
   m_ObjectHideFlags: 0
@@ -136593,6 +136739,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 516
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6564718644319484816
 GameObject:
   m_ObjectHideFlags: 0
@@ -139079,6 +139229,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 525
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6679879052172292000
 GameObject:
   m_ObjectHideFlags: 0
@@ -140845,6 +140999,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 527
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &6737377087256527454
 GameObject:
   m_ObjectHideFlags: 0
@@ -160631,6 +160789,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 523
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &7655395830658017312
 GameObject:
   m_ObjectHideFlags: 0
@@ -162487,6 +162649,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 529
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &7778915793088711272
 GameObject:
   m_ObjectHideFlags: 0
@@ -164253,6 +164419,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 533
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &7870406443009710434
 GameObject:
   m_ObjectHideFlags: 0
@@ -164849,6 +165019,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 503
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &7901550499480567266
 GameObject:
   m_ObjectHideFlags: 0
@@ -169029,6 +169203,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 524
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &8079008378199717158
 GameObject:
   m_ObjectHideFlags: 0
@@ -175745,6 +175923,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 526
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &8413591518009275235
 GameObject:
   m_ObjectHideFlags: 0
@@ -187493,6 +187675,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 531
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &8870754019982798522
 GameObject:
   m_ObjectHideFlags: 0
@@ -190339,6 +190525,10 @@ MonoBehaviour:
   hull: {fileID: 0}
   seed: 502
   cullDistance: 110
+  travel: 0
+  travelBehind: 35
+  travelAhead: {x: 40, y: 55}
+  travelSide: 5
 --- !u!1 &9002301456026690704
 GameObject:
   m_ObjectHideFlags: 0

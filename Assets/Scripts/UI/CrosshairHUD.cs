@@ -5,7 +5,7 @@ namespace UnderPressure.UI
 {
     /// <summary>
     /// Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the
-    /// centre; while it is on something that can be grabbed the dot is replaced by a light-orange hand icon, faded
+    /// centre; while it is on something that can be grabbed the dot is replaced by a flat white fist icon, faded
     /// when someone else holds it; a short prompt line for other uses). Created at runtime by
     /// PlayerAvatar for the local player only; purely local.
     /// </summary>
@@ -18,11 +18,11 @@ namespace UnderPressure.UI
         public float crosshairSize = 80f;
         public Color promptColor = new Color(0.95f, 0.93f, 0.86f, 0.92f);
         [Tooltip("Hand icon size at 1080p, pixels (it takes the crosshair dot's place).")]
-        public float handSize = 38f;
+        public float handSize = 44f;
         [Tooltip("Adjusting icon size at 1080p, pixels (double arrow shown while a knob is held and turned).")]
         public float dragIconSize = 42f;
-        [Tooltip("Hand icon tint (the white fill takes this colour; the outline stays dark).")]
-        public Color handColor = new Color(1f, 0.78f, 0.52f, 1f);
+        [Tooltip("Hand icon colour (the icon is a flat white fist with no outline).")]
+        public Color handColor = Color.white;
         [Tooltip("Hand icon opacity when the thing is held by someone else.")]
         public float handBusyAlpha = 0.35f;
 

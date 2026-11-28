@@ -987,3 +987,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene `SampleScene.unity`: + root `Env_SeabedAtmosphere` (prefab instance). No Rigidbody, collider or ProjectSettings change (the builder's temporary seabed MeshColliders are removed again).
 - Checks: see CURRENT_STATE "Clearer view ahead; seabed atmosphere". Play Mode re-serialized fonts and materials reverted.
 - Status: committed; pushed with branch v0.16-light-polish
+
+### 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life travels with the submarine
+- Asked: replace the hand icon with the given fist, a little bigger, flat white, no outline; effects (sea life) left behind as the sub moves should move along: still look like we pass them (jellyfish etc.), new ones appearing ahead while the ones behind go away.
+- Helpers: `unity-vfx-game-feel` (fade-in instead of pop), `unity-cli`.
+- Changed: `Assets/Resources/UI/T_Icon_Hand.png` (new fist silhouette, made from the user's image), `CrosshairHUD.cs` (handSize 38 → 44, handColor orange → white). `SeaLifeUtil.cs` (+ Recycle, Wrap), `FishSchool.cs`, `FishCruisers.cs`, `JellyfishField.cs` (+ travel options, fade), `UnderwaterWorldBuilder.cs` (travel on for the start-area life).
+- Prefab `Env_UnderwaterWorld.prefab` › Life › School_A, School_B, School_C, School_D (FishSchool.travel false → true), Cruisers (FishCruisers.travel → true), Jellyfish (JellyfishField.travel → true); the new fields also serialized on the other life components (defaults). No scene, ProjectSettings or physics change.
+- Checks: see CURRENT_STATE "White fist icon; start-area sea life travels with the submarine". Play Mode font/material re-serialization reverted.
+- Status: committed; pushed with branch v0.16-light-polish

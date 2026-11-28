@@ -39,9 +39,9 @@ MonoBehaviour:
   screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
   titleColor: {r: 0.86, g: 0.88, b: 0.9, a: 1}
   gameTitle: UNDER PRESSURE
-  agentModel: {fileID: 919132149155446097, guid: ea93b10a07199ae40acc291c8d5846ff, type: 3}
-  agentController: {fileID: 9100000, guid: 9e76e0438ec3fc74896ce2952a7e2d36, type: 2}
-  agentScale: 0.36
+  agentModel: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
+  agentController: {fileID: 9100000, guid: 55891be09bd5aa34baab509a3acca4e1, type: 2}
+  agentScale: 0.9906598
   helmSpot: {x: 0, y: 0, z: 3.35}
   helmYaw: 0
   sonarSpot: {x: -0.72, y: 0, z: 1.18}

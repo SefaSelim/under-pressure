@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 11:41 (UTC+3)
+**Son güncelleme:** 2026-11-28 11:54 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -297,3 +297,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 11:32 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mercanlar ve yosunlar kaldırıldı (kanyonda artık yok).
 - 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun, Unity içinde oynayan ve atlanabilen bir açılış introsuyla açılır (AI videosu yerine; liman sahnesi yok). Sıra: dönen özgün “PROJECT SILENT” madalyası, yeşil fosfor dosya ve harita ekranları, dışarıdan dalış, kabinde iki ajan, sonarın açılışı, “UNDER PRESSURE” başlığı. Space/Enter/Esc atlar; açılışta bir kez oynar; oyun intro bitince başlar. Menü/müzik sorusu açık kaldı.
 - 2026-11-28 11:43 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.14-intro (açılış introsu) v0.13-merge'e katıldı; iki daldaki her şey korundu.
+- 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: açılış introsunun kabin sahnesindeki iki ajan, oyuncuların şimdiki karakteri (tulumlu, gaz maskeli denizaltıcı) ile değiştirildi.

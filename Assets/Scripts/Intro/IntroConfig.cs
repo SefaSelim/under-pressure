@@ -54,8 +54,8 @@ namespace UnderPressure.Intro
         [Tooltip("Full-body character for the two agents (seen from behind).")]
         public GameObject agentModel;
         public RuntimeAnimatorController agentController;
-        [Tooltip("The model is authored about 4.8 m tall; the player prefab's Body uses the same 0.36.")]
-        public float agentScale = 0.36f;
+        [Tooltip("Same as the player prefab's Body scale (the Submariner model, 0.99).")]
+        public float agentScale = 0.9906598f;
         [Tooltip("Where the agents stand (world, the cabin's floor) and the way they face (yaw, degrees): at the helm, at the sonar screens.")]
         public Vector3 helmSpot = new Vector3(0f, 0f, 3.35f);
         public float helmYaw = 0f;

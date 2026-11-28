@@ -307,3 +307,7 @@ What is actually implemented today. Update it when an implementation is finished
 
 - The opening intro "PROJECT SILENT" (v0.14-intro) is in, with everything from v0.13-merge. The game hosts after the intro ends (IntroDirector.DeferHost).
 - Checked (Play Mode host): no errors; the intro played (~50 s), then the host started; the submarine drives (3 m/s, z 39.6 → 59.4 in 4 s), the local player and the crosshair HUD are there, Main Camera is back. Not checked: two peers, real input.
+
+## 2026-11-28 — Intro agents use the current character
+
+- `IntroConfig.asset`: agentModel Sailor/Character_01.fbx → Submariner/Character_01.fbx, agentController Sailor/Sailor.controller → Submariner/Sailor.controller, agentScale 0.36 → 0.9906598 (the player prefab's Body scale). `IntroSetup.cs` and the `IntroConfig` default follow. Checked: the intro's cabin shot shows the two masked submariners at the helm and the sonar, 1.85 m tall, material Sailor (Submariner).

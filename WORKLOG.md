@@ -858,3 +858,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Conflicts: `SampleScene.unity` object by object (265 identical, 17 ours, 3 theirs; SceneRoots union +1 `Intro`; dangling refs 0; sceneIds unique). `MAIN_GDD.md` Son güncelleme set to now, history lines in time order; `WORKLOG.md`, `CURRENT_STATE.md`, `SYSTEM_MAP.md` both sides kept; project index regenerated. No code conflicts.
 - Checks: see CURRENT_STATE "Merge v0.14-intro into v0.13-merge".
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current character
+- Asked: the intro shows the old characters; use the new ones.
+- Changed: `Assets/Settings/Gameplay/IntroConfig.asset` › agentModel (Sailor/Character_01.fbx → Submariner/Character_01.fbx), agentController (Sailor/Sailor.controller → Submariner/Sailor.controller), agentScale (0.36 → 0.9906598); `Assets/Scripts/Intro/IntroConfig.cs` (default scale, tooltip); `Assets/Scripts/Editor/IntroSetup.cs` (model/controller paths). No scene, prefab or ProjectSettings change.
+- Checks: Play Mode, the intro's cabin shot captured: both agents are the masked submariner, 1.85 m.
+- Status: committed; pushed with branch v0.13-merge

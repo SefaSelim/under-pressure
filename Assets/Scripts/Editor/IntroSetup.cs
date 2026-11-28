@@ -24,8 +24,8 @@ namespace UnderPressure.EditorTools
         const string BackPath = ArtDir + "/M_IntroMedalBack.mat";
         const string ScreenFontPath = "Assets/Fonts/VT323/VT323 SDF.asset";
         const string TitleFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
-        const string AgentModelPath = "Assets/Characters/Sailor/Character_01.fbx";
-        const string AgentControllerPath = "Assets/Characters/Sailor/Sailor.controller";
+        const string AgentModelPath = "Assets/Characters/Submariner/Character_01.fbx";   // the current player character (2026-11-28)
+        const string AgentControllerPath = "Assets/Characters/Submariner/Sailor.controller";
         const string RootName = "Intro";
 
         [MenuItem("Under Pressure/Setup/Intro")]

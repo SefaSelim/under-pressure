@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 11:54 (UTC+3)
+**Son güncelleme:** 2026-11-28 12:04 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -221,6 +221,8 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 6. **Sonar açılıyor (6 sn):** Tüp ısınır, açılış satırları akar, “U.S. NAVY · SILENT SONAR SYSTEM” yazısı çıkar. Dairesel tarama, kıçtan yaklaşan üç teması gösterir (görsel anlatım; yeni bir mekanik değildir).
 7. **Başlık (4 sn):** Siyah zeminde “UNDER PRESSURE”.
 
+⬜ Seslendirme (kullanıcı kararı): intro boyunca bir Sovyet irtibat ajanı telsizden mürettebata durumu anlatır. Ses Rusça, altyazı Türkçedir; replikler sahnelere göre 11 ayrı parçadır (madalya: Project Silent nedir; dosya: çalındı, Norfolk'ta fark edildiniz; harita: donanma arıyor, rota Severomorsk; dalış: derinde ve sessiz kalın; kabin: cihaz huysuz — enerji, soğutma, güvenlik; tekne arıza verecek, birlikte kalın; sonar: arkanızdalar; başlık: iyi şanslar, vatan bekliyor). Metin `Assets/Audio/Intro/Voice/VOICE_LINES.md` dosyasındadır; ses kayıtlarını kullanıcı hazırlayacak. Oynatma ve altyazı henüz kurulmadı.
+
 🟡 Space, Enter ya da Esc introyu atlar (kısa bir karartma ile). Sağ altta “SPACE - SKIP” yazar. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
 
 ## Oyuncular ve bağlantı
@@ -298,3 +300,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun, Unity içinde oynayan ve atlanabilen bir açılış introsuyla açılır (AI videosu yerine; liman sahnesi yok). Sıra: dönen özgün “PROJECT SILENT” madalyası, yeşil fosfor dosya ve harita ekranları, dışarıdan dalış, kabinde iki ajan, sonarın açılışı, “UNDER PRESSURE” başlığı. Space/Enter/Esc atlar; açılışta bir kez oynar; oyun intro bitince başlar. Menü/müzik sorusu açık kaldı.
 - 2026-11-28 11:43 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.14-intro (açılış introsu) v0.13-merge'e katıldı; iki daldaki her şey korundu.
 - 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: açılış introsunun kabin sahnesindeki iki ajan, oyuncuların şimdiki karakteri (tulumlu, gaz maskeli denizaltıcı) ile değiştirildi.
+- 2026-11-28 12:04 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: introya Rusça anlatıcı (Sovyet irtibat ajanı) ve Türkçe altyazı gelecek; 11 replik yazıldı, kayıtlar kullanıcıdan; sistem sonra planlanacak.

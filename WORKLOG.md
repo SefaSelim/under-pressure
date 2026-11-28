@@ -871,3 +871,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Settings (Unity Editor, by the user): `Assets/Settings/DefaultVolumeProfile.asset`, `Assets/Settings/PC_RPAsset.asset`, `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/GraphicsSettings.asset`; added `Assets/Settings/Build Profiles/Windows.asset` (+ folder meta).
 - No collider/Rigidbody change. Checks: none needed beyond the files as the user saved them.
 - Status: committed; pushed with branch v0.13-merge
+
+### 2026-11-28 12:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over script and upload folder
+- Asked: a Russian voice-over (agent narrating) with Turkish subtitles for the intro, as separate clips the user records; list the lines and open a folder to upload them; the system is planned later.
+- Helpers: writer agent (reviewed the Russian and Turkish, fitted each line to its shot window).
+- Added: `Assets/Audio/Intro/Voice/VOICE_LINES.md` (11 lines VO_01…VO_11: shot, time window, Russian, Turkish subtitle, length; file naming and format). MAIN_GDD › Açılış introsu: planned voice-over (⬜). No code, scene or settings change.
+- Status: committed; pushed with branch v0.13-merge

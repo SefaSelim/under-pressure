@@ -16,6 +16,10 @@ Shader "UnderPressure/CRT_Helm_Sonar"
         _GlowRadius       ("Bloom radius (texels)", Range(0.5, 8)) = 3
         _Vignette         ("Dark rim", Range(0, 1.5)) = 0.3
         _Flicker          ("Flicker", Range(0, 0.2)) = 0.03
+        [Header(Ship power (set by SonarMapScreen))]
+        _PowerScale       ("Picture scale x, y (1 = on; collapses to a line when the power goes)", Vector) = (1, 1, 0, 0)
+        _PowerFlash       ("Bright line flash while collapsing / warming up", Range(0, 1)) = 0
+        _PowerLevel       ("Picture brightness (0 = tube dark)", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -34,6 +38,8 @@ Shader "UnderPressure/CRT_Helm_Sonar"
                 float4 _MainTex_TexelSize;
                 half4 _BackColor;
                 float _Brightness, _Curvature, _ScanlineCount, _ScanlineStrength, _Glow, _GlowRadius, _Vignette, _Flicker;
+                float4 _PowerScale;
+                float _PowerFlash, _PowerLevel;
             CBUFFER_END
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
 
@@ -55,8 +61,10 @@ Shader "UnderPressure/CRT_Helm_Sonar"
                 float2 c = i.uv * 2 - 1;
                 // barrel curve, scaled so the corners still land on the picture's corners: the tube is filled edge to edge
                 c *= (1 + _Curvature * dot(c, c)) / (1 + 2 * _Curvature);
-                float2 uv = c * 0.5 + 0.5;
-                float inside = step(abs(c.x), 1) * step(abs(c.y), 1);
+                // Power cut: the picture squeezes into a bright horizontal line, then shrinks to nothing (like an old CRT).
+                float2 pc = c / max(_PowerScale.xy, 0.001);
+                float2 uv = pc * 0.5 + 0.5;
+                float inside = step(abs(pc.x), 1) * step(abs(pc.y), 1);
 
                 float3 pic = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).rgb;
                 float3 bloom = 0;
@@ -76,7 +84,9 @@ Shader "UnderPressure/CRT_Helm_Sonar"
                 float vignette = saturate(1 - dot(c, c) * 0.5 * _Vignette);
                 float noise = (Hash(uv * 512 + frac(_Time.y * 7.3)) - 0.5) * 0.012;
 
-                float3 col = (pic * scan * roll * flicker + _BackColor.rgb + noise) * vignette * inside;
+                float3 col = (pic * scan * roll * flicker + noise) * vignette * inside * _PowerLevel;
+                col += _PowerFlash * inside * float3(0.75, 1.0, 0.8);
+                col += _BackColor.rgb * vignette * lerp(0.35, 1.0, _PowerLevel);   // the dead tube is a little darker
                 return half4(col * _Brightness, 1);
             }
             ENDHLSL

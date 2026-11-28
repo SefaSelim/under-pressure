@@ -117,6 +117,38 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Farther than this from a control (metres) the grab is let go (the player walked away).")]
         public float releaseDistance = 3f;
 
+        [Header("Detection height (MAIN_GDD: Sürüş)")]
+        [Tooltip("Above this depth (metres from the start height) the crew is warned that it is high enough to be detected.")]
+        public float detectionDepth = 3.5f;
+        [TextArea] public string detectionWarning = "TESPİT YÜKSEKLİĞİ! Yüzeydeki gemiler bizi duyabilir — DALIN (DIFF ileri)";
+        [Tooltip("While the boat stays above the detection height, the next punishment comes after this many seconds.")]
+        public float detectionEscalateEvery = 10f;
+        [Tooltip("Torpedoes in the first volley (stage 3), min and max.")]
+        public Vector2Int detectionFirstVolley = new Vector2Int(4, 5);
+        [Tooltip("Torpedoes in every later volley (stage 4 on), min and max.")]
+        public Vector2Int detectionLaterVolley = new Vector2Int(7, 8);
+        [TextArea] public string detectionModuleWarning = "TESPİT EDİLDİK! Bir modül arızalandı — HEMEN DALIN (DIFF ileri)";
+        [TextArea] public string detectionTorpedoWarning = "TORPİDO ATEŞLENDİ ×{0}! — HEMEN DALIN";
+
+        [Header("Surfacing at the exit (MAIN_GDD: Kanyon ağı › Çıkış)")]
+        [Tooltip("The submarine starts to surface by itself this far past the canyon's end (into the open ocean), metres.")]
+        public float surfaceTriggerPastRim = 12f;
+        [Tooltip("Rise speed while surfacing, m/s (reached after surfaceRampTime).")]
+        public float surfaceRiseSpeed = 3.5f;
+        [Tooltip("Seconds to reach the full rise speed.")]
+        public float surfaceRampTime = 2f;
+        [Tooltip("Forward speed while surfacing, m/s.")]
+        public float surfaceForwardSpeed = 1.5f;
+        [Tooltip("Height of the sea surface above the start height, metres; reaching it ends the game (the cutscene starts).")]
+        public float surfaceHeight = 34f;
+
+        [Header("Helm hints (shown under the crosshair while a helm control is aimed at or held)")]
+        [TextArea] public string wheelHint = "DÜMEN · tut ve çevir: sağa / sola döner";
+        [TextArea] public string speedLeverHint = "HIZ (SKOR) · ileri it: hızlan · geri çek: yavaşla (DUR, YAVAŞ, YARIM, TAM)";
+        [TextArea] public string noseLeverHint = "DERİNLİK (DIFF) · ileri it: burun aşağı, dalar · geri çek: burun yukarı, yükselir";
+        [Tooltip("Readout names of the speed notches, slowest first.")]
+        public string[] notchNames = { "DUR", "YAVAŞ", "YARIM", "TAM" };
+
         [Header("Client smoothing")]
         [Tooltip("How fast a client pulls its predicted pose to the server's, 1/s.")]
         public float correctionRate = 3f;

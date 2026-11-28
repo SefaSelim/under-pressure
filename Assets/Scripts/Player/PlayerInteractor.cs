@@ -71,7 +71,12 @@ namespace UnderPressure.Player
                 else
                 {
                     DragHeld(ray, s);
-                    if (hud != null) hud.SetHandIcon(true);   // holding: the hand stays in the dot's place
+                    if (hud != null)
+                    {
+                        hud.SetHandIcon(true);   // holding: the hand stays in the dot's place
+                        hud.SetPrompt(HintFor(held, s));
+                        UpdateWarning(hud, s);
+                    }
                     return;
                 }
             }
@@ -87,10 +92,33 @@ namespace UnderPressure.Player
             IHelmControl aimed = blocked ? null : Aimed(ray, s);
             bool free = aimed != null && (drive.Owner(aimed.ControlId) == 0 || drive.Owner(aimed.ControlId) == netId);
             if (hud != null)
+            {
                 hud.SetHandIcon(aimed != null, free);
+                hud.SetPrompt(aimed != null ? HintFor(aimed, s) : null);   // what the control does (MAIN_GDD: Sürüş)
+                UpdateWarning(hud, s);
+            }
 
             if (aimed != null && free && mouse.leftButton.wasPressedThisFrame)
                 Grab(aimed, ray, s);
+        }
+
+        DetectionAlert alert;
+
+        static string HintFor(IHelmControl c, SubmarineDriveSettings s) =>
+            c.ControlId == HelmControlId.Speed ? s.speedLeverHint :
+            c.ControlId == HelmControlId.Nose ? s.noseLeverHint : s.wheelHint;
+
+        /// <summary>Detection height: above it the crew is warned (MAIN_GDD: Sürüş). Not while surfacing at the exit.</summary>
+        void UpdateWarning(CrosshairHUD hud, SubmarineDriveSettings s)
+        {
+            bool high = !drive.surfacing && drive.SimDepth > s.detectionDepth;
+            if (alert == null) alert = drive.GetComponent<DetectionAlert>();
+            int stage = alert != null ? alert.stage : 0;
+            string text = !high && stage == 0 ? null
+                        : stage >= 3 ? string.Format(s.detectionTorpedoWarning, alert.lastVolley)
+                        : stage >= 1 ? s.detectionModuleWarning
+                        : s.detectionWarning;
+            hud.SetWarning(text, stage >= 3 ? 0.9f : 2f);
         }
 
         /// <summary>The control under the crosshair (the nearest along the ray), or null.</summary>

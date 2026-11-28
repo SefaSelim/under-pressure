@@ -92,6 +92,41 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_o2_glass_red
+    second: {fileID: 2100000, guid: 6d49da68d27a7c6488a1952229907a3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_glass_yellow
+    second: {fileID: 2100000, guid: 2ceca1cd87506a640b8b58b90f2201e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_seg_green
+    second: {fileID: 2100000, guid: 0acfabb99285e0e45bc4adc271b3ccc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_seg_red
+    second: {fileID: 2100000, guid: 95a80ed9984e80642aec348f4d829b1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_seg_yellow
+    second: {fileID: 2100000, guid: 59dfa86e87479c84d97223156850ae6c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_stencil
+    second: {fileID: 2100000, guid: 8257142e12b6d1341a4bbfe0ead01a0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_o2_tank
+    second: {fileID: 2100000, guid: d9ea1452d3c4a994884b5a92f0992277, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_oldpaper
     second: {fileID: 2100000, guid: 17ad83bdf0bb41c44a027501d0150380, type: 2}
   - first:

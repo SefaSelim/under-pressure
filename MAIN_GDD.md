@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 10:02 (UTC+3)
+**Son güncelleme:** 2026-11-28 13:01 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -15,9 +15,9 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ⬜ Bulmacalar sistemlerin kilidini açar; çözülünce açılan sistem bundan sonra çalışmaya devam eder.
 
-⬜ Bulmacalar genel olarak iki oyuncunun ortak çözmesini gerektirmez; bir oyuncu tek başına çözebilir. Oyun jamde sunulacağı için bulmacalar çok basittir. Bulmacalar en fazla 6–8 dakikalık oynayışa yayılır.
+⬜ Bulmacalar genel olarak iki oyuncunun ortak çözmesini gerektirmez; bir oyuncu tek başına çözebilir. Tek istisna **oksijen basıncı**dır: iki oyuncunun ortak ve en önemli işidir (bkz. Oksijen basınç istasyonu). Oyun jamde sunulacağı için bulmacalar çok basittir. Bulmacalar en fazla 6–8 dakikalık oynayışa yayılır.
 
-❓ AÇIK — Kullanıcının örnek fikirleri: (1) Sonar açılınca hangi torpidoların güvenli olmadığı izlenir. (2) İki oyuncu aynı anda kolu çekince fazla oksijen atılır; bu 1,5 dakikada bir yapılmazsa patlama olur. Oksijenin, ortak çözülmeyen bulmaca kuralına istisna olup olmadığı belli değildir.
+❓ AÇIK — Kullanıcının örnek fikri: Sonar açılınca hangi torpidoların güvenli olmadığı izlenir.
 
 ## Radyo ve sonar
 
@@ -63,7 +63,36 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ## Zorunlu eventler
 
-🟡 Oyuncuları zorla bir işe çağıran eventler **zorunlu event**tir: şimdilik elektrik kesintisi ve Amerikan sonarının şifre değişimi; bundan sonra eklenen bu tür eventler de bu kurala uyar. Bir zorunlu event başladıktan sonra **en az 1 dakika** başka bir zorunlu event başlayamaz. Zamanı gelen event bekler ve 1 dakika dolunca başlar (ör. şifre değiştikten 20 sn sonra elektriğin kesilme zamanı gelirse kesinti 40 sn daha bekler). Böylece iki event üst üste binmez.
+🟡 Oyuncuları zorla bir işe çağıran eventler **zorunlu event**tir: şimdilik elektrik kesintisi ve Amerikan sonarının şifre değişimi; bundan sonra eklenen bu tür eventler de bu kurala uyar. Bir zorunlu event başladıktan sonra **en az 1 dakika** başka bir zorunlu event başlayamaz. Zamanı gelen event bekler ve 1 dakika dolunca başlar (ör. şifre değiştikten 20 sn sonra elektriğin kesilme zamanı gelirse kesinti 40 sn daha bekler). Böylece iki event üst üste binmez. **Oksijen basıncı bu kuralın dışındadır:** sürekli dolar ve alarmı bekletilmez.
+
+## Oksijen basınç istasyonu
+
+🟡 Model (sancak duvarı): yan yana iki oksijen tüpü; üzerlerinde plakasız, tüpün yüzeyine boyanmış **01-A** ve **02-B** yazıları. Her tüpün tepesinde lastik şişirme pompası gibi yukarıdan aşağı bastırılan bir T kollu pompa (ortada pirinç bağlantı bloğu, iki yanda kaburgalı kırmızı tutacak ve el durdurma diski) vardır; kolların arkasından boru geçmez. Ayrı bir tahliye ağzı yoktur. Ortada **PRESSURE** yazılı yuvarlak basınç ibresi (0–100; yeşil, sarı, kırmızı bölgeler), altında 20 dilimli dikey ışıklı basınç barı, en altta **PUSH BOTH HANDLES TOGETHER** uyarı şeridi bulunur. Pompaların üstünde “A PUSH” ve “B PUSH” plakaları vardır. Panelin sağ ve sol üst köşesinde birer kafesli siren ünitesi durur: altta sarı, üstte kırmızı dönen lamba, tabanda siren ağzı. Pompalar, ışıklar, şişme ve alarm henüz çalışmaz.
+
+⬜ Basınç: iki tüp için tek ortak değerdir (%0–100) ve kendiliğinden sürekli dolar. Baştan hızlı, sonra orta, tehlike bölgesinde yavaş dolar:
+
+| Basınç | Boştan itibaren | Saniyede artış |
+|---|---|---|
+| %0 → 50 | 40. saniye | %1,25 |
+| %50 → 75 | 70. saniye (**alarm**) | %0,83 |
+| %75 → 90 | 94. saniye | %0,63 |
+| %90 → 100 | 110. saniye | %0,63 |
+
+Basınç yalnız **iki oyuncu bağlıyken** dolar.
+
+⬜ Boşaltma: basınç %50 ve üzerindeyken başlatılabilir. İki oyuncu ayrı pompalara nişangâhla bakıp sol tıkı **aynı anda basılı tutar**; kollar pompa gibi yavaşça içine iner, tüplerin vanalarının yanından “psss” sesiyle basınç atılır ve basınç sıfıra iner. Süre doluluğa göredir: 7 sn × basınç / 100 (%50’de 3,5 sn, %75’te yaklaşık 5 sn, %100’de 7 sn; en az 3 sn). Biri bırakırsa boşaltma durur, düşen basınç düşmüş kalır ve dolum yeniden başlar. Tek oyuncunun basması basıncı düşürmez. Boşaltma sırasında denizaltı son yönünde ve derinliğinde süzülür.
+
+⬜ **%100:** tüpler patlar, oyun biter ve iki oyuncu baştan başlar. %100’den önce boşaltmaya başlamak yeter.
+
+⬜ Basınç barı her dilimi %5’tir ve dolulukla alttan yukarı yanar: **%0–74 yeşil, %75–89 sarı, %90 ve üstü kırmızı.** İbre aynı değeri gösterir.
+
+⬜ Tüpler %50’den sonra giderek şişer (en fazla yaklaşık %15; çelik kuşakların arası göbek yapar). %75’te çok hafif kızarmaya başlar, %85–99 arasında belirgin biçimde, **ısınmış demir** rengine döner (cırtlak kırmızı değil, koyu kor rengi).
+
+⬜ Alarm oksijen paneline özgüdür ve panelin iki üst köşesindeki siren ünitelerinden verilir. **%75–89:** iki ünitede **sarı** lambalar siren sesiyle dönerek yanar. **%90 ve üstü:** **sarılar söner, kırmızı** lambalar yanar ve siren hızlanır. Basınç %75’in altına inince lambalar söner, siren susar.
+
+⬜ Elektrik kesikken ibre ve pompalar (mekanik) çalışmaya devam eder, alarm aküden çalar.
+
+❓ AÇIK — (1) Elektrik kesikken ışıklı basınç barının yanıp yanmayacağı. (2) Tek oyuncu basınca onun kolunun nasıl görüneceği (hiç inmez mi, biraz inip geri mi yaylanır). (3) Eski “oksijen alarmı düz bir kesitte gelir” kuralının, sürekli dolan basınçla geçerli kalıp kalmadığı. (4) “Baştan başlama”nın ekranda nasıl olacağı.
 
 ## Dümen elektriği (kablo bulmacası)
 
@@ -86,9 +115,30 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Görünüm: yeni modeller geminin 1980’ler dokusuna uyar — yıpranmış, yer yer paslı boya, bakalit, pirinç, soluk renkler, sararmış kâğıt.
 
+## Periskop
+
+🟡 Model: dış periskop kulenin üstündeki gözlem direğidir (başında pencereli kafa). İçeride, kıç bölmede, tavan lambası ile orta bölmeye açılan geçit kapısı arasında, tavanın ortasından bir periskop sarkar. Tavana cıvatalı flanşın altında pirinç salmastralı bir kılıf vardır. Kılıftan çelik boru iner. Borunun ucunda zeytin yeşili bir gövde bulunur: bir yüzünde pirinç halkalı, kauçuk göz kapaklı mercek ve alın yastığı; iki yanında kauçuk saplı yatay tutma kolları var. Tavandaki flanşın altında 36 çentikli bir yön halkası vardır; gövdenin üstündeki beyaz işaret bu halkaya göre yönü gösterir. İçteki periskop dış direğin yaklaşık 1,4 m kıç tarafındadır; görüntü yine dış başından alınır. Dış periskop başı içerideki periskopla birlikte dönecek şekilde ayrı parçadır. Henüz hiçbir şey çalışmaz.
+
+⬜ Periskop su üstüne çıkıp etrafa bakmak için değildir. Su altında ilerlerken elektrik kesintisinde ve rotayı bulmakta yardımcı olur.
+
+⬜ Kullanım:
+- Normalde periskop baş hizasının üstünde durur (gövdenin altı yerden yaklaşık 1,94 m); oyuncular altından geçerken çarpmaz, bakışın üst kısmında görünür.
+- Oyuncu nişangâhla periskopa bakınca periskop kısa bir animasyonla hafifçe aşağı kayar (yaklaşık 10 cm). Nişangâhta kullanmak için **E** tuşu istenir.
+- **E**'ye basınca periskop göz hizasına iner (mercek yerden yaklaşık 1,62 m). Oyuncu gözlerini merceğe dayar ve iki eliyle kollardan tutar.
+- Kullanırken oyuncu yürüyemez. Fareyle periskopu **360°** döndürür; oyuncu periskopla birlikte etrafında döner.
+- **E** ya da **Esc** ile çıkılır, periskop yukarı geri kalkar.
+
+⬜ Görüntü dış periskop başından alınır. Tam 360° bakılır; geminin önü de görülebilir. Kıça doğru bakınca, denizaltı ilerlerken arkadaki pervanenin dönüşü görünmelidir: bu açıdan pervanenin üst kanatları görünür, göbeği üst dümenin arkasında kalır.
+
+⬜ Diğer oyuncu periskopu kullanan oyuncuyu gözü merceğe dayalı, elleri kollarda görür. Periskopun inip kalkmasını ve döndükçe dönmesini de görür.
+
+⬜ Sonra eklenecek: dürbün görüntüsü sistemi, yani periskoptan bakınca ekranda ne görüneceği ve kesintide ya da rota bulmada nasıl yardım edeceği. Bu ayrı, ek bir mekanik olarak planlandı.
+
+❓ AÇIK — İki oyuncu aynı anda periskopa yanaşırsa ne olacağı; periskop kullanılırken elektrik kesintisinin görüntüyü etkileyip etkilemeyeceği.
+
 ## Kabin ve görüş
 
-🟡 Kabin yıpranmış zeytin yeşili metal, krem rengi borular, analog ibreler ve fosfor yeşili ekranlarla kurulur. Kıçtaki Amerikan cihazı kayışla bir masaya sabitlenmiştir. Karşısında resimli kural kitabı, ileride yan yana dinleme (sonar) konsolu ve radyo, çift kollu oksijen istasyonu ve dümen vardır. Oyuncular orta geçitten birbirlerini görebilir. Dümenci dik kayalıkları doğrudan ön camdan, yaklaşan torpidoları ise mürettebat analog ekrandan takip eder.
+🟡 Kabin yıpranmış zeytin yeşili metal, krem rengi borular, analog ibreler ve fosfor yeşili ekranlarla kurulur. Kıçtaki Amerikan cihazı kayışla bir masaya sabitlenmiştir. Karşısında resimli kural kitabı, ileride yan yana dinleme (sonar) konsolu ve radyo, iki pompalı oksijen basınç istasyonu ve dümen vardır. Oyuncular orta geçitten birbirlerini görebilir. Dümenci dik kayalıkları doğrudan ön camdan, yaklaşan torpidoları ise mürettebat analog ekrandan takip eder.
 
 🟡 Kabin ışığı Blender kabin renderını görsel hedef alır: tavandaki üç lambadan aşağı düşen sıcak, yumuşak ışık ve yumuşak gölgeler; tavana ve duvarlara sekmiş sıcak dolgu; kıçtaki sonar masasının arkasından hafif sıcak dolgu; ön camdan içeri sızan soğuk, camgöbeği su ışığı. Camın dışı gökyüzü değil, derin sudur.
 
@@ -104,11 +154,19 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Ön cam yansıma yapmaz; dümenci dışarıyı doğrudan görür. Camın ardındaki su hafifçe dalgalanır ve ışığı yavaşça değişir. Pruvanın önünde sürekli süzülen, yavaşça batan küçük deniz karı parçacıkları vardır; denizaltı ilerledikçe aralarından geçer. Yakındaki nesneler (dümen, eller) dalgalanmaz.
 
+## Ses ve ortam
+
+⬜ Denizaltının içinde, oyuncuları sürekli tedirgin eden bir derin su ortamı duyulur: derinliğin basınç uğultusu, basınç altında gerilen demirler, sıkışan ve oynayan vida ve perçinler, metalin genleşip büzülmesi. Bu sesler gerici olmalıdır.
+
+🟡 Radyo ve sonar istasyonunun, sigorta panosunun ve geminin elektriğinin sesleri vardır (yukarıdaki bölümler); henüz kulakla denenmedi. Ortam sesi, ayak sesi ve müzik yoktur.
+
+❓ AÇIK — Oyunda ana menü olacak mı (şu an oyun menüsüz açılır) ve müzik olacak mı; olacaksa nerede çalacağı.
+
 ## Sürüş, takip ve kısa arızalar
 
 ⬜ Dümenci yönü ve derinliği ayarlayarak kayalıkların arasından geçer. Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
 
-⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen alarmı yaklaşık 90 saniyede bir, düz bir kesitte gelir. Denizaltı son yönünde ve derinliğinde süzülürken iki oyuncu ayrı kolları aynı anda tutarak tüpü boşaltır. Alarm ışığı ve ibre sonucu birlikte gösterir.
+⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen basıncının kuralları *Oksijen basınç istasyonu* bölümündedir.
 
 ## Oyuncular ve bağlantı
 
@@ -149,3 +207,10 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: elektrik kesilince radyo ve sonar da kapanır (ekranlar tüp gibi söner, ses ve mors kesilir, kontroller çalışmaz), elektrik gelince ekranlar ısınarak açılır ve kaldığı yerden devam eder; sonar açık süresi kesintide işlemez, mors baştan başlar. (Önceki “yalnız ışıklar söner” kararının yerine.)
 - 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: elektrik kesikken tebeşir mors tablosu ve kadran rakamları da kararır (~%30), denizden gelen ışık ve dış projektörler kısılır (~%40); tamamen kararmaz.
 - 2026-11-28 10:02 (UTC+3) — Turan (Claude Code) — Kullanıcı isteği: sigorta kapağı notu, sonar notu ve kablo dolabı kartındaki el yazıları tebeşir tablosuyla aynı Caveat Brush yazı tipine geçti; kablo dolabı ve kartın renkleri (LED, renk kutuları, kablolar, şekil dolguları, kâğıt) koyu, soluk Sovyet tonlarına çekildi.
+- 2026-11-28 10:28 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: gerici su altı ortam sesleri (basınç uğultusu, gerilen metal, sıkışan vidalar, genleşme ve büzülme) kaydedildi; ana menü ve müzik açık soru olarak yazıldı.
+- 2026-11-28 10:44 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen basınç istasyonu tanımlandı (tek ortak basınç, kademeli 110 sn dolum, %75’te alarm, iki oyuncunun pompayı basılı tutarak 3–7 sn’de boşaltması, %100’de patlama ve baştan başlama, yeşil/sarı/kırmızı bar, şişen ve ısınmış demir rengine dönen tüpler, zorunlu event kuralından muaf); eski “90 saniyede bir kol tutma” kuralının yerine geçti. İstasyonun modeli yenilendi.
+- 2026-11-28 11:04 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen alarmı tavandan ve istasyon üstünden alınıp panelin sağ ve sol üst köşesine taşındı; duruma göre sarı (%75’ten) ve kırmızı (%90’dan) siren lambaları (sarının %90’da sönmesi açık soru). Pompa kolları yeniden tasarlandı. Tavan lambası kalktığı için “kıça ikinci lamba” açık sorusu düştü.
+- 2026-11-28 11:37 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen tüplerindeki yana bakan tahliye ağızları kaldırıldı; basınç vanaların yanından çıkar.
+- 2026-11-28 11:43 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: oksijen alarmında %90’da kırmızı lambalar yanınca sarı lambalar söner.
+- 2026-11-28 12:19 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararı: periskop eklendi. Su altında, kesinti ve rota bulmada yardımcı; normalde baş hizasının üstünde, nişangâhla bakınca hafifçe iner ve E ister; E ile göz hizasına iner, oyuncu gözünü dayayıp kollardan tutar; yürüme kilitli, fareyle 360°, ön de görülür; kıça bakınca pervanenin dönüşü görünür; E ya da Esc ile çıkılır; diğer oyuncu kullanan oyuncuyu ve periskopun dönüşünü görür. Dürbün görüntüsü sonra eklenecek. İç periskop modeli eklendi, dış başı dönebilir yapıldı.
+- 2026-11-28 13:01 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı isteği: iç periskop kıç bölmeye, tavan lambası ile geçit kapısı arasında tavanın ortasına taşındı (yükseklikler aynı).

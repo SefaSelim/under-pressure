@@ -13,7 +13,9 @@ namespace UnderPressure.Sea
     [CreateAssetMenu(menuName = "Under Pressure/Canyon Map", fileName = "Env_CanyonMap")]
     public sealed class CanyonMapData : ScriptableObject
     {
-        public enum NodeKind { Start, Junction, Clearing, DeadEnd, Station }
+        /// <summary>Station: the exit (2026-11-28: the open ocean at the north end, no longer a research station).
+        /// Waypoint: a point where a passage changes width (the narrowing exit corridor); it opens nothing.</summary>
+        public enum NodeKind { Start, Junction, Clearing, DeadEnd, Station, Waypoint }
 
         [Serializable]
         public sealed class Node

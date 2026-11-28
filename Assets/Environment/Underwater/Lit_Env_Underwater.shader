@@ -6,7 +6,11 @@
 // hemispheric water ambient (faint teal from above, near-black below), plus the real punctual lights
 // (the submarine's searchlights), fog and simple wrap-diffuse.
 // Pipeline: URP 17 (Forward and Forward+ light loop), Unity 6000.6. Target: PC.
-// Keywords: _WIGGLE (fish swim sway, vertex), _PULSE (jellyfish bell pulse + glow). Plus URP's light,
+// 2026-11-28 (ocean map rebuild, Claude Code): _SWAY (seaweed/kelp: current sway and bending away from the hull,
+// world space; vertex colour alpha = bend weight, 0 at the root, 1 at the tip), emission masked by vertex colour
+// alpha and breathing (glowing corals), two-sided lighting for blades, and a PS1-style vertex snap (_SnapRes, 0 = off)
+// applied identically in every pass.
+// Keywords: _WIGGLE (fish swim sway, vertex), _PULSE (jellyfish bell pulse + glow), _SWAY. Plus URP's light,
 // shadow, fog and instancing variants. Meshes are expected to carry flat (split) normals and vertex colour.
 // Instancing: fish are drawn with Graphics.RenderMeshInstanced; the per-fish phase comes from the
 // instance's scale (each fish/jelly gets a random, fixed size), so no per-instance buffers are needed and
@@ -28,6 +32,24 @@ Shader "UnderPressure/Lit_Env_Underwater"
 
         [Header(Emission)]
         [HDR] _EmissionColor ("Emission", Color) = (0, 0, 0, 1)
+        _EmissionMask     ("Emission only where vertex alpha is high (corals' glowing tips)", Range(0, 1)) = 0
+        _GlowBreath       ("Slow glow breathing (0 = steady)", Range(0, 1)) = 0
+        _GlowBreathSpeed  ("Glow breathing speed", Range(0, 4)) = 0.8
+
+        [Header(Faces)]
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull (Off for thin blades)", Float) = 2
+        _TwoSided         ("Light the back of thin blades like the front", Range(0, 1)) = 0
+
+        [Header(PS1 look)]
+        _SnapRes          ("Vertex snap grid (screen cells x, y; 0 = off)", Vector) = (0, 0, 0, 0)
+
+        [Header(Seaweed sway and hull push)]
+        [Toggle(_SWAY)] _Sway ("Seaweed sway", Float) = 0
+        _SwayAmp          ("Current sway at the tip (m)", Range(0, 2)) = 0.35
+        _SwaySpeed        ("Current sway speed", Range(0, 4)) = 0.9
+        _HullA            ("Hull axis start (world; the submarine stays at the origin)", Vector) = (0, 1.2, -8.5, 0)
+        _HullB            ("Hull axis end (world)", Vector) = (0, 1.2, 6.0, 0)
+        _HullRadius       ("Hull radius, how far the blades bend away (m)", Vector) = (3.2, 2.5, 0, 0)
 
         [Header(Fish swim)]
         [Toggle(_WIGGLE)] _Wiggle ("Swim sway", Float) = 0
@@ -52,6 +74,10 @@ Shader "UnderPressure/Lit_Env_Underwater"
         float _VertexColorAmount, _Wrap, _Sheen, _AmbientStrength;
         float _WiggleAmp, _WiggleFreq, _WiggleSpeed, _BodyLength;
         float _PulseAmp, _PulseSpeed, _GlowPulse;
+        float _EmissionMask, _GlowBreath, _GlowBreathSpeed, _Cull, _TwoSided;
+        float4 _SnapRes;
+        float _SwayAmp, _SwaySpeed;
+        float4 _HullA, _HullB, _HullRadius;
     CBUFFER_END
 
 
@@ -68,8 +94,43 @@ Shader "UnderPressure/Lit_Env_Underwater"
         return frac(sin(scale * 91.3458) * 43758.5453) * TWO_PI;
     }
 
+    // Seaweed (world space, so the hull push works on combined patch meshes): the current sways every blade, more at
+    // the tip (w = vertex alpha); blades near the hull capsule bend away from it and down, like kelp pushed aside by
+    // the passing submarine. The submarine never moves in world space (the world moves round it).
+    float3 SwayWorld(float3 pWS, float w)
+    {
+        #if defined(_SWAY)
+            float w2 = w * w;
+            float ph = dot(pWS.xz, float2(0.37, 0.23));
+            float t = _Time.y * _SwaySpeed;
+            pWS.x += (sin(t + ph) + 0.35 * sin(t * 2.3 + ph * 1.7)) * _SwayAmp * w2;
+            pWS.z += cos(t * 0.8 + ph * 1.3) * _SwayAmp * 0.6 * w2;
+            float3 ab = _HullB.xyz - _HullA.xyz;
+            float3 c = _HullA.xyz + ab * saturate(dot(pWS - _HullA.xyz, ab) / max(dot(ab, ab), 1e-4));
+            float3 d = pWS - c;
+            float dist = length(d);
+            float reach = _HullRadius.x + _HullRadius.y;
+            float push = saturate((reach - dist) / max(_HullRadius.y, 0.01));   // 1 at the hull, 0 at the reach
+            float3 away = d / max(dist, 1e-3);
+            away.y = min(away.y, 0.0) - 0.6;                                    // aside and down
+            pWS += normalize(away) * push * push * reach * 0.9 * w;
+        #endif
+        return pWS;
+    }
+
+    // PS1-style vertex snap: clip positions land on a coarse screen grid (geometry "swims" a little as it moves).
+    float4 SnapClip(float4 cs)
+    {
+        float2 grid = max(_SnapRes.xy, 1.0) * 0.5;
+        float2 snapped = round(cs.xy / cs.w * grid) / grid * cs.w;
+        cs.xy = lerp(cs.xy, snapped, step(1.0, _SnapRes.x) * step(0.001, cs.w));
+        return cs;
+    }
+
+    float3 WorldFromObject(float3 p, float w) { return SwayWorld(TransformObjectToWorld(p), w); }
+
     // Same object -> world -> clip path in every pass, so depth priming matches the forward pass exactly.
-    float4 ClipFromObject(float3 p) { return TransformWorldToHClip(TransformObjectToWorld(p)); }
+    float4 ClipFromObject(float3 p, float w) { return SnapClip(TransformWorldToHClip(WorldFromObject(p, w))); }
 
     // Shared vertex deformation for all passes, so shadows and depth match what is drawn.
     float3 DeformObjectPosition(float3 p, out float pulse)
@@ -100,7 +161,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma target 4.5
@@ -108,6 +169,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma fragment Frag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -145,8 +207,8 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 float pulse;
                 float3 p = DeformObjectPosition(input.positionOS.xyz, pulse);
-                o.positionWS = TransformObjectToWorld(p);
-                o.positionCS = TransformWorldToHClip(o.positionWS);
+                o.positionWS = WorldFromObject(p, input.color.a);
+                o.positionCS = SnapClip(TransformWorldToHClip(o.positionWS));
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 o.color = input.color;
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
@@ -182,6 +244,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float3 n = normalize(i.normalWS);
                 float3 v = normalize(GetWorldSpaceViewDir(i.positionWS));
+                n *= lerp(1.0, sign(dot(n, v) + 1e-4), _TwoSided);   // thin blades: the side we see is the lit side
                 half3 albedo = _BaseColor.rgb * lerp(half3(1, 1, 1), i.color.rgb, _VertexColorAmount);
 
                 // Own water ambient: faint teal from above, almost nothing from below.
@@ -203,7 +266,9 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 LIGHT_LOOP_END
 
                 // Glow (jellyfish), optionally breathing with the bell pulse.
-                col += _EmissionColor.rgb * lerp(1.0, 0.4 + i.pulse, _GlowPulse);
+                // Corals: only the glowing parts (vertex alpha), breathing slowly and out of step with their neighbours.
+                half breath = 1.0 - _GlowBreath * (0.5 + 0.5 * sin(_Time.y * _GlowBreathSpeed + dot(i.positionWS.xz, float2(0.71, 0.53))));
+                col += _EmissionColor.rgb * lerp(1.0, 0.4 + i.pulse, _GlowPulse) * lerp(1.0, i.color.a, _EmissionMask) * breath;
 
                 col = WaterFog(col, i.positionWS);
                 return half4(col, 1.0);
@@ -218,13 +283,14 @@ Shader "UnderPressure/Lit_Env_Underwater"
             ZWrite On
             ZTest LEqual
             ColorMask 0
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex ShadowVert
             #pragma fragment ShadowFrag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
@@ -236,6 +302,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
+                half4  color      : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -243,7 +310,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 float pulse;
-                float3 positionWS = TransformObjectToWorld(DeformObjectPosition(input.positionOS.xyz, pulse));
+                float3 positionWS = WorldFromObject(DeformObjectPosition(input.positionOS.xyz, pulse), input.color.a);
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
                 #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                     float3 lightDirectionWS = normalize(_LightPosition - positionWS);
@@ -265,18 +332,20 @@ Shader "UnderPressure/Lit_Env_Underwater"
             Tags { "LightMode" = "DepthOnly" }
             ZWrite On
             ColorMask R
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex DepthVert
             #pragma fragment DepthFrag
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
+                half4  color      : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -284,7 +353,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 float pulse;
-                return ClipFromObject(DeformObjectPosition(input.positionOS.xyz, pulse));
+                return ClipFromObject(DeformObjectPosition(input.positionOS.xyz, pulse), input.color.a);
             }
 
             half DepthFrag() : SV_Target { return 0; }
@@ -296,7 +365,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
             Name "DepthNormals"
             Tags { "LightMode" = "DepthNormals" }
             ZWrite On
-            Cull Back
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex DNVert
@@ -304,12 +373,14 @@ Shader "UnderPressure/Lit_Env_Underwater"
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             #pragma shader_feature_local _WIGGLE
             #pragma shader_feature_local _PULSE
+            #pragma shader_feature_local _SWAY
             #pragma multi_compile_instancing
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
+                half4  color      : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -324,7 +395,7 @@ Shader "UnderPressure/Lit_Env_Underwater"
                 UNITY_SETUP_INSTANCE_ID(input);
                 Varyings o;
                 float pulse;
-                o.positionCS = ClipFromObject(DeformObjectPosition(input.positionOS.xyz, pulse));
+                o.positionCS = ClipFromObject(DeformObjectPosition(input.positionOS.xyz, pulse), input.color.a);
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 return o;
             }

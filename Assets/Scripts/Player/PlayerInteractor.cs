@@ -75,6 +75,7 @@ namespace UnderPressure.Player
                     {
                         hud.SetHandIcon(true);   // holding: the crosshair stays yellow
                         hud.SetHelmLabel(held.Label);
+                        UpdateWarning(hud, s);
                     }
                     return;
                 }
@@ -94,10 +95,32 @@ namespace UnderPressure.Player
             {
                 hud.SetHandIcon(aimed != null, free);
                 hud.SetHelmLabel(aimed != null ? aimed.Label : null);   // DİREKSİYON / HIZ KOLU / YÜKSEKLİK KOLU
+                UpdateWarning(hud, s);
             }
 
             if (aimed != null && free && mouse.leftButton.wasPressedThisFrame)
                 Grab(aimed, ray, s);
+        }
+
+        DetectionAlert alert;
+
+        // Merge v0.20 (2026-11-29): the helm hints are kept in the settings but not shown; the user's decision is that
+        // no instruction lines appear at the crosshair, only the short names (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU).
+        static string HintFor(IHelmControl c, SubmarineDriveSettings s) =>
+            c.ControlId == HelmControlId.Speed ? s.speedLeverHint :
+            c.ControlId == HelmControlId.Nose ? s.noseLeverHint : s.wheelHint;
+
+        /// <summary>Detection height: above it the crew is warned (MAIN_GDD: Sürüş). Not while surfacing at the exit.</summary>
+        void UpdateWarning(CrosshairHUD hud, SubmarineDriveSettings s)
+        {
+            bool high = !drive.surfacing && drive.SimDepth > s.detectionDepth;
+            if (alert == null) alert = drive.GetComponent<DetectionAlert>();
+            int stage = alert != null ? alert.stage : 0;
+            string text = !high && stage == 0 ? null
+                        : stage >= 3 ? string.Format(s.detectionTorpedoWarning, alert.lastVolley)
+                        : stage >= 1 ? s.detectionModuleWarning
+                        : s.detectionWarning;
+            hud.SetWarning(text, stage >= 3 ? 0.9f : 2f);
         }
 
         /// <summary>The control under the crosshair (the nearest along the ray), or null.</summary>

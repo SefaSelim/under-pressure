@@ -28,11 +28,17 @@ namespace UnderPressure.EditorTools
 
         // ---------- water colours (linear values written as gamma colours where Unity expects them) ----------
         // Darkened (×0.5, then ×0.65) on 2026-11-28 after the first in-game look was too bright.
-        static readonly Color DeepColor = new Color(0.0013f, 0.0100f, 0.0120f);
-        static readonly Color HorizonColor = new Color(0.0020f, 0.0160f, 0.0195f);
-        static readonly Color ShallowColor = new Color(0.0033f, 0.0310f, 0.0380f);
-        static readonly Color GlowColor = new Color(0.0065f, 0.0360f, 0.0390f);
-        static readonly Color FogColor = new Color(0.0020f, 0.0150f, 0.0175f);
+        // 2026-11-28 (ocean map rebuild, user): keep the dark ocean but a little more light: the water colours are
+        // about 1.6x brighter (still near-black blue-green), the world ambient and the searchlights a step up.
+        static readonly Color DeepColor = new Color(0.0021f, 0.0160f, 0.0190f);
+        static readonly Color HorizonColor = new Color(0.0032f, 0.0256f, 0.0310f);
+        static readonly Color ShallowColor = new Color(0.0053f, 0.0490f, 0.0600f);
+        static readonly Color GlowColor = new Color(0.0100f, 0.0560f, 0.0610f);
+        static readonly Color FogColor = new Color(0.0032f, 0.0240f, 0.0280f);
+        /// <summary>Water ambient strength of rock, sand and plants (was 2).</summary>
+        const float AmbientWorld = 2.6f;
+        /// <summary>PS1-style vertex snap grid for everything outside (screen cells x, y).</summary>
+        static readonly Vector4 SnapRes = new Vector4(480f, 270f, 0f, 0f);
         static readonly Color WindowHaze = new Color(0.012f, 0.055f, 0.06f);   // window "breathing" tint (gamma)
         const float WindowHazeStrength = 0.35f;
         // VolFx Pixelation scale: 0.98 ≈ 317 pixel rows (0.95 ≈ 249, 0.99 ≈ 341, 1 = off).
@@ -108,8 +114,20 @@ namespace UnderPressure.EditorTools
             s_MainMesh = null;
 
             // Ambient 2 (was 1, 2026-11-28): the canyon reads ahead through the window; the searchlights fade out by ~20 m.
-            var rockMat = LitMaterial("M_Env_Rock", new Color(0.30f, 0.35f, 0.33f), m => { m.SetFloat("_Wrap", 0.3f); m.SetFloat("_AmbientStrength", 2f); });
-            var seabedMat = LitMaterial("M_Env_Seabed", new Color(0.33f, 0.36f, 0.31f), m => { m.SetFloat("_Wrap", 0.4f); m.SetFloat("_AmbientStrength", 2f); });
+            // 2026-11-28 (ocean map rebuild): layered rock a touch warmer; the sea floor is pale sand that reads in the dark.
+            // Rocks are drawn two-sided (2026-11-28, user: faces missing from some angles; the layered shape can fold a
+            // face inward): no face disappears whichever side it is seen from.
+            var rockMat = LitMaterial("M_Env_Rock", new Color(0.33f, 0.36f, 0.33f), m =>
+            {
+                m.SetFloat("_Wrap", 0.3f); m.SetFloat("_AmbientStrength", AmbientWorld); m.SetVector("_SnapRes", SnapRes);
+                m.SetFloat("_Cull", (float)CullMode.Off); m.SetFloat("_TwoSided", 1f);
+            });
+            // Sand: warm pale base and a greyer water ambient than the rock's teal, so it reads as sand, not moss.
+            var seabedMat = LitMaterial("M_Env_Seabed", new Color(0.80f, 0.72f, 0.54f), m =>
+            {
+                m.SetFloat("_Wrap", 0.5f); m.SetFloat("_AmbientStrength", AmbientWorld * 1.2f); m.SetVector("_SnapRes", SnapRes);
+                m.SetColor("_AmbientTop", new Color(0.10f, 0.14f, 0.135f)); m.SetColor("_AmbientBottom", new Color(0.03f, 0.035f, 0.03f));
+            });
             var fishMat = LitMaterial("M_Env_Fish", new Color(0.70f, 0.80f, 0.82f), m =>
             {
                 Keyword(m, "_WIGGLE", "_Wiggle", true);
@@ -181,6 +199,21 @@ namespace UnderPressure.EditorTools
                 jellies.areaSize = new Vector3(14, 10, 50); jellies.seed = 21;
                 jellies.travel = true;
 
+                // 2026-11-28 (user): now and then a big fish crosses in front of the bow, all along the way: groups that
+                // travel with the submarine (moved ahead once left behind) and swim side to side across the passage.
+                for (int k = 0; k < 2; k++)
+                {
+                    var crossers = new GameObject("BigFish_Crossing_" + k).AddComponent<FishCruisers>();
+                    crossers.transform.SetParent(life, false);
+                    crossers.transform.localPosition = new Vector3(0f, 2.5f + k * 1.5f, 40f + k * 25f);
+                    crossers.fishMesh = fishMesh; crossers.material = bigFishMat; crossers.count = 1; crossers.seed = 61 + k;
+                    crossers.sizeRange = new Vector2(12f, 20f);                // 3-5 m
+                    crossers.radiusXRange = new Vector2(8f, 11f);              // across the passage
+                    crossers.radiusZRange = new Vector2(2f, 5f);
+                    crossers.periodRange = new Vector2(26f, 38f);
+                    crossers.travel = true; crossers.travelBehind = 30f; crossers.travelAhead = new Vector2(38f + k * 12f, 52f + k * 12f);
+                }
+
                 // Distant geometry fades into the sky's water colour (shader globals from the sky material).
                 world.AddComponent<UnderwaterFog>().sky = AssetDatabase.LoadAssetAtPath<Material>(Root + "/M_Env_UnderwaterSky.mat");
 
@@ -235,10 +268,12 @@ namespace UnderPressure.EditorTools
                 root.AddComponent<FollowTarget>();
                 // Bow searchlights outside the hull, slightly down and toed out, cool white.
                 // 2026-11-28: brighter and farther (28, 52 m) with a soft cone edge (inner 8°), see AddSpot.
-                AddSpot(root.transform, "Searchlight_Port", new Vector3(-1.3f, 0.6f, 6.9f), new Vector3(7f, -5f, 0f), 46f, 28f, 52f, LightShadows.Soft);
-                AddSpot(root.transform, "Searchlight_Starboard", new Vector3(1.3f, 0.6f, 6.9f), new Vector3(7f, 5f, 0f), 46f, 28f, 52f, LightShadows.None);
-                // Wide, weak fill so near rock passing the glass stays readable.
-                AddSpot(root.transform, "Bow_Wide_Fill", new Vector3(0f, 2.2f, 6.6f), new Vector3(2f, 0f, 0f), 130f, 6.5f, 20f, LightShadows.None);
+                // 2026-11-28 (ocean map rebuild): 28 to 36, 52 to 58 m, aimed a little lower (7 to 10 degrees) so the
+                // sand and the seagrass ahead catch the light.
+                AddSpot(root.transform, "Searchlight_Port", new Vector3(-1.3f, 0.6f, 6.9f), new Vector3(10f, -5f, 0f), 46f, 36f, 58f, LightShadows.Soft);
+                AddSpot(root.transform, "Searchlight_Starboard", new Vector3(1.3f, 0.6f, 6.9f), new Vector3(10f, 5f, 0f), 46f, 36f, 58f, LightShadows.None);
+                // Wide, weak fill so near rock passing the glass stays readable (6.5 to 8, 20 to 24 m).
+                AddSpot(root.transform, "Bow_Wide_Fill", new Vector3(0f, 2.2f, 6.6f), new Vector3(6f, 0f, 0f), 130f, 8f, 24f, LightShadows.None);
                 // Visible light in the water in front of each searchlight (2026-11-28: the lit water near the bow
                 // should read): an additive cone, strongest at the lamp, gone after ~18 m.
                 AddBeam(root.transform.Find("Searchlight_Port"), 18f, 24f);
@@ -428,9 +463,47 @@ namespace UnderPressure.EditorTools
 
         // The first generated mesh becomes the asset; every other mesh is stored inside it as a sub-asset.
         static Mesh s_MainMesh;
+        // 2026-11-28: the generated meshes are stored compactly (float position, 8-bit normal, 8-bit colour: 20 bytes a
+        // vertex instead of 40), so the mesh asset stays small enough for git.
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct PackedVertex { public Vector3 pos; public sbyte nx, ny, nz, nw; public Color32 col; }
+
+        static void Compact(Mesh m)
+        {
+            Vector3[] v = m.vertices;
+            if (v.Length == 0) return;
+            Vector3[] n = m.normals; Color[] c = m.colors;
+            bool hasN = n != null && n.Length == v.Length, hasC = c != null && c.Length == v.Length;
+            var data = new PackedVertex[v.Length];
+            for (int i = 0; i < v.Length; i++)
+            {
+                Vector3 nn = hasN ? n[i] : Vector3.up;
+                data[i] = new PackedVertex
+                {
+                    pos = v[i],
+                    nx = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.x, -1f, 1f) * 127f), ny = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.y, -1f, 1f) * 127f),
+                    nz = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.z, -1f, 1f) * 127f), nw = 0,
+                    col = hasC ? (Color32)c[i] : new Color32(255, 255, 255, 255),
+                };
+            }
+            int subs = m.subMeshCount;
+            var indices = new int[subs][]; var topo = new MeshTopology[subs];
+            for (int sm = 0; sm < subs; sm++) { indices[sm] = m.GetIndices(sm); topo[sm] = m.GetTopology(sm); }
+            Bounds bounds = m.bounds;
+            m.SetVertexBufferParams(v.Length,
+                new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
+                new VertexAttributeDescriptor(VertexAttribute.Normal, VertexAttributeFormat.SNorm8, 4),
+                new VertexAttributeDescriptor(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4));
+            m.SetVertexBufferData(data, 0, 0, v.Length);
+            m.subMeshCount = subs;
+            for (int sm = 0; sm < subs; sm++) m.SetIndices(indices[sm], topo[sm], sm, false);
+            m.bounds = bounds;
+        }
+
         static Mesh Save(Mesh mesh, string name)
         {
             mesh.name = name;
+            Compact(mesh);
             if (s_MainMesh == null) { AssetDatabase.CreateAsset(mesh, MeshAssetPath); s_MainMesh = mesh; }
             else AssetDatabase.AddObjectToAsset(mesh, s_MainMesh);
             return mesh;
@@ -523,10 +596,20 @@ namespace UnderPressure.EditorTools
                 Vector3 p = Vector3.Scale(blended, s);
                 Vector3 np = p * (1f / Mathf.Max(3f, minDim * 0.9f));
                 float n = Fbm(np + new Vector3(seed * 1.7f, 0, 0), seed) * 2f - 1f;
-                // Horizontal strata on cliffs: subtle steps make them read as layered rock.
-                float strata = pc.kind == Kind.Boulder ? 0f : Mathf.Sin(p.y * 0.9f + seed) * 0.25f * pc.rough;
+                // Sedimentary layers (2026-11-28, after canyon-wall photos): the cliff is a stack of beds about 2.2 m
+                // thick; each bed sticks out or sits back by its own amount, so the wall reads as ledges and recesses.
+                float strata = 0f;
+                if (pc.kind != Kind.Boulder && pc.kind != Kind.Talus)
+                {
+                    float bedY = p.y / 2.2f + Fbm(new Vector3(p.x * 0.05f, 0f, p.z * 0.05f), seed + 9) * 0.8f;   // beds dip and wander a little
+                    int bed = Mathf.FloorToInt(bedY);
+                    float inBed = bedY - bed;
+                    float jut = Hash(bed, seed, 3, 41) * 2f - 1f;                                                  // this bed sticks out (+) or sits back
+                    float lip = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.18f, inBed)) * Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.82f, 1f, inBed));
+                    strata = (0.55f * jut * lip - 0.25f * (1f - lip)) * pc.rough;
+                }
                 Vector3 outward = Vector3.Scale(dir, new Vector3(1f / s.x, 1f / s.y, 1f / s.z)).normalized;
-                return p + outward * (n * amp + strata * amp);
+                return p + outward * (n * amp + strata * Mathf.Min(amp * 2.2f, 3.2f));
             }
             Vector3 X = Vector3.right, Y = Vector3.up, Z = Vector3.forward;
             Vector3 h = new Vector3(-0.5f, -0.5f, -0.5f);
@@ -549,13 +632,17 @@ namespace UnderPressure.EditorTools
                 for (int i = 0; i <= nx; i++)
                 {
                     float x = x0 + i * cell, z = z0 + j * cell;
-                    float baseY = -6f - Mathf.Clamp01((z - 60f) / 20f) * 6f;               // trench for the shelf descent
+                    float baseY = -6f + Mathf.Clamp01((z - 60f) / 20f) * (SeabedY + 6f);   // trench for the shelf descent, down to the network floor
                     bool nearHull = Mathf.Abs(x) < 8f && z > -14f && z < 12f;
                     float amp = nearHull ? 0.2f : 0.8f;
                     float n = Fbm(new Vector3(x * 0.08f, 0f, z * 0.08f), 77) * 2f - 1f;
                     // Rises gently toward the canyon walls (talus apron).
                     float rise = Mathf.Clamp01((Mathf.Abs(x) - 9f) / 14f) * 3.5f;
-                    hgt[j * (nx + 1) + i] = new Vector3(x, baseY + n * amp + rise, z);
+                    // The start canyon's own sides (2026-11-28): the same continuous canyon side as in the network,
+                    // just outside the hand-placed wall rocks, and behind the start.
+                    float startHalf = z < 45f ? 10.5f : z < 85f ? Mathf.Lerp(10.5f, 16f, Mathf.InverseLerp(45f, 60f, z)) : Mathf.Lerp(16f, 13.5f, Mathf.InverseLerp(85f, 100f, z));
+                    float sdStart = Mathf.Max(Mathf.Abs(x) - startHalf, -40f - z);
+                    hgt[j * (nx + 1) + i] = new Vector3(x, baseY + n * amp + rise + SandRipple(x, z) + CliffLift(x, z, sdStart), z);
                 }
             var tris = new List<Vector3>();
             for (int j = 0; j < nz; j++)
@@ -565,7 +652,7 @@ namespace UnderPressure.EditorTools
                     tris.Add(a); tris.Add(c); tris.Add(b);
                     tris.Add(b); tris.Add(c); tris.Add(d);
                 }
-            return FlatMesh(tris, 77, true);
+            return CanyonGroundMesh(tris);
         }
 
         // Split every triangle (flat facets), colour each facet: darker low down and on overhangs,
@@ -587,6 +674,14 @@ namespace UnderPressure.EditorTools
                 Color col = new Color(shade, shade * 1.02f, shade * 0.98f);
                 if (n.y < -0.3f) col *= 0.75f;                                    // overhang undersides
                 if (up > 0.6f) col = Color.Lerp(col, new Color(1.10f, 1.12f, 0.98f), sediment ? 0.6f : 0.35f); // silt on ledges
+                if (!sediment)
+                {
+                    // rock beds: each layer its own tone (pale grey-buff, darker grey-green), as on real canyon walls
+                    int bed = Mathf.FloorToInt(mid.y / 1.9f + Fbm(new Vector3(mid.x * 0.08f, 0f, mid.z * 0.08f), seed + 13) * 0.7f);
+                    float tone = Hash(bed, seed, 7, 59);
+                    col *= Mathf.Lerp(0.78f, 1.18f, tone);
+                    col = Color.Lerp(col, new Color(col.r * 1.08f, col.g * 1.02f, col.b * 0.9f), tone > 0.6f ? 0.6f : 0f);
+                }
                 for (int k2 = 0; k2 < 3; k2++) { verts[t + k2] = tris[t + k2]; norms[t + k2] = n; cols[t + k2] = col; idx[t + k2] = t + k2; }
             }
             var m = new Mesh { indexFormat = verts.Length > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };

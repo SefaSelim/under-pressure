@@ -1,9 +1,14 @@
-// The canyon network after the hand-placed start section (2026-11-28, replaces the single 1.3 km corridor):
-// a braided maze of passages that split and rejoin, five clearings, three dead ends with turning bulbs and one
-// station at the top-right (the only "right place"). Layout from the level-designer pass after the user's drawing:
-//   correct route S → J1 → C2 → C4 → J3 → G (≈ 990 m); decoy strand J2 → J4 → C5 → D2; hook C3 → D1; fork J3 → D3.
+// The canyon network after the hand-placed start section (2026-11-28 ocean map rebuild, user decision: every way
+// leads out). A braided network that only runs north: from the first room C0 three mouths open; a wide spine runs
+// straight north (C0 > CM1 > CM2 > CN) and side branches zigzag beside it and rejoin it in clearings; two narrow outer
+// detours pass a west room (CFW) and an east room (OEX). Everything from CM2 north was moved 45 m south (2026-11-28)
+// and the exit corridor kept short, so the routes take about 7.4 to 8.2 minutes at Half. No dead ends: every one of the 9 routes reaches the exit
+// through the antechamber CN. 2026-11-28 (user): no station at the end: from CN one corridor runs north and narrows
+// step by step (waypoints X1–X3), then the canyon ends and the submarine comes out into the open ocean (node G, kind
+// Station = the exit): no walls, the floor falls away into the deep. (Surfacing and the cutscene: programmers.)
+// Layout and timing table: production/levels/ocean-map/layout.md (level-designer pass).
 // Writes Env_CanyonMap.asset (CanyonMapData): the same shapes the submarine is kept inside and the minimap draws.
-// Rocks: two wall rows along every passage and around every clearing/bulb, left out wherever they would stand in
+// Rocks: two wall rows along every passage and around every clearing, left out wherever they would stand in
 // another passage or clearing (so junctions and clearing mouths open up); seabed tiles near the network; sea life.
 using System.Collections.Generic;
 using UnderPressure.Sea;
@@ -16,7 +21,10 @@ namespace UnderPressure.EditorTools
 {
     public static partial class UnderwaterWorldBuilder
     {
-        const float SeabedY = -12f;           // the trench floor the start section ends on
+        // 2026-11-28 (ocean map rebuild): the network floor is raised from -12 to -6, the start section's own floor
+        // level (about 4.4 m under the keel at the start depth), so the sand, the seagrass and the kelp are seen
+        // through the window; deep dives meet the sand.
+        const float SeabedY = -6.5f;          // the network floor (the start section's trench ends on it); with minDepth -3.6 the hull clears the flat sand
         const string MapAssetPath = WorldDir + "/Env_CanyonMap.asset";
         const float StartZ = -38f, NetworkStartZ = 95f;
         // 2026-11-28 (user): same map, a bit more room between the rocks: every passage 5 m wider (2.5 m a side),
@@ -28,43 +36,74 @@ namespace UnderPressure.EditorTools
 
         static readonly NetNode[] NetNodes =
         {
-            new NetNode("S",  0,    95,   CanyonMapData.NodeKind.Start, 0),
-            new NetNode("J1", 0,    205,  CanyonMapData.NodeKind.Junction, 0),
-            new NetNode("C1", -100, 335,  CanyonMapData.NodeKind.Clearing, 36),
-            new NetNode("C2", 105,  350,  CanyonMapData.NodeKind.Clearing, 34),
-            new NetNode("J2", 0,    480,  CanyonMapData.NodeKind.Junction, 0),
-            new NetNode("C3", -165, 600,  CanyonMapData.NodeKind.Clearing, 40),
-            new NetNode("C4", 140,  620,  CanyonMapData.NodeKind.Clearing, 36),
-            new NetNode("J4", -5,   690,  CanyonMapData.NodeKind.Junction, 0),
-            new NetNode("C5", -25,  850,  CanyonMapData.NodeKind.Clearing, 42),
-            new NetNode("J3", 150,  830,  CanyonMapData.NodeKind.Junction, 0),
-            new NetNode("D1", -95,  935,  CanyonMapData.NodeKind.DeadEnd, 24),
-            new NetNode("D2", 5,    1015, CanyonMapData.NodeKind.DeadEnd, 26),
-            new NetNode("D3", 222,  880,  CanyonMapData.NodeKind.DeadEnd, 24),
-            new NetNode("G",  210,  995,  CanyonMapData.NodeKind.Station, 38),
+            new NetNode("S",   0,    95,   CanyonMapData.NodeKind.Start, 0),
+            new NetNode("C0",  0,    190,  CanyonMapData.NodeKind.Clearing, 32),
+            new NetNode("CW1", -92,  370,  CanyonMapData.NodeKind.Clearing, 36),
+            new NetNode("CE1", 92,   372,  CanyonMapData.NodeKind.Clearing, 34),
+            new NetNode("OW1", -185, 550,  CanyonMapData.NodeKind.Junction, 0),
+            new NetNode("CM1", 0,    550,  CanyonMapData.NodeKind.Clearing, 36),
+            new NetNode("OE1", 185,  556,  CanyonMapData.NodeKind.Junction, 0),
+            new NetNode("OEX", 255,  690,  CanyonMapData.NodeKind.Clearing, 30),
+            new NetNode("CW2", -94,  730,  CanyonMapData.NodeKind.Clearing, 40),
+            new NetNode("CE2", 92,   734,  CanyonMapData.NodeKind.Clearing, 38),
+            new NetNode("CFW", -250, 735,  CanyonMapData.NodeKind.Clearing, 30),
+            new NetNode("OW2", -188, 865,  CanyonMapData.NodeKind.Clearing, 22),
+            new NetNode("CM2", 0,    865,  CanyonMapData.NodeKind.Clearing, 38),
+            new NetNode("OE2", 188,  869,  CanyonMapData.NodeKind.Clearing, 22),
+            new NetNode("CW3", -112, 1000, CanyonMapData.NodeKind.Clearing, 36),
+            new NetNode("CE3", 112,  1003, CanyonMapData.NodeKind.Clearing, 34),
+            new NetNode("CN",  0,    1145, CanyonMapData.NodeKind.Clearing, 34),
+            new NetNode("X1",  0,    1205, CanyonMapData.NodeKind.Waypoint, 0),
+            new NetNode("X2",  0,    1250, CanyonMapData.NodeKind.Waypoint, 0),
+            new NetNode("X3",  0,    1290, CanyonMapData.NodeKind.Waypoint, 0),
+            new NetNode("G",   0,    1542, CanyonMapData.NodeKind.Station, OceanRadius),   // the open ocean
         };
 
         static readonly NetEdge[] NetEdges =
         {
-            new NetEdge("S",  "J1", 11, 4, 150),
-            new NetEdge("J1", "C1", 10, -50, 250),
-            new NetEdge("J1", "C2", 9,  55, 262),
-            new NetEdge("C1", "J2", 9,  -40, 395),
-            new NetEdge("C2", "J2", 10, 50, 400),
-            new NetEdge("C1", "C3", 11, -140, 440, -175, 520),
-            new NetEdge("C2", "C4", 8,  150, 440, 160, 530),
-            new NetEdge("J2", "J4", 13, -12, 580),
-            new NetEdge("C3", "J4", 8,  -85, 635),
-            new NetEdge("J4", "C4", 8,  70, 640),
-            new NetEdge("J4", "C5", 12, 5, 770),
-            new NetEdge("C3", "C5", 9,  -140, 720, -85, 815),
-            new NetEdge("C3", "D1", 10, -235, 710, -240, 860, -200, 985, -120, 1005),
-            new NetEdge("C5", "D2", 8,  -15, 930, -5, 975),
-            new NetEdge("C4", "J3", 9,  175, 700, 165, 770),
-            new NetEdge("J3", "D3", 8,  190, 848),
-            new NetEdge("J3", "G",  8,  145, 900, 165, 965),
+            new NetEdge("S",   "C0",  11, 3, 142),
+            new NetEdge("C0",  "CW1", 10, -45, 272),
+            new NetEdge("C0",  "CM1", 12, -4, 370),
+            new NetEdge("C0",  "CE1", 10, 45, 273),
+            new NetEdge("CW1", "OW1", 9,  -135, 455, -172, 520),
+            new NetEdge("CW1", "CM1", 9,  -48, 465),
+            new NetEdge("CE1", "CM1", 9,  47, 467),
+            new NetEdge("CE1", "OE1", 9,  135, 457, 172, 526),
+            new NetEdge("OW1", "CW2", 9,  -150, 630),
+            new NetEdge("OW1", "CFW", 8,  -235, 615),
+            new NetEdge("OE1", "CE2", 9,  140, 646),
+            new NetEdge("OE1", "OEX", 9,  228, 612),
+            new NetEdge("CFW", "OW2", 8,  -246, 820),
+            new NetEdge("OEX", "OE2", 9,  260, 770, 240, 826),
+            new NetEdge("CM1", "CM2", 12, -12, 655, 10, 760),
+            new NetEdge("CW2", "CM2", 9,  -48, 799),
+            new NetEdge("CW2", "OW2", 9,  -135, 792, -170, 840),
+            new NetEdge("CE2", "CM2", 9,  46, 800),
+            new NetEdge("CE2", "OE2", 9,  135, 795, 172, 844),
+            new NetEdge("OW2", "CW3", 10, -150, 933),
+            new NetEdge("OE2", "CE3", 10, 150, 936),
+            new NetEdge("CM2", "CN",  12, 12, 1000),
+            new NetEdge("CW3", "CN",  10, -70, 1077),
+            new NetEdge("CE3", "CN",  10, 70, 1079),
+            new NetEdge("CN",  "X1",  10),     // the exit corridor narrows: 25 m, 21 m, 18 m wide
+            new NetEdge("X1",  "X2",  8),
+            new NetEdge("X2",  "X3",  6.5f),
+            new NetEdge("X3",  "G",   6.5f),   // runs out of the canyon into the ocean
         };
-        static readonly string[] CorrectRoute = { "S", "J1", "C2", "C4", "J3", "G" };
+        // Depth variety (level-designer, production/levels/ocean-map/layout.md): three rock arches. The layout's two sand
+        // ridges (C0-CM1, OEX-OE2) were left out after the Play Mode replay: a hull at the deepest depth that met the
+        // ridge wedged its stern in the sand while nosing up, which would block a route.
+        static readonly FeatureSpot[] FeatureSpots =
+        {
+            new FeatureSpot("CM1", "CM2", 0.50f, true,  24f),    // arch on the spine
+            new FeatureSpot("CFW", "OW2", 0.30f, true,  22f),    // arch on the west detour
+            new FeatureSpot("X1",  "X2",  0.55f, true,  18f),    // an arch over the narrowing exit corridor
+        };
+        static readonly string[] CorrectRoute = { "S", "C0", "CM1", "CM2", "CN", "X1", "X2", "X3", "G" };
+        /// <summary>Radius of the open ocean at the exit (the submarine is kept inside it, beyond what the fog shows).</summary>
+        const float OceanRadius = 230f;
+        /// <summary>How far the floor falls inside the ocean (over the first ~70 m past the canyon's end).</summary>
+        const float OceanDrop = 55f;
 
         static Vector3 Dir(float h) { float r = h * Mathf.Deg2Rad; return new Vector3(Mathf.Sin(r), 0f, Mathf.Cos(r)); }
         static Vector3 RightOf(float h) { float r = h * Mathf.Deg2Rad; return new Vector3(Mathf.Cos(r), 0f, -Mathf.Sin(r)); }
@@ -133,6 +172,7 @@ namespace UnderPressure.EditorTools
         {
             var rng = new System.Random(4242);
             CanyonMapData map = BuildMapData();
+            PrepareFeatures(map);
 
             // Variant pool (base sizes; instances are scaled per axis).
             var slabs = new List<Mesh>(); var columns = new List<Mesh>(); var buttresses = new List<Mesh>(); var boulders = new List<Mesh>();
@@ -196,7 +236,7 @@ namespace UnderPressure.EditorTools
                         float inward = Rand(rng, 0f, 1.2f), outward = Rand(rng, 0f, 2.5f);
                         WallRock(pts[i] + nrm * side * (e.half + 2.5f * k - inward + outward), h, ei, -1, k, false);
                     }
-                    for (float s = 0f; s < total; s += Rand(rng, 8f, 12f))
+                    for (float s = 0f; s < total && false; s += Rand(rng, 8f, 12f))   // back row: replaced by the canyon side (CliffLift)
                     {
                         int i = Mathf.Clamp(Mathf.RoundToInt(s / 2f), 0, pts.Length - 2);
                         Vector2 t = (pts[i + 1] - pts[i]).normalized;
@@ -211,7 +251,7 @@ namespace UnderPressure.EditorTools
             for (int ni = 0; ni < map.nodes.Length; ni++)
             {
                 CanyonMapData.Node node = map.nodes[ni];
-                bool ring = node.kind == CanyonMapData.NodeKind.Clearing || node.kind == CanyonMapData.NodeKind.DeadEnd || node.kind == CanyonMapData.NodeKind.Station;
+                bool ring = node.kind == CanyonMapData.NodeKind.Clearing || node.kind == CanyonMapData.NodeKind.DeadEnd;   // the ocean (Station) has no walls
                 if (!ring) continue;
                 float circ = 2f * Mathf.PI * node.radius;
                 for (float s = 0f; s < circ; s += Rand(rng, 4.5f, 6.5f))
@@ -222,7 +262,7 @@ namespace UnderPressure.EditorTools
                     float h = Mathf.Atan2(-dir.y, dir.x) * Mathf.Rad2Deg;   // tangent heading: the slab's length runs around
                     WallRock(node.pos + dir * (node.radius + 2.5f * k - Rand(rng, 0f, 1.2f) + Rand(rng, 0f, 2.5f)), h, -1, ni, k, false);
                 }
-                for (float s = 0f; s < 2f * Mathf.PI * (node.radius + 14f); s += Rand(rng, 9f, 13f))
+                for (float s = 0f; s < 2f * Mathf.PI * (node.radius + 14f) && false; s += Rand(rng, 9f, 13f))   // back ring: replaced by the canyon side
                 {
                     float a = s / (node.radius + 14f);
                     var dir = new Vector2(Mathf.Sin(a), Mathf.Cos(a));
@@ -237,13 +277,16 @@ namespace UnderPressure.EditorTools
                         float r = Rand(rng, 0.55f, 0.85f) * node.radius;
                         float bs = Rand(rng, 1.5f, 3.2f);
                         Vector2 p = node.pos + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * r;
-                        Place(clearingRocks, boulders[rng.Next(boulders.Count)], new Vector3(3, 3, 3), X0Z(p, SeabedY + bs * 0.25f),
+                        if (map.SignedDistance(p, -1, ni) < 4f) continue;   // never in a passage mouth (the way through stays clear at any depth)
+                        Place(clearingRocks, boulders[rng.Next(boulders.Count)], new Vector3(3, 3, 3), X0Z(p, FloorHeight(map, p.x, p.y) + bs * 0.15f),   // seated on the uneven sand
                               Rand(rng, 0, 360), Rand(rng, -10, 10), new Vector3(bs, bs * 0.8f, bs), ShadowCastingMode.On);
                     }
             }
 
-            // ---- the station (the one right place)
-            BuildStation(group("Station"), map);
+            // ---- rock arches over a few passages (depth variety; the ridges are part of the floor height)
+            BuildArches(walls, rockMat, map);
+
+            // (2026-11-28: no research station any more; the exit is the open ocean. BuildStation is kept unused.)
 
             // ---- seabed tiles (100 m), only near the network
             Transform seabed = group("Seabed");
@@ -254,7 +297,7 @@ namespace UnderPressure.EditorTools
                     for (int j = 0; j <= 4; j++) for (int i = 0; i <= 4; i++)
                         near = Mathf.Min(near, map.SignedDistance(new Vector2(tx + i * 25f, tz + j * 25f)));
                     if (near > 45f) continue;
-                    var mesh = Save(BuildSeabedTile(map, tx, tz, 100f, 2.5f), "Seabed_" + tx + "_" + tz);
+                    var mesh = Save(BuildSeabedTile(map, tx, tz, 100f, 2.5f), "Seabed_" + tx + "_" + tz);   // 2.5 m cells (asset size)
                     var go = new GameObject("SB_" + tx + "_" + tz);
                     go.transform.SetParent(seabed, false);
                     go.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -262,22 +305,57 @@ namespace UnderPressure.EditorTools
                     r.sharedMaterial = seabedMat; r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = true;
                 }
 
+            // ---- seagrass, kelp groves and glowing corals (visual only; the collision skips the Flora group)
+            BuildFlora(group(FloraGroup), map, rng);
+            BuildGlowVines(worldRoot, group(FloraGroup), map, rng);
+
             // ---- sea life: schools along the passages, jellyfish and big fish in the clearings
             Transform life = group("Life");
             int seed = 500;
             for (int ei = 1; ei < map.edges.Length; ei++)
             {
                 CanyonMapData.Edge e = map.edges[ei];
-                for (int i = 20; i < e.points.Length - 20; i += rng.Next(30, 46))
+                for (int i = 12; i < e.points.Length - 12; i += rng.Next(18, 28))   // 2026-11-28: a school every ~35-55 m (user: life along the whole way)
                 {
                     Vector2 t = (e.points[i + 1] - e.points[i]).normalized;
                     float h = Mathf.Atan2(t.x, t.y) * Mathf.Rad2Deg;
                     var school = new GameObject("School_N" + seed).AddComponent<FishSchool>();
                     school.transform.SetParent(life, false);
-                    school.transform.localPosition = X0Z(e.points[i] + new Vector2(t.y, -t.x) * Rand(rng, -0.4f, 0.4f) * e.half, Rand(rng, -7f, 4f));
+                    { Vector2 sp = e.points[i] + new Vector2(t.y, -t.x) * Rand(rng, -0.4f, 0.4f) * e.half; school.transform.localPosition = X0Z(sp, FloorHeight(map, sp.x, sp.y) + Rand(rng, 3.5f, 9f)); }   // above the sand (area 5 m tall)
                     school.transform.localRotation = Quaternion.Euler(0f, h, 0f);
                     school.fishMesh = fishMesh; school.material = fishMat; school.count = rng.Next(18, 36);
                     school.areaSize = new Vector3(Mathf.Min(9f, e.half), 5f, 14f); school.seed = seed++;
+                }
+            }
+            // 2026-11-28 (user): jellyfish and big fish now and then along the passages too, not only in the clearings.
+            for (int ei = 1; ei < map.edges.Length; ei++)
+            {
+                CanyonMapData.Edge e = map.edges[ei];
+                for (int i = rng.Next(20, 50); i < e.points.Length - 15; i += rng.Next(55, 85))
+                {
+                    Vector2 p = e.points[i];
+                    if (OceanFall(map, p.x, p.y) > 0f) continue;
+                    Vector2 t = (e.points[i + 1] - e.points[i]).normalized;
+                    float h = Mathf.Atan2(t.x, t.y) * Mathf.Rad2Deg;
+                    if (rng.NextDouble() < 0.55)
+                    {
+                        var jf = new GameObject("Jellyfish_P" + seed).AddComponent<JellyfishField>();
+                        jf.transform.SetParent(life, false);
+                        jf.transform.localPosition = X0Z(p, FloorHeight(map, p.x, p.y) + Rand(rng, 6f, 10f));
+                        jf.jellyMesh = jellyMesh; jf.material = jellyMat; jf.count = rng.Next(3, 6);
+                        jf.areaSize = new Vector3(e.half * 1.4f, 7f, 24f); jf.seed = seed++;
+                    }
+                    else
+                    {
+                        var cr = new GameObject("Cruisers_P" + seed).AddComponent<FishCruisers>();
+                        cr.transform.SetParent(life, false);
+                        cr.transform.localPosition = X0Z(p, FloorHeight(map, p.x, p.y) + Rand(rng, 6f, 8f));
+                        cr.transform.localRotation = Quaternion.Euler(0f, h, 0f);
+                        cr.fishMesh = fishMesh; cr.material = bigFishMat; cr.count = rng.Next(1, 3); cr.seed = seed++;
+                        cr.sizeRange = new Vector2(8f, 13f);                       // 2-3 m
+                        cr.radiusXRange = new Vector2(e.half * 0.4f, e.half * 0.7f);
+                        cr.radiusZRange = new Vector2(14f, 24f);
+                    }
                 }
             }
             foreach (CanyonMapData.Node node in map.nodes)
@@ -297,6 +375,52 @@ namespace UnderPressure.EditorTools
             Debug.Log($"[UnderwaterWorldBuilder] network: {map.edges.Length} passages, {map.nodes.Length} nodes, rocks {n} (left out {skipped}), bounds {map.boundsMin}..{map.boundsMax}");
         }
 
+        /// <summary>Sand ripples: low, long waves across the current (faceted by the 2 m grid, PS1 style).</summary>
+        static float SandRipple(float x, float z)
+        {
+            float bend = Fbm(new Vector3(x * 0.02f, 7f, z * 0.02f), 91) * 6f;
+            return 0.16f * Mathf.Sin(x * 0.55f + z * 0.95f + bend);
+        }
+
+        /// <summary>The network's sea floor height at (x, z): sand with low mounds and ripples, rising toward the walls,
+        /// and the low ridges the crew climbs over. The seabed tiles are built from it, and every plant and coral is
+        /// seated on it.</summary>
+        static float FloorHeight(CanyonMapData map, float x, float z)
+        {
+            float sd = map.SignedDistance(new Vector2(x, z));
+            float n = Fbm(new Vector3(x * 0.08f, 0f, z * 0.08f), 77) * 2f - 1f;
+            float rise = Mathf.Clamp01((sd + 2f) / 14f) * 4f;   // talus apron toward the walls
+            float fall = OceanFall(map, x, z);
+            return SeabedY + n * 0.5f + rise + SandRipple(x, z) + RidgeLift(x, z) - fall   // low mounds: a hull at the deepest allowed depth clears the flat sand
+                   + (fall > 0f ? 0f : CliffLift(x, z, sd));
+        }
+
+        // 2026-11-28 (user: gaps in the walls, the walls had only one side): behind the wall rocks the ground itself
+        // rises as a continuous, steep, layered canyon side up to a plateau high above anything the submarine can reach
+        // (its top at the highest allowed depth is ~11.5 m), so no gap shows open water or the void behind the rocks.
+        // It starts just outside the open water the hull may use (the lane keeps the hull edge within +0.6 m).
+        const float CliffStart = 0.8f, CliffRun = 7f, RimHeight = 21f;
+
+        static float CliffLift(float x, float z, float sd)
+        {
+            if (sd <= CliffStart) return 0f;
+            float u = Mathf.Clamp01((sd - CliffStart) / CliffRun);
+            // steep, with a ledge part way up (a sedimentary step), and a ragged rim
+            float profile = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u * 1.8f)) * 0.55f + Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u * 1.8f - 0.8f)) * 0.45f;
+            float rim = RimHeight + (Fbm(new Vector3(x * 0.035f, 5f, z * 0.035f), 133) - 0.5f) * 12f;
+            return profile * (rim - SeabedY);
+        }
+
+        /// <summary>Past the canyon's end the sand slopes away into the deep ocean (0 in the canyon).</summary>
+        static float OceanFall(CanyonMapData map, float x, float z)
+        {
+            CanyonMapData.Node g = map.Station;
+            if (g == null) return 0f;
+            float rim = g.pos.y - g.radius;          // the canyon ends where the ocean circle begins (its south edge)
+            float past = z - rim - 10f;
+            return past <= 0f ? 0f : Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(past / 70f)) * OceanDrop;
+        }
+
         static Mesh BuildSeabedTile(CanyonMapData map, float x0, float z0, float tile, float cell)
         {
             int nCells = Mathf.RoundToInt(tile / cell);
@@ -305,10 +429,7 @@ namespace UnderPressure.EditorTools
                 for (int i = 0; i <= nCells; i++)
                 {
                     float x = x0 + i * cell, z = z0 + j * cell;
-                    float sd = map.SignedDistance(new Vector2(x, z));
-                    float n = Fbm(new Vector3(x * 0.08f, 0f, z * 0.08f), 77) * 2f - 1f;
-                    float rise = Mathf.Clamp01((sd + 2f) / 14f) * 4f;   // talus apron toward the walls
-                    hgt[j * (nCells + 1) + i] = new Vector3(x, SeabedY + n * 0.8f + rise, z);
+                    hgt[j * (nCells + 1) + i] = new Vector3(x, FloorHeight(map, x, z), z);
                 }
             var tris = new List<Vector3>();
             for (int j = 0; j < nCells; j++)
@@ -318,7 +439,42 @@ namespace UnderPressure.EditorTools
                     tris.Add(a); tris.Add(c); tris.Add(b);
                     tris.Add(b); tris.Add(c); tris.Add(d);
                 }
-            return FlatMesh(tris, 77, true);
+            return CanyonGroundMesh(tris);
+        }
+
+        /// <summary>Flat-shaded ground: sand on the floor, layered rock (grey-green beds of different tones) on the
+        /// steep canyon sides and the plateau, on the sand material (vertex colour turns it to rock).</summary>
+        static Mesh CanyonGroundMesh(List<Vector3> tris)
+        {
+            var verts = new Vector3[tris.Count]; var norms = new Vector3[tris.Count]; var cols = new Color[tris.Count]; var idx = new int[tris.Count];
+            Color rock = new Color(0.40f, 0.50f, 0.60f);   // x sand base (0.80, 0.72, 0.54) = grey-green rock like M_Env_Rock
+            for (int t = 0; t < tris.Count; t += 3)
+            {
+                Vector3 a = tris[t], b = tris[t + 1], c = tris[t + 2];
+                Vector3 n = Vector3.Cross(b - a, c - a).normalized;
+                Vector3 mid = (a + b + c) / 3f;
+                float k = Fbm(mid * 0.35f, 82);
+                Color col;
+                bool isRock = n.y < 0.8f || mid.y > SeabedY + 3.5f;
+                if (isRock)
+                {
+                    int bed = Mathf.FloorToInt(mid.y / 2.1f + Fbm(new Vector3(mid.x * 0.05f, 0f, mid.z * 0.05f), 87) * 0.8f);
+                    float tone = Hash(bed, 31, 7, 59);
+                    col = rock * Mathf.Lerp(0.72f, 1.15f, tone) * Mathf.Lerp(0.85f, 1.08f, k);
+                    if (n.y > 0.7f) col = Color.Lerp(col, new Color(0.62f, 0.62f, 0.58f), 0.45f);   // silt on ledges and the plateau
+                }
+                else
+                {
+                    float shade = Mathf.Lerp(0.86f, 1.08f, k);
+                    col = new Color(shade, shade, shade * 0.97f);
+                }
+                col.a = 1f;
+                for (int q = 0; q < 3; q++) { verts[t + q] = tris[t + q]; norms[t + q] = n; cols[t + q] = col; idx[t + q] = t + q; }
+            }
+            var m = new Mesh { indexFormat = verts.Length > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            m.vertices = verts; m.normals = norms; m.colors = cols; m.SetTriangles(idx, 0);
+            m.RecalculateBounds();
+            return m;
         }
 
         // ================= station =================
@@ -369,7 +525,7 @@ namespace UnderPressure.EditorTools
             for (int i = 0; i < 6; i++)
             {
                 float a = i * 60f * Mathf.Deg2Rad;
-                Part("Leg_" + i, cyl, dark, new Vector3(Mathf.Sin(a) * 9f, 1.5f, Mathf.Cos(a) * 9f), Vector3.zero, new Vector3(1.2f, 3f, 1.2f));
+                Part("Leg_" + i, cyl, dark, new Vector3(Mathf.Sin(a) * 9f, 1.0f, Mathf.Cos(a) * 9f), Vector3.zero, new Vector3(1.2f, 4f, 1.2f));   // 1 m into the sand: the floor round the pad is uneven
             }
             Part("Platform", cyl, hull, new Vector3(0f, 3.4f, 0f), Vector3.zero, new Vector3(22f, 1.2f, 22f));
             for (int i = 0; i < 16; i++)   // marker lamps round the pad's edge

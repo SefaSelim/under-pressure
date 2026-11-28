@@ -51,8 +51,8 @@ namespace UnderPressure.SubmarineSystems
         public float cabinKillMargin = 0.05f;
 
         [Header("Hull collision")]
-        [Tooltip("Groups under the environment root that get no collision (fish, volumes).")]
-        public string[] collisionSkipGroups = { "Life", "Env_Underwater_Volume" };
+        [Tooltip("Groups under the environment root that get no collision (fish, volumes, seagrass, kelp and corals).")]
+        public string[] collisionSkipGroups = { "Life", "Env_Underwater_Volume", "Flora" };
         [Tooltip("The canyon network (passages, clearings, station): the submarine may not leave it. Written by the world builder.")]
         public CanyonMapData canyonMap;
         [Tooltip("Groups that are the sea floor: they keep their real (concave) shape; every other rock collides as its convex hull.")]
@@ -89,6 +89,14 @@ namespace UnderPressure.SubmarineSystems
         /// <summary>Engine held (the start-of-game tutorial): the submarine stays still whatever the speed lever says;
         /// when released it speeds up to the lever's notch as usual. Set on the server.</summary>
         [SyncVar] public bool engineHeld;
+        /// <summary>Past the canyon's end, in the open ocean: the submarine rises to the surface by itself and the
+        /// controls no longer steer it (MAIN_GDD: Kanyon ağı › Çıkış). Set on the server.</summary>
+        [SyncVar] public bool surfacing;
+        /// <summary>The hull has reached the sea surface: the game ends here and the cutscene starts. Set on the server.</summary>
+        [SyncVar(hook = nameof(OnSurfacedChanged))] public bool surfaced;
+        /// <summary>Raised on every peer when the submarine reaches the surface (hook for the ending cutscene).</summary>
+        public event System.Action Surfaced;
+        float surfaceRise;   // current extra climb while surfacing, m/s
 
         // ---- simulated (predicted on clients)
         float simHeading, simDepth, simSpeed, simNose;
@@ -288,7 +296,14 @@ namespace UnderPressure.SubmarineSystems
             {
                 if (isServer)
                     FreeLeftControls();
+                if (!surfacing && PastCanyonEnd())
+                    surfacing = true;
                 SubmarineCollision.Result hit = Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
+                if (surfacing && !surfaced && simDepth >= settings.surfaceHeight - 0.01f)
+                {
+                    surfaced = true;
+                    if (!isServer) OnSurfacedChanged(false, true);   // offline: no hook from the network
+                }
                 // Only a new contact is a hit: pressing on along the rock makes no more sounds.
                 // (Free of the rock for a moment before it; resting against it flickers in and out of contact.)
                 bool newContact = hit.touching && simClock - lastTouchTime > settings.impactRearm;
@@ -336,6 +351,21 @@ namespace UnderPressure.SubmarineSystems
             ApplyWorldPose();
         }
 
+        /// <summary>The bow is past the canyon's end, out in the open ocean (the map's exit node), by surfaceTriggerPastRim.</summary>
+        bool PastCanyonEnd()
+        {
+            CanyonMapData.Node exit = canyonMap != null ? canyonMap.Station : null;
+            return exit != null && simPosition.y > exit.pos.y - exit.radius + settings.surfaceTriggerPastRim;
+        }
+
+        void OnSurfacedChanged(bool _, bool now)
+        {
+            if (now)
+                Surfaced?.Invoke();
+        }
+
+        float TopLimit => surfacing ? settings.surfaceHeight : settings.maxDepth;
+
         void FreeLeftControls()
         {
             if (helmOwner != 0 && !NetworkServer.spawned.ContainsKey(helmOwner)) helmOwner = 0;
@@ -360,7 +390,16 @@ namespace UnderPressure.SubmarineSystems
                 notch = 0;
                 simSpeed = 0f;
             }
-            simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
+            if (surfacing)
+            {
+                // Rising to the surface by itself: straight on, slow, nose up; the levers and the wheel do nothing.
+                wheelAngle = 0f;
+                noseLever = -1f;
+                surfaceRise = Mathf.MoveTowards(surfaceRise, settings.surfaceRiseSpeed, settings.surfaceRiseSpeed / Mathf.Max(0.1f, settings.surfaceRampTime) * dt);
+                simSpeed = Mathf.MoveTowards(simSpeed, settings.surfaceForwardSpeed, settings.speedChangeRate * dt);
+            }
+            else
+                simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
             float noseGoal = Mathf.Clamp(noseLever, -1f, 1f) * settings.maxNoseAngle;
             simNose = Mathf.MoveTowards(simNose, noseGoal, settings.noseChangeRate * dt);
 
@@ -377,8 +416,8 @@ namespace UnderPressure.SubmarineSystems
             Vector3 forward = rot * Vector3.forward;
             Vector3 velocity = forward * simSpeed;
             recoil *= Mathf.Exp(-settings.recoilDamping * dt);
-            Vector3 pos = oldPos + (velocity + recoil) * dt;
-            pos.y = Mathf.Clamp(pos.y, settings.minDepth, settings.maxDepth);
+            Vector3 pos = oldPos + (velocity + recoil + (surfacing ? Vector3.up * surfaceRise : Vector3.zero)) * dt;
+            pos.y = Mathf.Clamp(pos.y, settings.minDepth, TopLimit);
             lane.Clamp(ref pos);   // the canyon's sides and ends, also where the wall rocks leave gaps
 
             // Rocks and the sea floor stop the hull; it slides along them. The hull boxes are grown by the largest
@@ -389,7 +428,7 @@ namespace UnderPressure.SubmarineSystems
                 collision.Penetration(oldPos, HullRotation(oldHeading, oldNose)) + 0.002f);
             SubmarineCollision.Result hit = collision.Resolve(ref pos, rot, velocity);
             bool blocked = collision.Penetration(pos, rot) > allowed;
-            if (blocked || pos.y < settings.minDepth - 0.01f || pos.y > settings.maxDepth + 0.01f || lane.Clamp(ref pos))
+            if (blocked || pos.y < settings.minDepth - 0.01f || pos.y > TopLimit + 0.01f || lane.Clamp(ref pos))
             {
                 // Could not be cleared (a tight corner, or a turn that swings the hull into rock): keep the last
                 // position, and if even that overlaps more with the new heading, keep the old heading too.
@@ -461,7 +500,7 @@ namespace UnderPressure.SubmarineSystems
                 foreach (Vector3 dir in dirs)
                 {
                     Vector3 c = pos + dir * k;
-                    if (c.y < settings.minDepth || c.y > settings.maxDepth)
+                    if (c.y < settings.minDepth || c.y > TopLimit)
                         continue;
                     Vector3 laned = c;
                     if (lane.Clamp(ref laned))

@@ -542,3 +542,24 @@ The intro config references `Art/Intro/Medal/ProjectSilent_Medal.fbx` and `Art/I
 Authority: server owns the battle; clients draw from SyncVars/SyncList and play `RpcFx` moments. Late join reads synced state. Holder released on leave/out of range (2.6 + 0.5 m flat).
 
 - 2026-11-28 follow-up: `Torpedo/TorpedoFireButton.cs` — IAimTarget on `Helm_Torpedo_Joystick/Torpedo_Fire_Button` (built by the setup from primitives; cap `Fire_Button_Cap` moves along local −Y; MPB `_EmissionColor` glow; runtime trigger box). `TorpedoStation.CmdFire` validates range only (any player beside the joystick). Shader global `_HitDir` (xy scope direction, z age) for the hit arc; `_CD.z` of American contacts = seconds since first seen (new-contact ring). Waves: subs only.
+
+## Ocean map rebuild (2026-11-28, branch v0.19-ocean-map)
+
+| File | Role |
+|---|---|
+| `Assets/Scripts/Submarine/SonarCompass.cs` | the four K/D/G/B lamps on the helm sonar frame: `Pick(heading, before, north, south, hysteresis)` chooses the lamp, blink per colour, property blocks on the lamp renderers; dark while `PowerFuseStation.Powered` is false; every peer from `SubmarineDrive.SimHeading`, nothing networked |
+| `Assets/Scripts/Submarine/SonarMapScreen.cs` | + north up by default (`headingUp` false), + `power`: `UpdatePower` drives `_PowerScale/_PowerFlash/_PowerLevel` on the tube and stops the map camera while dark |
+| `Assets/Models/Helm/Shaders/CRT_Helm_Sonar.shader` | + power collapse properties |
+| `Assets/Environment/Scripts/CanyonMapData.cs` | + `NodeKind.Waypoint` (a width change, opens nothing); `Station` is the exit (the open ocean) |
+| `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Network.cs` | new NetNodes/NetEdges (all routes north, a narrowing exit corridor X1–X3, the open ocean G), `SeabedY` −6.5, `FloorHeight` (sand, ripples, talus, ridges, `OceanFall`) shared by the seabed tiles and every plant; no station is built |
+| `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Flora.cs` | `BuildFlora`: seagrass meadows and kelp groves (combined meshes, vertex alpha = bend weight), coral variants and placement, coral lights; group `Flora` (collision skips it) |
+| `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` | `FeatureSpots` → ridges (`RidgeLift`) and rock arches (`BuildArches`) |
+| `Assets/Environment/Underwater/Lit_Env_Underwater.shader` | + `_SWAY` (world-space current sway and hull-capsule push), `_EmissionMask`/`_GlowBreath`, `_Cull`/`_TwoSided`, `_SnapRes` PS1 vertex snap in every pass |
+
+Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_Compass` (letters under `Sonar_Compass_Labels`, listed in `ShipPower.textRootNames`); `SubmarineDrive.collisionSkipGroups` includes `Flora`.
+| `Assets/Scripts/Submarine/DetectionAlert.cs` | detection-height penalty stages on the server; breaks modules through the stations' server hooks; `TorpedoVolley(int)` event for the future torpedo system; SyncVars `stage`, `lastVolley` read by `PlayerInteractor` for the HUD warning |
+| `Assets/Scripts/Submarine/SubmarineDrive.cs` | + `surfacing` / `surfaced` SyncVars, `Surfaced` event (ending cutscene hook) |
+| `Assets/Scripts/Submarine/HelmLeverReadout.cs` | the levers' LCD texts from the drive (display only, dark without power) |
+| `Assets/Scripts/UI/CrosshairHUD.cs` | + `SetWarning(text, beepEvery)` (blinking top line, synthesised beep) |
+| `Assets/Environment/Scripts/GlowPulse.cs` | breathing/blinking intensity for the glow-vine lights |
+| `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Vines.cs` | `BuildGlowVines`: vines laid on the rock by rays (temporary colliders), berries, lights; group Flora |

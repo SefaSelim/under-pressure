@@ -49,6 +49,12 @@ namespace UnderPressure.UI
         string labelText = string.Empty;
         bool crosshairWanted = true;
         bool wasInteractive;
+        Text warning;
+        AudioSource warningAudio;
+        AudioClip warningBeep;
+        float nextBeep;
+        [Tooltip("Warning line colour (top of the screen, blinking).")]
+        public Color warningColor = new Color(1f, 0.32f, 0.22f, 1f);
 
         public static CrosshairHUD Create()
         {
@@ -114,6 +120,71 @@ namespace UnderPressure.UI
             lrt.sizeDelta = new Vector2(900f, 34f);
             lrt.anchoredPosition = new Vector2(0f, labelHeight);
             label.text = string.Empty;
+
+            // A blinking warning line at the top of the screen with a short beep (e.g. the detection height).
+            var wg = new GameObject("Warning", typeof(RectTransform));
+            wg.transform.SetParent(transform, false);
+            warning = wg.AddComponent<Text>();
+            warning.font = label.font;
+            warning.fontSize = 34;
+            warning.fontStyle = FontStyle.Bold;
+            warning.alignment = TextAnchor.UpperCenter;
+            warning.color = warningColor;
+            warning.raycastTarget = false;
+            var wsh = wg.AddComponent<Shadow>();
+            wsh.effectColor = new Color(0f, 0f, 0f, 0.7f);
+            wsh.effectDistance = new Vector2(2f, -2f);
+            var wrt = warning.rectTransform;
+            wrt.anchorMin = wrt.anchorMax = new Vector2(0.5f, 1f);
+            wrt.pivot = new Vector2(0.5f, 1f);
+            wrt.sizeDelta = new Vector2(1500f, 60f);
+            wrt.anchoredPosition = new Vector2(0f, -90f);
+            warning.text = string.Empty;
+            warningAudio = gameObject.AddComponent<AudioSource>();
+            warningAudio.playOnAwake = false;
+            warningAudio.spatialBlend = 0f;
+            warningAudio.volume = 0.35f;
+            warningBeep = MakeBeep();
+        }
+
+        /// <summary>Two short square-ish beeps (an old submarine alarm), synthesised.</summary>
+        static AudioClip MakeBeep()
+        {
+            const int rate = 22050;
+            int n = (int)(rate * 0.42f);
+            var data = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)rate;
+                bool on = t < 0.14f || (t > 0.22f && t < 0.36f);
+                float env = on ? 1f : 0f;
+                data[i] = env * Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 880f * t)) * 0.25f;
+            }
+            var clip = AudioClip.Create("WarningBeep", n, 1, rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        /// <summary>Shows a blinking warning at the top of the screen with a beep every <paramref name="beepEvery"/>
+        /// seconds; null or empty hides it.</summary>
+        public void SetWarning(string text, float beepEvery = 2f)
+        {
+            if (warning == null)
+                return;
+            string t = text ?? string.Empty;
+            if (warning.text != t)
+            {
+                warning.text = t;
+                nextBeep = 0f;
+            }
+            if (t.Length == 0)
+                return;
+            warning.enabled = Mathf.Repeat(Time.unscaledTime, 0.8f) < 0.55f;
+            if (Time.unscaledTime >= nextBeep && warningAudio != null && warningBeep != null)
+            {
+                warningAudio.PlayOneShot(warningBeep);
+                nextBeep = Time.unscaledTime + beepEvery;
+            }
         }
 
         void OnDestroy()

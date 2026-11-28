@@ -115,14 +115,12 @@ def sonar_screen():
     for k in range(8):
         a, b = mid[k], mid[(k + 1) % 8]
         x, y = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2   # middle of each straight side of the bezel
-        if y > 0.1 and abs(x) < 0.01:
-            continue                                  # the side toward the player carries the legend instead
+        if abs(x) < 0.01 or abs(y) < 0.01:
+            continue                                  # 2026-11-28 (user): the four straight sides carry the K/G/D/B compass letters and lamps
         frame.cylinder((x, y, PLATE_T + BEZEL_T + 0.0014), 0.0062, 0.0030, "UP_steel", segments=6)
         frame.box((x, y, PLATE_T + BEZEL_T + 0.0030), (0.008, 0.0015, 0.0008), "UP_ink")
     frame.object("Sonar_Screen_Frame")
-    t = h.text_mesh("Sonar_Screen_Legend_Text", "GAS-1", None, (0, OUT_H / 2 - 0.015, PLATE_T + BEZEL_T + 0.0002), 0.0105)
-    t.data.materials.clear()
-    t.data.materials.append(h.material("UP_paper"))
+    # 2026-11-28 (user): the "GAS-1" legend is gone; the bottom side carries the G compass letter and lamp (added in Unity).
     tube("Screen_Sonar")
     h.export(h.OUT_DIR / "Helm_Sonar_Screen.fbx")
 

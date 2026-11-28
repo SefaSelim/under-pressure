@@ -52,7 +52,6 @@ namespace UnderPressure.UI
         Text warning;
         AudioSource warningAudio;
         AudioClip warningBeep;
-        float nextBeep;
         [Tooltip("Warning line colour (top of the screen, blinking).")]
         public Color warningColor = new Color(1f, 0.32f, 0.22f, 1f);
 
@@ -143,7 +142,7 @@ namespace UnderPressure.UI
             warningAudio = gameObject.AddComponent<AudioSource>();
             warningAudio.playOnAwake = false;
             warningAudio.spatialBlend = 0f;
-            warningAudio.volume = 0.35f;
+            warningAudio.volume = 0.16f;
             warningBeep = MakeBeep();
 
             // Small hold bar just under the crosshair (the exit wheel; hidden at 0).
@@ -171,26 +170,47 @@ namespace UnderPressure.UI
             return clip;
         }
 
-        /// <summary>Shows a blinking warning at the top of the screen with a beep every <paramref name="beepEvery"/>
-        /// seconds; null or empty hides it.</summary>
+        /// <summary>
+        /// A red warning at the top of the screen (e.g. the detection height). Callers may send it every frame; it is
+        /// shown only when it first appears (or changes): it blinks for <see cref="warningShowSeconds"/> with one short
+        /// beep, then goes away even if the condition lasts (user, 2026-11-29: it stayed up and beeped over the Morse
+        /// signal). It shows again only after the text has gone (null) or changed. <paramref name="beepEvery"/> is
+        /// kept for older callers and no longer repeats the beep.
+        /// </summary>
         public void SetWarning(string text, float beepEvery = 2f)
         {
             if (warning == null)
                 return;
             string t = text ?? string.Empty;
-            if (warning.text != t)
-            {
-                warning.text = t;
-                nextBeep = 0f;
-            }
-            if (t.Length == 0)
+            if (t == warningWanted)
                 return;
-            warning.enabled = Mathf.Repeat(Time.unscaledTime, 0.8f) < 0.55f;
-            if (Time.unscaledTime >= nextBeep && warningAudio != null && warningBeep != null)
+            warningWanted = t;
+            if (t.Length == 0)
+                return;   // the shown one runs out on its own
+            warning.text = t;
+            warningUntil = Time.unscaledTime + warningShowSeconds;
+            if (warningAudio != null && warningBeep != null)
             {
+                warningAudio.volume = warningVolume;
                 warningAudio.PlayOneShot(warningBeep);
-                nextBeep = Time.unscaledTime + beepEvery;
             }
+        }
+
+        [Tooltip("How long a red warning stays on screen when it appears, seconds.")]
+        public float warningShowSeconds = 2f;
+        [Tooltip("Warning beep volume (one beep per warning).")]
+        [Range(0f, 1f)] public float warningVolume = 0.16f;
+        string warningWanted = string.Empty;
+        float warningUntil;
+
+        void Update()
+        {
+            if (warning == null)
+                return;
+            bool on = Time.unscaledTime < warningUntil;
+            bool visible = on && Mathf.Repeat(Time.unscaledTime, 0.5f) < 0.36f;   // a quick blink while it is up
+            if (warning.enabled != visible)
+                warning.enabled = visible;
         }
 
         [Header("Hold bar under the crosshair")]

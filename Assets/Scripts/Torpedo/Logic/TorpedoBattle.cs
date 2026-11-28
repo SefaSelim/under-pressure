@@ -85,7 +85,7 @@ namespace UnderPressure.Torpedo.Logic
         public float subSpeed = 2f;
         public float subHoldRange = 95f;           // stops closing in here (its torpedo then needs ~35 s to arrive)
         public float subFirstFire = 8f;
-        public float subFireInterval = 30f;         // user: twice the first 15 s
+        public float subFireInterval = 45f;         // user: 15 s, then doubled to 30, then ×1.5 to 45 (2026-11-29)
 
         // waves
         public float firstWaveDelay = 30f;         // seconds of open sonar before the first wave

@@ -1,6 +1,6 @@
 # Prefabs and scenes → project scripts
 
-Index of commit `566c5e6796` (2026-11-29).
+Index of commit `d67d0cac73` (2026-11-29).
 
 - `Assets/Environment/Underwater/World/Env_SeabedAtmosphere.prefab`: SeabedAtmosphere
 - `Assets/Environment/Underwater/World/Env_SubExterior.prefab`: FollowTarget

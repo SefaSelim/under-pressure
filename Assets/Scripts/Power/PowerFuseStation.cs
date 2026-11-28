@@ -97,6 +97,9 @@ namespace UnderPressure.Power
         [ServerCallback]
         void Update()
         {
+            // The outage counts as running until the power is back (no other mandatory event starts meanwhile).
+            if (puzzle != null)
+                MandatoryEventDirector.SetActive(MandatoryEventId, !puzzle.Powered);
             if (puzzle == null || !puzzle.Powered)
                 return;
             double now = NetworkTime.time;

@@ -520,3 +520,9 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - Merged v0.19-sonar-torpedo (counter-torpedo) and v0.20-ocean-map-handbook (new map, compass, detection warning, crew handbook) on top of v0.18-merge; v0.20's helm hint lines are not shown (labels only).
 - Volume wheels sit around the hatch wheel and open counter-clockwise; the exit wheel turns while the left mouse button is held, with a bar under the crosshair.
 - Tutorial radio uses the team's recorded Russian lines (converted from Opus to WAV; continuation parts joined). Torpedo voice lines are in `Assets/Audio/Torpedo/Voice/`, unused yet.
+
+## 2026-11-29 02:21 (UTC+3) — Event spacing, torpedo rate, brief warnings
+
+- No mandatory event starts while another is running (power out, wire fault, torpedo wave); after it ends a random 15–35 s calm, plus the old 60 s between starts. Each event's own timer is unchanged.
+- The American submarine fires every 45 s (was 30).
+- The red top-of-screen warning shows once for 2 s with one quiet beep per new stage.

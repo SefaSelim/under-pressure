@@ -170,6 +170,8 @@ namespace UnderPressure.Wire
             if (puzzle.PendingReset && now >= resetAt)
                 ServerReset();
 
+            // The fault counts as running until the wires are fixed (no other mandatory event starts meanwhile).
+            MandatoryEventDirector.SetActive(MandatoryEventId, puzzle.FaultActive);
             if (puzzle.FaultActive || !schedule.IsDue(now))
                 return;
             if (!Powered)

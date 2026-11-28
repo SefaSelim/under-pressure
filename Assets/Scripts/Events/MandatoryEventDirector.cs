@@ -6,8 +6,10 @@ namespace UnderPressure.Events
 {
     /// <summary>
     /// Keeps mandatory events apart (MAIN_GDD › Zorunlu eventler): after one mandatory event starts (the power cut, the
-    /// American sonar's code change, and every later event of that kind), no other one may start for at least
-    /// <see cref="minGapSeconds"/>. A due event asks <see cref="CanBegin"/> every frame and waits until it may start.
+    /// American sonar's code change, the helm wire fault, a torpedo wave), no other one may start for at least
+    /// <see cref="minGapSeconds"/>; while one is still running none may start, and after it ends a random calm of
+    /// <see cref="calmMinSeconds"/>..<see cref="calmMaxSeconds"/> follows. A due event asks <see cref="CanBegin"/> every
+    /// frame and waits until it may start; stations report running events with <see cref="SetActive"/>.
     /// </summary>
     /// <remarks>
     /// Server only: events are decided on the server, so only the server consults it; clients never read it.
@@ -20,6 +22,10 @@ namespace UnderPressure.Events
     {
         [Tooltip("Seconds that must pass after one mandatory event starts before another may start.")]
         [Min(0f)] public float minGapSeconds = 60f;
+        [Tooltip("After the running event ends (power back, wires fixed, torpedo wave over), a quiet time drawn at " +
+                 "random in this range must pass before the next one may start, seconds.")]
+        [Min(0f)] public float calmMinSeconds = 15f;
+        [Min(0f)] public float calmMaxSeconds = 35f;
 
         public static MandatoryEventDirector Instance { get; private set; }
 
@@ -37,7 +43,7 @@ namespace UnderPressure.Events
             if (Instance != null && Instance != this)
                 Debug.Log("[Events] a newer MandatoryEventDirector takes over.", this);
             Instance = this;
-            gate = new MandatoryEventGate(minGapSeconds);
+            gate = new MandatoryEventGate(minGapSeconds, calmMinSeconds, calmMaxSeconds, System.Environment.TickCount);
         }
 
         void OnDestroy()
@@ -56,14 +62,30 @@ namespace UnderPressure.Events
             MandatoryEventDirector d = Instance;
             if (d == null || d.gate == null)
                 return true;
-            bool ok = d.gate.CanBegin(Now);
+            bool ok = d.gate.CanBegin(Now, id);
             if (!ok && d.waitingLogged != id)
             {
                 d.waitingLogged = id;
-                Debug.Log($"[Events] '{id}' is due but waits {d.gate.SecondsUntilAllowed(Now):F1} s " +
-                          $"('{d.gate.LastEventId}' started {Now - d.gate.LastBeginTime:F1} s ago).");
+                Debug.Log($"[Events] '{id}' is due but waits: {d.gate.ActiveCount} event(s) running, gaps " +
+                          $"{d.gate.SecondsUntilAllowed(Now, id):F1} s ('{d.gate.LastEventId}' started " +
+                          $"{Now - d.gate.LastBeginTime:F1} s ago).");
             }
             return ok;
+        }
+
+        /// <summary>
+        /// A station reports whether its event is still running (power out, wires faulty, torpedo wave on); call it
+        /// every frame on the server. While one runs no other may start; after it ends a short random calm follows.
+        /// </summary>
+        public static void SetActive(string id, bool running)
+        {
+            MandatoryEventDirector d = Instance;
+            if (d == null || d.gate == null)
+                return;
+            bool was = d.gate.IsActive(id);
+            d.gate.SetActive(id, running, Now);
+            if (was && !running && d.gate.ActiveCount == 0)
+                Debug.Log($"[Events] '{id}' is over; calm for {d.gate.CurrentCalm:F0} s before the next event.");
         }
 
         /// <summary>Records that a mandatory event started now (forced starts record too).</summary>

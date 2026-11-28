@@ -173,6 +173,8 @@ namespace UnderPressure.Torpedo
             float heading = SubHeading;
             bool live = SonarLive;
             battle.Tick(Time.deltaTime, sub, heading, live);
+            // A wave counts as running until its last enemy is gone (no other mandatory event starts meanwhile).
+            MandatoryEventDirector.SetActive(MandatoryEventId, battle.WaveActive);
             if (live && battle.WaveDue && MandatoryEventDirector.CanBegin(MandatoryEventId))
             {
                 MandatoryEventDirector.MarkBegun(MandatoryEventId);

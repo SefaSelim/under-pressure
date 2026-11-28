@@ -32,7 +32,7 @@ MonoBehaviour:
     subSpeed: 2
     subHoldRange: 95
     subFirstFire: 8
-    subFireInterval: 30
+    subFireInterval: 45
     firstWaveDelay: 30
     waveGapMin: 60
     waveGapMax: 75

@@ -573,3 +573,8 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 | `Scripts/Player/PlayerInteractor.cs` | helm label + v0.20 detection warning; v0.20 helm hints not shown |
 | `Audio/Tutorial/Voice/TUT_*.wav` | team recordings (Opus originals in `Source~/telsiz_rus_ogg`) |
 | `Audio/Torpedo/Voice/` | five recorded torpedo lines, not used yet |
+
+| Script (2026-11-29, event spacing) | What changed |
+|---|---|
+| `Scripts/Events/Logic/MandatoryEventGate.cs` | running events + random calm after the last ends |
+| `Scripts/Events/MandatoryEventDirector.cs` | `SetActive(id, running)`; calm range fields; stations Power, Wire, Torpedo report running |

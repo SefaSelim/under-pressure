@@ -88,5 +88,77 @@ namespace UnderPressure.Power.Tests
             Assert.IsFalse(gate.CanBegin(165d), "forced start restarts the gap");
             Assert.IsTrue(gate.CanBegin(170d));
         }
+
+        [Test]
+        public void RunningEvent_BlocksOthersUntilItEnds()
+        {
+            var gate = new MandatoryEventGate(60d, 20d, 20d);
+            gate.TryBegin("power", 100d);
+            gate.SetActive("power", true, 100d);
+
+            Assert.IsFalse(gate.CanBegin(400d, "wire"), "the outage is still running");
+            Assert.IsTrue(gate.CanBegin(400d, "power"), "an event does not block itself");
+
+            gate.SetActive("power", false, 400d);
+            Assert.AreEqual(400d, gate.LastEndTime);
+            Assert.AreEqual(0, gate.ActiveCount);
+        }
+
+        [Test]
+        public void AfterRunningEventEnds_CalmMustPassBeforeNext()
+        {
+            var gate = new MandatoryEventGate(60d, 20d, 20d);
+            gate.TryBegin("power", 100d);
+            gate.SetActive("power", true, 100d);
+            gate.SetActive("power", false, 300d);
+
+            Assert.IsFalse(gate.CanBegin(319.9d, "wire"));
+            Assert.AreEqual(20d, gate.SecondsUntilAllowed(300d, "wire"), 1e-9);
+            Assert.IsTrue(gate.TryBegin("wire", 320d));
+        }
+
+        [Test]
+        public void Calm_IsDrawnInsideItsRangeAtEveryEnd()
+        {
+            var gate = new MandatoryEventGate(0d, 15d, 35d, seed: 7);
+            double min = double.MaxValue, max = double.MinValue;
+            for (int i = 0; i < 200; i++)
+            {
+                gate.SetActive("wave", true, i * 100d);
+                gate.SetActive("wave", false, i * 100d + 10d);
+                min = System.Math.Min(min, gate.CurrentCalm);
+                max = System.Math.Max(max, gate.CurrentCalm);
+            }
+            Assert.GreaterOrEqual(min, 15d);
+            Assert.LessOrEqual(max, 35d);
+            Assert.Greater(max - min, 10d, "the calm varies, it is not one fixed value");
+        }
+
+        [Test]
+        public void TwoRunningEvents_CalmStartsOnlyWhenBothEnd()
+        {
+            var gate = new MandatoryEventGate(0d, 10d, 10d);
+            gate.SetActive("power", true, 0d);
+            gate.SetActive("wire", true, 5d);
+            gate.SetActive("power", false, 50d);
+
+            Assert.IsTrue(double.IsNaN(gate.LastEndTime), "the wire fault still runs");
+            Assert.IsFalse(gate.CanBegin(100d, "radio"));
+
+            gate.SetActive("wire", false, 120d);
+            Assert.IsFalse(gate.CanBegin(129d, "radio"));
+            Assert.IsTrue(gate.CanBegin(130d, "radio"));
+        }
+
+        [Test]
+        public void RepeatedSetActive_IsIgnored()
+        {
+            var gate = new MandatoryEventGate(0d, 10d, 10d);
+            gate.SetActive("wave", false, 5d);
+            Assert.IsTrue(double.IsNaN(gate.LastEndTime), "ending an event that never ran records nothing");
+            gate.SetActive("wave", true, 10d);
+            gate.SetActive("wave", true, 11d);
+            Assert.AreEqual(1, gate.ActiveCount);
+        }
     }
 }

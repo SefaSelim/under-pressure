@@ -1,62 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2539408810645584490
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2915546909197639888}
-  - component: {fileID: 6487523291318297845}
-  m_Layer: 0
-  m_Name: ViewArms
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2915546909197639888
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2539408810645584490}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 719700701433155279}
-  m_Father: {fileID: 4299335434910226184}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6487523291318297845
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2539408810645584490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4fc3fa960305594eabbfbcf3d177735, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Player.ViewArmsSway
-  motor: {fileID: 2200458267932316114}
-  offset: {x: 0, y: 0, z: 0}
-  rotationOffset: {x: 0, y: 0, z: 0}
-  bobAmount: {x: 0.01, y: 0.012}
-  stepsPerMetre: 1.35
-  runBobScale: 1.6
-  bobRoll: 0.8
-  swayPerDegPerSec: 0.012
-  swayMax: 4
-  swayFollow: 9
-  breathAmount: 0.0025
-  breathRate: 0.35
 --- !u!1 &3424568610595032649
 GameObject:
   m_ObjectHideFlags: 0
@@ -70,6 +13,7 @@ GameObject:
   - component: {fileID: 3267170722352620026}
   - component: {fileID: 2200458267932316114}
   - component: {fileID: 5547990692467747319}
+  - component: {fileID: 3740041596016544928}
   - component: {fileID: 4261669043938138141}
   m_Layer: 0
   m_Name: Player
@@ -178,8 +122,23 @@ MonoBehaviour:
   animator: {fileID: 4179085319169233192}
   bodyRenderers:
   - {fileID: 93910015221989264}
-  armsRenderer: {fileID: 1853177530070742432}
   speedSmoothing: 10
+--- !u!114 &3740041596016544928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3424568610595032649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1040504aaec0134aa1288e6f847d646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Player.PlayerInteractor
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  helmColliderName: HelmStation
 --- !u!114 &4261669043938138141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,89 +201,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.6206625, z: 0.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2915546909197639888}
+  m_Children: []
   m_Father: {fileID: 8810079204250745006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1042119890845608228
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2915546909197639888}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 4dde2d7631301214880b3d74744bfdb9, type: 2}
-    - target: {fileID: 919132149155446097, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-      propertyPath: m_Name
-      value: Submariner_ViewArms
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
---- !u!4 &719700701433155279 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-  m_PrefabInstance: {fileID: 1042119890845608228}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1853177530070742432 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: dd6eb02cdf8d92e4b921d0e5f1b14343, type: 3}
-  m_PrefabInstance: {fileID: 1042119890845608228}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7536072888573586617
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -408,6 +287,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5266727263430065884}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4920784089589587128}
   m_SourcePrefab: {fileID: 100100000, guid: 7f31652206448294089e160aa278b8cc, type: 3}
 --- !u!137 &93910015221989264 stripped
 SkinnedMeshRenderer:
@@ -441,6 +323,22 @@ MonoBehaviour:
   headWeight: 0.8
   clampWeight: 0.6
   followSpeed: 12
+--- !u!114 &4920784089589587128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7229662291064279528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49668a7a4f632644c962ffaa302e4e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Player.PlayerHelmIK
+  motor: {fileID: 2200458267932316114}
+  blendSpeed: 6
+  rotationWeight: 0.85
+  elbowHint: {x: 0.35, y: -0.35, z: -0.25}
 --- !u!4 &8007183672092134226 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7f31652206448294089e160aa278b8cc, type: 3}

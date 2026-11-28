@@ -1,6 +1,6 @@
 # Under Pressure — Ana GDD
 
-**Son güncelleme:** 2026-11-28 05:25 (UTC+3)
+**Son güncelleme:** 2026-11-28 06:07 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -43,7 +43,9 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Su altı ortamı çok karanlık, koyu mavi-yeşildir ama dümdüz siyah değildir: yukarı bakınca uzaktaki yüzeyden sızan soluk camgöbeği ışık, yavaşça kayan koyu dalga lekeleri ve hafif ışık hüzmeleri görünür; yatay ve aşağı bakınca su neredeyse siyah bir derinliğe döner. Dışarıdaki her şey yaklaşık 12 metreden sonra suya karışmaya başlar ve 70 metrede tamamen kaybolur; böylece uzak kayalıklar katman katman silüet olarak okunur. Kabinin içi bu sisten etkilenmez.
 
-🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer. Rota, sürüş ve geçit kuralları henüz yoktur; bu yalnızca çevredir.
+🟡 Başlangıç bölgesi dik kayalıklı bir kanyonun içindedir: iki yanda gövdeden 9–12 m uzakta yükselen duvarlar, yaklaşık 45–50 m ileride iki kaya payandasının çerçevelediği geniş bir açıklık, daha ileride üstte bir kaya rafı ve onun altına inen bir hendek, zeminde kum ve kayalar. Arkaya bakınca da kanyon sürer.
+
+🟡 Kanyon ileriye doğru yaklaşık 1,3 km uzar (3 m/s ile 7 dakika kadar): yumuşak sol ve sağ kıvrımlarla dolanan, 18–34 m genişliğinde bir koridor. Arada bir 13–15 m'ye daralan boğazlar ve hemen ardından iki kaya payandasının oluşturduğu kapılar, dış kıvrımlarda yükselen uzun kaya silüetleri, gövdenin çok üstünde kalan kaya çıkıntıları ve dar şeridin dışında kalan kaya tarlaları vardır. Rotanın ortası boştur; doğru yöne gidilirse gövde hiçbir yerde kayaya değmez. Balık sürüleri, denizanaları ve büyük balıklar rota boyunca tekrar eder. Kayalara çarpma henüz yoktur: denizaltı kayanın içinden geçebilir (çarpışma ve hasar sonraki iş).
 
 🟡 Pruvada dışarıdaki suya bakan iki projektör ve geniş, zayıf bir dolgu ışığı vardır; dümenci önündeki kaya yüzlerini bu ışıkta görür. Pruvanın altından ve kıçtan arada bir kabarcık öbekleri yükselir.
 
@@ -55,7 +57,13 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ## Sürüş, takip ve kısa arızalar
 
-⬜ Dümenci yönü ve derinliği ayarlayarak kayalıkların arasından geçer. Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
+🟡 Denizaltı gerçekten ilerler: sabit 3 m/s ile dümdüz gider; şimdilik yalnızca sağa-sola dönülür. Derinlik ve hız ayarı sonra gelecek.
+
+🟡 Dümene geçmek için oyuncu dümene bakar; ekranda "E — Dümen" yazar, E'ye basınca dümenin arkasına geçer. Dümen başkası tarafından tutuluyorsa "Dümen dolu" yazar. Dümendeyken yürüyemez, bakışı ön cama ve dümene sabittir; fareyi sağa-sola kaydırarak direksiyonu çevirir. Direksiyon kendiliğinden ortalanmaz, en fazla 135° döner; tam kırıldığında denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla orantılıdır). E'ye tekrar basınca dümeni bırakır ve yürümeye döner. Dümeni bir anda yalnızca bir oyuncu tutar; dümendeki oyuncu oyundan çıkarsa dümen boşalır.
+
+🟡 Dümendeki oyuncu kendi kollarını görmez; yalnızca bilekten sonrası, iki eldivenli eli direksiyonun jantını saat 10 ve 2 yönünden kavramış görünür ve direksiyonla birlikte döner. Diğer oyuncu ise dümenciyi tam vücut görür; iki eli aynı noktalarda, bilekleri aynı yerde direksiyondadır.
+
+⬜ Dümenci derinliği ayarlayarak kayalıkların arasından geçer. Mürettebat bir Amerikan torpidosundan manevrayla kaçabilir veya temas ekranını ve kapaklı ön konsol düğmesini birlikte kullanarak torpidoyu patlatabilir.
 
 ⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen alarmı yaklaşık 90 saniyede bir, düz bir kesitte gelir. Denizaltı son yönünde ve derinliğinde süzülürken iki oyuncu ayrı kolları aynı anda tutarak tüpü boşaltır. Alarm ışığı ve ibre sonucu birlikte gösterir.
 
@@ -67,7 +75,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Oyuncular birinci şahıs bakışla kabinde yürür: WASD ile yürür, fare ile bakar. Shift basılı tutulursa koşar (yürüme 2 m/s, koşma 4 m/s); koşarken aynı yürüme animasyonu iki kat hızlı oynar. Zıplama yoktur. Esc imleci serbest bırakır, tıklayınca bakış geri gelir. Host sonarın yanında başlar, arkadaşı kural kitabının yanında.
 
-🟡 Oyuncu kendi gövdesini görmez; ekranın altında her zaman kendi ön kollarını ve eldivenlerini görür (alt köşelerden içeri uzanır, eller önde). Kollar yürürken adımlarla hafifçe sallanır, koşarken daha belirgin sallanır, bakış hızla dönünce biraz geriden gelir, dururken nefesle çok az oynar. Gövdesinin gölgesi yine düşer. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
+🟡 Oyuncu birinci şahısta hiçbir uzvunu görmez (kol, el, gövde yok; dümen tutarken eller hariç). Gövdesinin gölgesi yine düşer. Ekranın ortasında büyükçe, keçeli kalemle çizilmiş gibi kenarları hafif düzensiz, kirli beyaz, düz yuvarlak bir nişangâh vardır; kullanılabilir bir şeye bakınca altında kısa bir yazı çıkar. Dümendeyken nişangâh gizlenir. Diğer oyuncuyu ise tam vücut, yürüme ve durma animasyonlarıyla görür; diğer oyuncunun başı ve göğsü baktığı yöne döner.
 
 🟡 Oyuncu karakteri koruyucu tulumlu, kukuletalı ve iki camlı gaz maskeli bir Sovyet denizaltıcısıdır: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
 
@@ -89,3 +97,4 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - 2026-11-28 03:22 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcının sahnede yaptığı dümen ve dinleme istasyonu düzenlemeleri kaydedildi; kaldırılan kontrollerin kuralları açık soru olarak yazıldı.
 - 2026-11-28 04:48 (UTC+3) — SefaSelim (Claude Code, Codex'in yarım işiyle) — Oyuncu karakteri koruyucu tulumlu, gaz maskeli denizaltıcıyla değiştirildi; durma ve yürüme animasyonları yenilendi. Ağ altyapısı aynı.
 - 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: kollar her zaman ekranda ve yürürken sallanır (açık soru kapandı); Shift ile koşma eklendi (4 m/s, yürüme animasyonu 2 kat hızlı).
+- 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: birinci şahısta uzuvlar tamamen kaldırıldı, ortada keçeli kalem görünümlü yuvarlak nişangâh; denizaltı sabit 3 m/s ilerler, E ile dümene geçilip fareyle sağa-sola dönülür; dümende yalnızca eller direksiyonda görünür, diğer oyuncu tam vücudu aynı tutuşla görür; kanyon ileriye ~1,3 km uzatıldı. Koşma kalır. Kaya çarpışması henüz yok.

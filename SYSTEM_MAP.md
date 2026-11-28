@@ -68,3 +68,18 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 | `Scripts/Editor/UnderPressureSetup.cs` | + `RunSpeed`, run child in the blend tree, `ViewArms` (Submariner_ViewArms.fbx) instead of `ArmsFP` |
 
 `Assets/Characters/Submariner/Source~/build_view_arms.py` rebuilds `Submariner_ViewArms.fbx` from `Submariner.blend` (WRIST / FOREARM_DIR / HAND_DIR set the on-screen layout).
+
+## 2026-11-28 — Helm drive and crosshair
+
+| Script | What it does |
+|---|---|
+| `Scripts/Submarine/SubmarineDrive.cs` | scene NetworkBehaviour; server-owned SyncVars `heading`, `position`, `wheel`, `helmOwner`; integrates the virtual pose, applies the inverse to `Env_UnderwaterWorld`, moves world-space particles to custom space; `CmdTakeHelm` / `CmdLeaveHelm` / `CmdSteer` (no authority, owner-checked) |
+| `Scripts/Submarine/SubmarineDriveSettings.cs` | ScriptableObject: speed, turn rate, wheel limits, interact distance, seat values (`Settings/Gameplay/SubmarineDriveSettings.asset`) |
+| `Scripts/Submarine/HelmWheel.cs` | finds the wheel parts by name, measures rim centre/axis/radius, turns them by the visual wheel; grips, stand point, local pilot hands (`Submariner_HelmHands.fbx`), `wristOffset` |
+| `Scripts/Player/PlayerInteractor.cs` | local player: helm prompt raycast, E to take/leave, mouse X → wheel, seats/unseats `PlayerMotor` |
+| `Scripts/Player/PlayerHelmIK.cs` | on Body: both hand IK goals to the helm grips (wrist offset) while this player is the pilot |
+| `Scripts/UI/CrosshairHUD.cs` | runtime overlay canvas: marker crosshair and prompt line |
+| `Scripts/Player/PlayerMotor.cs` | + seated mode (`EnterSeat`, `ExitSeat`, `LookDeltaX`) |
+| `Environment/Underwater/Editor/UnderwaterWorldBuilder.Corridor.cs` | procedural 1.3 km canyon corridor, seabed tiles, route life |
+
+Authority: the server owns heading, position, wheel and the helm owner; the pilot sends wheel values (about 20 Hz, unreliable); every peer moves its own copy of the environment. Removed: `ViewArmsSway.cs`.

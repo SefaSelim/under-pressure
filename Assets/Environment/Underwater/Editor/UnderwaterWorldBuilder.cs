@@ -16,7 +16,7 @@ using UnityEngine.Rendering;
 
 namespace UnderPressure.EditorTools
 {
-    public static class UnderwaterWorldBuilder
+    public static partial class UnderwaterWorldBuilder
     {
         const string Root = "Assets/Environment/Underwater";
         const string WorldDir = Root + "/World";
@@ -74,10 +74,9 @@ namespace UnderPressure.EditorTools
             new Piece("Opening", "B_R", Kind.Buttress, 14.5f, 12, 52, 9, 38, 11, -18, 0.6f),
             new Piece("Opening", "B_Rfoot", Kind.Buttress, 11, -2.5f, 50, 5, 9, 8, -22, 0.7f),
             new Piece("Shelf", "Sh_Wall", Kind.Slab, 21, 7, 80, 8, 40, 24, -4, 0.5f),
-            new Piece("Shelf", "Sh_Slab", Kind.Shelf, 6, 4.75f, 80, 26, 3.5f, 18, -6, 0.55f),
-            new Piece("Shelf", "Sh_Lip", Kind.Shelf, 4, 3.6f, 71.5f, 18, 1.5f, 2, -6, 0.7f),
+            new Piece("Shelf", "Sh_Slab", Kind.Shelf, 6, 11.5f, 80, 26, 3.5f, 18, -6, 0.55f),
+            new Piece("Shelf", "Sh_Lip", Kind.Shelf, 4, 10.3f, 71.5f, 18, 1.5f, 2, -6, 0.7f),
             new Piece("Shelf", "Sh_LeftWall", Kind.Slab, -18, 7, 82, 6, 40, 22, 6, 0.5f),
-            new Piece("Shelf", "T_Turn", Kind.Slab, 4, 8, 98, 34, 42, 6, -35, 0.45f),
             new Piece("Boulders", "Bo01", Kind.Boulder, -7.5f, -5.4f, 16, 3, 3, 3.5f, 30, 0.7f),
             new Piece("Boulders", "Bo02", Kind.Boulder, -8.5f, -5.6f, 19, 2, 2, 2.2f, 110, 0.8f),
             new Piece("Boulders", "Bo03", Kind.Boulder, 7.5f, -5.2f, 26, 4, 4, 3.5f, 60, 0.7f),
@@ -155,6 +154,9 @@ namespace UnderPressure.EditorTools
                     AddRenderer(Group(p.group), p.name, mesh, mat, p.c, p.yaw,
                         p.group == "Silhouettes" ? ShadowCastingMode.Off : ShadowCastingMode.On);
                 }
+
+                // The canyon ahead (~1.3 km), with its own life along the route.
+                BuildCorridor(world.transform, Group, rockMat, seabedMat, fishMesh, fishMat, bigFishMat, jellyMesh, jellyMat);
 
                 // Sea life.
                 var life = Group("Life");
@@ -376,7 +378,7 @@ namespace UnderPressure.EditorTools
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var r = go.AddComponent<MeshRenderer>();
             r.sharedMaterial = mat; r.shadowCastingMode = shadows; r.receiveShadows = true;
-            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            // Not static: the whole environment moves past the submarine at runtime (SubmarineDrive).
         }
 
         static void AddSchool(Transform parent, string name, Mesh mesh, Material mat, Vector3 pos, Vector3 area, int count, int seed)

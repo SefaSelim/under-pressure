@@ -1,6 +1,6 @@
 # UI: HUD, menus, lobby, settings, panels (`ui`)
 
-Index of commit `c5b7879437` (2026-11-28).
+Index of commit `387ac598b6` (2026-11-28).
 
 uGUI built in code (UIFactory, UiBuild, UiTheme, Synty HUD prefabs), main menu, lobby, in-game HUD, loading screen, settings and controls windows, bars and gauges, nameplates.
 

@@ -52,6 +52,9 @@ Shader "UnderPressure/Sky_Env_Underwater"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            // Set globally by SubmarineDrive: the submarine's heading in degrees (the world turns around it).
+            float _UP_WorldYaw;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _DeepColor, _HorizonColor, _ShallowColor, _GlowColor;
                 float4 _GlowDir;
@@ -152,6 +155,10 @@ Shader "UnderPressure/Sky_Env_Underwater"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float3 d = normalize(i.dirWS);
+                // Rotate the view direction into the world's frame (the world turns by -heading around the sub).
+                float yawRad = radians(_UP_WorldYaw);
+                float cy = cos(yawRad), sy = sin(yawRad);
+                d.xz = float2(d.x * cy + d.z * sy, -d.x * sy + d.z * cy);
                 float t = _Time.y;
 
                 // Vertical gradient: deep -> horizon -> shallow.

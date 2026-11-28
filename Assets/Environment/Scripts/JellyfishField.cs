@@ -17,6 +17,8 @@ namespace UnderPressure.Sea
         public float driftSpeed = 0.12f;
         public Transform hull;
         public int seed = 21;
+        [Tooltip("Not drawn farther than this from the camera, metres.")]
+        public float cullDistance = 120f;
 
         Vector3[] _home;
         float[] _size, _noise;
@@ -45,6 +47,7 @@ namespace UnderPressure.Sea
         {
             if (jellyMesh == null || material == null || _home == null || _home.Length != count) return;
             _time += SeaLifeUtil.Step(ref _lastTime);
+            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             Transform h = SeaLifeUtil.FindHull(hull);
             float t = _time * driftSpeed;
             for (int i = 0; i < count; i++)

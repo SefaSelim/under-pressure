@@ -18,6 +18,8 @@ namespace UnderPressure.Sea
         public float depthWave = 2.5f;
         public Transform hull;
         public int seed = 7;
+        [Tooltip("Not drawn farther than this from the camera, metres (loops are up to ~30 m across).")]
+        public float cullDistance = 140f;
 
         float[] _radiusX, _radiusZ, _period, _phase, _size, _height, _dir;
         Vector3[] _offset;
@@ -58,6 +60,7 @@ namespace UnderPressure.Sea
         {
             if (fishMesh == null || material == null || _size == null || _size.Length != count) return;
             _time += SeaLifeUtil.Step(ref _lastTime);
+            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             Transform h = SeaLifeUtil.FindHull(hull);
             var rp = new RenderParams(material) { shadowCastingMode = ShadowCastingMode.On, receiveShadows = true, layer = gameObject.layer };
             for (int i = 0; i < count; i++)
@@ -67,7 +70,7 @@ namespace UnderPressure.Sea
                 // Keep the loop clear of the hull: lift the fish out along the push direction.
                 p += SeaLifeUtil.HullPush(h, p, 4f) * 4f;
                 Vector3 v = ahead - p;
-                Quaternion rot = Quaternion.LookRotation(v.sqrMagnitude > 1e-5f ? v.normalized : transform.forward, Vector3.up);
+                Quaternion rot = Quaternion.LookRotation(v.sqrMagnitude > 1e-5f ? v.normalized : transform.forward, transform.up);
                 Graphics.RenderMesh(rp, fishMesh, 0, Matrix4x4.TRS(p, rot, Vector3.one * _size[i]));
             }
         }

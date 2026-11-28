@@ -51,6 +51,15 @@ namespace UnderPressure.Sea
             return away / d * ((limit - d) / margin);
         }
 
+        // Distance culling for draw-only life: far from the camera (or the scene view camera) means skip.
+        public static bool Culled(Vector3 worldPos, float distance)
+        {
+            Camera cam = Camera.main;
+            if (cam == null || !Application.isPlaying)
+                return false;   // always draw in edit mode
+            return (cam.transform.position - worldPos).sqrMagnitude > distance * distance;
+        }
+
         // Time step that also works in edit mode (where Time.deltaTime is not meaningful).
         public static float Step(ref double lastTime)
         {

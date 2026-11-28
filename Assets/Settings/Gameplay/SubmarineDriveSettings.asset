@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16ec0d035095013469bdc38dc5b752e5, type: 3}
+  m_Name: SubmarineDriveSettings
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.SubmarineDriveSettings
+  forwardSpeed: 3
+  maxTurnRate: 10
+  wheelMax: 135
+  wheelPerPixel: 0.25
+  steerSendInterval: 0.05
+  interactDistance: 2.2
+  seatedPitch: 14
+  standBehindWheel: 0.55
+  correctionRate: 3

@@ -2645,7 +2645,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6cc9ca1a70850bf4c8057f3e5f95ee81, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Environment.FollowTarget
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Sea.FollowTarget
   target: {fileID: 0}
   targetName: UnderPressure_Submarine
 --- !u!1 &7703321131652910759

@@ -1,4 +1,5 @@
-// A school of small fish: boids-lite (cohesion toward a slowly wandering point, separation, alignment,
+// A school of small fish (simulated in this object's local space, so it travels with the environment root
+// when the world moves past the submarine): boids-lite (cohesion toward a slowly wandering point, separation, alignment,
 // keep inside an area, steer around the submarine hull). Drawn with one instanced call; no GameObject
 // per fish, nothing is moved in the scene, so it is safe to run in edit mode for previews.
 using UnityEngine;
@@ -25,6 +26,8 @@ namespace UnderPressure.Sea
         public float wanderSpeed = 0.07f;
         public Transform hull;
         public int seed = 1;
+        [Tooltip("Not drawn (and not simulated) farther than this from the camera, metres.")]
+        public float cullDistance = 110f;
 
         Vector3[] _pos, _vel;
         float[] _size, _speed;
@@ -42,12 +45,11 @@ namespace UnderPressure.Sea
             _pos = new Vector3[count]; _vel = new Vector3[count];
             _size = new float[count]; _speed = new float[count];
             _matrices = new Matrix4x4[count];
-            Vector3 centre = transform.position;
             for (int i = 0; i < count; i++)
             {
-                // Start packed around the centre, swimming the same general way.
-                _pos[i] = centre + new Vector3(R(rng) * 2f, R(rng) * 1f, R(rng) * 2f);
-                _vel[i] = transform.forward + new Vector3(R(rng), R(rng) * 0.2f, R(rng)) * 0.3f;
+                // Start packed around the centre (local space), swimming the same general way.
+                _pos[i] = new Vector3(R(rng) * 2f, R(rng) * 1f, R(rng) * 2f);
+                _vel[i] = Vector3.forward + new Vector3(R(rng), R(rng) * 0.2f, R(rng)) * 0.3f;
                 _size[i] = Mathf.Lerp(sizeRange.x, sizeRange.y, (float)rng.NextDouble());
                 _speed[i] = Mathf.Lerp(speedRange.x, speedRange.y, (float)rng.NextDouble());
             }
@@ -61,6 +63,7 @@ namespace UnderPressure.Sea
         {
             if (fishMesh == null || material == null || _pos == null || _pos.Length != count) return;
             float dt = SeaLifeUtil.Step(ref _lastTime);
+            if (SeaLifeUtil.Culled(transform.position, cullDistance)) return;
             Transform h = SeaLifeUtil.FindHull(hull);
 
             // A slowly wandering goal inside the area (smooth noise), which the school chases.
@@ -70,7 +73,7 @@ namespace UnderPressure.Sea
                 (Mathf.PerlinNoise(_wanderT, 0.3f) * 2f - 1f) * half.x,
                 (Mathf.PerlinNoise(0.7f, _wanderT) * 2f - 1f) * half.y,
                 (Mathf.PerlinNoise(_wanderT + 5.1f, 9.4f) * 2f - 1f) * half.z);
-            _target = transform.TransformPoint(local);
+            _target = local;
 
             Vector3 centre = Vector3.zero, heading = Vector3.zero;
             for (int i = 0; i < count; i++) { centre += _pos[i]; heading += _vel[i]; }
@@ -90,16 +93,16 @@ namespace UnderPressure.Sea
                     float m = d.sqrMagnitude;
                     if (m < nd2 && m > 1e-5f) steer += d / m * 0.25f;
                 }
-                steer += SeaLifeUtil.HullPush(h, p, 3f) * 6f;       // swerve around the submarine
+                steer += transform.InverseTransformVector(SeaLifeUtil.HullPush(h, transform.TransformPoint(p), 3f)) * 6f; // swerve around the submarine
 
                 Vector3 want = steer.normalized * _speed[i];
                 _vel[i] = Vector3.Lerp(_vel[i], want, 1f - Mathf.Exp(-turnRate * dt));
                 _pos[i] = p + _vel[i] * dt;
 
-                Vector3 v = _vel[i].sqrMagnitude > 1e-4f ? _vel[i] : transform.forward;
-                // Bank a little into turns; keep mostly level like real fish.
-                Quaternion rot = Quaternion.LookRotation(v.normalized, Vector3.up);
-                _matrices[i] = Matrix4x4.TRS(_pos[i], rot, Vector3.one * _size[i]);
+                Vector3 v = _vel[i].sqrMagnitude > 1e-4f ? _vel[i] : Vector3.forward;
+                // Keep mostly level like real fish.
+                Quaternion rot = transform.rotation * Quaternion.LookRotation(v.normalized, Vector3.up);
+                _matrices[i] = Matrix4x4.TRS(transform.TransformPoint(_pos[i]), rot, Vector3.one * _size[i]);
             }
 
             var rp = new RenderParams(material)
@@ -107,7 +110,7 @@ namespace UnderPressure.Sea
                 shadowCastingMode = ShadowCastingMode.Off,
                 receiveShadows = true,
                 layer = gameObject.layer,
-                worldBounds = new Bounds(centre, areaSize + Vector3.one * 10f)
+                worldBounds = new Bounds(transform.TransformPoint(centre), areaSize + Vector3.one * 10f)
             };
             Graphics.RenderMeshInstanced(rp, fishMesh, 0, _matrices, count);
         }

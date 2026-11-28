@@ -35,7 +35,6 @@ namespace UnderPressure.EditorTools
         const float TargetHeight = 1.75f;
         const float WalkSpeed = 2.0f;
         const float RunSpeed = 4.0f;   // Sprint (Shift); the walk clip plays RunSpeed/WalkSpeed times faster
-        const string ViewArmsPath = Folder + "/Submariner_ViewArms.fbx";   // first-person arms, origin at the eye
 
         static readonly string[] ArmBones =
         {
@@ -345,10 +344,8 @@ namespace UnderPressure.EditorTools
         {
             var modelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
             var controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerPath);
-            var viewArmsModel = AssetDatabase.LoadAssetAtPath<GameObject>(ViewArmsPath);
-            var bodyMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
-            if (modelPrefab == null || controller == null || viewArmsModel == null || bodyMaterial == null)
-                return "[4 prefab] FAIL: run steps 1-3 first and build Submariner_ViewArms.fbx (Source~/build_view_arms.py)";
+            if (modelPrefab == null || controller == null)
+                return "[4 prefab] FAIL: run steps 1-3 first";
 
             var root = new GameObject("Player");
             try
@@ -392,23 +389,9 @@ namespace UnderPressure.EditorTools
                 motor.walkSpeed = WalkSpeed;
                 motor.runSpeed = RunSpeed;
 
-                // First-person arms: a separate model (cut from the character in Blender, origin at the eye)
-                // under the camera pivot, so they stay on screen and follow the view; ViewArmsSway adds the bob.
-                var viewArms = new GameObject("ViewArms");
-                viewArms.transform.SetParent(pivot, false);
-                var armsModel = (GameObject)PrefabUtility.InstantiatePrefab(viewArmsModel, viewArms.transform);
-                armsModel.name = "Submariner_ViewArms";
-                armsModel.transform.localPosition = Vector3.zero;
-                // Exported with the axis conversion baked into the mesh (bake_space_transform): +Z forward, +Y up.
-                armsModel.transform.localRotation = Quaternion.identity;
-                armsModel.transform.localScale = Vector3.one;
-                var arms = armsModel.GetComponentInChildren<MeshRenderer>();
-                arms.sharedMaterial = bodyMaterial;
-                arms.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                arms.receiveShadows = true;
-                arms.enabled = false;   // PlayerAvatar turns it on for the local player only
-                var sway = viewArms.AddComponent<ViewArmsSway>();
-                sway.motor = motor;
+                // No first-person limbs (MAIN_GDD): the local player sees only the crosshair; at the helm, the
+                // helm hands are drawn by HelmWheel. The other player sees the full body (hands on the wheel by
+                // PlayerHelmIK while steering).
                 motor.syncDirection = SyncDirection.ClientToServer;
                 motor.syncInterval = 0.05f;
 
@@ -419,7 +402,11 @@ namespace UnderPressure.EditorTools
                 avatar.motor = motor;
                 avatar.animator = animator;
                 avatar.bodyRenderers = new Renderer[] { bodySmr };
-                avatar.armsRenderer = arms;
+
+                // Helm: E at the helm takes it (PlayerInteractor), hands go to the wheel grips (PlayerHelmIK).
+                root.AddComponent<PlayerInteractor>();
+                var helmIK = body.AddComponent<PlayerHelmIK>();
+                helmIK.motor = motor;
 
                 var nt = root.AddComponent<NetworkTransformReliable>();
                 nt.target = root.transform;
@@ -431,12 +418,7 @@ namespace UnderPressure.EditorTools
                 System.IO.Directory.CreateDirectory("Assets/Prefabs");
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath, out bool ok);
                 AssetDatabase.ImportAsset(PrefabPath, ImportAssetOptions.ForceUpdate);
-                var saved = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-                var savedArms = saved != null ? saved.GetComponent<PlayerAvatar>().armsRenderer : null;
-                var savedFilter = savedArms != null ? savedArms.GetComponent<MeshFilter>() : null;
-                if (savedFilter == null || savedFilter.sharedMesh == null)
-                    return "[4 prefab] FAIL: view arms mesh reference missing after save";
-                return $"[4 prefab] {(ok ? "saved" : "FAIL")} {PrefabPath}, eye {eyeY:F2} m, view arms tris {savedFilter.sharedMesh.triangles.Length / 3}, walk {WalkSpeed} / run {RunSpeed} m/s";
+                return $"[4 prefab] {(ok ? "saved" : "FAIL")} {PrefabPath}, eye {eyeY:F2} m, no first-person limbs, walk {WalkSpeed} / run {RunSpeed} m/s";
             }
             finally
             {

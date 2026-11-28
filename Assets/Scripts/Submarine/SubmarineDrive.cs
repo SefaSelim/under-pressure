@@ -53,6 +53,8 @@ namespace UnderPressure.SubmarineSystems
         [Header("Hull collision")]
         [Tooltip("Groups under the environment root that get no collision (fish, volumes).")]
         public string[] collisionSkipGroups = { "Life", "Env_Underwater_Volume" };
+        [Tooltip("Groups that are the sea floor: they keep their real (concave) shape; every other rock collides as its convex hull.")]
+        public string[] collisionFloorGroups = { "Seabed" };
         [Tooltip("Plays the hull impact sound and camera shake on every peer. Found on this object when empty.")]
         public HullImpactFeel impactFeel;
 
@@ -85,8 +87,15 @@ namespace UnderPressure.SubmarineSystems
         Vector2 simPosition;
         float bankRoll;
         readonly SubmarineCollision collision = new SubmarineCollision();
+        readonly CanyonLane lane = new CanyonLane();
+        Vector3 recoil;
+        float contactMemory;   // knock-back after a hard hit, simulation space, m/s
+        public CanyonLane Lane => lane;
+        /// <summary>Editor checks: deepest overlap of the hull with rock seen after any step, metres.</summary>
+        public float DebugMaxPenetration { get; set; }
         float nextImpactTime;
         float lastTouchTime = -10f;
+        float simClock;
         public SubmarineCollision Collision => collision;
         /// <summary>True while the hull rests against rock (this peer's simulation).</summary>
         public bool Touching { get; private set; }
@@ -134,7 +143,12 @@ namespace UnderPressure.SubmarineSystems
             if (impactFeel == null)
                 impactFeel = GetComponent<HullImpactFeel>();
             if (worldRoot != null && settings != null)
-                collision.Build(worldRoot, SeaLifeUtil.FindRoot(submarineName), collisionSkipGroups, settings.hullMargin);
+            {
+                collision.Build(worldRoot, SeaLifeUtil.FindRoot(submarineName), collisionSkipGroups, collisionFloorGroups, settings.hullMargin,
+                    settings.maxBank + settings.swayRoll * 1.5f, settings.swayPitch);
+                if (collision.Ready)
+                    lane.Build(collision.Physics3D, collision.HullHalfWidth);
+            }
             if (Authoritative && settings != null && speedNotch < 0)
             {
                 speedNotch = Mathf.Clamp(settings.startNotch, 0, settings.NotchCount - 1);
@@ -250,8 +264,13 @@ namespace UnderPressure.SubmarineSystems
         {
             if (settings == null)
                 return;
-            float dt = Time.deltaTime;
+            Step(Time.deltaTime);
+        }
 
+        /// <summary>One simulation step (also called by the Editor checks with a fixed dt to replay 60 fps).</summary>
+        void Step(float dt)
+        {
+            simClock += dt;
             if (Authoritative)
             {
                 if (isServer)
@@ -259,12 +278,12 @@ namespace UnderPressure.SubmarineSystems
                 SubmarineCollision.Result hit = Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
                 // Only a new contact is a hit: pressing on along the rock makes no more sounds.
                 // (Free of the rock for a moment before it; resting against it flickers in and out of contact.)
-                bool newContact = hit.touching && Time.time - lastTouchTime > settings.impactRearm;
+                bool newContact = hit.touching && simClock - lastTouchTime > settings.impactRearm;
                 if (hit.touching)
-                    lastTouchTime = Time.time;
-                if (newContact && hit.impactSpeed >= settings.impactMinSpeed && Time.time >= nextImpactTime)
+                    lastTouchTime = simClock;
+                if (newContact && hit.impactSpeed >= settings.impactMinSpeed && simClock >= nextImpactTime)
                 {
-                    nextImpactTime = Time.time + settings.impactCooldown;
+                    nextImpactTime = simClock + settings.impactCooldown;
                     float strength = Mathf.Clamp01(hit.impactSpeed / Mathf.Max(0.1f, settings.MaxSpeed));
                     if (isServer) RpcHullImpact(strength);
                     else if (impactFeel != null) impactFeel.Play(strength);   // offline
@@ -307,35 +326,111 @@ namespace UnderPressure.SubmarineSystems
 
         SubmarineCollision.Result Integrate(float wheelAngle, int notch, float noseLever, float dt)
         {
+            float oldHeading = simHeading, oldNose = simNose;
+            Vector3 oldPos = new Vector3(simPosition.x, simDepth, simPosition.y);
             simSpeed = Mathf.MoveTowards(simSpeed, settings.NotchSpeed(notch), settings.speedChangeRate * dt);
             float noseGoal = Mathf.Clamp(noseLever, -1f, 1f) * settings.maxNoseAngle;
             simNose = Mathf.MoveTowards(simNose, noseGoal, settings.noseChangeRate * dt);
 
             // Against rock the hull barely moves, but the screw still pushes water over the rudder: it can turn
             // away at the lever's speed instead of being stuck.
-            float steerSpeed = Touching ? Mathf.Max(simSpeed, settings.NotchSpeed(notch)) : simSpeed;
+            // (Resting on rock flickers in and out of contact, so "against rock" lasts a moment after the last touch.)
+            contactMemory = Mathf.Max(0f, contactMemory - dt);
+            float steerSpeed = contactMemory > 0f ? Mathf.Max(simSpeed, settings.NotchSpeed(notch)) : simSpeed;
             simHeading += TurnRate(wheelAngle, steerSpeed) * dt;
 
             // The submarine travels where its bow points: nose up climbs, nose down dives.
             Quaternion rot = HullRotation(simHeading, simNose);
             Vector3 forward = rot * Vector3.forward;
             Vector3 velocity = forward * simSpeed;
-            Vector3 pos = new Vector3(simPosition.x, simDepth, simPosition.y) + velocity * dt;
+            recoil *= Mathf.Exp(-settings.recoilDamping * dt);
+            Vector3 pos = oldPos + (velocity + recoil) * dt;
             pos.y = Mathf.Clamp(pos.y, settings.minDepth, settings.maxDepth);
+            lane.Clamp(ref pos);   // the canyon's sides and ends, also where the wall rocks leave gaps
 
-            // Rocks and the sea floor stop the hull; it slides along them.
+            // Rocks and the sea floor stop the hull; it slides along them. The hull boxes are grown by the largest
+            // visual roll and bob, so the drawn hull never reaches into rock while the collision pose stays steady.
+            // A step is allowed when it leaves the hull no deeper in rock than before (or within the small solver
+            // tolerance): moving or turning away from rock is always possible, moving or turning into it never.
+            float allowed = Mathf.Max(SubmarineCollision.Tolerance,
+                collision.Penetration(oldPos, HullRotation(oldHeading, oldNose)) + 0.002f);
             SubmarineCollision.Result hit = collision.Resolve(ref pos, rot, velocity);
+            bool blocked = collision.Penetration(pos, rot) > allowed;
+            if (blocked || pos.y < settings.minDepth - 0.01f || pos.y > settings.maxDepth + 0.01f || lane.Clamp(ref pos))
+            {
+                // Could not be cleared (a tight corner, or a turn that swings the hull into rock): keep the last
+                // position, and if even that overlaps more with the new heading, keep the old heading too.
+                pos = oldPos;
+                if (collision.Penetration(pos, rot) > allowed && !BackOff(ref pos, rot, forward, allowed))
+                {
+                    simHeading = oldHeading;
+                    simNose = oldNose;
+                    // Wedged across the canyon and the turn will not fit: the hull eases backwards off the rock
+                    // (there is no reverse gear), so turning works again after a moment.
+                    Vector3 back = -forward * settings.wedgeBackSpeed;
+                    if (recoil.sqrMagnitude < back.sqrMagnitude)
+                        recoil = back;
+                    simSpeed = 0f;
+                }
+                hit.touching = true;
+                if (hit.normal == Vector3.zero) hit.normal = -forward;
+            }
             Touching = hit.touching;
             if (hit.touching)
+                contactMemory = 0.5f;
+            if (hit.impactSpeed >= settings.recoilMinSpeed && hit.normal != Vector3.zero)
+            {
+                // A hard hit throws the hull back off the rock (there is no reverse gear) and stops the screw's
+                // push for a moment: the speed starts again from zero, so there is room to turn away.
+                recoil = hit.normal * (settings.recoilBase + settings.recoilPerSpeed * hit.impactSpeed);
+                simSpeed = 0f;
+            }
+            else if (hit.touching)
             {
                 // Head-on the hull stops; at a glancing angle it keeps the part of its speed along the rock.
                 float into = Mathf.Clamp01(Vector3.Dot(forward, -hit.normal));
                 simSpeed = Mathf.Min(simSpeed, settings.NotchSpeed(notch) * Mathf.Sqrt(1f - into * into));
             }
             simPosition = new Vector2(pos.x, pos.z);
-            simDepth = Mathf.Clamp(pos.y, settings.minDepth, settings.maxDepth);
+            simDepth = pos.y;
+#if UNITY_EDITOR
+            DebugMaxPenetration = Mathf.Max(DebugMaxPenetration, collision.Penetration(pos, HullRotation(simHeading, simNose)));
+#endif
             return hit;
         }
+
+
+        /// <summary>
+        /// The bow is wedged (a turn presses it into rock on both sides): back the hull off a little along its length,
+        /// or up/down, so it scrapes free and can turn. Returns false when no nearby pose is clear.
+        /// </summary>
+        bool BackOff(ref Vector3 pos, Quaternion rot, Vector3 forward, float allowed)
+        {
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            Vector3[] dirs =
+            {
+                -forward, Vector3.up, Vector3.down, (-forward + Vector3.up).normalized, (-forward + Vector3.down).normalized,
+                right, -right, (-forward + right).normalized, (-forward - right).normalized, forward,
+            };
+            foreach (float k in BackOffSteps)
+                foreach (Vector3 dir in dirs)
+                {
+                    Vector3 c = pos + dir * k;
+                    if (c.y < settings.minDepth || c.y > settings.maxDepth)
+                        continue;
+                    Vector3 laned = c;
+                    if (lane.Clamp(ref laned))
+                        continue;
+                    if (collision.Penetration(c, rot) <= allowed)
+                    {
+                        pos = c;
+                        return true;
+                    }
+                }
+            return false;
+        }
+
+        static readonly float[] BackOffSteps = { 0.04f, 0.1f, 0.2f, 0.35f, 0.6f, 1f };
 
         /// <summary>The hull's rotation in simulation space (heading, then nose; positive nose = bow down).</summary>
         public static Quaternion HullRotation(float headingDeg, float noseDeg) =>

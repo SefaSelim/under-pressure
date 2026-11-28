@@ -23,8 +23,8 @@ MonoBehaviour:
   maxTurnRate: 10
   maxNoseAngle: 10
   noseChangeRate: 4
-  minDepth: -40
-  maxDepth: 15
+  minDepth: -8
+  maxDepth: 5
   maxBank: 6
   bankResponse: 1.5
   swayRoll: 0.8

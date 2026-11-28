@@ -34,15 +34,15 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("How fast the nose tilts toward the lever's angle, degrees per second.")]
         public float noseChangeRate = 4f;
 
-        [Tooltip("Lowest the submarine can go, metres from the start height (negative = deeper). The sea floor stops it first.")]
-        public float minDepth = -40f;
+        [Tooltip("Lowest the submarine can go, metres from the start height (negative = deeper); keeps the hull a little above the corridor floor.")]
+        public float minDepth = -8f;
 
-        [Tooltip("Highest the submarine can go, metres from the start height (keeps it below the canyon rim).")]
-        public float maxDepth = 15f;
+        [Tooltip("Highest the submarine can go, metres from the start height (keeps it well inside the canyon, below the overhangs).")]
+        public float maxDepth = 5f;
 
         [Header("Hull collision")]
-        [Tooltip("Extra thickness added around the measured hull shape, metres.")]
-        public float hullMargin = 0.1f;
+        [Tooltip("Extra thickness added around the measured hull shape, metres (more than the solver tolerance, 0.05).")]
+        public float hullMargin = 0.15f;
 
         [Tooltip("Slower hits than this (m/s into the rock) make no sound or shake.")]
         public float impactMinSpeed = 0.35f;
@@ -51,7 +51,20 @@ namespace UnderPressure.SubmarineSystems
         public float impactCooldown = 0.8f;
 
         [Tooltip("The hull must be clear of rock this long before touching again counts as a new hit, seconds.")]
-        public float impactRearm = 0.5f;
+        public float impactRearm = 1.5f;
+
+        [Tooltip("A hit at least this fast (m/s into rock) knocks the hull back; slower touches just rest on the rock.")]
+        public float recoilMinSpeed = 1f;
+
+        [Tooltip("Knock-back speed: this much plus recoilPerSpeed × the hit speed, m/s, straight off the rock.")]
+        public float recoilBase = 0.6f;
+        public float recoilPerSpeed = 0.35f;
+
+        [Tooltip("How fast the knock-back dies away, 1/s (distance ≈ knock-back speed / this).")]
+        public float recoilDamping = 1.6f;
+
+        [Tooltip("When a turn is blocked because the hull is wedged against rock, it eases backwards at this speed, m/s.")]
+        public float wedgeBackSpeed = 0.8f;
 
         [Header("Sway and banking (visual)")]
         [Tooltip("Roll into a turn at full lock and reference speed, degrees (also the most it ever banks).")]

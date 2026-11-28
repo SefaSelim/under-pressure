@@ -120,3 +120,12 @@ Authority: the server owns speed notch, nose target, wheel and each control's ho
 | `Scripts/Submarine/SubmarineDrive.cs` | + collision in `Integrate`, `RpcHullImpact`, travel along the nose |
 
 Authority: the server decides hits and sends `RpcHullImpact`; collision runs on every peer for prediction, the server's pose wins.
+
+## 2026-11-28 — Canyon lane and route
+
+| Script | What it does |
+|---|---|
+| `Environment/Scripts/CanyonRoute.cs` | the corridor centreline and widths (seed 4242), shared by `UnderwaterWorldBuilder` and the submarine |
+| `Scripts/Submarine/CanyonLane.cs` | the canyon's sides and ends for the hull centre (walls measured by rays, gaps closed) |
+| `Scripts/Submarine/SubmarineCollision.cs` | + hull as 19 grown boxes, rocks as ~3 m convex chunks, `Penetration`, `Tolerance` |
+| `Scripts/Submarine/SubmarineDrive.cs` | + `Step(dt)`, recoil, no-deeper rule, back-off, lane clamp |

@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `8eb1fcbaa2` (2026-11-28).
+Index of commit `7be80e69f3` (2026-11-28).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -8,7 +8,7 @@ Docs: SYSTEM_MAP.md#player-health-downed-and-cpr-2026-09-18-combat-phase-1 (anch
 
 4 scripts, 1 networked, 469 lines.
 
-### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (116 l, ~1112 tok, rank 7.0)
+### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (116 l, ~1112 tok, rank 6.6)
 What each player looks like. The local player sees no limbs of their own (the full body still casts its shadow) and gets the crosshair HUD; the scene's Main Camera follows their eyes. The other player is drawn in full.
 - types: PlayerAvatar (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, PlayerMotor, SubmarineDrive
@@ -18,7 +18,7 @@ What each player looks like. The local player sees no limbs of their own (the fu
 - worklog: WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no  | WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose | WORKLOG.md:399 2026-11-28 07:53 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Nose travel, hull collision, imp
 - last commit: 2026-11-28
 
-### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (167 l, ~1639 tok, rank 5.5)
+### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (167 l, ~1639 tok, rank 5.1)
 Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the wheel, the notched speed lever and the nose lever.
 - types: PlayerInteractor (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, HelmControlId, IHelmControl, PlayerAvatar, PlayerMotor, SubmarineDrive, SubmarineDriveSettings
@@ -28,7 +28,7 @@ Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the whe
 - worklog: WORKLOG.md:357 2026-11-28 06:32 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon instead of the helm pr | WORKLOG.md:371 2026-11-28 06:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Hand icon replaces the crosshair | WORKLOG.md:390 2026-11-28 07:04 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Sway and banking, speed and nose
 - last commit: 2026-11-28
 
-### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (47 l, ~443 tok, rank 6.5)
+### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (47 l, ~443 tok, rank 6.1)
 Turns the character's head and upper body toward where the player looks (yaw from the body, pitch from pitch), through the Humanoid look-at IK. Sits on the Body (next to the Animator); the Animator layer needs IK Pass on.
 - types: PlayerLookIK (MonoBehaviour) · ns UnderPressure.Player
 - authority: presentation
@@ -39,7 +39,7 @@ Turns the character's head and upper body toward where the player looks (yaw fro
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (139 l, ~1480 tok, rank 13.7)
+### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (139 l, ~1480 tok, rank 12.9)
 First-person walking and looking for the local player: Move/Look from the project-wide Input System actions, a CharacterController with gravity, Sprint (Shift) to run; no jump (MAIN_GDD: Oyuncular ve baglanti).
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar pitch

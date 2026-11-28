@@ -1,19 +1,24 @@
 using System.Collections.Generic;
+using UnderPressure.Sea;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace UnderPressure.SubmarineSystems
 {
     /// <summary>
-    /// Keeps the submarine's hull out of the rocks and the sea floor (MAIN_GDD: Sürüş — kayalar denizaltıyı durdurur).
+    /// Keeps the submarine's hull out of the rocks and the sea floor, and inside the canyon
+    /// (MAIN_GDD: Sürüş — kayalar denizaltıyı durdurur, kanyonun dışına çıkılamaz).
     /// </summary>
     /// <remarks>
     /// The world root is moved every frame, so its rocks are not given colliders in the game scene (hundreds of moving
     /// static colliders, and rocks that could push players). Instead a separate local physics scene holds a still copy
     /// of the environment's collision (one MeshCollider per rock and seabed mesh, at its pose relative to the world
-    /// root, which is the submarine's simulation space) and the hull shapes (a capsule along the hull plus a box for
-    /// the sail/tower, measured from the submarine's renderers). Each step the hull is placed at the simulated pose and
-    /// pushed out of every overlapping collider with <see cref="Physics.ComputePenetration"/>.
+    /// root, which is the submarine's simulation space; rocks as their convex hull, the sea floor as it is) and the hull. The hull is a stack of boxes measured from the
+    /// submarine's renderers: the hull is cut into slices along its length, each slice gets one box for the body and
+    /// one for whatever stands above it (the sail), so the boxes follow the bow and stern taper and cover every plate
+    /// and window. Each step the hull is pushed out of every overlapping collider (<see cref="Physics.ComputePenetration"/>);
+    /// if any overlap is left the caller falls back to the last pose that was clear, so the hull never ends up inside rock.
+    /// The canyon's sides have gaps between the wall rocks; <see cref="CanyonLane"/> closes them.
     /// </remarks>
     public sealed class SubmarineCollision
     {
@@ -24,21 +29,32 @@ namespace UnderPressure.SubmarineSystems
             public float impactSpeed;
             /// <summary>Average push-out direction, simulation space.</summary>
             public Vector3 normal;
+            /// <summary>Some overlap could not be removed (the caller keeps the previous pose).</summary>
+            public bool blocked;
         }
+
+        /// <summary>
+        /// Overlap of the hull boxes the solver accepts, metres. Kept below the boxes' margin around the drawn hull
+        /// (hullMargin), so the visible hull never touches rock; a little slack stops it locking up in tight corners.
+        /// </summary>
+        public const float Tolerance = 0.05f;
+
+        const int Slices = 12;
+        const float BodySplitY = 3.0f;   // renderers centred above this are the sail/tower
 
         Scene scene;
         PhysicsScene physics;
-        readonly List<Collider> hull = new List<Collider>();
-        readonly Collider[] hits = new Collider[64];
-        Vector3 capsuleA, capsuleB;
-        float capsuleRadius;
-        Vector3 towerCenter, towerHalf;
-        bool hasTower;
+        readonly List<BoxCollider> hull = new List<BoxCollider>();
+        readonly Collider[] hits = new Collider[128];
+        Bounds hullBounds;
         public int ColliderCount { get; private set; }
         public bool Ready { get; private set; }
+        public PhysicsScene Physics3D => physics;
+        /// <summary>Half the hull's width (largest box), metres.</summary>
+        public float HullHalfWidth => hullBounds.extents.x;
+        public Bounds HullBounds => hullBounds;
 
-        /// <summary>Builds the collision scene. <paramref name="worldRoot"/> must be at its rest pose or any pose: poses are taken relative to it.</summary>
-        public void Build(Transform worldRoot, Transform submarine, string[] skipGroups, float hullMargin)
+        public void Build(Transform worldRoot, Transform submarine, string[] skipGroups, string[] floorGroups, float hullMargin, float maxRollDeg, float maxBobDeg)
         {
             if (worldRoot == null || submarine == null)
                 return;
@@ -47,6 +63,7 @@ namespace UnderPressure.SubmarineSystems
             physics = scene.GetPhysicsScene();
 
             var skip = new HashSet<string>(skipGroups ?? new string[0]);
+            var floor = new HashSet<string>(floorGroups ?? new string[0]);
             Matrix4x4 toSim = worldRoot.worldToLocalMatrix;
             foreach (MeshFilter mf in worldRoot.GetComponentsInChildren<MeshFilter>(true))
             {
@@ -57,29 +74,93 @@ namespace UnderPressure.SubmarineSystems
                 SceneManager.MoveGameObjectToScene(go, scene);
                 go.transform.SetPositionAndRotation(m.GetPosition(), m.rotation);
                 go.transform.localScale = m.lossyScale;
-                var mc = go.AddComponent<MeshCollider>();
-                mc.sharedMesh = mf.sharedMesh;
-                ColliderCount++;
+                if (InSkippedGroup(mf.transform, worldRoot, floor))
+                {
+                    // The sea floor keeps its real shape.
+                    go.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+                    ColliderCount++;
+                    continue;
+                }
+                // Rocks: a concave mesh has thin fins and nooks the bow can slip through or hook into, and one convex
+                // hull per rock would stand metres in front of a curved wall. So each rock is cut into ~3 m cells and
+                // every cell collides as its own convex hull: tight to the drawn rock, with nothing to hook into.
+                foreach (Mesh chunk in Chunks(mf.sharedMesh))
+                {
+                    var mc = go.AddComponent<MeshCollider>();
+                    mc.convex = true;
+                    mc.sharedMesh = chunk;
+                    ColliderCount++;
+                }
             }
 
-            MeasureHull(submarine, hullMargin);
             var hullGo = new GameObject("C_Hull");
             SceneManager.MoveGameObjectToScene(hullGo, scene);
-            var cap = hullGo.AddComponent<CapsuleCollider>();
-            cap.direction = 2;
-            cap.center = (capsuleA + capsuleB) * 0.5f;
-            cap.radius = capsuleRadius;
-            cap.height = Vector3.Distance(capsuleA, capsuleB) + 2f * capsuleRadius;
-            hull.Add(cap);
-            if (hasTower)
+            hullGo.SetActive(false);   // only used through ComputePenetration with explicit poses; never found by queries
+            foreach (Bounds b in MeasureHull(submarine, hullMargin, maxRollDeg, maxBobDeg))
             {
                 var box = hullGo.AddComponent<BoxCollider>();
-                box.center = towerCenter;
-                box.size = towerHalf * 2f;
+                box.center = b.center;
+                box.size = b.size;
                 hull.Add(box);
+                if (hull.Count == 1) hullBounds = b; else hullBounds.Encapsulate(b);
             }
+            hullGo.SetActive(true);
+            hullGo.transform.position = new Vector3(0f, -10000f, 0f);   // parked far below everything
             Physics.SyncTransforms();
-            Ready = true;
+            Ready = hull.Count > 0;
+        }
+
+        const float ChunkCell = 3f;
+        static readonly Dictionary<Mesh, List<Mesh>> chunkCache = new Dictionary<Mesh, List<Mesh>>();
+
+        /// <summary>
+        /// The mesh's triangles grouped by cell (by their centre), one small mesh per cell. Each triangle also gets a
+        /// copy pushed 5 cm inward, so no cell is flat (a flat point set cannot be made into a convex hull).
+        /// Cached per mesh: the corridor reuses a few rock variants hundreds of times.
+        /// </summary>
+        static List<Mesh> Chunks(Mesh mesh)
+        {
+            if (chunkCache.TryGetValue(mesh, out List<Mesh> cached) && cached.TrueForAll(m => m != null))
+                return cached;
+            var result = new List<Mesh>();
+            if (!mesh.isReadable)
+            {
+                result.Add(mesh);
+                chunkCache[mesh] = result;
+                return result;
+            }
+            Vector3[] v = mesh.vertices;
+            int[] tri = mesh.triangles;
+            Bounds b = mesh.bounds;
+            int nx = Mathf.Clamp(Mathf.CeilToInt(b.size.x / ChunkCell), 1, 12);
+            int ny = Mathf.Clamp(Mathf.CeilToInt(b.size.y / ChunkCell), 1, 16);
+            int nz = Mathf.Clamp(Mathf.CeilToInt(b.size.z / ChunkCell), 1, 12);
+            var cells = new Dictionary<int, List<Vector3>>();
+            for (int i = 0; i + 2 < tri.Length; i += 3)
+            {
+                Vector3 a = v[tri[i]], c = v[tri[i + 1]], d = v[tri[i + 2]];
+                Vector3 centre = (a + c + d) / 3f;
+                int ix = Mathf.Clamp((int)((centre.x - b.min.x) / b.size.x * nx), 0, nx - 1);
+                int iy = Mathf.Clamp((int)((centre.y - b.min.y) / b.size.y * ny), 0, ny - 1);
+                int iz = Mathf.Clamp((int)((centre.z - b.min.z) / b.size.z * nz), 0, nz - 1);
+                int key = (ix * 64 + iy) * 64 + iz;
+                if (!cells.TryGetValue(key, out List<Vector3> pts))
+                    cells[key] = pts = new List<Vector3>();
+                Vector3 inward = -Vector3.Cross(c - a, d - a).normalized * 0.05f;
+                pts.Add(a); pts.Add(c); pts.Add(d);
+                pts.Add(a + inward); pts.Add(c + inward); pts.Add(d + inward);
+            }
+            foreach (List<Vector3> pts in cells.Values)
+            {
+                var m = new Mesh { name = mesh.name + "_chunk" };
+                m.SetVertices(pts);
+                var idx = new int[pts.Count];
+                for (int i = 0; i < idx.Length; i++) idx[i] = i;
+                m.SetTriangles(idx, 0);
+                result.Add(m);
+            }
+            chunkCache[mesh] = result;
+            return result;
         }
 
         static bool InSkippedGroup(Transform t, Transform root, HashSet<string> skip)
@@ -90,51 +171,68 @@ namespace UnderPressure.SubmarineSystems
             return false;
         }
 
-        /// <summary>Capsule along the hull (z) from the hull's renderers; a box for whatever stands above it (the sail).</summary>
-        void MeasureHull(Transform submarine, float margin)
+        /// <summary>Boxes in submarine space: per slice along z, one for the body and one for the parts above it.</summary>
+        static List<Bounds> MeasureHull(Transform submarine, float margin, float rollDeg, float bobDeg)
         {
             Matrix4x4 toSub = submarine.worldToLocalMatrix;
-            bool any = false;
+            var parts = new List<Bounds>();
             Bounds all = default;
-            var boxes = new List<Bounds>();
             foreach (Renderer r in submarine.GetComponentsInChildren<Renderer>(true))
             {
-                if (r is ParticleSystemRenderer || !r.enabled)
+                if (r is ParticleSystemRenderer || !r.enabled || !r.gameObject.activeInHierarchy)
                     continue;
                 Bounds b = TransformBounds(toSub, r.bounds);
-                boxes.Add(b);
-                if (!any) { all = b; any = true; } else all.Encapsulate(b);
+                if (parts.Count == 0) all = b; else all.Encapsulate(b);
+                parts.Add(b);
             }
-            if (!any)
+            var boxes = new List<Bounds>();
+            if (parts.Count == 0)
             {
-                all = new Bounds(Vector3.zero, new Vector3(5f, 5f, 16f));
+                boxes.Add(new Bounds(new Vector3(0f, 1.5f, -2f), new Vector3(6f, 7f, 17f)));
+                return boxes;
             }
+            float z0 = all.min.z, len = all.size.z / Slices;
+            for (int i = 0; i < Slices; i++)
+            {
+                float a = z0 + i * len, b = a + len;
+                bool hasBody = false, hasTop = false;
+                Bounds body = default, top = default;
+                foreach (Bounds p in parts)
+                {
+                    if (p.max.z < a || p.min.z > b)
+                        continue;
+                    // Clip the part to this slice.
+                    Vector3 mn = p.min, mx = p.max;
+                    mn.z = Mathf.Max(mn.z, a); mx.z = Mathf.Min(mx.z, b);
+                    var clipped = new Bounds((mn + mx) * 0.5f, mx - mn);
+                    if (p.center.y > BodySplitY)
+                    {
+                        if (!hasTop) { top = clipped; hasTop = true; } else top.Encapsulate(clipped);
+                    }
+                    else
+                    {
+                        if (!hasBody) { body = clipped; hasBody = true; } else body.Encapsulate(clipped);
+                    }
+                }
+                if (hasBody) boxes.Add(Grow(body, margin, rollDeg, bobDeg));
+                if (hasTop) boxes.Add(Grow(top, margin, rollDeg, bobDeg));
+            }
+            return boxes;
+        }
 
-            // The hull's round body: half its width; its centre line at the middle of the width-sized band
-            // above the keel.
-            capsuleRadius = all.extents.x * 0.82f + margin;   // dive planes stick out past the round hull
-            float centreY = all.min.y + capsuleRadius;
-            float halfLen = Mathf.Max(0f, all.extents.z - capsuleRadius);
-            capsuleA = new Vector3(all.center.x, centreY, all.center.z - halfLen);
-            capsuleB = new Vector3(all.center.x, centreY, all.center.z + halfLen);
-
-            // Anything above the capsule's top is the sail/tower.
-            float top = centreY + capsuleRadius;
-            bool t = false;
-            Bounds tower = default;
-            foreach (Bounds b in boxes)
-            {
-                if (b.max.y <= top + 0.2f)
-                    continue;
-                if (!t) { tower = b; t = true; } else tower.Encapsulate(b);
-            }
-            if (t)
-            {
-                float minY = Mathf.Max(tower.min.y, centreY);
-                towerCenter = new Vector3(tower.center.x, (minY + tower.max.y) * 0.5f, tower.center.z);
-                towerHalf = new Vector3(tower.extents.x + margin, (tower.max.y - minY) * 0.5f + margin, tower.extents.z + margin);
-                hasTower = true;
-            }
+        /// <summary>
+        /// The collision pose has no visual roll/bob; each box grows by how far its corners swing at the largest roll
+        /// (sideways and up/down) and bob (up/down and lengthways), so the drawn hull never leaves its box.
+        /// </summary>
+        static Bounds Grow(Bounds b, float margin, float rollDeg, float bobDeg)
+        {
+            float sr = Mathf.Sin(rollDeg * Mathf.Deg2Rad), sp = Mathf.Sin(bobDeg * Mathf.Deg2Rad);
+            float y = Mathf.Max(Mathf.Abs(b.min.y), Mathf.Abs(b.max.y));
+            float x = Mathf.Max(Mathf.Abs(b.min.x), Mathf.Abs(b.max.x));
+            float z = Mathf.Max(Mathf.Abs(b.min.z), Mathf.Abs(b.max.z));
+            Vector3 grow = new Vector3(margin + y * sr, margin + x * sr + z * sp, margin + y * sp);
+            b.Expand(grow * 2f);
+            return b;
         }
 
         static Bounds TransformBounds(Matrix4x4 m, Bounds b)
@@ -148,6 +246,13 @@ namespace UnderPressure.SubmarineSystems
             return new Bounds(c, ext * 2f);
         }
 
+        int Gather(Vector3 pos, Quaternion rot)
+        {
+            Vector3 c = pos + rot * hullBounds.center;
+            int n = physics.OverlapBox(c, hullBounds.extents + Vector3.one * 0.1f, hits, rot, ~0, QueryTriggerInteraction.Ignore);
+            return Mathf.Min(n, hits.Length);
+        }
+
         /// <summary>
         /// Pushes the hull at (<paramref name="pos"/>, <paramref name="rot"/>) out of the rocks. <paramref name="velocity"/>
         /// is the hull's velocity this step (simulation space), used for the impact speed.
@@ -158,24 +263,21 @@ namespace UnderPressure.SubmarineSystems
             if (!Ready)
                 return result;
             Vector3 normalSum = Vector3.zero;
-            for (int iter = 0; iter < 4; iter++)
+            for (int iter = 0; iter < 10; iter++)
             {
                 bool moved = false;
-                Vector3 a = pos + rot * capsuleA, b = pos + rot * capsuleB;
-                int n = physics.OverlapCapsule(a, b, capsuleRadius + 0.05f, hits, ~0, QueryTriggerInteraction.Ignore);
-                if (hasTower)
-                    n = AddTower(n, pos, rot);
+                int n = Gather(pos, rot);
                 for (int i = 0; i < n; i++)
                 {
                     Collider other = hits[i];
-                    if (other == null || hull.Contains(other))
+                    if (other == null)
                         continue;
-                    foreach (Collider h in hull)
+                    foreach (BoxCollider h in hull)
                     {
                         if (!Physics.ComputePenetration(h, pos, rot, other, other.transform.position, other.transform.rotation,
-                                out Vector3 dir, out float dist) || dist <= 0f)
+                                out Vector3 dir, out float dist) || dist <= 0.0005f)
                             continue;
-                        pos += dir * dist;
+                        pos += dir * (dist + 0.002f);
                         normalSum += dir;
                         result.touching = true;
                         result.impactSpeed = Mathf.Max(result.impactSpeed, -Vector3.Dot(velocity, dir));
@@ -186,22 +288,27 @@ namespace UnderPressure.SubmarineSystems
                     break;
             }
             result.normal = normalSum.sqrMagnitude > 0f ? normalSum.normalized : Vector3.zero;
+            result.blocked = Penetration(pos, rot) > Tolerance;
             return result;
         }
 
-        int AddTower(int n, Vector3 pos, Quaternion rot)
+        /// <summary>Deepest overlap of the hull at this pose, metres (0 = clear).</summary>
+        public float Penetration(Vector3 pos, Quaternion rot)
         {
-            if (n >= hits.Length)
-                return n;
-            var extra = new Collider[16];
-            int m = physics.OverlapBox(pos + rot * towerCenter, towerHalf + Vector3.one * 0.05f, extra, rot, ~0, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < m && n < hits.Length; i++)
+            if (!Ready)
+                return 0f;
+            float worst = 0f;
+            int n = Gather(pos, rot);
+            for (int i = 0; i < n; i++)
             {
-                bool dup = false;
-                for (int j = 0; j < n; j++) if (hits[j] == extra[i]) { dup = true; break; }
-                if (!dup) hits[n++] = extra[i];
+                Collider other = hits[i];
+                if (other == null)
+                    continue;
+                foreach (BoxCollider h in hull)
+                    if (Physics.ComputePenetration(h, pos, rot, other, other.transform.position, other.transform.rotation, out _, out float dist))
+                        worst = Mathf.Max(worst, dist);
             }
-            return n;
+            return worst;
         }
 
         public void Dispose()
@@ -211,8 +318,14 @@ namespace UnderPressure.SubmarineSystems
             Ready = false;
         }
 
-        /// <summary>For checks: the hull capsule in submarine space.</summary>
-        public string Describe() =>
-            $"capsule r {capsuleRadius:F2} from {capsuleA:F2} to {capsuleB:F2}; tower {(hasTower ? towerCenter.ToString("F2") + " half " + towerHalf.ToString("F2") : "none")}; rock colliders {ColliderCount}";
+        /// <summary>For checks.</summary>
+        public string Describe()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"hull boxes {hull.Count}, bounds {hullBounds.min:F2}..{hullBounds.max:F2}; rock colliders {ColliderCount}");
+            return sb.ToString();
+        }
+
+        public IEnumerable<BoxCollider> HullBoxes => hull;
     }
 }

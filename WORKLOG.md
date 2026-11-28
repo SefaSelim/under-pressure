@@ -405,3 +405,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: see CURRENT_STATE 2026-11-28 "Nose travel, hull collision…". Not checked: listening in game, two peers.
 - Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
 - Status: committed; pushed with branch v0.8-helm-drive
+
+### 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon bounds, hull never inside rock, recoil
+- Asked: limit how far up and down the sub can go; it must not leave the walls; on hits it went into the walls — make sure it never can; a hard hit should knock it back a little (no reverse gear, so it cannot get stuck).
+- Causes: the hull capsule left the bow's upper plates and window corners outside it; concave rock meshes let the bow slip through fins and hook into nooks; the wall rows have gaps and the start's rear was open.
+- Added: `Assets/Environment/Scripts/CanyonRoute.cs` (centreline moved from the Editor builder), `Assets/Scripts/Submarine/CanyonLane.cs`.
+- Changed: `UnderwaterWorldBuilder.Corridor.cs` (uses CanyonRoute; same output, not rebuilt), `SubmarineCollision.cs` (box hull, convex chunks, tolerance), `SubmarineDrive.cs` (`Step`, recoil, solver rules, lane, `collisionFloorGroups`), `SubmarineDriveSettings.cs` (hullMargin 0.1 → 0.15, impactRearm 0.5 → 1.5, + recoilMinSpeed, recoilBase, recoilPerSpeed, recoilDamping, wedgeBackSpeed; minDepth -40 → -8, maxDepth 15 → 5) and its asset (minDepth -40 → -8, maxDepth 15 → 5).
+- Physics: game scene unchanged; the separate runtime physics scene now holds 37,754 convex chunk colliders + the seabed meshes + 19 hull boxes. No scene, prefab or ProjectSettings change (SampleScene only carries the user's own overrides, not committed).
+- Checks: see CURRENT_STATE 2026-11-28 "Canyon bounds…". Not checked: real mouse, two peers.
+- Status: committed; pushed with branch v0.8-helm-drive

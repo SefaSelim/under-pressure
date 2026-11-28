@@ -314,6 +314,7 @@ GameObject:
   - component: {fileID: 124202402}
   - component: {fileID: 124202404}
   - component: {fileID: 124202403}
+  - component: {fileID: 124202405}
   m_Layer: 0
   m_Name: SubmarineDrive
   m_TagString: Untagged
@@ -374,6 +375,9 @@ MonoBehaviour:
   collisionSkipGroups:
   - Life
   - Env_Underwater_Volume
+  canyonMap: {fileID: 11400000, guid: e10b8a83b95bd7142b9d51c4d112f552, type: 2}
+  collisionFloorGroups:
+  - Seabed
   impactFeel: {fileID: 124202403}
   heading: 0
   position: {x: 0, y: 0}
@@ -386,6 +390,7 @@ MonoBehaviour:
   helmOwner: 0
   speedOwner: 0
   noseOwner: 0
+  scrape: 0
 --- !u!114 &124202400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -492,6 +497,8 @@ MonoBehaviour:
   shakeFrequency: 14
   traumaDecay: 1.1
   shakeScale: 1
+  scrapeTrauma: 0.55
+  scrapeBumpInterval: {x: 0.22, y: 0.7}
 --- !u!82 &124202404
 AudioSource:
   m_ObjectHideFlags: 0
@@ -589,6 +596,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &124202405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124202397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6400e3e56b4c05b45913697143fef534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.CanyonMinimap
+  map: {fileID: 11400000, guid: e10b8a83b95bd7142b9d51c4d112f552, type: 2}
+  drive: {fileID: 124202399}
+  resolution: 512
+  margin: 30
+  rockColor: {r: 0.02, g: 0.05, b: 0.06, a: 1}
+  waterColor: {r: 0.1, g: 0.42, b: 0.44, a: 1}
+  edgeColor: {r: 0.3, g: 0.75, b: 0.72, a: 1}
+  stationColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  showStation: 1
 --- !u!1 &157338290
 GameObject:
   m_ObjectHideFlags: 0

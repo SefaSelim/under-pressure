@@ -155,8 +155,8 @@ namespace UnderPressure.EditorTools
                         p.group == "Silhouettes" ? ShadowCastingMode.Off : ShadowCastingMode.On);
                 }
 
-                // The canyon ahead (~1.3 km), with its own life along the route.
-                BuildCorridor(world.transform, Group, rockMat, seabedMat, fishMesh, fishMat, bigFishMat, jellyMesh, jellyMat);
+                // The canyon network ahead (a braided maze with clearings and the station), with its own life.
+                BuildNetwork(world.transform, Group, rockMat, seabedMat, fishMesh, fishMat, bigFishMat, jellyMesh, jellyMat);
 
                 // Sea life.
                 var life = Group("Life");

@@ -414,3 +414,14 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Physics: game scene unchanged; the separate runtime physics scene now holds 37,754 convex chunk colliders + the seabed meshes + 19 hull boxes. No scene, prefab or ProjectSettings change (SampleScene only carries the user's own overrides, not committed).
 - Checks: see CURRENT_STATE 2026-11-28 "Canyon bounds…". Not checked: real mouse, two peers.
 - Status: committed; pushed with branch v0.8-helm-drive
+
+### 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hidden minimap; scraping and side-hit fixes
+- Asked: shake/sound should keep going while grinding along a wall; head-on sometimes barely knocks back; a side hit should throw the sub to the other side. Make the map a braided maze like the user's drawing (many connected routes, clearings joined by several paths, exactly one right place with a station; no rescue logic yet) and a minimap system in the world that is shown nowhere.
+- Helpers: level-designer agent (network plan), mirror-netcode (scrape SyncVar), unity-vfx-game-feel (scrape shake), unity-cli.
+- Added: `Assets/Environment/Scripts/CanyonMapData.cs`, `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Network.cs`, `Assets/Scripts/Submarine/CanyonMinimap.cs`, `Assets/Environment/Underwater/World/Env_CanyonMap.asset`, materials `M_Env_StationHull`, `M_Env_StationDark`, `M_Env_StationLight`.
+- Removed: `Assets/Environment/Scripts/CanyonRoute.cs`, `UnderwaterWorldBuilder.Corridor.cs`.
+- Changed: `UnderwaterWorldBuilder.cs` (calls BuildNetwork), `CanyonLane.cs` (map-based), `SubmarineDrive.cs` (scrape SyncVar, recoil by speed into rock and hull speed, yaw kick, keeps along-rock speed, contact memory 1 s, canyonMap field, SimPosition3), `HullImpactFeel.cs` (scraping bumps), `SubmarineDriveSettings.cs` (recoilMinSpeed 0.5 → 1, recoilBase 0.6 → 0.8, recoilPerSpeed 0.35 → 0.6, + recoilYaw 14). Rebuilt `Env_UnderwaterWorld.prefab` and `Env_UnderwaterWorld_Meshes.asset` (Tools/Under Pressure/Build Underwater World); the start section is unchanged; `Env_Underwater_VolFx.asset` rebuild was identical and reverted.
+- Scene `SampleScene.unity` › SubmarineDrive: SubmarineDrive › canyonMap (none → Env_CanyonMap), collisionFloorGroups (serialized: Seabed); + CanyonMinimap (map, drive). No collider/Rigidbody/ProjectSettings change in the game scene (runtime collision scene only).
+- Checks: see CURRENT_STATE 2026-11-28 "Canyon maze…". The Editor hung "compiling" for ~1 h before; the user restarted it.
+- Not committed (user's own changes): SampleScene `m_IsActive` overrides, DefaultVolumeProfile, PC_RPAsset, UniversalRenderPipelineGlobalSettings, GraphicsSettings, Build Profiles.
+- Status: committed; pushed with branch v0.8-helm-drive

@@ -30,9 +30,17 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Global multiplier (accessibility).")]
         [Range(0f, 1f)] public float shakeScale = 1f;
 
+        [Header("Scraping along rock")]
+        [Tooltip("Shake kept up while grinding along rock at full scrape (trauma floor).")]
+        public float scrapeTrauma = 0.55f;
+        [Tooltip("Time between grinding bumps at full scrape / at a light scrape, seconds.")]
+        public Vector2 scrapeBumpInterval = new Vector2(0.22f, 0.7f);
+
         AudioSource source;
         float trauma;
         float seed;
+        float scrape;
+        float nextBump;
 
         /// <summary>Camera shake to apply on top of the view this frame.</summary>
         public Quaternion ShakeRotation { get; private set; } = Quaternion.identity;
@@ -66,9 +74,30 @@ namespace UnderPressure.SubmarineSystems
             }
         }
 
+        /// <summary>How hard the hull grinds along rock this frame, 0–1 (from the drive's synced value).</summary>
+        public void SetScrape(float value) => scrape = Mathf.Clamp01(value);
+
         void Update()
         {
             trauma = Mathf.Max(0f, trauma - traumaDecay * Time.deltaTime);
+            if (scrape > 0.05f)
+            {
+                // Grinding along the wall: the hull keeps knocking on the rock — bumps and a steady shake.
+                trauma = Mathf.Max(trauma, scrapeTrauma * Mathf.Sqrt(scrape));
+                nextBump -= Time.deltaTime;
+                if (nextBump <= 0f)
+                {
+                    nextBump = Mathf.Lerp(scrapeBumpInterval.y, scrapeBumpInterval.x, scrape) * Random.Range(0.7f, 1.3f);
+                    trauma = Mathf.Clamp01(trauma + 0.15f + 0.2f * scrape);
+                    if (impactClip != null && source != null)
+                    {
+                        source.pitch = Random.Range(0.9f, 1.15f);
+                        source.PlayOneShot(impactClip, volume * (0.25f + 0.45f * scrape));
+                    }
+                }
+            }
+            else
+                nextBump = 0f;
             float s = trauma * trauma * shakeScale;
             if (s <= 0f)
             {

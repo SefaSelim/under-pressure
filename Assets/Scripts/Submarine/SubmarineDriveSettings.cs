@@ -53,12 +53,15 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("The hull must be clear of rock this long before touching again counts as a new hit, seconds.")]
         public float impactRearm = 1.5f;
 
-        [Tooltip("A hit at least this fast (m/s into rock) knocks the hull back; slower touches just rest on the rock.")]
+        [Tooltip("A hit at least this fast into the rock (m/s, the part of the speed toward it) knocks the hull off; slower touches just slide.")]
         public float recoilMinSpeed = 1f;
 
-        [Tooltip("Knock-back speed: this much plus recoilPerSpeed × the hit speed, m/s, straight off the rock.")]
-        public float recoilBase = 0.6f;
-        public float recoilPerSpeed = 0.35f;
+        [Tooltip("Knock-back speed: this much plus recoilPerSpeed × (the speed into the rock + 0.35 × the hull's speed), m/s, straight off the rock (sideways for a side hit). Grazing touches below recoilMinSpeed slide and scrape instead.")]
+        public float recoilBase = 0.8f;
+        public float recoilPerSpeed = 0.6f;
+
+        [Tooltip("A side hit turns the bow away from the rock at up to this rate (at full speed), degrees per second, fading with the knock-back.")]
+        public float recoilYaw = 14f;
 
         [Tooltip("How fast the knock-back dies away, 1/s (distance ≈ knock-back speed / this).")]
         public float recoilDamping = 1.6f;

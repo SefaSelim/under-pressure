@@ -129,3 +129,15 @@ Authority: the server decides hits and sends `RpcHullImpact`; collision runs on 
 | `Scripts/Submarine/CanyonLane.cs` | the canyon's sides and ends for the hull centre (walls measured by rays, gaps closed) |
 | `Scripts/Submarine/SubmarineCollision.cs` | + hull as 19 grown boxes, rocks as ~3 m convex chunks, `Penetration`, `Tolerance` |
 | `Scripts/Submarine/SubmarineDrive.cs` | + `Step(dt)`, recoil, no-deeper rule, back-off, lane clamp |
+
+## 2026-11-28 — Canyon maze and minimap
+
+| Script | What it does |
+|---|---|
+| `Environment/Scripts/CanyonMapData.cs` | ScriptableObject: the canyon network (nodes, passages, station, correct route), signed distance and nearest-inside queries, Catmull-Rom helper |
+| `Environment/Underwater/Editor/UnderwaterWorldBuilder.Network.cs` | builds the maze (walls, clearing rings, station, seabed, life) and writes `Env_CanyonMap.asset` |
+| `Scripts/Submarine/CanyonLane.cs` | keeps the hull centre inside the network (from CanyonMapData) |
+| `Scripts/Submarine/CanyonMinimap.cs` | minimap texture and positions (submarine, station) in 0–1 map coordinates; not shown in any UI yet |
+| `Scripts/Submarine/HullImpactFeel.cs` | + scraping bumps and shake from `SubmarineDrive.scrape` |
+
+Removed: `Environment/Scripts/CanyonRoute.cs`, `UnderwaterWorldBuilder.Corridor.cs`. Authority: `scrape` is a server SyncVar; the minimap reads each peer's simulated pose.

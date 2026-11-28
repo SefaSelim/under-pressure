@@ -213,11 +213,28 @@ namespace UnderPressure.EditorTools
             return $"dial: {made}/6 labels 0–200 placed, caption 0 – 200, old 100–200 meshes hidden{sb}";
         }
 
+        /// <summary>
+        /// A plain holder that carries the position, with the TextMeshPro on a child at local zero. A RectTransform
+        /// under a non-UI parent saves only its anchored position (0, 0) for x and y, so text placed directly on it came
+        /// back at the origin after the scene reloaded (2026-11-28: chalk chart and dial labels fell to x 0, y 0).
+        /// </summary>
+        static TextMeshPro MakeWorldText(Transform parent, string name)
+        {
+            var holder = new GameObject(name);
+            holder.transform.SetParent(parent, false);
+            var go = new GameObject(name + "_Text");
+            go.transform.SetParent(holder.transform, false);
+            var t = go.AddComponent<TextMeshPro>();
+            t.rectTransform.anchoredPosition = Vector2.zero;
+            t.rectTransform.localPosition = Vector3.zero;
+            t.rectTransform.localRotation = Quaternion.identity;
+            return t;
+        }
+
         static GameObject MakeDialText(Transform parent, string name, string text, Color paper, float capHeight)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var t = go.AddComponent<TextMeshPro>();
+            TextMeshPro t = MakeWorldText(parent, name);
+            GameObject go = t.transform.parent.gameObject;
             t.font = LabelFont;
             t.text = text;
             t.fontStyle = FontStyles.Bold;
@@ -275,9 +292,8 @@ namespace UnderPressure.EditorTools
 
         static void MakeChalk(Transform parent, string name, Rect area, string text, Material mat, float tiltDeg)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var t = go.AddComponent<TextMeshPro>();
+            TextMeshPro t = MakeWorldText(parent, name);
+            GameObject go = t.transform.parent.gameObject;
             t.font = ChalkFont;
             t.fontSharedMaterial = mat;
             t.text = text;

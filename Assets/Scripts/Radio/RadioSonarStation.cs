@@ -1,5 +1,7 @@
 using System;
 using Mirror;
+using UnderPressure.Events;
+using UnderPressure.Power;
 using UnderPressure.Radio.Logic;
 using UnityEngine;
 
@@ -31,8 +33,12 @@ namespace UnderPressure.Radio
         public const int PartBackspace = 40;
         public const int PartEnter = 41;
         public const int PartKeyBase = 10;
+        public const string MandatoryEventId = "radio-code-change";
 
         public RadioSonarConfig config;
+
+        [Tooltip("The ship's power (fuse panel). Without power the radio and sonar are dead (MAIN_GDD › Sigorta kutusu).")]
+        public PowerFuseStation power;
 
         [SyncVar(hook = nameof(OnStateSync))] byte state;
         [SyncVar(hook = nameof(OnLeftSync))] int left;
@@ -48,6 +54,14 @@ namespace UnderPressure.Radio
         [SyncVar(hook = nameof(OnSystemSync))] int systemIndex;
 
         RadioModule module;
+        bool serverWasPowered = true;
+        double powerLostAt;
+
+        /// <summary>
+        /// True while the ship has power. Read from the fuse panel's synced state, so it is the same on every peer.
+        /// Without a power station in the scene the radio always has power.
+        /// </summary>
+        public bool Powered => power == null || power.Powered;
 
         // Local knob prediction.
         readonly int[] localKnob = new int[2];
@@ -115,7 +129,7 @@ namespace UnderPressure.Radio
         {
             loop = null;
             unitNow = 0;
-            if (config == null || State != RadioModuleState.Signal || string.IsNullOrEmpty(word))
+            if (config == null || !Powered || State != RadioModuleState.Signal || string.IsNullOrEmpty(word))
                 return false;
             if (timeline == null || timeline.Word != word)
                 timeline = MorseCode.BuildTimeline(word, config.morseTiming);
@@ -148,11 +162,43 @@ namespace UnderPressure.Radio
         {
             if (module == null)
                 return;
-            if (module.Tick(Time.deltaTime))
+            if (!ServerTrackPower())
+                return; // no power: the open timer pauses and nothing changes until it returns
+            // The code change is a mandatory event (MAIN_GDD › Zorunlu eventler): when it is due but another mandatory
+            // event started less than the minimum gap ago, the open timer holds at zero until the director allows it.
+            bool mayRotate = module.State != RadioModuleState.Unlocked || module.OpenSecondsLeft > Time.deltaTime
+                             || MandatoryEventDirector.CanBegin(MandatoryEventId);
+            if (module.Tick(Time.deltaTime, mayRotate))
             {
+                MandatoryEventDirector.MarkBegun(MandatoryEventId);
                 ServerPublish(force: false);
                 Debug.Log($"[Radio] American system changed: {module.Target} word {module.Word}");
             }
+        }
+
+        /// <summary>
+        /// Server: follows the ship's power. When it returns, the sonar's open time resumes where it stopped (the outage
+        /// is not counted) and a Morse signal starts again from the beginning of the word. Returns true while powered.
+        /// </summary>
+        bool ServerTrackPower()
+        {
+            bool on = Powered;
+            if (on == serverWasPowered)
+                return on;
+            serverWasPowered = on;
+            if (!on)
+            {
+                powerLostAt = NetworkTime.time;
+                Debug.Log("[Radio] power lost: radio and sonar are off.");
+                return false;
+            }
+            double off = NetworkTime.time - powerLostAt;
+            if (module.State == RadioModuleState.Unlocked)
+                unlockedAt += off;
+            if (module.State == RadioModuleState.Signal)
+                signalStart = NetworkTime.time;
+            Debug.Log($"[Radio] power back after {off:F1} s: radio and sonar resume.");
+            return true;
         }
 
         void ServerPublish(bool force)
@@ -178,7 +224,7 @@ namespace UnderPressure.Radio
 
         bool ServerAccepts(NetworkConnectionToClient sender)
         {
-            if (module == null)
+            if (module == null || !Powered)
                 return false;
             // Host calls from its own objects can arrive with a null sender (Mirror #4058).
             if (sender == null || sender.identity == null)
@@ -250,8 +296,16 @@ namespace UnderPressure.Radio
             if (module == null)
                 return;
             module.Rotate();
+            MandatoryEventDirector.MarkBegun(MandatoryEventId);
             ServerPublish(force: false);
         }
+
+        /// <summary>
+        /// Test/debug hook (server only): run the open timer out now, but still through the mandatory-event gap, so
+        /// the change waits when another mandatory event started less than the gap ago. Only while the sonar is open.
+        /// </summary>
+        [Server]
+        public void ServerMakeRotationDue() => module?.MakeRotationDue();
 
         /// <summary>Test/debug hook (server only): the word the radio is sending.</summary>
         [Server]
@@ -337,7 +391,7 @@ namespace UnderPressure.Radio
         /// <summary>Turns a knob by steps with instant local feedback; the server gets the value shortly after.</summary>
         public void TurnKnob(int side, int steps)
         {
-            if (config == null || steps == 0)
+            if (config == null || steps == 0 || !Powered)
                 return;
             side = Mathf.Clamp(side, 0, 1);
             int current = DisplayKnob(side);

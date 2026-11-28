@@ -287,6 +287,78 @@ namespace UnderPressure.Radio.Tests
         }
 
         [Test]
+        public void Tick_MayRotateFalse_HoldsAtZeroWithoutRotating()
+        {
+            RadioModule m = MakeUnlocked(13);
+
+            Assert.IsFalse(m.Tick(300f, false));
+            Assert.AreEqual(0f, m.OpenSecondsLeft);
+            Assert.AreEqual(RadioModuleState.Unlocked, m.State);
+            Assert.AreEqual(0, m.SystemIndex);
+
+            Assert.IsFalse(m.Tick(5f, false), "still held while not allowed");
+            Assert.AreEqual(0f, m.OpenSecondsLeft);
+            Assert.AreEqual(0, m.SystemIndex);
+        }
+
+        [Test]
+        public void Tick_HeldAtZero_RotatesOnceAllowed()
+        {
+            RadioModule m = MakeUnlocked(14);
+            m.Tick(300f, false);
+
+            Assert.IsTrue(m.Tick(0.016f));
+
+            Assert.AreEqual(RadioModuleState.Locked, m.State);
+            Assert.AreEqual(1, m.SystemIndex);
+            Assert.AreEqual(240f, m.OpenSecondsLeft);
+        }
+
+        [Test]
+        public void Tick_HeldAtZero_RotatesOnceAllowedEvenWithZeroDelta()
+        {
+            RadioModule m = MakeUnlocked(15);
+            m.Tick(300f, false);
+
+            Assert.IsTrue(m.Tick(0f, true));
+            Assert.AreEqual(1, m.SystemIndex);
+        }
+
+        [Test]
+        public void Tick_MayRotateFalse_StillCountsDownBeforeZero()
+        {
+            RadioModule m = MakeUnlocked();
+            Assert.IsFalse(m.Tick(100f, false));
+            Assert.AreEqual(140f, m.OpenSecondsLeft, 1e-4f);
+        }
+
+        [Test]
+        public void MakeRotationDue_WhileUnlocked_NextTickRotates()
+        {
+            RadioModule m = MakeUnlocked(16);
+
+            m.MakeRotationDue();
+
+            Assert.AreEqual(0f, m.OpenSecondsLeft);
+            Assert.AreEqual(RadioModuleState.Unlocked, m.State);
+            Assert.IsFalse(m.Tick(0.016f, false), "waits while not allowed");
+            Assert.IsTrue(m.Tick(0.016f));
+            Assert.AreEqual(1, m.SystemIndex);
+        }
+
+        [Test]
+        public void MakeRotationDue_WhileLocked_DoesNothing()
+        {
+            RadioModule m = Make();
+
+            m.MakeRotationDue();
+
+            Assert.AreEqual(240f, m.OpenSecondsLeft);
+            Assert.IsFalse(m.Tick(1f));
+            Assert.AreEqual(0, m.SystemIndex);
+        }
+
+        [Test]
         public void Rotate_NewTargetAlwaysDiffers()
         {
             for (int seed = 0; seed < 100; seed++)

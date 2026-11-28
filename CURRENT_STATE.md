@@ -84,3 +84,53 @@ What is actually implemented today. Update it when an implementation is finished
 - `SampleScene` instance: 1240 mesh renderers. It also holds the user's later scene overrides on these parts: cabinet header slightly enlarged, socket panel made deeper, cabinet lamp moved up to the top edge (`Wire_Cabinet_Light` stays at the lamp's modelled place), cover moved in front of the cabinet (its screws not moved), the bolt under the card and one order-card rivet removed. Another scene using the prefab does not get these.
 - Checked in preview copies of the scene instance: rest pose, two cables posed with the code in `SYSTEM_MAP.md` crossing over and under, closed cover, fuse door open and closed, power cut with black ambient (fuse note and labels readable; the cabinet is readable by its own light, the card beside it is not). Not tested: Play Mode, cable physics, two players, a build.
 - Known: from the closest standing spot (about 0.4 m from the console) the wheel hides the LEDs and upper cabinet in part; everything is visible from about 0.9 m. The middle service door `Helm_Lower_Service_Door_1` still exists in the prefab (removed only in `SampleScene`).
+
+## 2026-11-28 — Power-cut event and working fuse panel; mandatory-event gap
+
+- **Power cut** (server-authoritative, `PowerFuseStation` scene object at the panel): about every 4 minutes (240 ± 30 s; first from game start, then from each power return) the cabin goes dark. The four warm cabin spots (`Practical_Down_A/B/C`, `Aft_Deck_Fill`), the three overhead diffusers and the aft door lamp (emission) dim through one power level, and the Trilight ambient drops to 8 %. The water light through the forward glass, the fuse panel's own lights, the helm cabinet light, the station screens and the small station lamps stay on. The radio and sonar keep working. The transitions are shaped: the cut is a surge, flickers and a fade (~0.75 s), the return a stutter and a slight overshoot (~0.9 s), and a wrong fuse an uneven sputter (~0.55 s, up to 60 %) that drops back to dark.
+- **Fuse panel:** the crosshair label reads "SİGORTA KAPAĞI · sol tık: aç/kapat" and "SİGORTA · Z3 · sol tık: indir".
+  - The door swings on a spring (−135°) and bounces lightly on its frame.
+  - Fuses can be clicked only while the door is open; while it is closed, the ray stops on the door.
+  - A lever snaps down with a rebound. A wrong lever is flung back up after 0.45 s; the correct one stays down until the next cut flings it up.
+  - The lamps light one after another at random positions, all in one colour. The lit materials are `UP_lamp_green/blue/orange/purple` (emission on), with a small filament pop when each lights.
+  - A wrong fuse gives a new code (never the same) and a new mask after the crackle, and the panel ignores clicks for 0.65 s.
+  - The local player's clicks are predicted. Other peers play the same move from the server's ClientRpc. Late joiners take the SyncVars.
+- **Sound** (synthesised, `PowerAudio`):
+  - a 100 Hz electrical hum while the power is on (RMS ≈ 0.015 measured), silent in the cut (≈ 0.004);
+  - a crackle that follows the flicker (≈ 0.10 RMS during a wrong-fuse sputter);
+  - breaker clunk with a spin-down, power-up surge, door creak and latch, lever clack and spring, lamp tick, wrong-fuse arc.
+- **Camera kick:** a small pitch kick for the player who pulled the lever (`ViewKick`, a spring layered in `PlayerAvatar`), plus a roll on a wrong fuse.
+- **Mandatory events:** `MandatoryEventDirector` (scene object, server side) keeps at least 60 s between the starts of the power cut and the sonar code change. A due event waits and logs.
+- Dev keys (Editor and dev builds, host): F9 cuts the power now, F10 makes the cut due (waits for the gap), F11 makes the sonar code change due.
+- **Checked in Play Mode (host, Unity CLI):**
+  - cut → lamps (count = popcount, colour = letter, e.g. 3 purple = F3);
+  - door opens;
+  - wrong fuse mid-sputter at 0.1× time: lever down, lamps dark, lights flickering, new pattern only after;
+  - a second flip inside the lockout is ignored;
+  - correct fuse: lights back to their exact values, lever latched, next cut 231 s;
+  - the latched lever released at the next cut;
+  - gate: radio change at 126.1 s, power made due, power cut started at 186.1 s;
+  - aim: 105/105 rays from 5 standing spots hit their target with the door open; with it closed, all hit the door;
+  - radio regression (knob, direction, key, aim on knob/key/Enter/direction) OK;
+  - console 0 warnings or errors.
+- EditMode tests: 123/123 (39 new power/event tests, 6 new radio tests).
+- **Not tested:** two players (KCP/Steam), late join in practice, a build (lamp `_EMISSION` variant), the sound by ear.
+
+## 2026-11-28 — Radio and sonar run on the ship's power
+
+- `RadioSonarStation.power` → `PowerFuseStation` (linked by *Under Pressure/Setup/Power Fuse Station*). Without power the server pauses the module (the open timer does not count; unlockedAt is shifted by the outage), refuses every radio input, and Morse stops (`TryGetMorse` false). The controls show "elektrik yok" and ignore clicks and the wheel. When power returns a Signal restarts from the beginning of the word (new `signalStart`); knobs, the pressed direction and the typed letters are kept.
+- Presentation: the three screens shut off like CRTs (collapse to a bright line, shrink, fade, ~0.26 s) and warm up one by one (0.18–0.8 s delays, line opens, flicker ~0.4 s). The lock lamp and the contact CRT go off, static and Morse are silent; new synthesised sounds for power off (thump, falling whine) and on (degauss thunk, rising whine, hum).
+- Checked in Play Mode (host): screens alpha 0 in the outage; S, knob and direction input sent in the dark were all ignored (typed empty, knob 50); power back: screens on, typing works; Morse during the outage false, after restore true with signalStart 120.2 → 130.5; console 0 warnings; EditMode 123/123.
+- Not tested: two players, the sonar open timer pause over a real outage (code path only), the CRT animation frame by frame (the presenter runs on unscaled time), the sounds by ear.
+- Known: the TextMeshPro chalk chart and dial labels are unlit, so they stay readable (bright) in the dark cabin.
+
+## 2026-11-28 — Outage darkens the sea light and the scene texts
+
+- `ShipPower` has a second, "dim" group that does not go to zero. The sea light through the glass (`Bow_Water_Skylight`), the outside floodlights (`Searchlight_Port/Starboard`, `Bow_Wide_Fill`) and their reflector glow drop to `outageSeaLight` 0.4. The chalk chart and dial number texts (`Morse_Chalk_Chart`, `Radio_Dial_Right_Labels`) drop to `outageTextLevel` 0.3. Both follow the same flicker curves as the cabin lights. Lights are now searched in the whole scene (the floodlights live under `Env_SubExterior`).
+- Not checked: the look by eye. The user tests the darkness; the values are in `PowerFuseConfig` (Ship lights).
+
+## 2026-11-28 — Handwritten notes in Caveat Brush; darker wire cabinet colours
+
+- New menu *Under Pressure/Setup/Handwritten Notes (Caveat Brush)* (`Editor/HandwrittenNotesSetup.cs`): hides the FBX text meshes `Fuse_Door_Note_Text`, `Sonar_Note_Hand`, `Wire_Note_Header`, `Wire_Note_Red/Green/Blue/Yellow_Letter` and puts a Caveat Brush TextMeshPro `Hand_<mesh>` (ink 0.08/0.08/0.10, alpha 0.9) under the same parent, so the fuse note swings with the door. Texts: "Yeşil = Z / Mavi = S / Turuncu = A / Mor = F", "DIAL -> FAN" (Caveat Brush has no → glyph), "POST 01 / RUL", K, Y, M, S. The chalk Morse chart was already Caveat Brush.
+- Darker, muted Soviet palette (art-director): `UP_led_red/green/blue/yellow` (LEDs and the four swatches on the card), `UP_wire_orange/white/black/purple` (cables, plugs, shape fills), `UP_note_white`, `UP_oldpaper` (wire card and fuse sticky note).
+- **Not run yet:** the menu has not been run in the Editor (no Editor link in that session), so the scene still shows the old mesh text until it is run. Material colours apply on the next asset refresh.

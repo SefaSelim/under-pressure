@@ -87,7 +87,8 @@ namespace UnderPressure.Player
         void LateUpdate()
         {
             if (isLocalPlayer && viewCamera != null && motor != null && motor.cameraPivot != null)
-                viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position, motor.cameraPivot.rotation);
+                viewCamera.transform.SetPositionAndRotation(motor.cameraPivot.position,
+                    motor.cameraPivot.rotation * ViewKick.Evaluate(Time.deltaTime));
         }
     }
 }

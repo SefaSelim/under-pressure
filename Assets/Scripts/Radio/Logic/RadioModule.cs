@@ -157,16 +157,41 @@ namespace UnderPressure.Radio.Logic
             return SubmitResult.Accepted;
         }
 
-        /// <summary>Advances the open timer. Returns true when the system changed this tick.</summary>
-        public bool Tick(float deltaSeconds)
+        /// <summary>
+        /// Advances the open timer. Returns true when the system changed this tick.
+        /// </summary>
+        /// <param name="deltaSeconds">Seconds since the last tick; non-positive values do not count down.</param>
+        /// <param name="mayRotate">
+        /// False while the system change must wait (for example another mandatory event started less than the
+        /// minimum gap ago): the timer then holds at 0 without rotating and returns false, and the first later
+        /// tick with <paramref name="mayRotate"/> true rotates (even with a zero delta).
+        /// </param>
+        public bool Tick(float deltaSeconds, bool mayRotate = true)
         {
-            if (State != RadioModuleState.Unlocked || deltaSeconds <= 0f)
+            if (State != RadioModuleState.Unlocked)
                 return false;
-            OpenSecondsLeft -= deltaSeconds;
             if (OpenSecondsLeft > 0f)
+            {
+                if (deltaSeconds <= 0f)
+                    return false;
+                OpenSecondsLeft -= deltaSeconds;
+                if (OpenSecondsLeft > 0f)
+                    return false;
+            }
+            if (!mayRotate)
+            {
+                OpenSecondsLeft = 0f;
                 return false;
+            }
             Rotate();
             return true;
+        }
+
+        /// <summary>Dev hook: while Unlocked, runs the open timer out so the next allowed Tick rotates.</summary>
+        public void MakeRotationDue()
+        {
+            if (State == RadioModuleState.Unlocked)
+                OpenSecondsLeft = 0f;
         }
 
         /// <summary>The American system changes: new target and word, the sonar locks again.</summary>

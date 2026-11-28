@@ -1,3 +1,4 @@
+using UnderPressure.Interaction;
 using UnderPressure.Multiplayer;
 using UnderPressure.Player;
 using UnderPressure.Radio.Logic;
@@ -18,6 +19,7 @@ namespace UnderPressure.Radio
     {
         PlayerMotor motor;
         StationControl hovered;
+        IAimTarget aimTarget;   // fallback target (fuse panel) when no radio control is aimed at
         StationControl dragging;
         float dragAccum;
         float wheelAccum;
@@ -45,6 +47,7 @@ namespace UnderPressure.Radio
             if (InputBlocked)
             {
                 SetHovered(null);
+                SetAimTarget(null);
                 EndDrag();
                 return;
             }
@@ -58,7 +61,14 @@ namespace UnderPressure.Radio
                 return;
             }
 
-            SetHovered(Aim());
+            SetHovered(Aim(out IAimTarget other));
+            SetAimTarget(hovered == null ? other : null);
+            if (aimTarget != null)
+            {
+                if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                    aimTarget.Click();
+                return;
+            }
             if (hovered == null || mouse == null)
                 return;
 
@@ -66,6 +76,8 @@ namespace UnderPressure.Radio
             RadioSonarConfig cfg = station != null ? station.config : null;
             if (station == null || cfg == null)
                 return;
+            if (!station.Powered)
+                return; // no power: the controls are dead (the hint says so)
 
             if (hovered.IsKnob)
             {
@@ -112,8 +124,9 @@ namespace UnderPressure.Radio
             }
         }
 
-        StationControl Aim()
+        StationControl Aim(out IAimTarget other)
         {
+            other = null;
             Camera cam = Camera.main;
             if (cam == null)
                 return null;
@@ -131,6 +144,15 @@ namespace UnderPressure.Radio
                     if (control.Station != null && control.Station.config != null)
                         reach = control.Station.config.reachMeters;
                     return h.distance <= reach ? control : null;
+                }
+                var target = h.collider.GetComponent<IAimTarget>();
+                if (target != null)
+                {
+                    if (!target.CanAim)
+                        continue; // e.g. a fuse behind the closed door: look on to the door
+                    if (h.distance <= target.Reach)
+                        other = target;
+                    return null;
                 }
                 if (h.collider.isTrigger)
                     continue;
@@ -152,6 +174,16 @@ namespace UnderPressure.Radio
             if (hovered != null)
                 hovered.SetHovered(true);
             wheelAccum = 0f;
+        }
+
+        void SetAimTarget(IAimTarget t)
+        {
+            if (ReferenceEquals(aimTarget, t))
+                return;
+            if (aimTarget is Object o && o != null)
+                aimTarget.SetHovered(false);
+            aimTarget = t;
+            aimTarget?.SetHovered(true);
         }
 
         void BeginDrag(StationControl knob)
@@ -191,6 +223,7 @@ namespace UnderPressure.Radio
         {
             EndDrag();
             SetHovered(null);
+            SetAimTarget(null);
         }
 
         // ------------------------------------------------------------ crosshair and hints
@@ -204,7 +237,8 @@ namespace UnderPressure.Radio
             float scale = Mathf.Max(1f, Screen.height / 1080f);
 
             StationControl shown = dragging != null ? dragging : hovered;
-            if (shown != null)
+            bool targetShown = shown == null && aimTarget is Object ao && ao != null;
+            if (shown != null || targetShown)
             {
                 float r = 11f * scale;
                 GUI.color = new Color(0.55f, 1f, 0.65f, 0.95f);
@@ -212,10 +246,10 @@ namespace UnderPressure.Radio
                 GUI.DrawTexture(new Rect(cx - 2f * scale, cy - 2f * scale, 4f * scale, 4f * scale), dotTex);
                 GUI.color = Color.white;
                 labelStyle.fontSize = Mathf.RoundToInt(15 * scale);
-                string text = LabelFor(shown);
+                string text = shown != null ? LabelFor(shown) : aimTarget.Label;
                 ShadowLabel(new Rect(cx - 220f * scale, cy + 16f * scale, 440f * scale, 26f * scale), text, labelStyle, scale);
                 hintStyle.fontSize = Mathf.RoundToInt(12 * scale);
-                string hint = HintFor(shown);
+                string hint = shown != null ? HintFor(shown) : aimTarget.Hint;
                 if (!string.IsNullOrEmpty(hint))
                     ShadowLabel(new Rect(cx - 220f * scale, cy + 38f * scale, 440f * scale, 22f * scale), hint, hintStyle, scale);
             }
@@ -254,6 +288,8 @@ namespace UnderPressure.Radio
 
         static string HintFor(StationControl c)
         {
+            if (c.Station != null && !c.Station.Powered)
+                return "elektrik yok";
             if (c.IsKnob)
                 return "tekerlek: çevir  ·  Shift: hızlı  ·  sol tık basılı sürükle";
             return null;

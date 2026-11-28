@@ -391,3 +391,105 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks in the Editor after reimport: compile 0 errors; SampleScene 12 roots, 1290 mesh renderers, 0 missing scripts; all radio parts found in the new FBX; RadioSonarStation, chalk chart, dial labels present and the old dial meshes still hidden; Station_Fuse_Box and Helm_Wire_Cabinet present. Play Mode (host): Locked → Signal → Unlocked, console 0 warnings. EditMode tests not re-run (logic untouched by the merge).
 - ProjectSettings drift stashed before the merge (`git stash` "pre-merge editor drift"), not committed.
 - Status: committed (Merge v0.5-merge into v0.7-radio-morse)
+
+### 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel, mandatory-event gap
+- **Asked (user):** no module fault: the power cut is an event that leaves no electricity inside the ship. The player finds the right fuse to bring it back. No time limit. A wrong fuse resets the lamps to a new puzzle, and the player hears the mistake because the power crackles back for a moment and goes again. The 5 lamps light at random positions. The door is opened first, then the fuse is pulled with a left click through the crosshair (as on the radio/sonar). Polished game feel. About every 4 min (chosen: ± 30 s). Only the lights go out. Electrical hum and a camera kick chosen as extras. New general rule: after a mandatory event starts, no other one may start for at least 1 minute (the sonar code change counts). The red emergency ambience comes later.
+- Helpers: `gameplay-programmer` agent (pure logic and EditMode tests); `unity-specialist` agent (code review); skills `unity-editor-mcp` (the Unity CLI was used, no MCP relay in this session), `mirror-netcode`, `unity-vfx-game-feel`, `code-review`, `project-docs-update`.
+- **Code added:**
+  - `Assets/Scripts/Events/` (Logic/MandatoryEventGate + asmdef `UnderPressure.Events.Logic`, MandatoryEventDirector, MandatoryEventDevKeys);
+  - `Assets/Scripts/Power/` (Logic/FuseCode, FusePuzzle, OutageSchedule + asmdef `UnderPressure.Power.Logic`; PowerFuseConfig, PowerFuseStation, PowerFusePresenter, ShipPower, PowerAudio, FuseControl);
+  - `Assets/Scripts/Interaction/` (IAimTarget, AimTriggerBox);
+  - `Assets/Scripts/Player/ViewKick.cs`, `Assets/Scripts/Editor/PowerFuseSetup.cs`;
+  - tests `Assets/Tests/EditMode/Power/` (asmdef `UnderPressure.Power.Tests`).
+- **Code changed:**
+  - `RadioModule.Tick(dt, mayRotate = true)` + `MakeRotationDue()`;
+  - `RadioSonarStation`: the code change asks `MandatoryEventDirector`; `ServerForceRotate` records it; new `ServerMakeRotationDue`;
+  - `StationControl.BuildTrigger` → `AimTriggerBox.Fit` (same box);
+  - `StationInteractor`: `IAimTarget` fallback after the radio controls (same crosshair, label and click);
+  - `PlayerAvatar.LateUpdate`: camera rotation × `ViewKick.Evaluate`;
+  - `RadioModuleTests`: 6 tests.
+- **Assets added:**
+  - `Assets/Settings/Gameplay/PowerFuseConfig.asset`;
+  - `Assets/Models/Gemi/Materials/UP_lamp_green.mat`, `UP_lamp_blue.mat`, `UP_lamp_orange.mat`, `UP_lamp_purple.mat`: copies of `UP_white`, URP Lit, `_EMISSION` on, Realtime emissive. Emission: green (0.35, 2.6, 0.45), blue (0.3, 0.85, 3.0), orange (3.0, 1.15, 0.12), purple (2.1, 0.35, 2.9). Existing materials unchanged.
+- **`Assets/Scenes/SampleScene.unity`** (through the setup menu, saved):
+  - added root `PowerFuseStation` at (1.340, 1.550, −4.348): NetworkIdentity, PowerFuseStation (config), AudioSource (playOnAwake off), ShipPower (config), PowerAudio (config, power), PowerFusePresenter (shipPower, powerAudio);
+  - added root `MandatoryEventDirector`: MandatoryEventDirector (minGapSeconds 60), MandatoryEventDevKeys.
+  - No existing object changed; the rest of the scene diff is Unity reordering.
+- **Physics:** no Rigidbody and no saved collider. At runtime, trigger BoxColliders are added to `Fuse_Door_Pivot` (1.094 × 0.049 × 0.854) and the 20 `Fuse_Switch_<code>_Body` (0.078 × 0.063 × 0.106, enclosing the body, the guard and the lever). Runtime only: cabin lights' intensity and enabled flag, the `UP_lamp` fixtures' emission through MaterialPropertyBlock, `RenderSettings` Trilight colours, and the lamp renderers' material. All of these are restored on destroy.
+- Prefabs, ProjectSettings and packages: not changed by this task.
+- **Seen in `git status`, not from this task** (Editor drift, left uncommitted for the user to decide):
+  - `Player.prefab` NetworkIdentity `_assetId` 0 → 554829900;
+  - `Caveat Brush SDF.asset` and `PT Mono SDF.asset` dynamic atlas data;
+  - `ProjectSettings.asset`, `VersionControlSettings.asset` (as before);
+  - `.vscode/`, `under-pressure.slnx`.
+- **Checks:**
+  - EditMode 123/123 in the Unity Test Runner (CLI); compile 0 errors, 0 warnings.
+  - Play Mode host via `unity command script eval` and game-view captures (`Temp/fuse_01…10_*.png`, not committed):
+    - outage → lamps match the code (S2: 2 blue, F3: 3 purple, S3: lamps 1-3-5);
+    - door opens;
+    - wrong fuse at 0.1× time: lever down, lamps dark, lights sputtering (spot 0.58), the new pattern only after;
+    - a lockout flip is ignored (puzzle 3 → 4 → 4);
+    - correct fuse: lights back to 12 / 3.5 and ambient 0.28, S3 latched, next cut 231 s;
+    - the latched lever released at the next cut;
+    - gate: radio change at 126.1, power made due waited 60.0 s, cut at 186.1;
+    - aim 105/105 from 5 spots with the door open; with it closed, the fuses are behind the door;
+    - radio regression OK (knob 50→53, North, S typed, aim on 4 control kinds);
+    - audio RMS: hum 0.015, outage 0.004, sputter 0.10;
+    - console 0 warnings or errors.
+- **Found and fixed during the run:**
+  - the light search started from the FBX child that has the same name as the scene instance (no cabin lights found) → search from the scene root;
+  - the ambient alpha was scaled;
+  - `UP_lamp_blue` had lost its `_EMISSION` keyword in memory after creation → re-enabled, reimported, flags set to Realtime emissive in the setup.
+- **Code review** (`code-review` skill + `unity-specialist` agent): no blocking defects; fixed after checking each finding against the code:
+  - `ShipPower` and `PowerFusePresenter` now restore lights, ambient and lamps in `OnDisable`, and the presenter re-snaps. Mirror deactivates scene objects on disconnect or stop, so a session ending during an outage left the cabin dark. Checked in Play Mode: the station was deactivated mid-outage (light back to 12, ambient 0.28, lamps off), reactivated (snaps to the live outage), and the correct fuse still works;
+  - the door hook is ignored before the first snap (it played a stray door sound on spawn);
+  - `PowerFuseStation.ServerAccepts` refuses a remote connection that has no player object (only the local connection passes);
+  - `ViewKick` statics reset at Play Mode start (domain reload is off);
+  - `ShipPower` keeps each light's original enabled flag;
+  - the fuse label is cached, and the lamp property block is dropped once the glow settles (0.8 s).
+  - Left as is: the radio's `ServerAccepts` has the same no-player bypass (older code, low impact); the director logs a single waiting id (only matters once a third event exists).
+- **Not tested:** two players (KCP/Steam), late join in practice, a Windows build (lamp emission variant), the sound by ear.
+- Status: uncommitted
+
+### 2026-11-28 09:40 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Chalk Morse chart and dial labels fell to the floor after a reload
+- **Asked (user):** the Morse code that was on the wall is gone.
+- Cause: `RadioSonarSetup` put each TextMeshPro directly on a new object under a plain Transform parent. That RectTransform saves x and y only as its anchored position, which was (0, 0), so once the Editor reloaded the scene from disk (after the crash at 09:26 that left `Assets/_Recovery/0.unity`) `Chalk_Bay_05/06` sat at x 0, y 0 (mid-floor) and the six `Dial_Right_*` labels and the caption left the knob. The committed scene (2d1aaa9 and later) already held the zeros; the earlier power-cut task did not touch these objects.
+- Changed: `Assets/Scripts/Editor/RadioSonarSetup.cs`: new `MakeWorldText`, a plain holder object carries the position and the TextMeshPro is a child `<name>_Text` at local zero; used by `MakeDialText` and `MakeChalk`.
+- `Assets/Scenes/SampleScene.unity` (setup menu rerun, saved): `Morse_Chalk_Chart › Chalk_Bay_05`, `Chalk_Bay_06` and `Radio_Dial_Right_Labels › Dial_Right_0/40/80/120/160/200`, `Dial_Right_Caption` rebuilt as holder (Transform) + `_Text` child (TextMeshPro, same text, font, size and material). Positions after reopening the scene from disk: chalk (−2.054, 1.260, 2.960) and (−2.054, 1.260, 3.720) (were (0, 0, z)); dial labels at x −1.346 on the knob. No collider, Rigidbody, prefab or ProjectSettings change.
+- Checks: compile 0 errors; scene reopened from disk with positions correct; Play Mode picture of the port wall shows the full A–M and N–Z chart (`Temp/chalk_fixed.png`, not committed).
+- Not changed: `Assets/_Recovery/` (the Editor's crash backup) is left for the user to keep or delete.
+- Status: uncommitted
+
+### 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power and come back with it
+- **Asked (user):** when the power is cut, the sonar and radio go off; when it returns, they come back.
+- Changed:
+  - `RadioSonarStation.cs`: `power` field (`PowerFuseStation`) and `Powered`; server `ServerTrackPower` (pause, shift unlockedAt, restart signalStart); `ServerAccepts` and `TurnKnob` refuse input without power; `TryGetMorse` false without power.
+  - `RadioSonarPresenter.cs`: CRT power-off / warm-up per screen (`UpdatePower`, `ApplyScreenPower`); lamp, lock pop and contact display off without power.
+  - `RadioAudio.cs`: static and Morse silent without power (`UpdateSignal(..., powered)`); new cues PowerOff, PowerOn.
+  - `StationInteractor.cs`: dead controls without power, hint "elektrik yok".
+  - `PowerFuseSetup.cs`: `LinkRadio`.
+- `Assets/Scenes/SampleScene.unity` (setup rerun, saved): `RadioSonarStation › RadioSonarStation › power` None → `PowerFuseStation`. The setup also re-saved the four lamp materials and the station and director objects with the same values. No collider, Rigidbody, prefab or ProjectSettings change.
+- Checks: compile 0 errors; EditMode 123/123; Play Mode host: screens off (alpha 0) in the outage; S, knob and direction input in the dark ignored; screens back and typing works after restore; Morse restarts (signalStart 120.2 → 130.5); console 0 warnings or errors. Pictures `Temp/radio_p1…p5_*.png` (not committed).
+- Not tested: two players, the open-timer pause over a real outage, the sounds by ear.
+- GDD: Sigorta kutusu and Radyo ve sonar updated; the "only the lights" decision replaced by the user's new one.
+- Status: uncommitted
+
+### 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Outage dims the sea light and darkens the chalk chart and dial numbers
+- **Asked (user):** darken the chalk Morse chart and dial labels in the outage (not too dark, but the lack of light must show), and turn down the strong light from the sea while the power is cut. The user tests the darkness themself.
+- Changed:
+  - `Assets/Scripts/Power/ShipPower.cs`: "dim" group (sea lights and reflector emission to a floor, TextMeshPro colours under the text roots), restored on disable or destroy; lights searched scene-wide.
+  - `PowerFuseConfig.cs`: new `outageSeaLight` 0.4 and `outageTextLevel` 0.3 (the asset takes the defaults).
+- Runtime only (restored afterwards): light intensities of `Bow_Water_Skylight` (4 → 1.6 in the outage), `Searchlight_Port/Starboard` (22 → 8.8), `Bow_Wide_Fill` (4 → 1.6); `Light_Reflector`/`.001` emission via property block; chalk and dial text colours. Scene, prefabs, ProjectSettings, colliders and Rigidbodies: no change.
+- Checks: compile 0 errors. Not checked in Play Mode: the user asked to test the darkness themself (one attempt ran before the host started and gave two "server not active" warnings from the test call, not from the code).
+- Status: uncommitted
+
+### 2026-11-28 10:02 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Handwritten notes in Caveat Brush; darker wire cabinet and card colours
+- **Asked (user):** the font used on the notes (fuse door note and the others) must be Caveat Brush like the chalk chart (which was already right); the wire cabinet and its instruction card, including the card's four colours, were far too bright: darker colours fitting a Soviet atmosphere.
+- Helpers: `unity-editor-mcp` skill (no Unity MCP tools in this session: Editor work NOT ASSESSED), `art-director` agent (palette), `project-docs-update` rules for paperwork.
+- Changed:
+  - New `Assets/Scripts/Editor/HandwrittenNotesSetup.cs`: menu *Under Pressure/Setup/Handwritten Notes (Caveat Brush)*, idempotent; hides 7 FBX text meshes and adds `Hand_<mesh>` holders with a Caveat Brush TextMeshPro child under the same parent; saves the font asset and the scene. Texts read from the Blender source (`Fuse_Door_Note_Text` body; the other meshes rendered from the FBX).
+  - Materials (`Assets/Models/Gemi/Materials`, `_BaseColor` and `_Color`, old → new): `UP_led_red` 0.55/0.09/0.07 → 0.42/0.08/0.06; `UP_led_green` 0.12/0.42/0.19 → 0.10/0.32/0.14; `UP_led_blue` 0.11/0.25/0.55 → 0.09/0.19/0.40; `UP_led_yellow` 0.78/0.60/0.08 → 0.58/0.44/0.07; `UP_wire_orange` 0.78/0.38/0.08 → 0.58/0.27/0.06; `UP_wire_white` 0.88/0.84/0.72 → 0.62/0.58/0.48; `UP_wire_black` 0.13/0.12/0.11 → 0.06/0.06/0.05; `UP_wire_purple` 0.47/0.21/0.52 → 0.34/0.15/0.38; `UP_note_white` 1/0.985/0.94 → 0.70/0.67/0.58; `UP_oldpaper` 1/1/1 → 0.60/0.54/0.42. These materials are used only by the wire cabinet, its card, cables and plugs, and (`UP_oldpaper`) the fuse sticky note.
+  - Docs: `MAIN_GDD.md` (Sigorta kutusu, Dümen elektriği, Son güncelleme, Değişiklik geçmişi), `CURRENT_STATE.md`, `SYSTEM_MAP.md`.
+- Scene / prefab / ProjectSettings: none changed by this task yet. When the user runs the menu, `SampleScene.unity` gets: `UnderPressure_Submarine` instance › `Fuse_Door_Note_Text`, `Sonar_Note_Hand`, `Wire_Note_Header`, `Wire_Note_Red/Green/Blue/Yellow_Letter` › active true → false; added `Hand_<same name>` › child `Hand_<name>_Text` › TextMeshPro (Caveat Brush SDF, colour 0.08/0.08/0.10/0.9, auto size) under `Fuse_Door_Pivot`, `Sonar_Crew_Note`, `Helm_Wire_Cabinet`. No collider or Rigidbody.
+- Checks: none in Unity (no Editor link, no Blender on this machine). Caveat Brush covers the Turkish letters and • —; it has no →, so the sonar note says "DIAL -> FAN". Not checked: compile, placement and facing of the new texts, readability in the outage and under the cabinet lamp, colour separation by eye.
+- Status: uncommitted

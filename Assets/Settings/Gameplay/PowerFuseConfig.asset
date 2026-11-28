@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53f44f373ad222e42b5085b810ec27a6, type: 3}
+  m_Name: PowerFuseConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Power.PowerFuseConfig
+  outageInterval: 240
+  outageJitter: 30
+  wrongLockoutSeconds: 0.65
+  reachMeters: 2
+  serverRangeMeters: 3.5
+  doorOpenEuler: {x: 0, y: 0, z: -135}
+  doorStiffness: 70
+  doorDamping: 11
+  leverDownEuler: {x: -64, y: 0, z: 0}
+  leverStiffness: 900
+  leverDamping: 26
+  wrongLeverHoldSeconds: 0.45
+  lampMaterials:
+  - {fileID: 2100000, guid: 312cd778d2b0d664ab8b7872a47e4e30, type: 2}
+  - {fileID: 2100000, guid: cf626fceb0dd3b140a62132b1e56f74f, type: 2}
+  - {fileID: 2100000, guid: 4b8b406e324afbb4180a39bdb8df1b0e, type: 2}
+  - {fileID: 2100000, guid: b58dd4891afc8064b91c0158a0ce873c, type: 2}
+  lampStagger: 0.09
+  lampFirstDelay: 0.55
+  outageAmbient: 0.08
+  cutSeconds: 0.75
+  restoreSeconds: 0.9
+  sputterSeconds: 0.55
+  sputterPeak: 0.6
+  kickPitchVelocity: 22
+  kickWrongRollVelocity: 14
+  panelVolume: 0.8
+  shipVolume: 0.75
+  humVolume: 0.05
+  audioMinDistance: 1.2
+  audioMaxDistance: 14

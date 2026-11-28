@@ -1,3 +1,4 @@
+using UnderPressure.Interaction;
 using UnderPressure.Radio.Logic;
 using UnityEngine;
 
@@ -56,44 +57,17 @@ namespace UnderPressure.Radio
 
         void BuildTrigger()
         {
-            var box = GetComponent<BoxCollider>();
-            if (box == null)
-                box = gameObject.AddComponent<BoxCollider>();
-            box.isTrigger = true;
-
-            bool any = false;
-            var b = new Bounds();
+            var meshes = new System.Collections.Generic.List<MeshFilter>();
             foreach (MeshFilter mf in GetComponentsInChildren<MeshFilter>(true))
             {
-                if (mf.sharedMesh == null)
-                    continue;
                 // Skip nested controls (none today, but keeps a parent from swallowing a child's box).
                 StationControl owner = mf.GetComponentInParent<StationControl>();
                 if (owner != null && owner != this)
                     continue;
-                Bounds mb = mf.sharedMesh.bounds;
-                Vector3 c = mb.center, e = mb.extents;
-                for (int i = 0; i < 8; i++)
-                {
-                    Vector3 corner = c + Vector3.Scale(e, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
-                    Vector3 local = transform.InverseTransformPoint(mf.transform.TransformPoint(corner));
-                    if (!any) { b = new Bounds(local, Vector3.zero); any = true; }
-                    else b.Encapsulate(local);
-                }
+                meshes.Add(mf);
             }
-            if (!any)
-                b = new Bounds(Vector3.zero, Vector3.one * 0.02f);
-
             // Thin parts (screens, key caps) get a minimum thickness so a ray at an angle still finds them.
-            Vector3 lossy = transform.lossyScale;
-            Vector3 size = b.size;
-            for (int i = 0; i < 3; i++)
-            {
-                float s = Mathf.Abs(lossy[i]) > 1e-5f ? Mathf.Abs(lossy[i]) : 1f;
-                size[i] = Mathf.Max(size[i], 0.01f / s);
-            }
-            box.center = b.center;
-            box.size = size;
+            AimTriggerBox.Fit(transform, meshes, 0.01f);
         }
 
         /// <summary>Plays the press: in quickly, out on a spring.</summary>

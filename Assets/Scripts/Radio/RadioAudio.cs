@@ -16,13 +16,13 @@ namespace UnderPressure.Radio
     [RequireComponent(typeof(AudioSource))]
     public sealed class RadioAudio : MonoBehaviour
     {
-        public enum Cue { KnobTick, Button, DirButton, Key, SignalLock, Accepted, Rejected, Rotated }
+        public enum Cue { KnobTick, Button, DirButton, Key, SignalLock, Accepted, Rejected, Rotated, PowerOff, PowerOn }
 
         RadioSonarConfig config;
         AudioSource loopSource;
         AudioSource[] oneShots;
         int nextOneShot;
-        AudioClip tick, button, dirButton, key, signalLock, accepted, rejected, rotated;
+        AudioClip tick, button, dirButton, key, signalLock, accepted, rejected, rotated, powerOff, powerOn;
         int sampleRate;
 
         // Snapshot read by the audio thread (written on the main thread; the arrays are replaced, never edited).
@@ -83,6 +83,8 @@ namespace UnderPressure.Radio
             accepted = MakeAccepted();
             rejected = MakeRejected();
             rotated = MakeRotated();
+            powerOff = MakePowerOff();
+            powerOn = MakePowerOn();
         }
 
         void SetupSpatial(AudioSource s)
@@ -110,6 +112,8 @@ namespace UnderPressure.Radio
                 case Cue.SignalLock: clip = signalLock; pitchJitter = 0f; break;
                 case Cue.Accepted: clip = accepted; pitchJitter = 0f; break;
                 case Cue.Rejected: clip = rejected; pitchJitter = 0f; break;
+                case Cue.PowerOff: clip = powerOff; pitchJitter = 0.02f; break;
+                case Cue.PowerOn: clip = powerOn; pitchJitter = 0.02f; break;
                 default: clip = rotated; pitchJitter = 0f; break;
             }
             AudioSource s = oneShots[nextOneShot];
@@ -121,7 +125,8 @@ namespace UnderPressure.Radio
         }
 
         /// <summary>Main thread, every frame: what the radio is receiving.</summary>
-        public void UpdateSignal(RadioModuleState state, MorseTimeline loop, double networkSignalStart, double networkNow)
+        public void UpdateSignal(RadioModuleState state, MorseTimeline loop, double networkSignalStart, double networkNow,
+            bool powered = true)
         {
             if (config == null)
                 return;
@@ -130,7 +135,8 @@ namespace UnderPressure.Radio
             rampSeconds = Mathf.Max(0.001f, config.toneRampMs * 0.001f);
             unitSeconds = config.morseUnitSeconds;
             leadIn = config.morseLeadInSeconds;
-            staticTarget = state == RadioModuleState.Locked ? config.staticVolumeLocked
+            staticTarget = !powered ? 0f
+                : state == RadioModuleState.Locked ? config.staticVolumeLocked
                 : state == RadioModuleState.Signal ? config.staticVolumeSignal : config.staticVolumeUnlocked;
 
             // Map the network clock onto the DSP clock (smoothed: dspTime advances per audio buffer).
@@ -143,7 +149,7 @@ namespace UnderPressure.Radio
             else
                 dspToNet += (measured - dspToNet) * 0.05;
 
-            if (loop == null)
+            if (loop == null || !powered)
             {
                 morseActive = false;
                 return;
@@ -304,6 +310,26 @@ namespace UnderPressure.Radio
             float gate = (t < 0.2f || t > 0.26f) ? 1f : 0f;
             float sq = Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 138f * t)) * 0.5f + Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 141f * t)) * 0.5f;
             return sq * 0.22f * gate * Mathf.Exp(-t * 1.8f);
+        });
+
+        // Power off: the CRT flyback whine dropping away under a soft thump and a static crackle.
+        AudioClip MakePowerOff() => Make("RadioPowerOff", 0.7f, (t, r) =>
+        {
+            float thump = Mathf.Sin(2f * Mathf.PI * 90f * t) * Mathf.Exp(-t * 22f) * 0.6f;
+            float f = Mathf.Lerp(7800f, 1200f, Mathf.Sqrt(Mathf.Clamp01(t / 0.5f)));
+            float whine = Mathf.Sin(2f * Mathf.PI * f * t) * 0.06f * Mathf.Exp(-t * 5f);
+            float crackle = Noise(r) * 0.35f * Mathf.Exp(-t * 14f);
+            return thump + whine + crackle;
+        });
+
+        // Power on: the degauss thunk, a rising flyback whine and the valve hum swelling in.
+        AudioClip MakePowerOn() => Make("RadioPowerOn", 1.0f, (t, r) =>
+        {
+            float thunk = (Mathf.Sin(2f * Mathf.PI * 60f * t) * 0.7f + Noise(r) * 0.4f * Mathf.Exp(-t * 60f)) * Mathf.Exp(-t * 9f);
+            float f = Mathf.Lerp(900f, 7600f, Mathf.Clamp01(t / 0.6f));
+            float whine = Mathf.Sin(2f * Mathf.PI * f * t) * 0.05f * Mathf.Clamp01(t * 5f) * Mathf.Exp(-t * 2.2f);
+            float hum = Mathf.Sin(2f * Mathf.PI * 120f * t) * 0.12f * Mathf.Clamp01(t * 3f) * Mathf.Exp(-t * 2.5f);
+            return thunk + whine + hum;
         });
 
         AudioClip MakeRotated() => Make("RadioRotated", 1.3f, (t, r) =>

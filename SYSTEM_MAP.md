@@ -68,6 +68,7 @@ Knob values: the rest rotation shows the middle of the dial (left 50, right 150)
 | `Assets/Scripts/Radio/StationInteractor.cs` | On the Player prefab, local only: crosshair raycast, wheel/drag knobs, clicks on buttons and in-game keys (the real keyboard never types), IMGUI crosshair and hints |
 | `Assets/Scripts/Radio/RadioStationParts.cs` | Finds the station parts by name under `Station_Soviet_Listening` |
 | `Assets/Scripts/Editor/RadioSonarSetup.cs` | Menu *Under Pressure/Setup/Radio Sonar Station*: config, scene object, Player interactor, right dial 0–200, chalk chart (idempotent) |
+| `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` | Menu *Under Pressure/Setup/Handwritten Notes (Caveat Brush)*: hides the note text meshes (fuse door note, sonar note, wire card header and letters) and adds Caveat Brush TextMeshPro `Hand_<mesh>` under the same parent (idempotent, saves the scene) |
 | `Assets/Tests/EditMode/*` (asmdef `UnderPressure.Radio.Tests`) | 72 NUnit tests for the logic |
 
 Authority: the server owns all module state (target, word, knobs, pressed direction, typed text, state, timer start). Clients send knob values (throttled), direction presses, letters, backspace and submit; the server ignores senders farther than `serverRangeMeters` from the radio. Morse playback is derived on every peer from the `signalStart` NetworkTime SyncVar. Code results and button presses are ClientRpc events; late joiners draw from SyncVars. `PlayerMotor` gained `lookLocked` (no looking while a knob is dragged).
@@ -103,7 +104,7 @@ All under `ModelAlignment/UnderPressure_Submarine/Submarine_Assembly/Station_Hel
 | Plug | `Wire_Plug_<c>_Pivot` (children: sleeve, `_Collar`, `_Tip`, `_Pins`) | sits on the last joint; the pins reach 0.065 beyond the pivot |
 | Socket | `Wire_Socket_<s>_Pivot`, s = `Triangle`, `Square`, `Star`, `Pentagon` | faces the pilot; insertion direction = `socket.up`; connected plug position = `socket.position - socket.up * 0.065f` |
 | Cover | `Wire_Cover_Pivot` (children `Wire_Cover`, `_Screws`, `_Handle`), `Wire_Cover_Closed_Pose` | lying on the deck. Closed: `pivot.SetPositionAndRotation(pose.position, pose.rotation)` and set every child's `localPosition` to zero (scene overrides moved some) |
-| Card | `Helm_Wire_Cabinet/Wire_Note_*` | static |
+| Card | `Helm_Wire_Cabinet/Wire_Note_*` | static; header and K/Y/M/S letters shown by `Hand_Wire_Note_*` TextMeshPro (Caveat Brush), the meshes hidden by *Handwritten Notes* setup |
 
 **Cable model for physics.** Each cable is 29 joints, 28 segments of 0.03429 m (0.96 m), capsule radius 0.012. A segment's origin is its start joint and it extends along its local **−X**; rounded ends overlap, so bends leave no gap. The rest pose is already settled without any cable passing through another: read the starting joints from the segment positions, the last joint from the plug pivot. Farthest gland-to-connected-plug distance is 0.885 m, so the spare length lies on the cabinet floor and "extends" as the plug is pulled; no stretching is needed.
 
@@ -129,3 +130,29 @@ Solutions (socket ← cable; only red's white → triangle and black → pentago
 | Yellow | Purple | White | Black | Orange |
 
 Light: `Helm_Wire_Cabinet/Wire_Cabinet_Light` (prefab-added point light, always on). From about 0.4 m in front of the console the wheel hides the upper cabinet; a fixed puzzle camera about 0.9 m back would avoid it. No colliders on the new parts, and the cabin `HelmStation` BoxCollider (front face z 3.79) stands in front of the cabinet and card: reshape it or leave it out of the pointer ray. Two players: fault, lit LED, connections, cable shapes if both must see them, cover and status lamp must be synced by the server.
+
+## 2026-11-28 — Power cut, fuse panel and mandatory events
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Events/Logic/MandatoryEventGate.cs` (asmdef `UnderPressure.Events.Logic`, no Unity refs) | Minimum gap between mandatory-event starts: `CanBegin`, `TryBegin`, `MarkBegun`, `SecondsUntilAllowed` |
+| `Assets/Scripts/Power/Logic/*` (asmdef `UnderPressure.Power.Logic`) | `FuseCode` (Z/S/A/F × 1–5, index = letter·5 + digit−1), `FusePuzzle` (Powered/Outage, random lamp mask, Flip → Correct/Wrong/Ignored, latch, PuzzleId), `OutageSchedule` (interval ± jitter, Clear, MakeDueNow) |
+| `Assets/Scripts/Events/MandatoryEventDirector.cs` | Scene object `MandatoryEventDirector` (server side): static `CanBegin(id)` / `MarkBegun(id)` on `NetworkTime`; allows everything when absent |
+| `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | F9 / F10 / F11 dev keys (debug builds, host) |
+| `Assets/Scripts/Power/PowerFuseConfig.cs` | Every tunable value; asset `Assets/Settings/Gameplay/PowerFuseConfig.asset` (lamp materials `UP_lamp_green/blue/orange/purple`) |
+| `Assets/Scripts/Power/PowerFuseStation.cs` | NetworkBehaviour on scene object `PowerFuseStation` (at the panel): server timer → director → outage; Commands `CmdToggleDoor`, `CmdFlip` (range 3.5 m, door open, index, lockout); `RpcEvent` (outage/wrong/correct with the new puzzle); SyncVars for late join; server test hooks `ServerForceOutage`, `ServerMakeOutageDue`, `ServerFlip`, `ServerSetDoor`, `ServerCode` |
+| `Assets/Scripts/Power/PowerFusePresenter.cs` | Door and lever springs, lamp reveal, prediction of local clicks, re-sync after 0.75 s of disagreement; adds `FuseControl` + trigger boxes (door pivot, each fuse body) |
+| `Assets/Scripts/Power/ShipPower.cs` | One power level → cabin lights, `UP_lamp` emission (MPB), Trilight ambient; cut/restore/sputter sequences; `IsPowered`, `PowerLevelChanged`, `PoweredChanged` (hook for the future red emergency light) |
+| `Assets/Scripts/Power/PowerAudio.cs` | Synthesised hum/crackle loop (audio thread) and one-shots |
+| `Assets/Scripts/Power/FuseControl.cs`, `Assets/Scripts/Interaction/IAimTarget.cs`, `AimTriggerBox.cs` | Clickable target interface shared with `StationInteractor` (radio controls first, then `IAimTarget`); the trigger-box fit taken out of `StationControl` |
+| `Assets/Scripts/Player/ViewKick.cs` | Local camera kick spring applied in `PlayerAvatar.LateUpdate` |
+| `Assets/Scripts/Editor/PowerFuseSetup.cs` | Menu *Under Pressure/Setup/Power Fuse Station* (idempotent): config, lamp materials, station, director, saves the scene |
+| `Assets/Tests/EditMode/Power/*` (asmdef `UnderPressure.Power.Tests`) | Gate, code, puzzle, schedule tests |
+
+**Authority:**
+- The server owns the puzzle, the schedule, the door, the latched levers and the lockout.
+- Clients send door toggles and flips; the server ignores senders farther than 3.5 m from the panel.
+- Events are ClientRpcs carrying the new puzzle; SyncVars serve late joiners.
+- `RadioSonarStation` asks the director before its code change (`radio-code-change`) and records forced changes. `RadioModule.Tick(dt, mayRotate)` holds the timer at 0 while waiting; new server hook `ServerMakeRotationDue`.
+- Nothing is held by a player, so a disconnect releases nothing.
+- Radio on ship power (2026-11-28): `RadioSonarStation.power` reads `PowerFuseStation.Powered` (a SyncVar, the same on every peer). Without power the server pauses `RadioModule`, refuses radio Commands and restarts the Morse `signalStart` when power returns. The presenter (`UpdatePower`, `ApplyScreenPower`) and `RadioAudio` (`powered` flag, PowerOff/PowerOn cues) show it locally.

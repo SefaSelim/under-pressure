@@ -58,6 +58,13 @@ namespace UnderPressure.Radio
         Transform contactSweep;
         bool contactShown = true;
 
+        // Ship power: the screens shut off like old CRTs (collapse to a bright line, then nothing) and warm up again,
+        // each after its own small delay. MAIN_GDD › Sigorta kutusu.
+        bool shownPowered = true;
+        float powerChangedAt = -100f;
+        readonly float[] warmDelay = new float[3];
+        readonly Dictionary<Screen, Vector3> baseScales = new Dictionary<Screen, Vector3>(3);
+
         static Texture2D whiteTex, scanTex, vignetteTex;
         Material inkMaterial;
         readonly StringBuilder sb = new StringBuilder(64);
@@ -119,6 +126,7 @@ namespace UnderPressure.Radio
             station.CodeJudged += OnCodeJudged;
             station.SystemRotated += OnRotated;
             station.StateChanged += OnStateChanged;
+            shownPowered = station.Powered; // a late joiner during an outage starts dark, without the shut-off
             ready = true;
         }
 
@@ -263,6 +271,7 @@ namespace UnderPressure.Radio
             float dt = Time.unscaledDeltaTime;
             float now = Time.unscaledTime;
             RadioModuleState state = station.State;
+            UpdatePower(now);
 
             UpdateKnobs(dt);
             UpdateLamp(dt, state, now);
@@ -270,12 +279,72 @@ namespace UnderPressure.Radio
 
             bool hasMorse = station.TryGetMorse(out MorseTimeline loop, out double unitNow);
             if (audioOut != null)
-                audioOut.UpdateSignal(state, hasMorse ? loop : null, station.SignalStart, Mirror.NetworkTime.time);
+                audioOut.UpdateSignal(state, hasMorse ? loop : null, station.SignalStart, Mirror.NetworkTime.time, shownPowered);
 
             DrawCodeScreen(state, now);
             DrawInputScreen(state, now);
             DrawRadioScreen(state, now, dt, hasMorse ? loop : null, unitNow);
             Flicker(now);
+            ApplyScreenPower(codeScreen, 0, now);
+            ApplyScreenPower(inputScreen, 1, now);
+            ApplyScreenPower(radioScreen, 2, now);
+        }
+
+        void UpdatePower(float now)
+        {
+            bool on = station.Powered;
+            if (on == shownPowered)
+                return;
+            shownPowered = on;
+            powerChangedAt = now;
+            for (int i = 0; i < warmDelay.Length; i++)
+                warmDelay[i] = on ? 0.18f + 0.22f * i + Random.Range(0f, 0.12f) : Random.Range(0f, 0.05f);
+            if (audioOut != null && parts.ScreenRadio != null)
+                audioOut.Play(on ? RadioAudio.Cue.PowerOn : RadioAudio.Cue.PowerOff, parts.ScreenRadio.position);
+        }
+
+        /// <summary>CRT power: off = collapse to a bright horizontal line, then shrink and fade; on = line opens, flickers, settles.</summary>
+        void ApplyScreenPower(Screen s, int index, float now)
+        {
+            if (s == null || s.group == null)
+                return;
+            float a = now - powerChangedAt - warmDelay[index];
+            float alpha = 1f, sx = 1f, sy = 1f, flash = 0f;
+            if (!shownPowered)
+            {
+                if (a < 0f) { }
+                else if (a < 0.08f) { float u = a / 0.08f; sy = Mathf.Lerp(1f, 0.02f, u * u); flash = 0.9f * u; }
+                else if (a < 0.26f) { float u = (a - 0.08f) / 0.18f; sy = 0.02f; sx = Mathf.Lerp(1f, 0.02f, u); flash = 0.9f; alpha = 1f - u * u; }
+                else alpha = 0f;
+            }
+            else if (powerChangedAt > -50f)
+            {
+                if (a < 0f) alpha = 0f;
+                else if (a < 0.07f) { float u = a / 0.07f; sy = Mathf.Lerp(0.02f, 1f, 1f - (1f - u) * (1f - u)); flash = 0.8f - 0.4f * u; }
+                else if (a < 0.45f)
+                {
+                    float u = (a - 0.07f) / 0.38f;
+                    float flick = Mathf.PerlinNoise(now * 31f, index * 3.7f) > 0.35f ? 1f : 0.45f;
+                    alpha = Mathf.Lerp(flick, 1f, u * u);
+                    flash = 0.4f * (1f - u);
+                }
+            }
+            s.group.alpha *= alpha;
+            s.group.transform.localScale = Vector3.Scale(BaseScale(s), new Vector3(sx, sy, 1f));
+            if (flash > 0.003f)
+                SetFlash(s, cfg.highlight, flash);
+            else if (a >= 0f && a < 1f)
+                SetFlash(s, cfg.highlight, 0f);
+        }
+
+        Vector3 BaseScale(Screen s)
+        {
+            if (!baseScales.TryGetValue(s, out Vector3 v))
+            {
+                v = s.group.transform.localScale;
+                baseScales[s] = v;
+            }
+            return v;
         }
 
         void UpdateKnobs(float dt)
@@ -294,7 +363,9 @@ namespace UnderPressure.Radio
             if (lampMaterial == null)
                 return;
             float target;
-            if (state == RadioModuleState.Signal || state == RadioModuleState.Unlocked)
+            if (!shownPowered)
+                target = 0f;
+            else if (state == RadioModuleState.Signal || state == RadioModuleState.Unlocked)
                 target = 1f;
             else if (station.FrequencyTuned)
                 target = 0.25f + 0.25f * Mathf.Sin(now * 6f); // carrier found, direction missing: a slow pulse
@@ -303,7 +374,7 @@ namespace UnderPressure.Radio
             float k = 1f - Mathf.Exp(-dt * 18f);
             lampLevel += (target - lampLevel) * k;
             // A flash on lock-on: fast in, slow out.
-            float pop = Mathf.Exp(-(now - signalAt) * 6f) * 1.5f;
+            float pop = shownPowered ? Mathf.Exp(-(now - signalAt) * 6f) * 1.5f : 0f;
             float e = Mathf.Max(0f, lampLevel + pop);
             lampMaterial.SetColor("_EmissionColor", cfg.lampColor * (e * 3f));
             if (lampMaterial.HasProperty("_BaseColor"))
@@ -314,7 +385,7 @@ namespace UnderPressure.Radio
         {
             if (parts.ContactDisplay == null)
                 return;
-            bool show = state == RadioModuleState.Unlocked;
+            bool show = state == RadioModuleState.Unlocked && shownPowered;
             if (show != contactShown)
             {
                 parts.ContactDisplay.gameObject.SetActive(show);

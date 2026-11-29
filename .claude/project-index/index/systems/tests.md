@@ -1,6 +1,6 @@
 # Unit tests and dev test hooks (`tests`)
 
-Index of commit `e1ec50961f` (2026-11-29).
+Index of commit `393352caba` (2026-11-29).
 
 NUnit EditMode tests (Unity Test Framework 1.8): Scripts/Multiplayer/Editor/Tests (no asmdef, Editor assembly; TestRunReport writes Temp/Tests.report), _Okey101/Tests and _Minigames/Cards/*/Tests (own .Tests asmdefs). DevTestHook (runtime) reads command-line switches (-solarkhost, -solarkjoin, scenario names) for two-instance MPPM tests; DevConsole, NoclipCamera, NetTraffic and the *Meter/*Probe components are dev tools.
 

@@ -662,7 +662,7 @@ Network note: the end of a game is server-decided (`GameFlow.ServerEndGame`); ea
 | Script (2026-11-29, crew buttons) | What it does |
 |---|---|
 | `Scripts/Menu/CrewPanel.cs` | cabin overlay in the main menu look: invite (online friends) and join (joinable friends' lobbies) lists |
-| `Scripts/Menu/CrewButton.cs` | aft door push button (IAimTarget) that opens the crew panel |
+| `Scripts/Menu/CrewButton.cs` | aft door push button (IAimTarget) that opens the crew panel; its cap pulses during the tutorial's Invite lesson |
 | `Scripts/Editor/CrewButtonsSetup.cs` | builds the plate and the two buttons on the aft door |
 | `Scripts/Multiplayer/SteamLobby.cs` | + `JoinableFriends()` |
 | `Scripts/Power/ShipPower.cs` | full-power cabin light at `fullLightLevel` (0.8) |

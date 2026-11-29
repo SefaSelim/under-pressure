@@ -1898,3 +1898,18 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Map: `Assets/Models/CabinDecor/LidarMap/T_LidarMap.png` replaced with the user's drawing (`production/props/kanyon-taramasi.png`, 1024×1536, lossless; the pasted copy kept as `Source~/kanyon_taramasi_user.webp`); `make_lidar_map.py` now writes only `Source~/generated_preview.png`.
 - Checks: compile 0 errors; Play Mode captures: intro prompt bottom right, centred over its bar; tutorial prompt bottom right; no text at the top; render of the new map beside the first aid kit. Not tested: holding Space by hand (keyboard input not simulated).
 - Status: committed; pushed
+
+### 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: last lesson points at the green crew (invite) button
+- **Asked (user):** add the recorded `INV_00.wav` ("İşte burdan da diğer yoldaşınızı davet edebiliyosunuz. Deneyin tuşa basın!") as the last lesson, after the exit valves and before the end; inviting stays possible before and after; light up the green invite button and do not forget its outline.
+- Helpers: `unity:unity-cli` (Editor), `project-docs-update`; no agent fits a one-step lesson addition built on the existing lesson pattern.
+- `Assets/Scripts/Tutorial/TutorialConfig.cs`: `Puzzle` + `Invite = 8` (existing values unchanged).
+- `Assets/Scripts/Editor/TutorialSetup.cs`: 9th lesson `Invite` (intro INV_00, no hints): spot on `Crew_Button` (offset (0, −0.03, 0), light from (0.25, 0.95, 1.4)), outlines `Crew_Button_Cap`, `Crew_Button_Bezel`, `Crew_Button_Base`, `Crew_Button_Plate`; both line regexes accept `INV_`.
+- `Assets/Scripts/Tutorial/TutorialDirector.cs`: `Invite` solved at once like `ExitValves` (info only: moves on when the line ends).
+- `Assets/Scripts/Menu/CrewButton.cs`: while the tutorial is active on the Invite lesson the cap emission pulses 2.5×–6× (sine, ~1.6 s period); otherwise back to 1× (3.5× on hover as before). The tutorial director is found with `FindObjectsInactive.Include` (the networked scene object is inactive until spawned; the first try found nothing).
+- `Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md`: row INV_00 before TUT_99.
+- `Assets/Audio/Tutorial/Voice/INV_00.wav` (user's recording, 32 kHz mono 4.06 s) processed like the other new lines: `Source~/add_radio_ends.py` list + INV_00 → trimmed speech 3.83 s, −16 LUFS, radio bursts from TUT_O1, 44.1 kHz mono 4.40 s; original kept in `Source~/new_lines_original/INV_00.wav`. The other seven lines re-ran from their kept originals byte-identical (TOR_00 md5 unchanged).
+- `Assets/Settings/Gameplay/TutorialConfig.asset`: re-filled by `Under Pressure/Setup/Tutorial` (30 lines, 9 lessons). Scene: setup re-saved SampleScene, no change in the file. Prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, host): log `lesson 9/9: Invite` → `Invite solved after 0 hint(s)` → `finished`; 4 outlines on the button parts; cap emission (0.13, 0.56, 0.13) ×2.5+ during the lesson, (0.05, 0.22, 0.05) after; render: spot centred on the button, cap glowing; 0 console errors. Not checked: the outline blink in the real game camera (QuickOutline does not draw in the off-screen render camera), a second player over Steam.
+- Not committed: the dynamic TMP font assets (runtime glyph churn) and the user's new untracked `Assets/Audio/Outro/Voice/LOS_00–02, WIN_00–01.wav`.
+- Status: committed
+

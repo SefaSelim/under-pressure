@@ -269,6 +269,7 @@ namespace UnderPressure.Tutorial
                     // Done when someone turns the wheel past the configured angle either way.
                     return drive == null || Mathf.Abs(drive.wheel) >= config.helmLessonWheel;
                 case TutorialConfig.Puzzle.ExitValves:
+                case TutorialConfig.Puzzle.Invite:
                     return true;   // information only: moves on when the line has been said
             }
             return true;

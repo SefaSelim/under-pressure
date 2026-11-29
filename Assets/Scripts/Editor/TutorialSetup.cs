@@ -92,13 +92,18 @@ namespace UnderPressure.EditorTools
                 Outline(StepLines(TutorialConfig.Puzzle.ExitValves, "EXT_00", new string[0],
                     Spot("Aft_Hatch_Handwheel_Pivot", new Vector3(0f, 0.05f, 0f), new Vector3(0.3f, 1.0f, 1.5f))),
                     "Aft_Hatch_Handwheel_Pivot", "Volume_Wheel_*"),
+                // 9. Invite: the green crew button on the same door, under the volume wheels (user, 2026-11-29: the last
+                //    lesson points the crew at inviting a friend). One line, information only; the cap also glows.
+                Outline(StepLines(TutorialConfig.Puzzle.Invite, "INV_00", new string[0],
+                    Spot("Crew_Button", new Vector3(0f, -0.03f, 0f), new Vector3(0.25f, 0.95f, 1.4f))),
+                    "Crew_Button_Cap", "Crew_Button_Bezel", "Crew_Button_Base", "Crew_Button_Plate"),
             };
             cfg.openingLine = "TUT_00";
             cfg.endingLine = "TUT_99";
 
             var lines = new List<TutorialConfig.Line>();
             string md = File.ReadAllText(LinesFile, Encoding.UTF8);
-            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| [^|]* \| (.+?) \|\s*$"))
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT|INV)_\w+) \| [^|]* \| (.+?) \|\s*$"))
             {
                 string id = m.Groups[1].Value;
                 var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceDir + id + ".wav");
@@ -107,7 +112,7 @@ namespace UnderPressure.EditorTools
             }
             // When each recorded part starts in a joined line (table "part starts" in the lines file).
             var partStarts = new Dictionary<string, float[]>();
-            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| ([0-9., ]+) \|\s*$"))
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT|INV)_\w+) \| ([0-9., ]+) \|\s*$"))
             {
                 string[] bits = m.Groups[2].Value.Split(',');
                 var t = new float[bits.Length];

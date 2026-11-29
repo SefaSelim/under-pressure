@@ -14,7 +14,7 @@ namespace UnderPressure.Tutorial
     {
         /// <summary>RadioTuning: knobs and direction until the Morse signal comes; SonarCode: decode it with the chalk
         /// chart and type the word on the sonar keyboard.</summary>
-        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4, Torpedo = 5, Helm = 6, ExitValves = 7 }
+        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4, Torpedo = 5, Helm = 6, ExitValves = 7, Invite = 8 }
 
         [System.Serializable]
         public sealed class Spot

@@ -27,6 +27,8 @@ namespace UnderPressure.Menu
         MaterialPropertyBlock block;
         Color capEmission;
         bool hovered;
+        bool pulsing;
+        UnderPressure.Tutorial.TutorialDirector tutorial;
         AudioSource source;
 
         void Awake()
@@ -50,6 +52,34 @@ namespace UnderPressure.Menu
             source.spatialBlend = 1f;
             source.minDistance = 0.8f;
             source.maxDistance = 8f;
+            // a networked scene object stays inactive until the server spawns it, so look among inactive ones too
+            tutorial = FindAnyObjectByType<UnderPressure.Tutorial.TutorialDirector>(FindObjectsInactive.Include);
+        }
+
+        /// <summary>
+        /// While the tutorial's invite lesson runs (the last one), the cap breathes brighter so the crew find it in the dark
+        /// cabin (user, 2026-11-29). The lesson state is a SyncVar, so every peer sees the same glow.
+        /// </summary>
+        void Update()
+        {
+            bool lesson = tutorial != null && tutorial.active && tutorial.CurrentStep != null
+                          && tutorial.CurrentStep.puzzle == UnderPressure.Tutorial.TutorialConfig.Puzzle.Invite;
+            if (!lesson && !pulsing) return;
+            pulsing = lesson;
+            float k = hovered ? 3.5f : 1f;
+            if (lesson)
+                k = Mathf.Max(k, 2.5f + 3.5f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 4f)));   // 2.5x..6x, one breath every ~1.6 s
+            SetGlow(k);
+        }
+
+        void SetGlow(float k)
+        {
+            foreach (Renderer r in capRenderers)
+            {
+                r.GetPropertyBlock(block);
+                block.SetColor("_EmissionColor", capEmission * k);
+                r.SetPropertyBlock(block);
+            }
         }
 
         public bool CanAim => !CrewPanel.IsOpen;
@@ -62,12 +92,7 @@ namespace UnderPressure.Menu
             if (hovered == on) return;
             hovered = on;
             // the cap glows brighter under the crosshair
-            foreach (Renderer r in capRenderers)
-            {
-                r.GetPropertyBlock(block);
-                block.SetColor("_EmissionColor", capEmission * (on ? 3.5f : 1f));
-                r.SetPropertyBlock(block);
-            }
+            if (!pulsing) SetGlow(on ? 3.5f : 1f);
         }
 
         public void Click()

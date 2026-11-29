@@ -629,3 +629,7 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 
 - Talking R-48 radio, 16-page handbook, jam presentation (v0.26) and the victory / defeat ending films (v0.27) are in, together with the main menu and crew terminal.
 - An ending film's final card hands over to the main menu after ~6 s (or a key) for both players, with the reason line.
+
+## 2026-11-29: tutorial invite lesson
+- The tutorial has 9 lessons; the last one (after the exit valves) plays INV_00 and points at the green EKİP button on the aft door: spotlight, blinking outline on its parts, the cap pulses brighter. Info only: the tutorial ends when the line ends. The button (and F2) open the crew terminal at any time.
+- Not tested: outline blink in the real game view, two players over Steam.

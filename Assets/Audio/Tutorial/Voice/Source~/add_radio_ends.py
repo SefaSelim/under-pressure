@@ -1,4 +1,4 @@
-# Gives the new tutorial lines (TOR, DUM, EXT) the same radio key-up / key-down burst as the earlier recordings
+# Gives the new tutorial lines (TOR, DUM, EXT, INV) the same radio key-up / key-down burst as the earlier recordings
 # (user, 2026-11-29: the new files start and end on bare silence). The burst is cut from the earlier lines themselves
 # (first and last 0.30 s of TUT_F2, TUT_O1, TUT_R1, used in turn), the new speech is trimmed of its silent lead-in and
 # tail, levelled to -16 LUFS like the others, and the three are joined with short crossfades at 44.1 kHz mono.
@@ -15,7 +15,7 @@ import numpy as np
 FF = sys.argv[1]
 VOICE = Path("Assets/Audio/Tutorial/Voice")
 KEEP = VOICE / "Source~" / "new_lines_original"
-NEW = ["TOR_00", "TOR_01", "TOR_02", "TOR_03", "DUM_00", "DUM_01", "EXT_00"]
+NEW = ["TOR_00", "TOR_01", "TOR_02", "TOR_03", "DUM_00", "DUM_01", "EXT_00", "INV_00"]
 DONORS = ["TUT_F2", "TUT_O1", "TUT_R1"]
 SR = 44100
 END = 0.30      # seconds of burst + static taken from each end of a donor

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: RadioSonarConfig
   m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Radio.RadioSonarConfig
   words:
-  - SOLARK
-  - DALGA
-  - KUTUP
-  - RADAR
-  - TAYFA
-  - ROTOR
+  - DAL
+  - YOL
+  - BOT
+  - SIS
+  - KUM
+  - BUZ
   openSeconds: 240
   maxCodeLength: 8
   ranges:

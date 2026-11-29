@@ -12,7 +12,7 @@ namespace UnderPressure.Radio
     {
         [Header("Rules")]
         [Tooltip("Code words. The first is always the first system's word; later ones are picked at random from the rest.")]
-        public string[] words = { "SOLARK", "DALGA", "KUTUP", "RADAR", "TAYFA", "ROTOR" };
+        public string[] words = { "DAL", "YOL", "BOT", "SIS", "KUM", "BUZ" };   // three letters (user, 2026-11-29)
 
         [Tooltip("Seconds the sonar stays open before the American system changes. Counts only while the sonar is open.")]
         [Min(5f)] public float openSeconds = 240f;

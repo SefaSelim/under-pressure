@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 03:45 (UTC+3)
+**Son güncelleme:** 2026-11-29 04:10 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -43,7 +43,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ✅ Oyuncu mors sinyalini iskele duvarında, radyonun yanındaki tebeşirle çizilmiş mors tablosuyla çözer (harfler aranınca kolay bulunsun diye işaret sayısına göre dört grupta, yan yana: 1 işaretli E T; 2 işaretli A I M N; 3 işaretli D G K O R S U W; 4 işaretli B C F H J L P Q V X Y Z; her grup kendi içinde alfabetik) ve kelimeyi sonar klavyesine girer: yalnızca oyundaki klavyenin tuşlarına nişangâhla bakıp fareyle tıklayarak. GİR gönderir, SİL son harfi siler. Gerçek bilgisayar klavyesi şifre yazmaz; böylece W A S D her zaman yürütür ve yanlışlıkla şifreye harf girmez. Yanlış kodda giriş ekranı kırmızı yanıp söner, “HATALI” yazar ve giriş silinir; doğru kodda “ERİŞİM ONAYLANDI” yazar, zil çalar ve sonar açılır. Kod en fazla 8 harftir.
 
-✅ İlk kelime SOLARK’tır. Sonar açıkken bir sayaç işler; 4 dakika dolunca ABD sistemi değişir: sonar yeniden kilitlenir, yeni frekans, yön ve kelime gelir, basılı yön bırakılır. Yeni kelime DALGA, KUTUP, RADAR, TAYFA, ROTOR arasından rastgele seçilir ve bir öncekiyle aynı olmaz. Sonar kapalıyken süre işlemez. Elektrik kesikken radyo ve sonar kapalıdır ve süre işlemez (bkz. Sigorta kutusu). Şifre değişimi bir zorunlu eventtir: başka bir zorunlu event 1 dakikadan kısa süre önce başladıysa değişim o 1 dakika dolana kadar bekler (bkz. Zorunlu eventler). Sonar açıkken şifre ekranında geri sayım yoktur: ortada düz duran, ekran noktalarından oluşan pikselli bir açık kilit simgesi, altında “SILENT SONAR SYSTEM”, üstünde “U.S. NAVY” yazar. Değişim anında ekran parazitle bozulur ve “SİSTEM DEĞİŞTİ” yazar.
+✅ Kelimeler üç harflidir (kullanıcı kararı 2026-11-29). İlk kelime DAL’dır. Sonar açıkken bir sayaç işler; 4 dakika dolunca ABD sistemi değişir: sonar yeniden kilitlenir, yeni frekans, yön ve kelime gelir, basılı yön bırakılır. Yeni kelime YOL, BOT, SIS, KUM, BUZ arasından rastgele seçilir ve bir öncekiyle aynı olmaz. Sonar kapalıyken süre işlemez. Elektrik kesikken radyo ve sonar kapalıdır ve süre işlemez (bkz. Sigorta kutusu). Şifre değişimi bir zorunlu eventtir: başka bir zorunlu event 1 dakikadan kısa süre önce başladıysa değişim o 1 dakika dolana kadar bekler (bkz. Zorunlu eventler). Sonar açıkken şifre ekranında geri sayım yoktur: ortada düz duran, ekran noktalarından oluşan pikselli bir açık kilit simgesi, altında “SILENT SONAR SYSTEM”, üstünde “U.S. NAVY” yazar. Değişim anında ekran parazitle bozulur ve “SİSTEM DEĞİŞTİ” yazar.
 
 🟡 Sonar açılınca temas ekranında çevredeki Amerikan denizaltıları ve torpidoları 360° canlı görünür; ortadaki büyük nişangâh dümendeki torpido joystiğiyle oynatılır (bkz. Karşı torpido).
 
@@ -540,3 +540,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 03:24 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararları: yeni uygulama ikonu; açılışta Unity logosu yerine solda Solark Studio logosu, sağda ikon ve altında PROJECT SILENT; ikon oyunun denizaltı modeline dayanmaz.
 - 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: adımlar çok kısıktı; paketin bütün sesleri aynı algılanan yüksekliğe getirilip oyunun kendi seslerine göre yeniden karıştırıldı (adımlar net, taban sesleri hissedilen zemin). Sigorta panosu kapağı açılırken ve kapanırken kayıtlı paslı menteşe gıcırtısı.
 - 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: paketin gövde sesleri artık olaylara bağlı (kaya çarpması hafif/sert, sürtünürken metal çığlığı, torpido isabeti, batış); rastgele gövde sesleri yaklaşık iki kat sık.
+- 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors kelimeleri üç harfe indi: DAL (ilk), YOL, BOT, SIS, KUM, BUZ (yalnız sonar klavyesindeki A–Z harfleri).

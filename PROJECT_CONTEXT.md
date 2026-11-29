@@ -94,3 +94,4 @@ The user's design decisions, in the order they were made. Add new decisions at t
 - 2026-11-29 03:24 — User: app icon is the PS1/Soviet-poster submarine drawing, not based on the in-game submarine model (its exterior is unfinished). The boot splash shows no Unity logo: Solark Studio logo on the left, the small icon on the right with PROJECT SILENT under it.
 
 - 2026-11-29 03:07 — User: wire the supplied PS1 22 kHz sound pack (hull stress, deep pressure and outer water beds, metal-deck footsteps, oxygen station) into the game with polished game feel. Random hull stress sounds are heard by both players at the same moment from the same spot (answers question 9.3 of the sound list).
+- 2026-11-29 04:10 — User: Morse code words must be three letters (chosen: DAL, YOL, BOT, SIS, KUM, BUZ).

@@ -1521,3 +1521,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; EditMode 264/264 passed; Play Mode host: CabinAmbience running, 69 audio sources all on the mixer (66 SFX), console 0 errors. The pack's sounds therefore follow the effects volume wheel.
 - Not tested: listening to the pack, two players (the synced hull sounds).
 - Status: committed; pushed
+
+### 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to three letters
+- **Asked (user):** make the Morse words three letters (pick them) and push.
+- `Assets/Settings/Gameplay/RadioSonarConfig.asset` › words SOLARK, DALGA, KUTUP, RADAR, TAYFA, ROTOR → DAL, YOL, BOT, SIS, KUM, BUZ (first word DAL; only A–Z, which the sonar keyboard and the chalk chart have); same default in `RadioSonarConfig.cs`; comment in `WordRotation.cs`. Logic tests keep their own word lists (they test the rotation, not the game's words).
+- `MAIN_GDD.md` › Radyo ve sonar: first word and the list.
+- Checks: compile 0 errors; EditMode 264/264; Play Mode host: word DAL, forced system change → SIS; console 0 errors.
+- Scene, prefabs, ProjectSettings: none.
+- Status: committed; pushed

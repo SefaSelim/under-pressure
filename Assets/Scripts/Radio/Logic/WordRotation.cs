@@ -5,7 +5,7 @@ namespace UnderPressure.Radio.Logic
 {
     /// <summary>
     /// The code words the American system sends. MAIN_GDD › Radyo ve sonar: the first word is always the first in the
-    /// list (SOLARK); after each system change a random word from the rest of the list, never the same twice in a row.
+    /// list (DAL; it was SOLARK before the words became three letters); after each system change a random word from the rest of the list, never the same twice in a row.
     /// </summary>
     public sealed class WordRotation
     {

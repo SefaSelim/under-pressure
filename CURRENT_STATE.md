@@ -568,3 +568,7 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 ## 2026-11-29 03:45 (UTC+3) — Recorded hull sounds on events
 - `HullFeelAudio` layers the pack's thud / strain / pipe knock / rivet pop on rock hits, a looping metal screech while grinding (with a hit on the first touch), thud + rivet + steam + swell on torpedo hits and boom + groan + screech on sinking, over the old synth sounds. Random hull sounds come about twice as often (`intervalScale` 0.55).
 - Not tested in a real collision or with two players; not judged by ear.
+
+## 2026-11-29 04:10 (UTC+3) — Three-letter Morse words
+
+The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.

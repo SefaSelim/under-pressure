@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `21f2b05093` (2026-11-29).
+Index of commit `b434170de5` (2026-11-29).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -8,7 +8,7 @@ Docs: SYSTEM_MAP.md#startup-and-dependency-flow (anchor not found) · SYSTEM_MAP
 
 5 scripts, 0 networked, 1020 lines.
 
-### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1329 tok, rank 2.4)
+### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1329 tok, rank 2.5)
 The F2 friend invite list (fallback when the crew terminal cannot open); the old status line at the top is gone.
 - types: InviteOverlay (MonoBehaviour) · ns UnderPressure.Multiplayer
 - authority: local

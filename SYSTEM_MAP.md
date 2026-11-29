@@ -707,3 +707,10 @@ Authority: none; the radio presentation runs on every peer from the director's `
 | `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | + F3: four hull hits (defeat) |
 
 **Authority:** the triggers are the synced `exploded` / `sunk` SyncVars; the film is local on every peer; only stopping the run is server-side.
+
+## 2026-11-29: window culling
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Submarine/WindowCulling.cs` | Cabin-view portal culling: each frame, outside renderers (under `Env_UnderwaterWorld`) that no line from the eye through the bow glass reaches are set shadows-only (or off); ScatterField flora asks `SeaLifeUtil.OutsideWindow`. Off for the periscope, intro, endings. Local only, not networked. Scene root `Render_WindowCulling`. |
+| `Assets/Scripts/Editor/WindowCullingSetup.cs` | Menu *Under Pressure/Setup/Window Culling*: creates `Render_WindowCulling` in SampleScene (refuses in other scenes). |

@@ -332,6 +332,7 @@ namespace UnderPressure.Tutorial
         Image skipFill;
         float skipHeld;
         bool skipSent;
+        float waitingShownUntil;
 
         void UpdateSkip()
         {
@@ -339,25 +340,36 @@ namespace UnderPressure.Tutorial
             bool focused = Application.isFocused && !UnderPressure.Multiplayer.InviteOverlay.IsOpen;
             Keyboard kb = Keyboard.current;
             bool held = can && focused && kb != null && kb.spaceKey.isPressed;   // was Tab (user, 2026-11-29)
-            skipHeld = held ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
+            // Alone: no skipping; trying shows a red "second player awaited" for a moment (user, 2026-11-29).
+            bool alone = director.WaitingForCrew;
+            if (held && alone) waitingShownUntil = Time.unscaledTime + 2f;
+            bool showWaiting = can && Time.unscaledTime < waitingShownUntil;
+            skipHeld = held && !alone ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
             float need = Mathf.Max(0.1f, config.skipHoldSeconds);
-            if (held && skipHeld >= need)
+            if (held && !alone && skipHeld >= need)
             {
                 skipSent = true;
                 if (Mirror.NetworkClient.active) director.CmdSkip();
             }
             if (skipText != null)
             {
-                float a = can ? (held ? 1f : 0.55f) : 0f;
+                string want = showWaiting ? config.waitingForCrewText : config.skipHint;
+                if (skipText.text != want)
+                {
+                    skipText.text = want;
+                    skipText.color = showWaiting ? config.waitingForCrewColor : SkipGrey;
+                    if (showWaiting) skipText.alpha = 1f;
+                }
+                float a = can ? (held || showWaiting ? 1f : 0.55f) : 0f;
                 skipText.alpha = Mathf.MoveTowards(skipText.alpha, a, Time.unscaledDeltaTime * 4f);
                 if (skipFill != null)
                 {
                     skipFill.rectTransform.sizeDelta = new Vector2(SkipBarWidth * Mathf.Clamp01(skipHeld / need), 5f);
                     Color fc = skipFill.color;
-                    fc.a = skipText.alpha;
+                    fc.a = showWaiting ? 0f : skipText.alpha;
                     skipFill.color = fc;
                     Color tc = skipTrack.color;
-                    tc.a = skipText.alpha * 0.3f;
+                    tc.a = showWaiting ? 0f : skipText.alpha * 0.3f;
                     skipTrack.color = tc;
                 }
             }

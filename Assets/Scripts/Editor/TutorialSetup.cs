@@ -21,6 +21,7 @@ namespace UnderPressure.EditorTools
     public static class TutorialSetup
     {
         const string ConfigPath = "Assets/Settings/Gameplay/TutorialConfig.asset";
+        const string CabinScene = "SampleScene";
         const string VoiceDir = "Assets/Audio/Tutorial/Voice/";
         const string SfxDir = "Assets/Audio/Tutorial/";
         const string LinesFile = VoiceDir + "TUTORIAL_LINES.md";
@@ -30,6 +31,14 @@ namespace UnderPressure.EditorTools
         [MenuItem("Under Pressure/Setup/Tutorial")]
         public static string RunAll()
         {
+            // The tutorial lives in the cabin scene; run elsewhere (the main menu) it would add a stray Tutorial object and save it.
+            string active = EditorSceneManager.GetActiveScene().name;
+            if (active != CabinScene)
+            {
+                string why = $"[TutorialSetup] open {CabinScene} first (the active scene is {active}); nothing changed.";
+                Debug.LogWarning(why);
+                return why;
+            }
             var sb = new StringBuilder();
             TutorialConfig cfg = AssetDatabase.LoadAssetAtPath<TutorialConfig>(ConfigPath);
             if (cfg == null)
@@ -53,6 +62,11 @@ namespace UnderPressure.EditorTools
             // Lessons in order; spotlight targets are the station roots (world positions noted for reference).
             cfg.steps = new[]
             {
+                // 0. Invite, first (user, 2026-11-29: the tutorial starts with one player; the green crew button on the aft
+                //    door is shown and nothing goes on until the second player is aboard). One line; the cap also glows.
+                Outline(StepLines(TutorialConfig.Puzzle.Invite, "INV_00", new string[0],
+                    Spot("Crew_Button", new Vector3(0f, -0.03f, 0f), new Vector3(0.25f, 0.95f, 1.4f))),
+                    "Crew_Button_Cap", "Crew_Button_Bezel", "Crew_Button_Base", "Crew_Button_Plate"),
                 // 1. Radio: the two knobs and the direction keys (the radio case, port side, z 2.0).
                 Outline(Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f))),
@@ -94,11 +108,6 @@ namespace UnderPressure.EditorTools
                 Outline(StepLines(TutorialConfig.Puzzle.ExitValves, "EXT_00", new string[0],
                     Spot("Aft_Hatch_Handwheel_Pivot", new Vector3(0f, 0.05f, 0f), new Vector3(0.3f, 1.0f, 1.5f))),
                     "Aft_Hatch_Handwheel_Pivot", "Volume_Wheel_*"),
-                // 9. Invite: the green crew button on the same door, under the volume wheels (user, 2026-11-29: the last
-                //    lesson points the crew at inviting a friend). One line, information only; the cap also glows.
-                Outline(StepLines(TutorialConfig.Puzzle.Invite, "INV_00", new string[0],
-                    Spot("Crew_Button", new Vector3(0f, -0.03f, 0f), new Vector3(0.25f, 0.95f, 1.4f))),
-                    "Crew_Button_Cap", "Crew_Button_Bezel", "Crew_Button_Base", "Crew_Button_Plate"),
             };
             cfg.openingLine = "TUT_00";
             cfg.endingLine = "TUT_99";

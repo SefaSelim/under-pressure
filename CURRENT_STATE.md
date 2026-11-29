@@ -637,3 +637,7 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 ## 2026-11-29: ending radio lines recorded
 - Victory finale plays WIN_00 (10.80–12.87 s) and WIN_01 (14.00–16.60 s); the defeat plays LOS_00 (19.80–21.73 s), LOS_01 (22.00–23.96 s), LOS_02 (24.40–25.84 s). Subtitles start with each clip and fade after it (the windows follow the real clip lengths).
 - Not tested: two players, a real build.
+
+## 2026-11-29: tutorial starts alone, invite lesson first
+- The tutorial starts ~3 s after the first player is in the cabin (it used to wait for two, so a lone host's release build never started it). Lesson 1 is the invite (green EKİP button); it holds until the second player is aboard, and skipping is refused meanwhile (red "İKİNCİ OYUNCU BEKLENİYOR" bottom right).
+- Not tested: a real Steam friend joining mid-lesson, a fresh build.

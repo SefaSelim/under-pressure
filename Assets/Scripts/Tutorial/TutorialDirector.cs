@@ -41,6 +41,14 @@ namespace UnderPressure.Tutorial
         [SyncVar] public int hint;
         /// <summary>Set once it has run (or was skipped) this session.</summary>
         [SyncVar] public bool finished;
+        /// <summary>Players in the cabin now (server count, synced so every peer's skip hint knows).</summary>
+        [SyncVar] public int crewAboard;
+
+        /// <summary>
+        /// True until the whole crew (<see cref="TutorialConfig.playersToStart"/>) is aboard: the tutorial waits in the
+        /// invite lesson and cannot be skipped meanwhile (user, 2026-11-29).
+        /// </summary>
+        public bool WaitingForCrew => config != null && crewAboard < config.playersToStart;
 
         /// <summary>
         /// Set when the tutorial ends or is skipped; a restart (the scene reloads after the oxygen burst) does not
@@ -139,6 +147,8 @@ namespace UnderPressure.Tutorial
         {
             if (!isServer || config == null || phase == Phase.Done)
                 return;
+            int aboard = CountPlayers();
+            if (crewAboard != aboard) crewAboard = aboard;
             double now = NetworkTime.time;
             KeepOxygenSafe();
 
@@ -193,17 +203,22 @@ namespace UnderPressure.Tutorial
             }
         }
 
-        bool ReadyToStart(double now)
+        static int CountPlayers()
         {
             int players = 0;
             foreach (NetworkConnectionToClient c in NetworkServer.connections.Values)
                 if (c != null && c.identity != null) players++;
-            if (players == 0)
+            return players;
+        }
+
+        // Starts with the first player alone (user, 2026-11-29: it used to wait for two, so a lone host in a build never
+        // saw it); the first lesson, the invite, then holds the rest until the second player is aboard.
+        bool ReadyToStart(double now)
+        {
+            if (crewAboard == 0)
                 return false;
             if (waitStart < 0) waitStart = now;
-            if (players >= config.playersToStart)
-                return now - waitStart >= config.startDelay;
-            return Debug.isDebugBuild && now - waitStart >= config.soloStartSeconds;   // testing alone
+            return now - waitStart >= config.startDelay;
         }
 
         void Begin()
@@ -269,8 +284,9 @@ namespace UnderPressure.Tutorial
                     // Done when someone turns the wheel past the configured angle either way.
                     return drive == null || Mathf.Abs(drive.wheel) >= config.helmLessonWheel;
                 case TutorialConfig.Puzzle.ExitValves:
-                case TutorialConfig.Puzzle.Invite:
                     return true;   // information only: moves on when the line has been said
+                case TutorialConfig.Puzzle.Invite:
+                    return !WaitingForCrew;   // the first lesson: nothing goes on until the second player is aboard
             }
             return true;
         }
@@ -342,6 +358,7 @@ namespace UnderPressure.Tutorial
         public void CmdSkip(NetworkConnectionToClient sender = null)
         {
             if (sender != null && sender.identity == null) return;
+            if (WaitingForCrew) return;   // not alone: the presenter shows "second player awaited" instead
             ServerSkip();
         }
 

@@ -109,11 +109,10 @@ namespace UnderPressure.Tutorial
         [Header("Play")]
         [Tooltip("Off: no tutorial; the game starts with the lights on and the events on their timers.")]
         public bool playTutorial = true;
-        [Tooltip("Players needed before it starts (the game is for two).")]
+        [Tooltip("Players the crew needs: the tutorial starts with the first one, but does not go past the invite lesson " +
+                 "(the first) and cannot be skipped until this many are aboard (user, 2026-11-29; the game is for two).")]
         public int playersToStart = 2;
-        [Tooltip("Editor and development builds: start with one player after this many seconds (for testing).")]
-        public float soloStartSeconds = 6f;
-        [Tooltip("Pause after both players are in, seconds.")]
+        [Tooltip("Pause after the first player is in the cabin, seconds.")]
         public float startDelay = 3f;
 
         [Header("Flow")]
@@ -166,6 +165,9 @@ namespace UnderPressure.Tutorial
         [Tooltip("Seconds the skip key (Tab) must be held to skip the tutorial for everyone.")]
         public float skipHoldSeconds = 2f;
         public string skipHint = "SPACE BASILI TUT  ·  EĞİTİMİ ATLA";
+        [Tooltip("Shown in red instead of the skip hint when someone tries to skip before the second player is aboard.")]
+        public string waitingForCrewText = "İKİNCİ OYUNCU BEKLENİYOR";
+        public Color waitingForCrewColor = new Color(0.92f, 0.22f, 0.18f, 1f);
 
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;

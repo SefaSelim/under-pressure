@@ -86,7 +86,7 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
   2 Intro videosu, 3 Kontrol iki kişide (co-op iki kare), 4–7 mekanikler (oksijen ve torpidoda co-op polaroidi),
   8 Üç son (BATTIK / OKSİJEN BİTTİ kartları, kazanış) + outro videosu, 9 Çizimden kabine, 10 UI/UX (boş, işaretli),
   11 Performans (boş, işaretli), 12 Neden eğlenceli + Gelecek, 13 Kaos videosu, 14 Kapanış.
-- Portreler (kullanıcı yanıtı): Serhat = `ekip_2`, Sefa = `ekip_1`, Mahmut Berk = `ekip_3`, Turan = `ekip_4`.
+- Portreler (kullanıcı yanıtı): Serhat = `ekip_2` (sunumda başı düzeltilmiş `ekip_2_portre.webp`; toplu fotoğraf da `ekip_toplu_duz.webp`), Sefa = `ekip_1`, Mahmut Berk = `ekip_3`, Turan = `ekip_4`.
 - Mekanik sayfaları: tek satır başlık, tek cümle, tek KONTROL satırı; GIF sağ sayfanın tamamında, kırmızı çerçevede,
   kırpılmadan.
 - Tuşlar: → / boşluk ileri, ← geri, F tam ekran, V video, **N not penceresi** (`notlar.html`: sayfanın notu, süre,
@@ -100,8 +100,7 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Görsel yerleri: uzantısız ad verilir; `.webp`, `.jpg`, `.png`, `.gif` hangisi varsa o açılır.
 - Çevrimdışı yedek: `production/jam-sunum/` klasörünün tamamı (videolarla birlikte) kopyalanıp `index.html`
   çift tıkla açılır.
-- Yayın: özel artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ hâlâ sürüm 1 (eski sunum). Dosya başına 15 MB,
-  bir yayında 64 MB sınırı.
+- Yayın: https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ — **sürüm 5 (2026-11-29 09:09), "linke sahip herkes" açık;** giriş yapmadan açıldığı denendi. Güncellemek için `index.html` aynı artifact'e yeniden yayınlanır; yeni medya dosyası `files` ile eklenir. Dosya başına 15 MB, bir yayında 64 MB sınırı. Link önizleme resmi `media/thumb.jpg`.
 - Önizleme: `.claude/launch.json` › `jam-sunum` (port 8417).
 
 ## Ekibin çekeceği kareler (oyundan ekran görüntüsü, `media/` içine)
@@ -119,5 +118,5 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 ## Yapılacaklar
 
 - Ekip: yukarıdaki kareler, üç video, üç ses, UI/UX sol sayfasının metni, performans sayfası.
-- Kullanıcıya sorulacak: kazanış sinematiği nerede; yeni sürüm artifact'e yayınlansın mı.
+- Kullanıcıya sorulacak: kazanış sinematiği nerede.
 - Konuşma toplamı ≈3:29 + kaos 0:30; intro + outro için ≈91 sn kalır (5:30 sınırı).

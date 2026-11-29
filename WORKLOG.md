@@ -1647,3 +1647,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `production/jam-sunum/index.html`: Serhat's pin uses `ekip_2_portre.webp`; the four portrait `alt` texts had lost Turkish letters (Bakir) and were rewritten with the real names.
 - Checked in the `jam-sunum` preview (team spread). Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; not pushed
+
+### 2026-11-29 09:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation published; Serhat straightened in the group photo
+- **Asked (user):** do everything, commit and push, and give a shareable HTML link to send to friends; also straighten Serhat's head in the group photo, not only in his portrait.
+- New `production/jam-sunum/media/ekip_toplu_duz.webp` from `ekip_toplu.webp` (original kept): only Serhat's head is rotated 10.5° (75% of the measured 14° eye tilt) about the chin/beard point inside a soft-edged ellipse, so the neck, collar and the others stay untouched. `index.html` uses it on the team spread.
+- `index.html`: link-preview picture `<link rel="artifact-thumbnail" href="media/thumb.jpg">` (new `media/thumb.jpg`, 1200×630 from `logo_acilis.png`); key hint shortened and narrowed so it no longer runs under the page counter on narrow screens.
+- Published to https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (versions 2–5; the link was already set to "anyone with the link" by the owner). Checked signed-out in the browser pane: cover, team page with portraits and the straightened group photo, oxygen GIF and co-op slot load.
+- Pushed `v0.26-handbook-sunum` (`f0e7ce6` before this entry; this entry's commit pushed after it).
+- `production/jam-sunum/PLAN.md`: publish state. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed

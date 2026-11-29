@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROJECT SILENT · Dosya № 0417</title>
+<link rel="artifact-thumbnail" href="media/thumb.jpg">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -248,7 +249,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 /* ---------- arayüz ---------- */
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
   font:bold 13px Consolas,monospace;letter-spacing:.14em;color:rgba(240,225,190,.55);
-  transition:opacity .8s;white-space:nowrap}
+  transition:opacity .8s;white-space:nowrap;max-width:calc(100% - 340px);overflow:hidden;text-overflow:ellipsis}
 #hint.hide{opacity:0}
 #counter{position:fixed;right:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
 #clock{position:fixed;left:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
@@ -309,7 +310,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
   <!-- 1 sağ: toplu foto | 2 sol: INTRO -->
   <div class="leaf" data-sec="20" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım.">
     <div class="face front paper pr">
-      <div class="win"><img src="media/ekip_toplu.webp" alt="Ekibin toplu portresi"></div>
+      <div class="win"><img src="media/ekip_toplu_duz.webp" alt="Ekibin toplu portresi"></div>
       <div class="cap">Soldan sağa: Serhat · Sefa · Mahmut Berk · Turan</div>
     </div>
     <div class="face back paper page pl">
@@ -526,7 +527,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 </div></div></div>
 
 <div id="theater"><video playsinline preload="auto"></video><div class="skip">→ / BOŞLUK: GEÇ</div></div>
-<div id="hint">→ / BOŞLUK: İLERİ · ←: GERİ · F: TAM EKRAN · V: VİDEO · N: NOTLAR · P: SUNUM MODU</div>
+<div id="hint">→ İLERİ · ← GERİ · F TAM EKRAN · N NOTLAR · P SUNUM MODU</div>
 <div id="clock"></div>
 <div id="counter"></div>
 <div id="toast"></div>

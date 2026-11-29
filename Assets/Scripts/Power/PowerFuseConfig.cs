@@ -44,6 +44,9 @@ namespace UnderPressure.Power
         [Min(0f)] public float lampFirstDelay = 0.55f;
 
         [Header("Ship lights")]
+        [Tooltip("Cabin lamps, diffusers and ambient with the power fully on, as a share of the scene's own values: a little " +
+                 "dim even when every light is on (user, 2026-11-29: the lit cabin was too bright).")]
+        [Range(0.3f, 1f)] public float fullLightLevel = 0.8f;
         [Tooltip("Ambient light kept during the outage (0 = black, 1 = unchanged).")]
         [Range(0f, 1f)] public float outageAmbient = 0.08f;
         [Tooltip("Sea light through the forward glass and the outside floodlights during the outage (0–1 of full).")]

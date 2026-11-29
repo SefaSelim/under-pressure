@@ -596,3 +596,9 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Settings: sound (master + the three wheel channels), display (window mode, resolution with 15 s keep/revert, vsync, frame cap, quality, brightness), play (sensitivity, invert Y, FOV, shake, subtitle size, danger markers, reduced motion), saved in PlayerPrefs.
 - Exit wheel, sinking and oxygen burst return to the menu with a reason line; a client whose host leaves goes to the menu; a Steam invite accepted on the menu loads the cabin and joins.
 - Not tested: two real players, gamepad by hand, display changes in a build.
+
+## 2026-11-29 09:01 (UTC+3) — Crew buttons, dimmer cabin
+
+- Full-power cabin lighting is 80 % of the scene values.
+- Two push buttons on the aft door (DAVET ET / OYUNA KATIL) open themed lists: invite online Steam friends; join a friend who is playing in a joinable room. F2 opens the invite list too.
+- Not tested with a real friend.

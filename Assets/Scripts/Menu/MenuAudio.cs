@@ -24,12 +24,16 @@ namespace UnderPressure.Menu
         float bedVolume = 0.6f;
         AudioLowPassFilter lowPass;
 
-        public static MenuAudio Create(Transform parent, MainMenuConfig cfg)
+        bool uiOnly;
+
+        /// <summary><paramref name="uiOnly"/>: only the UI sounds, no ambient bed (the cabin's crew panel).</summary>
+        public static MenuAudio Create(Transform parent, MainMenuConfig cfg, bool uiOnly = false)
         {
             var go = new GameObject("MenuAudio");
             go.transform.SetParent(parent, false);
             var a = go.AddComponent<MenuAudio>();
             a.cfg = cfg;
+            a.uiOnly = uiOnly;
             a.Build();
             return a;
         }
@@ -78,8 +82,8 @@ namespace UnderPressure.Menu
             clips[(int)Cue.PlaySelect] = Clack("mPlay", 0.16f, 520f, 1.2f);
             clips[(int)Cue.PlayPing] = PingClip("mPlayPing", 820f, 4.5f, 0.9f);
 
-            if (cfg.bedLoop != null) { bed.clip = cfg.bedLoop; bed.volume = 0f; bed.Play(); }
-            if (cfg.waterLoop != null) { water.clip = cfg.waterLoop; water.volume = 0f; water.Play(); }
+            if (!uiOnly && cfg.bedLoop != null) { bed.clip = cfg.bedLoop; bed.volume = 0f; bed.Play(); }
+            if (!uiOnly && cfg.waterLoop != null) { water.clip = cfg.waterLoop; water.volume = 0f; water.Play(); }
             nextCreak = Time.unscaledTime + Random.Range(6f, 10f);
         }
 
@@ -100,6 +104,7 @@ namespace UnderPressure.Menu
         /// <summary>Ducks the bed while a dialog is open.</summary>
         public void Duck(bool on)
         {
+            if (uiOnly) return;
             float k = on ? 0.63f : 1f;
             bed.DOFade(bedVolume * k, 0.2f).SetUpdate(true).SetLink(gameObject);
             water.DOFade(bedVolume * 0.55f * k, 0.2f).SetUpdate(true).SetLink(gameObject);
@@ -126,7 +131,7 @@ namespace UnderPressure.Menu
 
         void Update()
         {
-            if (cfg.creaks != null && cfg.creaks.Length > 0 && Time.unscaledTime >= nextCreak && bed.volume > 0.05f)
+            if (!uiOnly && cfg.creaks != null && cfg.creaks.Length > 0 && Time.unscaledTime >= nextCreak && bed.volume > 0.05f)
             {
                 nextCreak = Time.unscaledTime + Random.Range(9f, 16f);
                 creak.pitch = Random.Range(0.85f, 1.05f);

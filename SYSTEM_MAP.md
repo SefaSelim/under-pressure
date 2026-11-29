@@ -658,3 +658,11 @@ Later the same night (levelling pass):
 | `Scripts/Editor/MainMenuSetup.cs` | builds config, fonts, material, MainMenu scene, build order |
 
 Network note: the end of a game is server-decided (`GameFlow.ServerEndGame`); each client returns on the message, the host 0.4 s later. A pure client that loses its host returns to the menu itself.
+
+| Script (2026-11-29, crew buttons) | What it does |
+|---|---|
+| `Scripts/Menu/CrewPanel.cs` | cabin overlay in the main menu look: invite (online friends) and join (joinable friends' lobbies) lists |
+| `Scripts/Menu/CrewButton.cs` | aft door push button (IAimTarget) that opens the crew panel |
+| `Scripts/Editor/CrewButtonsSetup.cs` | builds the plate and the two buttons on the aft door |
+| `Scripts/Multiplayer/SteamLobby.cs` | + `JoinableFriends()` |
+| `Scripts/Power/ShipPower.cs` | full-power cabin light at `fullLightLevel` (0.8) |

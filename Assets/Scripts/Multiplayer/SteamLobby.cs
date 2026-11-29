@@ -346,6 +346,43 @@ namespace UnderPressure.Multiplayer
             return list;
         }
 
+        /// <summary>A friend whose boat can be boarded: playing this game in a (friends-only) lobby that is not ours.</summary>
+        public readonly struct JoinableFriend
+        {
+            public readonly CSteamID id;
+            public readonly string name;
+            public readonly CSteamID lobby;
+
+            public JoinableFriend(CSteamID id, string name, CSteamID lobby)
+            {
+                this.id = id;
+                this.name = name;
+                this.lobby = lobby;
+            }
+        }
+
+        /// <summary>Friends playing this game now, in a room this peer may join (the cabin's join list), by name.</summary>
+        public static List<JoinableFriend> JoinableFriends()
+        {
+            var list = new List<JoinableFriend>();
+            if (!SteamBootstrap.Ready)
+                return list;
+            AppId_t app = SteamUtils.GetAppID();
+            CSteamID own = Instance != null ? Instance.lobby : CSteamID.Nil;
+            int friends = SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagImmediate);
+            for (int i = 0; i < friends; i++)
+            {
+                CSteamID id = SteamFriends.GetFriendByIndex(i, EFriendFlags.k_EFriendFlagImmediate);
+                if (!SteamFriends.GetFriendGamePlayed(id, out FriendGameInfo_t game) || game.m_gameID.AppID() != app)
+                    continue;
+                if (!game.m_steamIDLobby.IsValid() || game.m_steamIDLobby == CSteamID.Nil || game.m_steamIDLobby == own)
+                    continue;
+                list.Add(new JoinableFriend(id, SteamFriends.GetFriendPersonaName(id), game.m_steamIDLobby));
+            }
+            list.Sort((a, b) => string.Compare(a.name, b.name, StringComparison.OrdinalIgnoreCase));
+            return list;
+        }
+
         void Fail(string message, bool rehost = true)
         {
             if (joining && pendingJoin != CSteamID.Nil && SteamBootstrap.Ready)

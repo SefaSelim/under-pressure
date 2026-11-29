@@ -17,8 +17,9 @@ namespace UnderPressure.Multiplayer
     {
         const float RefreshSeconds = 2f;
 
-        /// <summary>True while the invite list is open; the player takes no input then.</summary>
-        public static bool IsOpen { get; private set; }
+        /// <summary>True while the invite list or the cabin's crew panel is open; the player takes no input then.</summary>
+        public static bool IsOpen => listOpen || Menu.CrewPanel.IsOpen;
+        static bool listOpen;
 
         List<SteamLobby.Friend> friends = new List<SteamLobby.Friend>();
         readonly HashSet<ulong> invited = new HashSet<ulong>();
@@ -26,16 +27,21 @@ namespace UnderPressure.Multiplayer
         Vector2 scroll;
         GUIStyle small;
 
-        void OnDisable() => IsOpen = false;
+        void OnDisable() => listOpen = false;
 
         void Update()
         {
             Keyboard kb = Application.isFocused ? Keyboard.current : null;
             if (kb != null && kb.f2Key.wasPressedThisFrame)
-                SetOpen(!IsOpen);
-            if (IsOpen && kb != null && kb.escapeKey.wasPressedThisFrame)
+            {
+                // F2 opens the same themed invite panel as the button on the aft door (2026-11-29); the plain list is the
+                // fallback when the panel has no look to build from.
+                if (Menu.CrewPanel.CanOpen) { if (Menu.CrewPanel.IsOpen) Menu.CrewPanel.CloseAny(); else Menu.CrewPanel.Open(Menu.CrewPanel.Mode.Invite); }
+                else SetOpen(!listOpen);
+            }
+            if (listOpen && kb != null && kb.escapeKey.wasPressedThisFrame)
                 SetOpen(false);
-            if (IsOpen && Time.unscaledTime >= nextRefresh)
+            if (listOpen && Time.unscaledTime >= nextRefresh)
             {
                 nextRefresh = Time.unscaledTime + RefreshSeconds;
                 friends = SteamLobby.OnlineFriends();
@@ -48,9 +54,9 @@ namespace UnderPressure.Multiplayer
         // Opening frees the cursor; closing puts back whatever it was (locked only if the player had it locked).
         void SetOpen(bool open)
         {
-            if (open == IsOpen)
+            if (open == listOpen)
                 return;
-            IsOpen = open;
+            listOpen = open;
             nextRefresh = 0f;
             if (open)
             {
@@ -85,7 +91,7 @@ namespace UnderPressure.Multiplayer
                 line += " · " + SteamLobby.LastError;
             GUI.Label(new Rect(10, 6, Screen.width - 20, 22), line, small);
 
-            if (!IsOpen)
+            if (!listOpen)
                 return;
             var area = new Rect(Screen.width / 2f - 220f, Screen.height / 2f - 240f, 440f, 480f);
             GUILayout.BeginArea(area, "Arkadaş davet et", GUI.skin.window);

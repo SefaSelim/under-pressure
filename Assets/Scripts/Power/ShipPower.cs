@@ -316,12 +316,13 @@ namespace UnderPressure.Power
             lastApplied = level;
 
             float sea = Cfg(c => c.outageSeaLight, 0.4f);
+            float full = Cfg(c => c.fullLightLevel, 0.8f);   // all lights on is still a little dim (user, 2026-11-29)
             float lv = Mathf.Max(0f, level);
             for (int i = 0; i < lights.Count; i++)
             {
                 if (lights[i] == null)
                     continue;
-                float k = Mathf.LerpUnclamped(lightFloor[i] < 0f ? sea : lightFloor[i], 1f, lv);
+                float k = Mathf.LerpUnclamped(lightFloor[i] < 0f ? sea : lightFloor[i], lightFloor[i] < 0f ? 1f : full, lv);
                 lights[i].intensity = lightBase[i] * k;
                 lights[i].enabled = lightWasEnabled[i] && k > 0.001f;
             }
@@ -330,7 +331,7 @@ namespace UnderPressure.Power
                 Renderer r = emissives[i];
                 if (r == null)
                     continue;
-                float k = Mathf.LerpUnclamped(emissiveFloor[i] < 0f ? sea : emissiveFloor[i], 1f, lv);
+                float k = Mathf.LerpUnclamped(emissiveFloor[i] < 0f ? sea : emissiveFloor[i], emissiveFloor[i] < 0f ? 1f : full, lv);
                 r.GetPropertyBlock(block);
                 block.SetColor(EmissionId, emissiveBase[i] * k);
                 r.SetPropertyBlock(block);
@@ -340,7 +341,7 @@ namespace UnderPressure.Power
             for (int i = 0; i < texts.Count; i++)
                 if (texts[i] != null)
                     texts[i].color = Dim(textBase[i], tk);
-            float amb = Mathf.LerpUnclamped(Cfg(c => c.outageAmbient, 0.08f), 1f, Mathf.Clamp(level, 0f, 1.2f));
+            float amb = Mathf.LerpUnclamped(Cfg(c => c.outageAmbient, 0.08f), full, Mathf.Clamp(level, 0f, 1.2f));
             if (RenderSettings.ambientMode == AmbientMode.Trilight)
             {
                 RenderSettings.ambientSkyColor = Dim(ambSky, amb);

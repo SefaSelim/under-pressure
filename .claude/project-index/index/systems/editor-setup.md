@@ -1,6 +1,6 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `b356139e53` (2026-11-29).
+Index of commit `6523573b4a` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
@@ -84,6 +84,7 @@ Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 20
 - menu: Under Pressure/Setup/Crew Buttons
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
+- last commit: 2026-11-29
 
 ### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 5.8)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.

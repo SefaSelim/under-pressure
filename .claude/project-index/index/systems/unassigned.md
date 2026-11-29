@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `b356139e53` (2026-11-29).
+Index of commit `6523573b4a` (2026-11-29).
 
 Add a pattern for these in systems.json.
 
-135 scripts, 9 networked, 31003 lines.
+135 scripts, 9 networked, 31353 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.9)
 (no summary comment; read the file header)
@@ -13,7 +13,7 @@ Add a pattern for these in systems.json.
 - worklog: WORKLOG.md:301 2026-11-28 04:45 (UTC+3) — SefaSelim (Claude Code) — branch v0.6-submariner-character — Codex's unfinished Sub
 - last commit: 2026-11-28
 
-### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 41.5)
+### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 41.6)
 The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with a half width), clearings, junctions, dead-end bulbs and the station.
 - types: CanyonMapData (ScriptableObject), NodeKind (enum), Node, Edge · ns UnderPressure.Sea
 - used by: CanyonLane, CanyonMinimap, CrewPanel, HelmAutopilot, MainMenuController, MenuWidgets, SonarMapScreen, SubmarineDrive · tools/tests: 5
@@ -282,7 +282,7 @@ Tuning and asset links for the opening intro (MAIN_GDD › Açılış introsu). 
 - types: IntroConfig (ScriptableObject), VoiceLine · ns UnderPressure.Intro
 - used by: IntroDirector, IntroScreens · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT") | CURRENT_STATE.md:339 2026-11-28: Revised crew model in game and intro; one shadow per character
-- worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam
+- worklog: WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1619 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Crew panel restyled as a Soviet 
 - last commit: 2026-11-29
 
 ### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (738 l, ~8240 tok, rank 2.1)
@@ -305,7 +305,7 @@ The intro's screen-space overlay (MAIN_GDD › Açılış introsu): the medal ti
 - worklog: WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 12.2)
+### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 12.3)
 Pure timing of the opening intro (MAIN_GDD › Açılış introsu): a row of shots with lengths, the current shot and its local time, skipping, and a single "finished" moment. No Unity references, so it is unit tested.
 - types: IntroTimeline · ns UnderPressure.Intro.Logic
 - used by: IntroDirector, IntroTimelineTests
@@ -322,16 +322,18 @@ One of the two brass push buttons on the aft door, under the volume wheels (MAIN
 - placed: SampleScene x2 (Crew_Button_Invite, Crew_Button_Join)
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
+- last commit: 2026-11-29
 
-### CrewPanel — `Assets/Scripts/Menu/CrewPanel.cs` (431 l, ~5094 tok, rank 2.4)
-The cabin's crew panel (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): opened by the two push buttons on the aft door (or F2 for inviting), in the main menu's look — a dossier card with a red rule, stencil-free Barlow heading…
-- types: CrewPanel (MonoBehaviour), Mode (enum), FriendRow (MenuFocusable) · ns UnderPressure.Menu
-- uses: Cue, Friend, JoinableFriend, MainMenuConfig, MenuAudio, MenuButton, MenuColors, MenuFocusable, MenuUI, Node, Page, SteamBootstrap +1
+### CrewPanel — `Assets/Scripts/Menu/CrewPanel.cs` (781 l, ~9584 tok, rank 2.4)
+The cabin's crew terminal (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): opened by the two push buttons on the aft door (or F2), styled like an old Soviet field terminal / PDA (the user's reference): a dark metal bezel with…
+- types: CrewPanel (MonoBehaviour), Mode (enum), PdaTab (MenuFocusable), PdaButton (MenuFocusable), FriendRow (MenuFocusable) · ns UnderPressure.Menu
+- uses: Cue, Friend, JoinableFriend, Line, MainMenuConfig, MenuAudio, MenuColors, MenuFocusable, MenuUI, Node, Page, Screen +2
 - used by: CrewButton, GameSettings, InviteOverlay, MainMenuController, SettingsMathTests, TutorialPresenter · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
+- worklog: WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1619 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Crew panel restyled as a Soviet 
+- last commit: 2026-11-29
 
-### GameFlow — `Assets/Scripts/Menu/GameFlow.cs` (160 l, ~1612 tok, rank 3.6)
+### GameFlow — `Assets/Scripts/Menu/GameFlow.cs` (160 l, ~1612 tok, rank 3.7)
 Why the game sent the player back to the main menu (shown as a short line on the menu).
 - types: ReturnReason (enum, byte), GameFlow, EndGameMessage (struct, NetworkMessage), EndGameDelay (MonoBehaviour) · ns UnderPressure.Menu
 - uses: AudioLevels, GameSettings, IntroDirector, SteamLobby
@@ -355,10 +357,10 @@ Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges a
 - uses: Step
 - used by: CrewButton, GameSettings, InviteOverlay, MainMenuController, MenuWidgets, SettingsMathTests, TutorialPresenter · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
+- worklog: WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1619 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Crew panel restyled as a Soviet 
 - last commit: 2026-11-29
 
-### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (62 l, ~774 tok, rank 26.2)
+### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (62 l, ~774 tok, rank 25.0)
 Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and filled by the setup menu (Under Pressure/Setup/Main Menu); the menu builds everything else in code.
 - types: MainMenuConfig (ScriptableObject), MenuColors · ns UnderPressure.Menu
 - used by: CrewButton, CrewPanel, MainMenuController, MenuAudio, MenuBackdrop, MenuWidgets · tools/tests: 2
@@ -376,7 +378,7 @@ The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AY
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (279 l, ~3031 tok, rank 1.7)
+### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (279 l, ~3031 tok, rank 1.8)
 Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are made in code like the torpedo's (bakelite relay ticks, toggle clacks, a teletype bell, a rubber stamp, sonar pings) and play on the Effects channel;
 - types: MenuAudio (MonoBehaviour), Cue (enum) · ns UnderPressure.Menu
 - uses: AudioChannel, AudioLevels, MainMenuConfig, Page
@@ -394,7 +396,7 @@ The living key art behind the main menu (MAIN_GDD › Ana menü): the painting d
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### MenuWidgets — `Assets/Scripts/Menu/MenuWidgets.cs` (644 l, ~7259 tok, rank 1.6)
+### MenuWidgets — `Assets/Scripts/Menu/MenuWidgets.cs` (644 l, ~7259 tok, rank 1.5)
 Layout and drawing helpers of the main menu (1920×1080 reference, origin top-left like the UX spec).
 - types: MenuUI, MenuFocusable, MainItem (MenuFocusable), MenuButton (MenuFocusable), SettingRow (MenuFocusable), SliderRow (SettingRow), StepperRow (SettingRow), ToggleRow (SettingRow), +1 more · ns UnderPressure.Menu
 - uses: Cue, GameSettings, MainMenuConfig, MenuAudio, MenuColors, Node, SettingsMath, Step
@@ -558,7 +560,7 @@ Every tunable value of the power-cut event and the fuse panel (MAIN_GDD › Sigo
 - used by: PowerAudio, PowerFusePresenter, PowerFuseStation, ShipPower · tools/tests: 1
 - docs: SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | CURRENT_STATE.md:228 2026-11-28 — Outage darkens the sea light and the scene texts
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:621 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Outage dims the sea light and darke | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### PowerFusePresenter — `Assets/Scripts/Power/PowerFusePresenter.cs` (585 l, ~6217 tok, rank 1.3)
 Everything the players see and hear of the fuse panel and the power cut (MAIN_GDD › Sigorta kutusu): the door swinging on a spring, levers snapping down and flung back up, the five lamps lighting one after another, the ship lights…
@@ -633,7 +635,7 @@ The code words the American system sends. MAIN_GDD › Radyo ve sonar: the first
 - worklog: WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th
 - last commit: 2026-11-29
 
-### RadioAudio — `Assets/Scripts/Radio/RadioAudio.cs` (347 l, ~3974 tok, rank 1.3)
+### RadioAudio — `Assets/Scripts/Radio/RadioAudio.cs` (347 l, ~3974 tok, rank 1.4)
 Procedural sound of the radio and sonar station (MAIN_GDD › Radyo ve sonar): the Morse tone, radio static and the clicks, beeps and buzzers of the controls. No audio files: everything is synthesised so it needs no assets.
 - types: RadioAudio (MonoBehaviour), Cue (enum) · ns UnderPressure.Radio
 - uses: Key, MorseTimeline, RadioModuleState, RadioSonarConfig
@@ -656,7 +658,7 @@ Every tunable value of the radio and sonar module (MAIN_GDD › Radyo ve sonar).
 Everything the players see and hear of the radio and sonar module (MAIN_GDD › Radyo ve sonar): the three phosphor screens, the scrolling Morse strip, the knobs turning, the buttons and keys moving, the lock lamp, the sonar contact…
 - types: RadioSonarPresenter (MonoBehaviour), Screen · ns UnderPressure.Radio
 - uses: Cue, Key, MorseMark, MorseTimeline, RadioAudio, RadioDirection, RadioDirectionText, RadioModuleState, RadioSonarConfig, RadioSonarStation, RadioStationParts, RadioTarget +3
-- used by: DangerMarkersHUD, GameSettings, InviteOverlay, MainMenuController, MenuBackdrop, OxygenPresenter, PeriscopePresenter, TorpedoPresenter · tools/tests: 1
+- used by: CrewPanel, DangerMarkersHUD, GameSettings, InviteOverlay, MainMenuController, MenuBackdrop, OxygenPresenter, PeriscopePresenter, TorpedoPresenter · tools/tests: 1
 - placed: SampleScene x1 (RadioSonarStation)
 - docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer)
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:607 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power 
@@ -702,7 +704,7 @@ Local player's hands on the radio and sonar station (MAIN_GDD › Radyo ve sonar
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29
 
-### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (166 l, ~1518 tok, rank 47.4)
+### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (166 l, ~1518 tok, rank 47.6)
 The three volume channels the cabin's small handwheels turn (MAIN_GDD: Ayarlar — ses çarkları).
 - types: AudioChannel (enum), AudioLevels, AudioRouter (MonoBehaviour) · ns UnderPressure.Settings
 - authority: local
@@ -974,10 +976,10 @@ What a peer should show or play for one moment of the battle (sent with RpcFx).
 - worklog: WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (198 l, ~2414 tok, rank 119.6)
+### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (198 l, ~2414 tok, rank 119.8)
 Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each puzzle once, in order, in a darkened cabin with a spotlight on the puzzle;
 - types: TutorialConfig (ScriptableObject), Puzzle (enum), Spot, Line, Step, DarkLight · ns UnderPressure.Tutorial
-- used by: CaptureSteering, CharacterShadowLight, DangerMarkersHUD, DetectionAlert, FishCruisers, FishSchool, IntroDirector, IntroScreens, JellyfishField, MenuWidgets, OxygenPressure, OxygenPressureTests +11 · tools/tests: 4
+- used by: CaptureSteering, CharacterShadowLight, CrewPanel, DangerMarkersHUD, DetectionAlert, FishCruisers, FishSchool, IntroDirector, IntroScreens, JellyfishField, MenuWidgets, OxygenPressure +12 · tools/tests: 4
 - docs: SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil | CURRENT_STATE.md:356 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
 - worklog: WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h | WORKLOG.md:1553 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Subtitles of the mul | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29

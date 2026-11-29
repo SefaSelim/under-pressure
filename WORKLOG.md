@@ -1615,3 +1615,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Not tested: sending an invite and joining with a real friend, gamepad by hand, the dimmer light by eye in a build.
 - Font atlas churn left unstaged.
 - Status: committed; pushed
+
+### 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Crew panel restyled as a Soviet field terminal (PDA)
+- **Asked (user):** drop the main-menu look for the invite / join screen; use the style of the user's reference picture (a dark olive PDA / character sheet with tabs, framed sections, lime headers, square buttons, footer bar).
+- `Assets/Scripts/Menu/CrewPanel.cs` rewritten (same lists and Steam calls): rounded steel bezel (code-made 9-sliced sprite) with four screws and "ПОЛЕВОЙ ТЕРМИНАЛ ПТ-17"; dark screen with scanlines; top: player tag + two tabs (ARKADAŞ DAVET ET / OYUNA KATIL, Q/E, LB/RB; active tab lime-filled, bold dark text); left: player card (Steam medium avatar, name, rank line, Cyrillic, six session lines) and NOTLAR; right: section bar with count, rows with small Steam avatar, name, state box, square "+" (invite) / ">" (join) button; footer: clock, status, YENİLE / STEAM PENCERESİ / KAPAT, star. Opens from a line like a CRT and collapses on close. Steam avatars read with SteamUtils.GetImageRGBA (cached).
+- Checks: compile 0 errors; Play Mode host: Invite button → terminal with own avatar and 7 online friends with avatars; Join tab → empty state; console 0 errors/warnings. Not tested: invite/join with a real friend.
+- `IntroConfig.asset` › playInEditor true → false → true (temporary, for the check; unchanged).
+- Font atlas churn left unstaged.
+- Status: committed; pushed

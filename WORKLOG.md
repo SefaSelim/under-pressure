@@ -1625,3 +1625,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checked in the `jam-sunum` preview: all spreads forward to the back cover; a generated 3 s test clip as `media/intro.mp4` played full screen, unmuted, closed at the end (clip deleted afterwards); console only 404s for the missing video/image files. Not checked: projector, real videos, artifact (not republished).
 - Scenes, prefabs, ProjectSettings, game code: none. GDD: no change.
 - Status: committed; not pushed
+
+### 2026-11-29 08:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: concept ↔ game page in two red frames
+- **Asked (user):** the concept ↔ game page left black bars; use a double red-framed layout if needed.
+- `production/jam-sunum/index.html`: spread 9's right page now uses the plain page with two stacked red frames (thin inner cream line), each picture at its own aspect ratio with no black bars: "ÖNCE · İLK KONSEPT ÇİZİMİ" and "SONRA · OYUNDAN KAYIT" (`kamara.gif`). Left-page text "Solda/sağda" → "Üstte/altta". Removed the unused split-window CSS use.
+- Checked in the `jam-sunum` preview (spread 9 and the spreads after it). Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed

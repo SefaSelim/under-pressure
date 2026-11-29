@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33ef2d5ba57cb7d4d94a5f7a30705f81, type: 3}
+  m_Name: CrewHandbookConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Handbook.CrewHandbookConfig
+  pages:
+  - image: {fileID: 2800000, guid: 5ccf6137efe5606448b439557f295510, type: 3}
+    gifSheet: {fileID: 2800000, guid: 7721481876d283f4fa36bbfcb1390bed, type: 3}
+    columns: 8
+    rows: 5
+    frames: 40
+    framesPerSecond: 12.5
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 0d83b1a47301c7b4fa851ea97b2e317b, type: 3}
+    gifSheet: {fileID: 0}
+    columns: 1
+    rows: 1
+    frames: 1
+    framesPerSecond: 0
+    gifRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - image: {fileID: 2800000, guid: 8de184985503db947bc86f25936bbf8a, type: 3}
+    gifSheet: {fileID: 0}
+    columns: 1
+    rows: 1
+    frames: 1
+    framesPerSecond: 0
+    gifRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - image: {fileID: 2800000, guid: 8ac3d13dec307e44ebaf9b5c4d2a07b7, type: 3}
+    gifSheet: {fileID: 0}
+    columns: 1
+    rows: 1
+    frames: 1
+    framesPerSecond: 0
+    gifRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - image: {fileID: 2800000, guid: 96bb554110fba8c4f8d300d0c729ba27, type: 3}
+    gifSheet: {fileID: 0}
+    columns: 1
+    rows: 1
+    frames: 1
+    framesPerSecond: 0
+    gifRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - image: {fileID: 2800000, guid: 0d9ae610cf37ee44993c219ddc681bbe, type: 3}
+    gifSheet: {fileID: 0}
+    columns: 1
+    rows: 1
+    frames: 1
+    framesPerSecond: 0
+    gifRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  reach: 2.2
+  bookLabel: "EL K\u0130TABI"
+  previousLabel: "\xD6NCEK\u0130 SAYFA"
+  nextLabel: "SONRAK\u0130 SAYFA"
+  openSeconds: 0.7
+  turnSeconds: 0.75
+  curlLag: 0.34
+  curlSkew: 0.12
+  arrowColor: {r: 0.64, g: 0.38, b: 0.37, a: 1}
+  arrowHoverColor: {r: 0.82, g: 0.22, b: 0.18, a: 1}
+  arrowSize: {x: 0.03, y: 0.075}
+  arrowInset: 0.07

@@ -587,3 +587,17 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 | `Scripts/Tutorial/TutorialPresenter.cs` | subtitles paged by sentence (≤ 120 chars) |
 
 **Authority:** `eventAssist` is server-written; clients use it in their own prediction so both peers turn alike.
+
+## 2026-11-29 — Crew handbook (code)
+
+| Script / asset | What it does |
+|---|---|
+| `Assets/Scripts/Handbook/CrewHandbook.cs` | on `Decor_CrewManual`: E opens/closes, page turns, arrow visibility; IAimTarget for the book |
+| `Assets/Scripts/Handbook/HandbookSheet.cs` | `HandbookSheet` bends the page grid; `HandbookFace` prints a page and its sprite-sheet animation on one side |
+| `Assets/Scripts/Handbook/HandbookArrow.cs` | page arrow (IAimTarget), runtime mesh and aim box |
+| `Assets/Scripts/Handbook/CrewHandbookConfig.cs` | pages and tuning (`Assets/Models/CrewManual/CrewHandbookConfig.asset`) |
+| `Assets/Scripts/Handbook/Logic/HandbookLogic.cs` | spreads, page-curl angle, flipbook cell (tests in `Assets/Tests/EditMode/Handbook`) |
+| `Assets/Models/CrewManual/Source~/` | cover and prefab builder, page painter, in-game wheel capture and GIF composer |
+| `Scripts/Radio/StationInteractor.cs` | crosshair ray now passes the `ManualStation` block box |
+
+Authority: none; each client opens and reads its own handbook (no network state).

@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 03:12 (UTC+3)
+**Son güncelleme:** 2026-11-29 03:42 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -19,7 +19,15 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ❓ AÇIK — Kullanıcının örnek fikri: Sonar açılınca hangi torpidoların güvenli olmadığı izlenir.
 
-🟡 Kontrol kılavuzu (mürettebat el kitabı) kılavuz masasının rafında kapalı duran kalın, zeytin yeşili bez ciltli bir kitaptır. Kapağında “CREW HANDBOOK / SUBMARINE OPERATIONS MANUAL” başlığı, soluk bir bayrağın önünde dalgaları yaran bir denizaltı resmi, demir köşelikler ve altta kırmızı “RESTRICTED · CREW USE ONLY” şeridi vardır; sırtında da başlık yazar. Kapak sırttan menteşelidir, açılınca içteki sayfalar görünür. Sayfaların içeriği (hangi sistemin nasıl çalıştığı) henüz yazılmadı; yazılımcılar dolduracak.
+🟡 Kontrol kılavuzu (mürettebat el kitabı) kılavuz masasının rafında kapalı duran kalın, zeytin yeşili bez ciltli bir kitaptır. Kapağında “CREW HANDBOOK / SUBMARINE OPERATIONS MANUAL” başlığı, soluk bir bayrağın önünde dalgaları yaran bir denizaltı resmi, demir köşelikler ve altta kırmızı “RESTRICTED · CREW USE ONLY” şeridi vardır; sırtında da başlık yazar. Kapak sırttan menteşelidir.
+
+🟡 **Kitabı kullanma (kullanıcı kararı):** oyuncu nişangâhı kitaba getirip **E**’ye basar; kapak açılır, sol sayfa gelir ve iki sayfa yan yana serilir. Sayfaların sağında ve solunda, kitaptan taşmayan, sayfayı kapatmayan **soluk kırmızı sayfa değiştirme okları** vardır; fareyle (nişangâh oktayken sol tık) basılınca sayfa değişir. Yaprak yumuşak biçimde, kâğıt gibi katlanarak karşıya geçer.
+
+🟡 **Kitabın içeriği (kullanıcı kararı):** sayfalarda yazı, resim ve dönen kısa animasyonlar (GIF) olur; sistemleri ve bulmacaları bunlarla anlatır. Animasyonlar çizim değil, **oyunun içinden alınmış gerçek görüntülerdir**. İlk sayfa **DİREKSİYON**: gerçek direksiyonun sağa ve sola sonuna kadar çevrilip dönüşü (kırmızı ok, “SAĞA” / “SOLA”) ve beş kısa madde. Diğer beş sayfa şimdilik boştur. Kullanıcı niyeti: bu yöntem uygun bulunursa bütün mekanikler ve bulmaca çözümleri kitaptan anlatılacak.
+
+❓ AÇIK — Eğitimin karanlığında ve elektrik kesintisinde sayfalar zor okunuyor; karanlıkta okunmalı mı?
+
+❓ AÇIK — Kitabı bir oyuncu açınca diğeri de açık ve aynı sayfada görür mü? (Şimdilik her oyuncu yalnız kendi ekranında açar.) Uygulamada yapılan ve kullanıcı onayı bekleyen seçimler: nişangâh kitaptayken “EL KİTABI” yazısı; en fazla 2,2 m; E ile kapatma; kitabın kaldığı sayfayı hatırlaması; ilk açılımda sol okun, son açılımda sağ okun gizlenmesi; okun nişangâh üstündeyken canlanması; çevirmenin yaklaşık 0,75 sn sürmesi; okurken yürüyebilme ve sağ tıkla yakınlaştırma.
 
 ## Radyo ve sonar
 
@@ -335,6 +343,12 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ⬜ Amerikan sonarı başlangıçta çalışmaz. İlk bulmacada oyuncular kitabın işaretini cihazdaki ayarla eşleştirir ve soğutmayı çalıştırır. Sonraki kısa bulmacalar dümen ve torpido panelini yeniden çalıştırır. Oksijen basıncının kuralları *Oksijen basınç istasyonu* bölümündedir.
 
+## Uygulama ikonu ve açılış ekranı
+
+✅ Oyunun kısayol ve pencere ikonu PS1 tarzında, Sovyet afişi havasında bir çizimdir: koyu kırmızı zeminde geniş çapraz bantlar, kulesinde soluk kırmızı yıldız olan ve karşıdan sudan yükselen koyu bir denizaltı. İkon oyunun içindeki denizaltı modelinden alınmaz (kullanıcı kararı: modelin dışı özensiz).
+
+✅ Oyun açılırken Unity logosu yerine 3 saniyelik tek bir siyah açılış ekranı çıkar: solda **Solark Studio** logosu, sağda küçük oyun ikonu ve altında aralıklı harflerle **PROJECT SILENT**. Ardından açılış introsu başlar.
+
 ## Açılış introsu
 
 🟡 Oyun açılınca, kabine girmeden önce yaklaşık 62 saniyelik bir açılış introsu oynar. Oyunun kendi görüntüsüyle, oyunun içinde oynar (ayrı bir video dosyası değildir). Sırası:
@@ -508,3 +522,5 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: zorunlu eventler sürerken başka zorunlu event başlamaz, bitince 15–35 sn rastgele sakin süre gelir (eventlerin kendi aralıkları aynı); Amerikan denizaltısının torpido atış aralığı 30 → 45 sn; kırmızı tespit uyarısı bir kez ~2 sn görünüp kaybolur, sesi kısıldı ve tekrar etmez.
 - 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: event sürerken gizli, hafif bir otopilot en yakın geçide doğru dümenler (oyuncuya söylenmez, event bitince elle sürüş); intro seslendirmesi telsiz sesleriyle aynı yükseklikte; eğitim altyazıları kullanıcının metinleriyle değişti; torpido joystiği bakışı kilitlemez, direksiyon gibi nişangâhla çalışır; ateş düğmesi iki kat büyük, joystikle simetrik, modül plakası genişledi; “TORPİDO ATEŞLENDİ” uyarısı her yaylımda tekrarlamaz.
 - 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: otopilot artık gizli değil, direksiyonu kendisi yavaş yavaş çevirir (yolu ileriden hesaplar, ani dönüş yok); direksiyona dokunulunca o event boyunca kapanır, event bitince direksiyon ortaya döner; eğitim altyazılarının parça geçişleri kayıttaki duraklara göre ayarlandı.
+- 2026-11-29 03:13 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararları: el kitabı E ile açılır; sayfa kenarlarındaki soluk kırmızı oklara sol tıkla sayfa katlanarak çevrilir; sayfalarda yazı, resim ve GIF olur; GIF’ler oyunun içinden alınan gerçek görüntülerdir. İlk sayfa: Direksiyon.
+- 2026-11-29 03:24 (UTC+3) — Claude Code (Mahmut Berk Yaman) — Kullanıcı kararları: yeni uygulama ikonu; açılışta Unity logosu yerine solda Solark Studio logosu, sağda ikon ve altında PROJECT SILENT; ikon oyunun denizaltı modeline dayanmaz.

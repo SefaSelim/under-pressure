@@ -1,6 +1,6 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `4eae2e9008` (2026-11-29).
+Index of commit `f99bedf08a` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 

@@ -1,6 +1,6 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `4eae2e9008` (2026-11-29).
+Index of commit `f99bedf08a` (2026-11-29).
 
 Add a pattern for these in systems.json.
 
@@ -125,6 +125,7 @@ Play Mode shot list: drives the stations and renders one animation per page into
 - used by: IntroDirector, IntroTimeline, IntroTimelineTests
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:631 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:452 2026-11-28 22:23 (UTC+3) — Opening medal and Atlantic chart | CURRENT_STATE.md:576 2026-11-29 06:37 — Talking R-48 radio; handbook pages 2–16 (branch v0.22-autopilot-wheel, 
 - worklog: WORKLOG.md:1586 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio
+- last commit: 2026-11-29
 
 ### CaptureSteering — `Assets/Models/CrewManual/Source~/CaptureSteering.cs` (96 l, ~1110 tok, rank 0.9)
 (no summary comment; read the file header)

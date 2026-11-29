@@ -59,13 +59,13 @@ MonoBehaviour:
   subtitleSize: 38
   volume: 0.8
   voiceLines:
-  - id: VO_12
-    clip: {fileID: 0}
+  - id: WIN_00
+    clip: {fileID: 8300000, guid: 6d59c667e722a4d4884d17bde6d7d15f, type: 3}
     shot: 2
     offset: 0.8
     subtitle: "Sovyet sular\u0131ndas\u0131n\u0131z."
-  - id: VO_13
-    clip: {fileID: 0}
+  - id: WIN_01
+    clip: {fileID: 8300000, guid: d1f2f5afdc25c68489bc32418ad9e78c, type: 3}
     shot: 2
     offset: 4
     subtitle: "Ho\u015F geldiniz, yolda\u015Flar."

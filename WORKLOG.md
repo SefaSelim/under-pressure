@@ -1913,3 +1913,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Not committed: the dynamic TMP font assets (runtime glyph churn) and the user's new untracked `Assets/Audio/Outro/Voice/LOS_00–02, WIN_00–01.wav`.
 - Status: committed
 
+### 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victory) and LOS_00–02 (defeat)
+- **Asked (user):** put the recordings in `Assets/Audio/Outro/Voice` into the endings in step with the subtitles: WIN for the victory, LOS for the defeat, in order from 00.
+- Helpers: `unity:unity-cli` (Editor), `project-docs-update`; no agent fits linking recordings to existing voice slots.
+- Recordings (user's, 32 kHz mono): levelled with ffmpeg 9.0.2 loudnorm I −16 LUFS / TP −1.5 dB / LRA 11, 32 kHz mono kept, like the intro lines: WIN_00 −21.7 → −16.5, WIN_01 −24.2 → −17.3, LOS_00 −23.1 → −17.3, LOS_01 −23.2 → −16.0, LOS_02 −22.5 → −16.0 LUFS; originals in `Assets/Audio/Outro/Voice/Source~/original/`. Lead-in silence 0.12–0.16 s.
+- `Assets/Scripts/Editor/OutroSetup.cs`: voice tables use the recordings' names (VO_12/13 → WIN_00/01, VO_14/15/16 → LOS_00/01/02; timings and subtitles unchanged); new `LinkVoice` (renames the config's line id by index, keeps timings, links the clip) and `LinkVoiceOnly()` (links both endings' recordings without rebuilding materials or scene objects). The full Outro setup was not re-run.
+- `Assets/Settings/Gameplay/OutroConfig.asset` › voiceLines[0..1] › id VO_12/VO_13 → WIN_00/WIN_01, clip none → WIN_00/WIN_01.wav. `Assets/Settings/Gameplay/DefeatConfig.asset` › voiceLines[0..2] › id VO_14/15/16 → LOS_00/01/02, clip none → LOS_00/01/02.wav.
+- `Assets/Audio/Outro/Voice/VOICE_LINES.md`: names, real lengths. Scenes, prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, host): victory (surfaced): WIN_00 window 10.80–12.87 s, sampled playing 0.09 s in at 10.87 s; WIN_01 14.00–16.60 s, 0.49 s in at 14.47 s. Defeat (sunk): LOS_00 19.80–21.73 s; LOS_02 24.40–25.84 s, 0.81 s in at 25.19 s; LOS_01 linked, 22.00–23.96 s (between samples). Subtitle windows = clip lengths. No "no recording" log, 0 console errors. Not tested: two players, a build.
+- Status: committed
+

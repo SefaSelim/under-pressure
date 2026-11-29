@@ -686,7 +686,7 @@ Authority: none; the radio presentation runs on every peer from the director's `
 | `Assets/Scripts/Intro/OutroAudio.cs` | Synthesised wind / sea / engine beds and cues (breach, pour, wash, drip, buckle, breath, squelch, wave tail); the strap creak clip; routed to Music |
 | `Assets/Scripts/Intro/OutroConfig.cs` | Shot lengths, materials, fog / ambient / sun, sea levels, cruise speed, agents, fonts, radio lines; asset `Assets/Settings/Gameplay/OutroConfig.asset` |
 | `Assets/Scripts/Intro/OutroLookAt.cs` | Humanoid look-at IK on a stand-in (the glance) |
-| `Assets/Scripts/Editor/OutroSetup.cs` | Menu *Under Pressure/Setup/Outro*: materials in `Assets/Art/Outro/`, config links, VO_12 / VO_13 (`Assets/Audio/Outro/Voice/`), scene object `Outro`; saves the scene |
+| `Assets/Scripts/Editor/OutroSetup.cs` | Menu *Under Pressure/Setup/Outro*: materials in `Assets/Art/Outro/`, config links, radio lines WIN_00–01 and LOS_00–02 (`Assets/Audio/Outro/Voice/`; `LinkVoiceOnly()` links recordings alone), scene object `Outro`; saves the scene |
 | `Assets/Environment/Outro/Sea_Outro_Surface.shader` | Sea: Gerstner waves, sky reflection, sun glitter, hull collar and wake foam, underside, fog |
 | `Assets/Environment/Outro/Sky_Outro_Dawn.shader` | Overcast dawn skybox with a warm horizon band |
 | `Assets/Environment/Outro/Outro_LensWater.shader` | uGUI: shot 1's picture (RenderTexture) seen through sea water on the lens: refracting drops and a draining sheet (`_Drops`, `_Wash`, `_WashLine`, `_LensTime`) |
@@ -702,7 +702,7 @@ Authority: none; the radio presentation runs on every peer from the director's `
 | `Assets/Scripts/Intro/DefeatStage.cs` | Red turning alarm, steam / sparks at the oxygen cylinders (the torpedo jets exist but are unused: one film), bubbles and breach column, dying floodlights, top fill, the radio's call lamp, hides `Tutorial_Radio` for the radio shot |
 | `Assets/Scripts/Intro/DefeatTrackScreen.cs` | Phosphor tracking screen (own overlay canvas, sorting 30000): empty sweep, fading last contact, SIGNAL LOST, STOLEN struck → LOST AT SEA - UNRECOVERED |
 | `Assets/Scripts/Intro/DefeatAudio.cs` | PS1 hull clips via `PackClips.Loud`, synthesised rumble, muffled alarm, echo-less ping, ticks, radio static and squelch; routed to Music |
-| `Assets/Scripts/Intro/DefeatConfig.cs` | Shot lengths, handover, alarm, sink speed, phosphor colours, PS1 clips, VO_14–16; asset `Assets/Settings/Gameplay/DefeatConfig.asset` (made by *Under Pressure/Setup/Outro*) |
+| `Assets/Scripts/Intro/DefeatConfig.cs` | Shot lengths, handover, alarm, sink speed, phosphor colours, PS1 clips, LOS_00–02; asset `Assets/Settings/Gameplay/DefeatConfig.asset` (made by *Under Pressure/Setup/Outro*) |
 | `Assets/Scripts/Intro/OutroDirector.cs` | Now uses `EndingRun`; does not start while `DefeatDirector.Pending` |
 | `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | + F3: four hull hits (defeat) |
 

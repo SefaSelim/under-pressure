@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 10:13 (UTC+3)
+**Son güncelleme:** 2026-11-29 10:21 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -412,7 +412,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 
 🧪 **Tab** basılı tutulunca (introdaki gibi sağ üstte bar dolar) ya da Space / Enter / Esc ile final atlanır ve doğrudan karta geçilir. Introdaki atlamaya benzetilerek eklendi; kullanıcının onayını bekliyor.
 
-🟡 Seslendirme: iki replik henüz kaydedilmedi; kayıt gelene kadar Türkçe altyazı doğru saniyede tek başına görünür (PT Mono, alt bandın hemen üstünde). Metin ve MiniMax girdisi `Assets/Audio/Outro/Voice/VOICE_LINES.md` dosyasındadır; kayıtlar introdaki sesle ve seviyeyle aynı olacak. Diğer sesler kodla üretilir (introdaki gibi): rüzgâr, yakındaki su, uzakta motor, yüzeye çıkış çağıltısı, sacdan dökülen su, ikinci dalga, son tiz damla, toka tıkı, kayış gıcırtısı (PS1 paketinden), maskeli nefes, telsiz cızırtısı, son dalganın kuyruğu. Ses ve görüntü henüz oyuncularla ve iki oyunculu oyunda denenmedi.
+✅ Seslendirme: iki replik kaydedildi ve telsizden çalar (WIN_00 “Sovyet sularındasınız.” 10,8 sn’de, WIN_01 “Hoş geldiniz, yoldaşlar.” 14,0 sn’de); her altyazı kendi kaydıyla aynı anda başlar ve kayıt bitince söner (PT Mono, alt bandın hemen üstünde; kullanıcı kayıtları 2026-11-29). Metin ve MiniMax girdisi `Assets/Audio/Outro/Voice/VOICE_LINES.md` dosyasındadır; kayıtlar introdaki sesle ve seviyeyle aynı olacak. Diğer sesler kodla üretilir (introdaki gibi): rüzgâr, yakındaki su, uzakta motor, yüzeye çıkış çağıltısı, sacdan dökülen su, ikinci dalga, son tiz damla, toka tıkı, kayış gıcırtısı (PS1 paketinden), maskeli nefes, telsiz cızırtısı, son dalganın kuyruğu. Ses ve görüntü henüz oyuncularla ve iki oyunculu oyunda denenmedi.
 
 ## Kötü son (Sessizlik)
 
@@ -425,7 +425,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 
 🟡 Koşu iyi sondaki gibi biter: oyun yeniden başlamaz, oksijen, torpidolar ve zorunlu eventler durur; oyuncu yürüyemez, göstergeler gizlenir, oyunun efekt sesleri söner. Yeniden denemek için ana menüden OYNA'ya basılır. Tekne yüzeye çıktıysa kötü son oynamaz; kötü son başladıysa iyi son oynamaz. Atlama iyi sondaki gibidir (Tab basılı tut ya da Space / Enter / Esc → kart; onay bekliyor).
 
-🟡 Seslendirme: üç replik henüz kaydedilmedi; kayıt gelene kadar Türkçe altyazı doğru saniyede tek başına görünür. Metin ve MiniMax girdisi `Assets/Audio/Outro/Voice/VOICE_LINES.md` dosyasındadır (VO_14–16). Ses ve görüntü henüz oyuncularla ve iki oyunculu oyunda denenmedi.
+✅ Seslendirme: üç replik kaydedildi ve telsizden sırayla çalar (LOS_00 “Cevap verin, yoldaşlar.” 19,8 sn’de, LOS_01 “Beni duyuyor musunuz?” 22,0 sn’de, LOS_02 “Vatan bekliyor.” 24,4 sn’de); her altyazı kendi kaydıyla aynı anda başlar ve kayıt bitince söner (kullanıcı kayıtları 2026-11-29). Metin `Assets/Audio/Outro/Voice/VOICE_LINES.md` dosyasındadır. Ses ve görüntü henüz oyuncularla ve iki oyunculu oyunda denenmedi.
 
 ## Başlangıç eğitimi (telsizdeki ses)
 
@@ -638,3 +638,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: Amerikan denizaltısının kendi yazıları İngilizce (PUSK→FIRE, TORPEDA→TORPEDO, EKRAN→DISPLAY, SHCH-17/Щ-17→SSN-417, RUL/KURS/METR→RUDDER/HEADING/DEPTH, hız saati SPEED, SKOR/DIFF→SPEED/TRIM, SBROS→RESET, ekip terminali İngilizce); iki Sovyet telsizi Rusça kalır.
 - 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: ekranın üstündeki Steam/F2 durum yazısı kaldırıldı; intro ve eğitim artık sağ altta Space basılı tutularak geçilir (ortalanmış, grimsi beyaz yazı ve bar; Tab ve anında geçiş kalktı); kâğıt kanyon haritası kullanıcının çizimiyle değişti.
 - 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: eğitimin son dersi davet: çıkış vanalarından sonra telsiz yeşil EKİP düğmesini gösterir (INV_00 repliği), spot ve yanıp sönen çerçeve düğmede, başlık ders boyunca parlayıp söner; yalnızca bilgi, replik bitince eğitim biter; davet her zaman açık.
+- 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kayıtları: zafer finalinin iki telsiz repliği (WIN_00–01) ve kötü sonun üç repliği (LOS_00–02) yerine kondu; altyazılar kayıtlarla aynı anda başlayıp kayıt bitince söner; seslendirme ✅.

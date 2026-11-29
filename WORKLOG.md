@@ -1609,3 +1609,8 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Left untracked on purpose: `dev/` (four Git LFS hook files written into a literal `dev/null` folder).
 - Scenes, prefabs, ProjectSettings, packages: nothing new in this task. Tests not rerun (no code change since the 264/264 run above).
 - Status: committed; not pushed
+
+### 2026-11-29 08:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Pushed v0.26-handbook-sunum to GitHub
+- **Asked (user):** push it.
+- `git push -u origin v0.26-handbook-sunum` (`f99bedf`, `097e156`; 58 LFS objects, 52 MB), then this log line. No merge, tag or branch deletion. Files, scenes, prefabs, ProjectSettings: only this entry.
+- Status: committed; pushed

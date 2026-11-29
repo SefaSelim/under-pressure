@@ -1,14 +1,14 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `855c0bb26b` (2026-11-29).
+Index of commit `928124eeb2` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
 Docs: SYSTEM_MAP.md#player-health-downed-and-cpr-2026-09-18-combat-phase-1 (anchor not found) · SYSTEM_MAP.md#player-character-and-weapon-hands-2026-09-22 (anchor not found)
 
-8 scripts, 1 networked, 1225 lines.
+8 scripts, 1 networked, 1236 lines.
 
-### CharacterShadowLight — `Assets/Scripts/Player/CharacterShadowLight.cs` (165 l, ~1884 tok, rank 1.3)
+### CharacterShadowLight — `Assets/Scripts/Player/CharacterShadowLight.cs` (165 l, ~1884 tok, rank 1.2)
 A character casts its shadow from one light only: the shadow-casting light that lights it most strongly right now (MAIN_GDD: Oyuncular ve bağlantı — karakter gölgesi).
 - types: CharacterShadowLight (MonoBehaviour) · ns UnderPressure.Player
 - uses: Spot
@@ -17,17 +17,17 @@ A character casts its shadow from one light only: the shadow-casting light that 
 - worklog: WORKLOG.md:944 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Revised character in game and int | WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (163 l, ~1814 tok, rank 1.6)
+### PlayerAvatar — `Assets/Scripts/Player/PlayerAvatar.cs` (174 l, ~1973 tok, rank 1.5)
 What each player looks like. The local player sees no limbs of their own (the full body still casts its shadow) and gets the crosshair HUD; the scene's Main Camera follows their eyes. The other player is drawn in full.
 - types: PlayerAvatar (NetworkBehaviour) · ns UnderPressure.Player
-- uses: CharacterShadowLight, CrosshairHUD, PlayerCrouchPose, PlayerMotor, PlayerPeriscopePose, SubmarineDrive, ViewKick
+- uses: CabinAmbience, CharacterShadowLight, CrosshairHUD, PlayerCrouchPose, PlayerFootsteps, PlayerMotor, PlayerPeriscopePose, SubmarineDrive, ViewKick
 - used by: CrewVerify, PeriscopePresenter, PlayerInteractor, StationInteractor · tools/tests: 1
 - placed: prefabs Player
-- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:395 2026-11-28: Character shadow from one light | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:339 2026-11-28: Revised crew model in game and intro; one shadow per character
-- worklog: WORKLOG.md:944 2026-11-28 18:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Revised character in game and int | WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
-- last commit: 2026-11-28
+- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
+- worklog: WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer | WORKLOG.md:1468 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
+- last commit: 2026-11-29
 
-### PlayerCrouchPose — `Assets/Scripts/Player/PlayerCrouchPose.cs` (94 l, ~1206 tok, rank 1.2)
+### PlayerCrouchPose — `Assets/Scripts/Player/PlayerCrouchPose.cs` (94 l, ~1206 tok, rank 1.1)
 The crouch as the other players see it (MAIN_GDD: Oyuncular ve bağlantı — Ctrl ile çömelme): there is no crouch clip, so the walk/idle pose is bent after the Animator every frame by CrouchAmount: the hips come down, each leg is so…
 - types: PlayerCrouchPose (MonoBehaviour) · ns UnderPressure.Player
 - uses: PlayerMotor
@@ -46,7 +46,7 @@ Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the whe
 - worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
 - last commit: 2026-11-29
 
-### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 4.2)
+### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 4.0)
 Turns the character's head and upper body toward where the player looks (yaw from the body, pitch from pitch), through the Humanoid look-at IK. Sits on the Body (next to the Animator); the Animator layer needs IK Pass on.
 - types: PlayerLookIK (MonoBehaviour) · ns UnderPressure.Player
 - authority: presentation
@@ -62,13 +62,13 @@ First-person walking and looking for the local player: Move/Look from the projec
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar crouching, pitch
 - uses: InviteOverlay, SteamBootstrap
-- used by: CrewVerify, MandatoryEventDevKeys, PeriscopePresenter, PlayerAvatar, PlayerCrouchPose, PlayerInteractor, PlayerLookIK, StationInteractor · tools/tests: 1
+- used by: CrewVerify, MandatoryEventDevKeys, PeriscopePresenter, PlayerAvatar, PlayerCrouchPose, PlayerFootsteps, PlayerInteractor, PlayerLookIK, StationInteractor · tools/tests: 1
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only 
 - last commit: 2026-11-28
 
-### PlayerPeriscopePose — `Assets/Scripts/Player/PlayerPeriscopePose.cs` (257 l, ~3159 tok, rank 3.4)
+### PlayerPeriscopePose — `Assets/Scripts/Player/PlayerPeriscopePose.cs` (257 l, ~3159 tok, rank 3.2)
 The body pose of a player using the periscope (MAIN_GDD: Periskop — the other players see the user with the eye against the eyecup and the hands on the handles), through the Humanoid IK pass: both hands on the grips, elbows out an…
 - types: PlayerPeriscopePose (MonoBehaviour) · ns UnderPressure.Player
 - uses: PlayerLookIK
@@ -77,7 +77,7 @@ The body pose of a player using the periscope (MAIN_GDD: Periskop — the other 
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 12.6)
+### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 11.8)
 Small, local-only camera kick (pitch / roll impulses on an under-damped spring) layered on top of the look direction. Purely visual: it never changes the player's look or what the crosshair aims at after it settles.
 - types: ViewKick · ns UnderPressure.Player
 - used by: OxygenPresenter, PlayerAvatar, PowerFusePresenter, TorpedoFireButton, TorpedoJoystickControl, TorpedoPresenter, WireCabinetPresenter

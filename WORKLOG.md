@@ -1512,3 +1512,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `Assets/Resources/Audio/UP_CabinSound.asset` › CabinSoundConfig › walkVolume 0.63 → 0.76, runVolume 0.8 → 0.96, crouchVolume 0.35 → 0.42 (≈ +1.6 dB); same values in `Editor/CabinSoundSetup.cs` ApplyMix so a re-run keeps them.
 - Scene / prefab / physics / ProjectSettings: none. Not listened to by ear.
 - Status: uncommitted
+
+### 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
+- **Asked (user):** pull v0.23-ps1-sound onto this branch.
+- Merged `origin/v0.23-ps1-sound` (efcdf29, Turan, "PS1 sound pack…"; base 1de1f67) → 928124e. Incoming: `Assets/Audio/PS1/**` (hull, oxygen, player footsteps …), `Assets/Scripts/Audio/` (CabinAmbience, CabinSoundConfig, HullFeelAudio, PackClips, PlayerFootsteps), `Assets/Resources/Audio/UP_CabinSound.asset`, `Editor/CabinSoundSetup.cs`, changes in OxygenAudio, OxygenPresenter, PlayerAvatar, PowerAudio, RadioAudio, HullImpactFeel, TorpedoPresenter, `SubmarineDrive.cs` (+ `RpcHullSound`), `Docs/Ses/SES_LISTESI.md`.
+- Conflicts only in docs (both sides kept; MAIN_GDD Son güncelleme 03:45, history sorted) and the project index (ours, rebuilt). `SubmarineDrive.cs` merged automatically: their `RpcHullSound` and our `ServerAutopilot` are both present.
+- Data-loss check: their 88 one-sided files byte-identical to their branch; our 77 one-sided files unchanged.
+- Checks: compile 0 errors; EditMode 264/264 passed; Play Mode host: CabinAmbience running, 69 audio sources all on the mixer (66 SFX), console 0 errors. The pack's sounds therefore follow the effects volume wheel.
+- Not tested: listening to the pack, two players (the synced hull sounds).
+- Status: committed; pushed

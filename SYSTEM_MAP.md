@@ -613,3 +613,35 @@ Later the same night (levelling pass):
 | `Scripts/Audio/HullFeelAudio.cs` | recorded hull layers on rock hits, grinding (looping screech), torpedo hits and sinking; on the SubmarineDrive object |
 | `Scripts/Submarine/HullImpactFeel.cs` | + adds `HullFeelAudio`, forwards hits and scrape |
 | `Scripts/Torpedo/TorpedoPresenter.cs` | + HullHit / Sunk call `HullFeelAudio` |
+
+## 2026-11-29 — Victory finale "Güvenli sular"
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Intro/OutroDirector.cs` | On scene object `Outro`. Polls `SubmarineDrive.surfaced`, plays 5 shots (water line, strap, comrades, open sea, card) with `IntroTimeline` on its own camera; radio lines (subtitle-only fallback), squelch, stand-ins, Bokeh DOF volume; ends the run (server: `MandatoryEventDirector.Held`, Oxygen / Torpedo stations off; local: input, presenters, HUD canvases, other cameras, player bodies, mixer `SfxVolume`); the card stays; `PlayNow()` for checks; restores on destroy |
+| `Assets/Scripts/Intro/OutroStage.cs` | The set: radial wave-grid sea, dawn skybox, sun, runoff / spray / mist particles, strap + buckle on `Listening_Receiver_Rack`, surface ↔ cabin look (hides canyon renderers, FishSchool / FishCruisers / JellyfishField / ScatterField, the underwater volume, bubbles, searchlights) |
+| `Assets/Scripts/Intro/OutroScreens.cs` | Overlay (sorting 30001): cinema bars, subtitle, water veil, black PROJECT SILENT card, skip hint |
+| `Assets/Scripts/Intro/OutroAudio.cs` | Synthesised wind / sea / engine beds and cues (breach, pour, wash, drip, buckle, breath, squelch, wave tail); the strap creak clip; routed to Music |
+| `Assets/Scripts/Intro/OutroConfig.cs` | Shot lengths, materials, fog / ambient / sun, sea levels, cruise speed, agents, fonts, radio lines; asset `Assets/Settings/Gameplay/OutroConfig.asset` |
+| `Assets/Scripts/Intro/OutroLookAt.cs` | Humanoid look-at IK on a stand-in (the glance) |
+| `Assets/Scripts/Editor/OutroSetup.cs` | Menu *Under Pressure/Setup/Outro*: materials in `Assets/Art/Outro/`, config links, VO_12 / VO_13 (`Assets/Audio/Outro/Voice/`), scene object `Outro`; saves the scene |
+| `Assets/Environment/Outro/Sea_Outro_Surface.shader` | Sea: Gerstner waves, sky reflection, sun glitter, hull collar and wake foam, underside, fog |
+| `Assets/Environment/Outro/Sky_Outro_Dawn.shader` | Overcast dawn skybox with a warm horizon band |
+| `Assets/Environment/Outro/Outro_LensWater.shader` | uGUI: shot 1's picture (RenderTexture) seen through sea water on the lens: refracting drops and a draining sheet (`_Drops`, `_Wash`, `_WashLine`, `_LensTime`) |
+
+**Authority:** the trigger is the synced `surfaced` SyncVar; the presentation is local on every peer; only the run's stop (events, oxygen, torpedoes) is server-side.
+
+## 2026-11-29 — Defeat ending "Sessizlik"
+
+| Script | What it does |
+|---|---|
+| `Assets/Scripts/Intro/EndingRun.cs` | Shared by both endings: server ends the run (`MandatoryEventDirector.Held`, Oxygen / Torpedo stations off); locally frees the cursor, blanks other cameras, hides screen-space canvases, OnGUI presenters, player bodies, fades the mixer's `SfxVolume`; `SpawnStandIns`; `Restore`; static `Any` |
+| `Assets/Scripts/Intro/DefeatDirector.cs` | On scene object `Defeat`. Watches `OxygenStation.Exploded` / `TorpedoStation.Sunk`; after `handover` s plays 5 shots (last moment, sinking, contact lost, no answer, card) with `IntroTimeline`; radio lines with subtitle fallback; skip; card stays; `PlayNow(bool)`; static `Pending` (the victory waits on it) |
+| `Assets/Scripts/Intro/DefeatStage.cs` | Red turning alarm, steam / sparks at the oxygen cylinders (the torpedo jets exist but are unused: one film), bubbles and breach column, dying floodlights, top fill, the radio's call lamp, hides `Tutorial_Radio` for the radio shot |
+| `Assets/Scripts/Intro/DefeatTrackScreen.cs` | Phosphor tracking screen (own overlay canvas, sorting 30000): empty sweep, fading last contact, SIGNAL LOST, STOLEN struck → LOST AT SEA - UNRECOVERED |
+| `Assets/Scripts/Intro/DefeatAudio.cs` | PS1 hull clips via `PackClips.Loud`, synthesised rumble, muffled alarm, echo-less ping, ticks, radio static and squelch; routed to Music |
+| `Assets/Scripts/Intro/DefeatConfig.cs` | Shot lengths, handover, alarm, sink speed, phosphor colours, PS1 clips, VO_14–16; asset `Assets/Settings/Gameplay/DefeatConfig.asset` (made by *Under Pressure/Setup/Outro*) |
+| `Assets/Scripts/Intro/OutroDirector.cs` | Now uses `EndingRun`; does not start while `DefeatDirector.Pending` |
+| `Assets/Scripts/Events/MandatoryEventDevKeys.cs` | + F3: four hull hits (defeat) |
+
+**Authority:** the triggers are the synced `exploded` / `sunk` SyncVars; the film is local on every peer; only stopping the run is server-side.

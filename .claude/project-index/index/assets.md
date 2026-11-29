@@ -1,9 +1,9 @@
 # Prefabs and scenes → project scripts
 
-Index of commit `1de1f671f4` (2026-11-29).
+Index of commit `efcdf29847` (2026-11-29).
 
 - `Assets/Environment/Underwater/World/Env_SeabedAtmosphere.prefab`: SeabedAtmosphere
 - `Assets/Environment/Underwater/World/Env_SubExterior.prefab`: FollowTarget
 - `Assets/Environment/Underwater/World/Env_UnderwaterWorld.prefab`: FishCruisers, FishSchool, GlowPulse, JellyfishField, ScatterField, UnderwaterFog
 - `Assets/Prefabs/Player.prefab`: PlayerAvatar, PlayerInteractor, PlayerLookIK, PlayerMotor, StationInteractor
-- `Assets/Scenes/SampleScene.unity`: CanyonMinimap, DetectionAlert, ExitHandwheel, HelmGauges, HelmLever, HelmLeverReadout, HelmWheel, HullImpactFeel, IntroDirector, InviteOverlay, MandatoryEventDevKeys, MandatoryEventDirector, OxygenPresenter, OxygenStation, PeriscopePresenter, PeriscopeStation, PowerAudio, PowerFusePresenter, PowerFuseStation, RadioAudio, RadioSonarPresenter, RadioSonarStation, ShipPower, SonarCompass, SonarMapScreen, SonarScopePresenter, SubmarineDrive, TorpedoFireButton, TorpedoJoystick, TorpedoPresenter +8
+- `Assets/Scenes/SampleScene.unity`: CanyonMinimap, DefeatDirector, DetectionAlert, ExitHandwheel, HelmGauges, HelmLever, HelmLeverReadout, HelmWheel, HullImpactFeel, IntroDirector, InviteOverlay, MandatoryEventDevKeys, MandatoryEventDirector, OutroDirector, OxygenPresenter, OxygenStation, PeriscopePresenter, PeriscopeStation, PowerAudio, PowerFusePresenter, PowerFuseStation, RadioAudio, RadioSonarPresenter, RadioSonarStation, ShipPower, SonarCompass, SonarMapScreen, SonarScopePresenter, SubmarineDrive, TorpedoFireButton +10

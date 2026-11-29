@@ -549,3 +549,17 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 ## 2026-11-29 03:45 (UTC+3) — Recorded hull sounds on events
 - `HullFeelAudio` layers the pack's thud / strain / pipe knock / rivet pop on rock hits, a looping metal screech while grinding (with a hit on the first touch), thud + rivet + steam + swell on torpedo hits and boom + groan + screech on sinking, over the old synth sounds. Random hull sounds come about twice as often (`intervalScale` 0.55).
 - Not tested in a real collision or with two players; not judged by ear.
+
+## 2026-11-29 05:08 (UTC+3) — Victory finale "Güvenli sular"
+- When the boat surfaces at the exit (`SubmarineDrive.surfaced`), every peer plays a 26 s in-engine finale in the opening's style (`OutroDirector` on scene object `Outro`, config `Assets/Settings/Gameplay/OutroConfig.asset`, rebuilt by *Under Pressure/Setup/Outro*): the water line at a leaden dawn (wave-mesh sea and dawn sky shaders, runoff and spray), the strap and buckle on the American sonar (DOF), the two stand-in comrades while the opening's handler speaks twice on the radio, the boat on an empty sea, then the black PROJECT SILENT card, which stays on screen (no menu yet; quit by closing the window).
+- The run ends with it: the server holds forced events and stops the oxygen and torpedo stations (no restart); each peer's input, HUD, other cameras, player bodies and game effect sounds (mixer `SfxVolume` −80) are put away; Tab-hold / Space / Enter / Esc skip to the card.
+- Radio lines VO_12 / VO_13 are not recorded: their subtitles show alone at 10.8 s and 14.0 s. Drop the WAVs in `Assets/Audio/Outro/Voice/` and run the setup menu.
+- Tested on the host in Play Mode (real surfacing trigger, frames captured, card held 90 s). Not tested: two players, late join, a build, listening by ear.
+
+## 2026-11-29 06:11 (UTC+3) — Finale: water on the lens
+- Shot 1 of the finale opens with a hard cut (no grey fade). Its picture is shown through a lens-water shader: spray drops that refract the image, the second wave as a sheet over the lens that drains, drops running off before the drip. Host only, Play Mode frames; not tested with two players or in a build.
+
+## 2026-11-29 08:19 (UTC+3) — Defeat ending "Sessizlik"
+- Losing the run (oxygen cylinders burst, or the fourth torpedo hit) plays a ~28 s in-engine defeat on every peer after the game's own ~1 s blast: the cabin's last moment (lamps out, red alarm, steam and sparks from the cylinders, same for both causes), the boat sinking in the canyon, the U.S. tracking screen losing the contact, the dark radio with the handler's three unanswered calls (subtitles only until VO_14–16 are recorded), then the PROJECT SILENT card, which stays. The old red OKSİJEN BİTTİ / BATTIK screens and the 6 s restart no longer appear (the defeat stops the stations before they would).
+- Both endings share `EndingRun` (ending the run on the server, putting the game away locally, restoring on unload). Dev key F3 (host, Editor / dev builds) loses the run with four hull hits.
+- Tested on the host in Play Mode via hull hits; not tested: an actual oxygen burst in play, two players, a build, by ear.

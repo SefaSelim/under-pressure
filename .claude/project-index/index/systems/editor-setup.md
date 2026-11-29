@@ -1,14 +1,14 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `1de1f671f4` (2026-11-29).
+Index of commit `efcdf29847` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-22 scripts, 0 networked, 6055 lines.
+23 scripts, 0 networked, 6316 lines.
 
-### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 1.0)
+### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.9)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
 - types: SeabedAtmosphereBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Seabed Atmosphere
@@ -16,7 +16,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 6.6)
+### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 6.1)
 (no summary comment; read the file header)
 - types: UnderwaterWindowBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater Window
@@ -24,21 +24,21 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:93 2026-11-28 00:46 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Forward glass without reflection, | WORKLOG.md:130 2026-11-28 01:55 (UTC+3) — SefaSelim (Claude Code) — branch underwater-environment — Darker water in the Game 
 - last commit: 2026-11-28
 
-### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 1.1)
+### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 1.0)
 Resolves the feature spots on the built passages (call after the map data is built).
 - types: UnderwaterWorldBuilder (partial), FeatureSpot (struct), PlacedFeature (struct) · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder.Flora — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Flora.cs` (446 l, ~6799 tok, rank 1.3)
+### UnderwaterWorldBuilder.Flora — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Flora.cs` (446 l, ~6799 tok, rank 1.2)
 One flat-shaded triangle (own vertices, facet normal).
 - types: UnderwaterWorldBuilder (partial), MeshBits · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder.Network — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Network.cs` (643 l, ~10385 tok, rank 1.0)
+### UnderwaterWorldBuilder.Network — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Network.cs` (643 l, ~10385 tok, rank 0.9)
 Radius of the open ocean at the exit (the submarine is kept inside it, beyond what the fog shows).
 - types: UnderwaterWorldBuilder (partial), NetNode (struct), NetEdge (struct) · ns UnderPressure.EditorTools
 - authority: presentation
@@ -46,7 +46,7 @@ Radius of the open ocean at the exit (the submarine is kept inside it, beyond wh
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder.Vines — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Vines.cs` (160 l, ~2186 tok, rank 1.0)
+### UnderwaterWorldBuilder.Vines — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Vines.cs` (160 l, ~2186 tok, rank 0.9)
 A small faceted berry (octahedron), fully glowing (alpha 1).
 - types: UnderwaterWorldBuilder (partial) · ns UnderPressure.EditorTools
 - authority: presentation
@@ -54,7 +54,7 @@ A small faceted berry (octahedron), fully glowing (alpha 1).
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (756 l, ~11703 tok, rank 1.1)
+### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (756 l, ~11703 tok, rank 1.0)
 Water ambient strength of rock, sand and plants (was 2).
 - types: UnderwaterWorldBuilder (partial), Kind (enum), Piece (struct), PackedVertex (struct) · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater World
@@ -62,7 +62,7 @@ Water ambient strength of rock, sand and plants (was 2).
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### CabinSettingsSetup — `Assets/Scripts/Editor/CabinSettingsSetup.cs` (146 l, ~1922 tok, rank 1.0)
+### CabinSettingsSetup — `Assets/Scripts/Editor/CabinSettingsSetup.cs` (146 l, ~1922 tok, rank 0.9)
 Menu Under Pressure/Setup/Cabin Settings Wheels (MAIN_GDD: Ayarlar): builds scene root Cabin_Settings with the exit handwheel (turns the aft hatch's own wheel) and three smaller copies of that wheel around it on the hatch door, fo…
 - types: CabinSettingsSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Cabin Settings Wheels
@@ -70,14 +70,15 @@ Menu Under Pressure/Setup/Cabin Settings Wheels (MAIN_GDD: Ayarlar): builds scen
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t
 - last commit: 2026-11-29
 
-### CabinSoundSetup — `Assets/Scripts/Editor/CabinSoundSetup.cs` (229 l, ~3253 tok, rank 1.0)
+### CabinSoundSetup — `Assets/Scripts/Editor/CabinSoundSetup.cs` (229 l, ~3252 tok, rank 0.9)
 Menu Under Pressure/Setup/Cabin Sound (MAIN_GDD › Ses ve ortam): sets the import settings of the recorded PS1 pack in Assets/Audio/PS1 (3D one-shots forced to mono, long beds streamed, 22 kHz kept) and writes Assets/Resources/Audi…
 - types: CabinSoundSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Cabin Sound
 - docs: SYSTEM_MAP.md:591 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1406 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1426 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre
+- worklog: WORKLOG.md:1406 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1426 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1448 2026-11-29 03:47 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps +20 %
+- last commit: 2026-11-29
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 6.6)
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 6.1)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
@@ -85,7 +86,7 @@ Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse
 - worklog: WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1307 2026-11-28 23:33 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Bigger fire button, slower Ameri | WORKLOG.md:1358 2026-11-29 00:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Crew handbook with an il
 - last commit: 2026-11-28
 
-### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (211 l, ~2617 tok, rank 1.0)
+### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (211 l, ~2617 tok, rank 0.9)
 Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem texture import (the height map becomes a normal map), the medal's two materials, the config asset with its links, and the scene object Intro with IntroDire…
 - types: IntroSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Intro
@@ -93,7 +94,14 @@ Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem
 - worklog: WORKLOG.md:862 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current charact | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
 - last commit: 2026-11-28
 
-### OxygenStationSetup — `Assets/Scripts/Editor/OxygenStationSetup.cs` (141 l, ~1661 tok, rank 1.0)
+### OutroSetup — `Assets/Scripts/Editor/OutroSetup.cs` (261 l, ~3182 tok, rank 0.9)
+Repeatable setup for the victory finale "Güvenli sular" (MAIN_GDD › Zafer finali): the sea, sky, spray, strap and buckle materials, the config asset with its links and radio lines, and the scene object Outro with OutroDirector.
+- types: OutroSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/Outro
+- docs: SYSTEM_MAP.md:617 2026-11-29 — Victory finale "Güvenli sular"
+- worklog: WORKLOG.md:1454 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:1472 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of | WORKLOG.md:1483 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not 
+
+### OxygenStationSetup — `Assets/Scripts/Editor/OxygenStationSetup.cs` (141 l, ~1661 tok, rank 0.9)
 Repeatable scene setup for the oxygen pressure station (MAIN_GDD › Oksijen basınç istasyonu): config asset, the soft steam material, and the networked OxygenPressureStation at the station model. Idempotent;
 - types: OxygenStationSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Oxygen Pressure Station
@@ -101,7 +109,7 @@ Repeatable scene setup for the oxygen pressure station (MAIN_GDD › Oksijen bas
 - worklog: WORKLOG.md:785 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code
 - last commit: 2026-11-28
 
-### PeriscopeSetup — `Assets/Scripts/Editor/PeriscopeSetup.cs` (88 l, ~865 tok, rank 1.0)
+### PeriscopeSetup — `Assets/Scripts/Editor/PeriscopeSetup.cs` (88 l, ~865 tok, rank 0.9)
 Repeatable scene setup for the periscope (MAIN_GDD › Periskop): the config asset and the networked PeriscopeStation object at the inner periscope. Idempotent; run from the menu or the Unity CLI. Saves the scene.
 - types: PeriscopeSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Periscope
@@ -109,7 +117,7 @@ Repeatable scene setup for the periscope (MAIN_GDD › Periskop): the config ass
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PowerFuseSetup — `Assets/Scripts/Editor/PowerFuseSetup.cs` (163 l, ~1847 tok, rank 1.0)
+### PowerFuseSetup — `Assets/Scripts/Editor/PowerFuseSetup.cs` (163 l, ~1847 tok, rank 0.9)
 Repeatable scene setup for the power-cut event and the fuse panel (MAIN_GDD › Sigorta kutusu, Zorunlu eventler): config asset, four lit-lamp materials, the networked PowerFuseStation at the panel and the MandatoryEventDirector.
 - types: PowerFuseSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Power Fuse Station
@@ -117,7 +125,7 @@ Repeatable scene setup for the power-cut event and the fuse panel (MAIN_GDD › 
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:607 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power 
 - last commit: 2026-11-28
 
-### RadioSonarSetup — `Assets/Scripts/Editor/RadioSonarSetup.cs` (391 l, ~5025 tok, rank 1.0)
+### RadioSonarSetup — `Assets/Scripts/Editor/RadioSonarSetup.cs` (391 l, ~5025 tok, rank 0.9)
 Repeatable scene setup for the radio and sonar module (MAIN_GDD › Radyo ve sonar): config asset, the networked station object, the player's interactor, the right dial relabelled 0–200 and the chalk Morse chart on the port wall (Li…
 - types: RadioSonarSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Radio Sonar Station
@@ -125,14 +133,14 @@ Repeatable scene setup for the radio and sonar module (MAIN_GDD › Radyo ve son
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:598 2026-11-28 09:40 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Chalk Morse chart and dial labels f | WORKLOG.md:1226 2026-11-28 23:26 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Morse chalk chart grouped by sign co
 - last commit: 2026-11-28
 
-### SteamBuildPostprocess — `Assets/Scripts/Editor/SteamBuildPostprocess.cs` (28 l, ~255 tok, rank 1.0)
+### SteamBuildPostprocess — `Assets/Scripts/Editor/SteamBuildPostprocess.cs` (28 l, ~255 tok, rank 0.9)
 Writes steam_appid.txt (the app id from SteamSettings, 480 = Spacewar) next to a built Windows exe, so the build starts Steam outside the Steam library.
 - types: SteamBuildPostprocess (IPostprocessBuildWithReport) · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### TorpedoStationSetup — `Assets/Scripts/Editor/TorpedoStationSetup.cs` (200 l, ~2815 tok, rank 1.0)
+### TorpedoStationSetup — `Assets/Scripts/Editor/TorpedoStationSetup.cs` (200 l, ~2815 tok, rank 0.9)
 Repeatable scene setup for the counter-torpedo station (MAIN_GDD › Karşı torpido): the config asset (shader, screen pictures, fonts), the networked TorpedoStation object at the helm's TORPEDA joystick (station, sonar scope present…
 - types: TorpedoStationSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Torpedo Station
@@ -140,7 +148,7 @@ Repeatable scene setup for the counter-torpedo station (MAIN_GDD › Karşı tor
 - worklog: WORKLOG.md:1307 2026-11-28 23:33 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Bigger fire button, slower Ameri | WORKLOG.md:1322 2026-11-29 00:04 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Torpedo battle in the sonar's ow | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
 - last commit: 2026-11-29
 
-### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (193 l, ~2587 tok, rank 1.0)
+### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (193 l, ~2587 tok, rank 0.9)
 The objects that blink with a white outline during the lesson (what the crew must use).
 - types: TutorialSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Tutorial
@@ -148,7 +156,7 @@ The objects that blink with a white outline during the lesson (what the crew mus
 - worklog: WORKLOG.md:972 2026-11-28 19:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Wire lesson card lit; softer  | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
 - last commit: 2026-11-28
 
-### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 1.3)
+### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 1.2)
 Repeatable setup for the two-player FPS base: character import, arms-only mesh, Animator controller, Player prefab, network objects in the cabin scene and Steam settings.
 - types: UnderPressureSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Run All, Under Pressure/Setup/1 Import Character, Under Pressure/Setup/2 Bake Arms Mesh, Under Pressure/Setup/3 Build Animator Controller, Under Pressure/Setup/4 Build Player Prefab, Under Pressure/Setup/5 Wire Scene
@@ -156,7 +164,7 @@ Repeatable setup for the two-player FPS base: character import, arms-only mesh, 
 - worklog: WORKLOG.md:321 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.7-fp-arms-sprint — Separate first-person arms,  | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no 
 - last commit: 2026-11-28
 
-### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 6.6)
+### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 6.1)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.
 - types: WireCabinetIconsSetup, Icon (enum), Kind (enum), Op · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Military Icons
@@ -164,7 +172,7 @@ Replaces the helm wire cabinet's geometric shapes (triangle, square, star, penta
 - worklog: WORKLOG.md:647 2026-11-28 11:04 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Wire cabinet shapes become military
 - last commit: 2026-11-28
 
-### WireCabinetSetup — `Assets/Scripts/Editor/WireCabinetSetup.cs` (147 l, ~1744 tok, rank 1.0)
+### WireCabinetSetup — `Assets/Scripts/Editor/WireCabinetSetup.cs` (147 l, ~1744 tok, rank 0.9)
 Repeatable scene setup for the helm wire fault (MAIN_GDD › Dümen elektriği): config asset, the additive spark material and its soft dot texture, and the networked WireCabinetStation at the cabinet, linked to the fuse panel's power…
 - types: WireCabinetSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Station
@@ -172,7 +180,7 @@ Repeatable scene setup for the helm wire fault (MAIN_GDD › Dümen elektriği):
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
 
-### ReadmeEditor — `Assets/TutorialInfo/Editor/ReadmeEditor.cs` (129 l, ~1058 tok, rank 1.0)
+### ReadmeEditor — `Assets/TutorialInfo/Editor/ReadmeEditor.cs` (129 l, ~1058 tok, rank 0.9)
 (no summary comment; read the file header)
 - types: ReadmeEditor (Editor)
 - last commit: 2026-11-27

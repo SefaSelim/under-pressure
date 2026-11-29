@@ -16,7 +16,8 @@ namespace UnderPressure.Events
     /// F11 makes the American sonar's code change due while it is open (waits for the gap), F8 starts the helm wire fault
     /// now (bypasses the gap, still recorded), F7 makes it due (waits for the gap and the power). F6 jumps the oxygen pressure to 74 / 89 / 98 %; F5 toggles a
     /// stand-in oxygen partner (the pressure fills with one player and one held pump counts as both). F12 starts a
-    /// torpedo wave now (bypasses the gap, still recorded); Shift+F12 is a hull hit from astern (four sink the boat). The C-key crouch stand-in
+    /// torpedo wave now (bypasses the gap, still recorded); Shift+F12 is a hull hit from astern (four sink the boat). F4 puts the boat at the exit: it surfaces in ~11 s and the victory finale plays. F3 loses the run (four hull hits):
+    /// the defeat ending plays. The C-key crouch stand-in
     /// is retired (2026-11-28): the game crouches with Ctrl (PlayerMotor).
     /// </summary>
     [DisallowMultipleComponent]
@@ -78,6 +79,22 @@ namespace UnderPressure.Events
             {
                 var power = FindAnyObjectByType<PowerFuseStation>();
                 if (power != null) { Debug.Log("[Dev] F10: power cut made due."); power.ServerMakeOutageDue(); }
+            }
+            if (kb.f3Key.wasPressedThisFrame)
+            {
+                // Lose the run now: four hull hits sink the boat and the defeat ending plays (it is the same film for
+                // both losses, so one key covers both).
+                var torpedo = FindAnyObjectByType<TorpedoStation>();
+                if (torpedo != null)
+                {
+                    Debug.Log("[Dev] F3: four hull hits (the boat is lost, defeat ending).");
+                    for (int i = 0; i < 4 && !torpedo.Sunk; i++) torpedo.ServerForceHullHit();
+                }
+            }
+            if (kb.f4Key.wasPressedThisFrame)
+            {
+                var drive = FindAnyObjectByType<UnderPressure.SubmarineSystems.SubmarineDrive>();
+                if (drive != null) { Debug.Log("[Dev] F4: boat placed at the exit (surfacing, then the victory finale)."); drive.ServerDevJumpToExit(); }
             }
             if (kb.f11Key.wasPressedThisFrame)
             {

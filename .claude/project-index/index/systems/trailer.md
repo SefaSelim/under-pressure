@@ -1,6 +1,6 @@
 # Trailer capture (`trailer`)
 
-Index of commit `1de1f671f4` (2026-11-29).
+Index of commit `efcdf29847` (2026-11-29).
 
 Scripted camera shots and capture for the trailer.
 

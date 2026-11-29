@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 09:38 (UTC+3)
+**Son güncelleme:** 2026-11-29 09:43 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -151,6 +151,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 - Telsiz masasının üstünde “THE SILENT SERVICE” afişi, San Diego'ya “SUE” iğnesi takılmış Amerika haritası, 12 Mayıs'ı (Anneler Günü) daire içine alınmış 1985 takvimi ve “CALL MOM SUNDAY” kartı.
 - Mürettebat talimatı masasının yanındaki bölme duvarında “QUIET! MEN SLEEPING” tabelası, Cole ile Joe'nun yazıldığı mutfak nöbeti kara tahtası ve “IOU $5 JOE” notu.
 - Oksijen istasyonu ile ilk yardım kutusu arasında “NO SMOKING OXYGEN” tabelası ve “JOE QUITS (AGAIN)” kartonu.
+- İskele duvarında, tebeşir mors tablosunun hemen sağında (gövde kaburgasının ötesindeki boş panelde) iki bantla yapıştırılmış eski kâğıt bir **KONTROLLER** afişi: kırmızı yıldızlı başlık, dört kutu: farenin sol tuşu ETKİLEŞİM, sağ tuşu YAKINLAŞTIRMA, Ctrl ÇÖMELME, Shift KOŞMA (kullanıcı kararı 2026-11-29, kullanıcının görseli).
 - İlk yardım kutusunun hemen solunda duvara iki bantla yapıştırılmış kâğıt bir harita: kanyonun sonar/lidar taraması (“KANYON TARAMASI”), eskimiş kâğıda koyu mürekkeple basılmış; kayalar taramalı ve eş yükselti çizgili, açık su açık renkte. Bütün yollar görünür, böylece oyuncu yan yolların da çıkışa vardığını görür; en kısa yol (başlangıçtan ortadan dümdüz kuzeye, çıkışa) kırmızı keçeli kalemle elle çizilmiştir, başlangıçta “BİZ”, çıkışta çarpı ve “ÇIKIŞ” yazar, yanında el yazısıyla not vardır (kullanıcı kararı 2026-11-29).
 
 🟡 **Torpido alarmı:** bir Amerikan torpidosu yoldayken geminin köşelerindeki kırmızı lambalar yanıp söner (bkz. Karşı torpido).
@@ -631,3 +632,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: kıç kapıdaki iki düğme tek “EKİP” düğmesine indi; torpido ateş düğmesiyle aynı yapıda, yeşil kapaklı; ekip terminalini açar (davet / katıl sekmeleri).
 - 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.26-handbook-sunum (R-48 telsiz, 16 sayfalık el kitabı, jam sunumu) ve v0.27-endings (zafer finali “Güvenli sular”, kötü son “Sessizlik”) v0.28-merge dalına katıldı, iki taraftaki her şey korundu. Kullanıcının önceki kararı uygulandı: finallerin PROJECT SILENT kartı ~6 sn (ya da bir tuşla) sonra iki oyuncuyu ana menüye götürür; eski kırmızı BATTIK / OKSİJEN BİTTİ ekranları yerine filmler oynar.
 - 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: tehlike işareti daha saydam (uzakta %75, bakarak yaklaşınca 6 m → 1,5 m arasında %4'e iner; hale ve ışıma hafifledi).
+- 2026-11-29 09:43 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors tablosunun yanına temel kontrolleri anlatan kâğıt KONTROLLER afişi (sol tık etkileşim, sağ tık yakınlaştırma, Ctrl çömelme, Shift koşma).

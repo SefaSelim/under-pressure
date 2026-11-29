@@ -1864,3 +1864,17 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode host: markers at 0.74–0.75 from mid-cabin. Not measured: the close-and-looked-at value (the test camera did not centre the radio).
 - `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
 - Status: committed; pushed
+
+
+### 2026-11-29 09:42 (UTC+3) — Codex — branch v0.28-merge — Kanyon taraması baskı görseli
+- Changed: production/props/kanyon-taramasi.png (1024 × 1536) eklendi.
+- Why: Kabindeki mevcut haritadan yola çıkarak kanyon bağlantılarını, kuzeye giden kısa rotayı ve mürettebat notlarını daha okunaklı bir basılı haritada göstermek.
+- Checks: Başlangıç, çıkış, merkez hattı ve iki dış döngü kaynak haritayla görsel olarak karşılaştırıldı. 100 m ölçek çubuğu iki dış açıklık arasındaki yatay uzaklığa göre ayarlandı. Görsel bağımsız bir PNG; sahne, prefab, fizik, paket ve ProjectSettings değişikliği yok.
+- Status: uncommitted
+
+### 2026-11-29 09:43 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Controls poster next to the Morse chart
+- **Asked (user):** hang a poster like the given picture (KONTROLLER: left click interact, right click zoom, Ctrl crouch, Shift run) in the empty space right next to the Morse chart.
+- Texture: `production/props/kontrol-semasi.png` (the same poster, 1536×1024, already in the repo) copied to `Assets/Models/CabinDecor/ControlsPoster/T_ControlsPoster.png` (aniso 4, max 2048); new `M_ControlsPoster.mat` (URP Lit, base colour 0.82/0.80/0.76, smoothness 0.1).
+- Scene `SampleScene` › new root `Decor_ControlsPoster` (Quad, collider removed, no shadows) at (−2.054, 1.25, 3.72), rot (0, −90, 0), scale (0.54, 0.36, 1), on the port wall panel (visible surface x −2.058) past the hull rib right of the chalk chart; children `Tape_0`, `Tape_1` (8 × 2.4 cm, existing `M_LidarMap_Tape`). No physics colliders.
+- Checks: renders from the radio corner and close up (readable, flat on the wall, clear of the rib and the chart).
+- Status: committed; pushed

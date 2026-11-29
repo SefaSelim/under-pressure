@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT SILENT · Dosya № 0417</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0b09;color:#252720;
+  font-family:Calibri,"Segoe UI",Arial,sans-serif;user-select:none}
+
+/* ---------- masa ---------- */
+#desk{position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%,rgba(255,196,120,.20),transparent 70%),
+    radial-gradient(ellipse at center,#2b2a22 0%,#15140f 60%,#070706 100%);}
+#desk::after{content:"";position:absolute;inset:0;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
+#scene{position:absolute;inset:0;perspective:2800px;perspective-origin:50% 40%}
+#book{position:absolute;left:80px;top:45px;width:1440px;height:810px;
+  transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}
+#book.closed-front{transform:translateX(-360px)}
+#book.closed-back{transform:translateX(360px)}
+
+/* ---------- yapraklar ---------- */
+.leaf{position:absolute;left:720px;top:0;width:720px;height:810px;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1.15s cubic-bezier(.55,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+
+/* kâğıt */
+.paper{background-color:#eee0bb;
+  background-image:
+    radial-gradient(circle at 78% 82%,rgba(140,96,40,.18),transparent 22%),
+    radial-gradient(circle at 15% 12%,rgba(140,96,40,.12),transparent 18%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow:inset 0 0 60px rgba(120,80,30,.25)}
+.face.front.paper::after,.face.back.paper::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front.paper::after{background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.06) 6%,transparent 14%)}
+.face.back.paper::after{background:linear-gradient(270deg,rgba(0,0,0,.32),rgba(0,0,0,.06) 6%,transparent 14%)}
+
+/* bez kapak */
+.cloth{background-color:#8a2a21;
+  background-image:
+    radial-gradient(ellipse at 30% 25%,rgba(255,180,140,.18),transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.35),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .02 0 0 0 0 .02 0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  border-radius:4px 10px 10px 4px;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),inset 0 0 40px rgba(0,0,0,.45)}
+.face.back.cloth{border-radius:10px 4px 4px 10px}
+
+/* ---------- kapak ---------- */
+.cover{display:flex;flex-direction:column;align-items:center;padding:56px 60px;color:#2a1512}
+.ink{color:#251311;opacity:.86;mix-blend-mode:multiply;text-shadow:0 1px 0 rgba(255,170,140,.15)}
+.cover .ministry{font:bold 17px Consolas,"Courier New",monospace;letter-spacing:.12em;
+  border-bottom:3px double #251311;padding-bottom:6px}
+.cover svg{margin:62px 0 26px;filter:drop-shadow(0 2px 0 rgba(255,160,130,.18)) drop-shadow(0 -1px 0 rgba(0,0,0,.4))}
+.cover .delo{font:46px Impact,"Arial Narrow",sans-serif;letter-spacing:.06em}
+.cover .title{margin-top:30px;font:92px/0.9 Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;text-align:center}
+.cover .secret{margin-top:22px;font:bold 15px Consolas,monospace;letter-spacing:.3em;
+  border:2px solid #251311;padding:5px 14px;transform:rotate(-2deg)}
+.cover .fields{margin-top:auto;width:100%;font:16px Consolas,monospace}
+.cover .fields div{display:flex;gap:14px;margin-top:14px;align-items:baseline}
+.cover .fields span{white-space:nowrap}
+.cover .fields b{flex:1;border-bottom:1.5px solid #251311;font:bold 21px Consolas,monospace;padding-left:8px;letter-spacing:.08em}
+.ribbon{position:absolute;right:-26px;top:470px;width:60px;height:18px;
+  background:linear-gradient(#d9c88e,#b9a466);border-radius:2px;transform:rotate(-8deg);
+  box-shadow:0 2px 4px rgba(0,0,0,.5);backface-visibility:hidden}
+.ribbon::after{content:"";position:absolute;right:6px;top:14px;width:18px;height:46px;
+  background:linear-gradient(90deg,#c9b679,#a8935a);transform:rotate(18deg);border-radius:2px;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+
+/* ---------- sayfa içeriği ---------- */
+.page{padding:54px 58px 46px}
+.runhead{position:absolute;left:58px;right:58px;top:24px;display:flex;justify-content:space-between;
+  font:bold 12px Consolas,monospace;letter-spacing:.18em;color:rgba(37,39,32,.55);
+  border-bottom:1px solid rgba(37,39,32,.25);padding-bottom:6px}
+.folio{position:absolute;bottom:20px;font:bold 13px Consolas,monospace;color:rgba(37,39,32,.5)}
+.front .folio{right:58px}.back .folio{left:58px}
+.label{margin-top:22px;font:bold 18px Consolas,monospace;letter-spacing:.14em;color:#952b20}
+h2{margin-top:14px;font:84px/0.92 Impact,"Arial Narrow",sans-serif;color:#252720;text-transform:uppercase}
+.lead{margin-top:26px;font-size:23px;line-height:1.38}
+ul.rules{margin-top:24px;list-style:none}
+ul.rules li{position:relative;padding-left:30px;font-size:20px;line-height:1.35;margin-top:11px}
+ul.rules li::before{content:"";position:absolute;left:4px;top:9px;width:11px;height:11px;background:#952b20}
+ul.rules b{font-weight:700}
+.stats{display:flex;gap:18px;margin-top:34px}
+.stat{flex:1;border-top:4px solid #252720;padding-top:8px}
+.stat b{display:block;font:58px/1 Impact,sans-serif}
+.stat span{font:bold 13px Consolas,monospace;letter-spacing:.12em;color:#952b20}
+
+/* fotoğraflar */
+.photo{position:relative;background:#f8efd6;padding:12px 12px 46px;
+  box-shadow:0 10px 22px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4)}
+.photo img{display:block;width:100%;filter:sepia(.12) contrast(1.03)}
+.photo figcaption{position:absolute;left:14px;right:14px;bottom:12px;font:bold 15px Consolas,monospace;color:#3a3020}
+.tape{position:absolute;width:120px;height:32px;background:rgba(232,222,186,.78);
+  box-shadow:0 1px 2px rgba(0,0,0,.2);z-index:2}
+.clip{position:absolute;top:-22px;left:26px;width:22px;height:64px;border:3px solid #8f9294;border-radius:11px;z-index:3;
+  box-shadow:1px 1px 1px rgba(0,0,0,.35)}
+.clip::after{content:"";position:absolute;left:3px;top:8px;width:10px;height:38px;border:3px solid #8f9294;border-top:none;border-radius:0 0 8px 8px}
+
+.stamp{position:absolute;font:bold 30px Consolas,monospace;letter-spacing:.14em;color:#a3261c;
+  border:4px solid #a3261c;padding:6px 16px;opacity:.7;mix-blend-mode:multiply;border-radius:4px}
+.wip{position:absolute;left:24px;right:24px;top:24px;bottom:58px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.wip span{font:bold 22px Consolas,monospace;letter-spacing:.12em;color:#fff3d6;background:rgba(149,43,32,.88);
+  padding:10px 18px;transform:rotate(-6deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+
+/* referans sunumun zemini: sol sayfa başlık + denizaltı, sağ sayfa kırmızı çerçeve */
+.paper.pl,.paper.pr,.paper.pp{background-size:100% 100%;background-position:0 0;box-shadow:none}
+.paper.pl{background-image:url(media/bg_sol.jpg)}
+.paper.pr{background-image:url(media/bg_sag.jpg)}
+.paper.pp{background-image:url(media/bg_sag_bos.jpg)}
+.runhead,.folio{display:none}
+.pl.page{padding:150px 70px 0 62px}
+.pl h2{font-size:74px}
+.pl .lead{margin-top:20px;font-size:20px;line-height:1.36}
+.pl ul.rules{margin-top:16px}
+.pl .stats{margin-top:22px}
+/* mekanik sayfası kalıbı: giriş cümlesi + AMAÇ / KONTROL / RİSK */
+.pl .hook{margin-top:20px;font-size:21px;line-height:1.4;color:#2c2b24;max-width:560px}
+.rows{margin-top:26px;border-top:2px solid #252720}
+.row{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid rgba(37,39,32,.22)}
+.row b{font:bold 13px/1.7 Consolas,monospace;letter-spacing:.14em;color:#952b20}
+.row span{font-size:18px;line-height:1.38;color:#2c2b24}
+.pl .stat b{font-size:46px}
+.pl ul.rules li{font-size:18px;line-height:1.32;margin-top:8px}
+.pl ul.rules li::before{top:7px;width:10px;height:10px}
+.win{position:absolute;left:84px;top:194px;width:561px;height:317px;overflow:hidden;background:#1d1e1a}
+.win img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.12) contrast(1.03)}
+.win .wip{inset:0}
+.cap{position:absolute;left:94px;top:530px;font:bold 17px Consolas,monospace;color:#f3e6c8;letter-spacing:.02em}
+
+/* ekip */
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.crew .photo{padding:7px 7px 58px}
+.crew .clip{left:14px;top:-18px;transform:scale(.8)}
+.crew .photo:nth-child(1){transform:rotate(-2.4deg)}
+.crew .photo:nth-child(2){transform:rotate(1.8deg)}
+.crew .photo:nth-child(3){transform:rotate(1.2deg)}
+.crew .photo:nth-child(4){transform:rotate(-1.6deg)}
+.crew figcaption{left:8px;right:8px;bottom:8px}
+.crew figcaption b{display:block;font:17px Impact,sans-serif;letter-spacing:.03em;color:#252720}
+.crew figcaption i{font-style:normal;font:bold 11px Consolas,monospace;color:#952b20;letter-spacing:.04em}
+
+/* ---------- arayüz ---------- */
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  font:bold 13px Consolas,monospace;letter-spacing:.14em;color:rgba(240,225,190,.55);
+  transition:opacity .8s;white-space:nowrap}
+#hint.hide{opacity:0}
+#counter{position:fixed;right:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
+</style>
+</head>
+<body>
+<div id="desk"></div>
+<div id="stage"><div id="scene"><div id="book" class="closed-front">
+
+  <!-- 0: KAPAK -->
+  <div class="leaf">
+    <div class="face front cloth cover">
+      <div class="ministry ink">МИНИСТЕРСТВО ОБОРОНЫ СОЮЗА ССР</div>
+      <svg class="ink" width="120" height="116" viewBox="0 0 100 96" aria-hidden="true">
+        <polygon points="50,2 61.8,36.2 97.6,36.9 69,58.6 79.4,93 50,72.4 20.6,93 31,58.6 2.4,36.9 38.2,36.2" fill="#251311"/>
+        <polygon points="50,20 56,40 77,41 60,53 66,74 50,62 34,74 40,53 23,41 44,40" fill="#6b1f18"/>
+      </svg>
+      <div class="delo ink">ДЕЛО № 0417</div>
+      <div class="title ink">PROJECT<br>SILENT</div>
+      <div class="secret ink">СОВЕРШЕННО СЕКРЕТНО</div>
+      <div class="fields ink">
+        <div><span>студия / stüdyo</span><b>SOLARK STUDIO</b></div>
+        <div><span>экипаж / mürettebat</span><b>4 KİŞİ</b></div>
+        <div><span>год / yıl</span><b>1984 — 2026</b></div>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">00 / MÜRETTEBAT</div>
+      <h2>SOLARK STUDIO</h2>
+      <div class="crew">
+        <figure class="photo"><div class="clip"></div><img src="media/ekip_1.webp" alt=""><figcaption><b>İSİM SOYİSİM</b><i>GÖREV: ———</i></figcaption></figure>
+        <figure class="photo"><div class="clip"></div><img src="media/ekip_2.webp" alt=""><figcaption><b>İSİM SOYİSİM</b><i>GÖREV: ———</i></figcaption></figure>
+        <figure class="photo"><div class="clip"></div><img src="media/ekip_3.webp" alt=""><figcaption><b>İSİM SOYİSİM</b><i>GÖREV: ———</i></figcaption></figure>
+        <figure class="photo"><div class="clip"></div><img src="media/ekip_4.webp" alt=""><figcaption><b>İSİM SOYİSİM</b><i>GÖREV: ———</i></figcaption></figure>
+      </div>
+    </div>
+    <div class="ribbon"></div>
+  </div>
+
+  <!-- 1 -->
+  <div class="leaf">
+    <div class="face front paper pr">
+      <div class="win"><img src="media/ekip_toplu.webp" alt="Ekibin toplu portresi"></div>
+      <div class="cap">Mürettebat, kalkıştan önce</div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">01 / GÖREV DOSYASI</div>
+      <h2>EVE<br>DÖNÜŞ</h2>
+      <p class="lead">1980’ler. İki Sovyet denizaltıcısı, Norfolk’tan çaldıkları Amerikan sonarını dar bir kaya kanyonundan geçirip Sovyet sularına götürmek zorunda.</p>
+      <p class="lead">Elektrik kesilir, kablolar yanar, oksijen basıncı yükselir, Amerikan torpidoları yaklaşır. Hepsini iki kişi, aynı kabinde, birbirine bağırarak çözer.</p>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>OYUNCU</span></div>
+        <div class="stat"><b>7–10</b><span>DAKİKA</span></div>
+        <div class="stat"><b>1</b><span>KAÇIŞ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="leaf">
+    <div class="face front paper pr">
+      <div class="win"><img src="media/gecici_kanyon.jpg" alt="Kanyonda denizaltı (geçici görsel)"><div class="wip"><span>GEÇİCİ · OYUN İÇİ GIF GELECEK</span></div></div>
+      <div class="cap">Denizaltının kanyona girişi</div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">02 / DÜMEN</div>
+      <h2>KANYONDA<br>YOL BUL</h2>
+      <p class="hook">Denizaltıyı kayalıkların arasından tek bir kişi geçirir. Gördüğü yalnızca ön cam ve yeşil bir sonar haritasıdır.</p>
+      <div class="rows">
+        <div class="row"><b>AMAÇ</b><span>Kayalara sürtünmeden, pusulanın gösterdiği gibi hep kuzeye gitmek.</span></div>
+        <div class="row"><b>KONTROL</b><span>Direksiyonu tutup bakışınla çevirirsin. SKOR kolu hızı, DIFF kolu dalışı ayarlar.</span></div>
+        <div class="row"><b>RİSK</b><span>Sert bir çarpmada denizaltı geri teper ve yol uzar.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="leaf">
+    <div class="face front paper pr">
+      <div class="win"><img src="media/direksiyon.gif" alt="Oyundan kayıt: direksiyon sağa ve sola çevriliyor"></div>
+      <div class="cap">Direksiyon: sağa, sola, sonuna kadar</div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">03 / OKSİJEN</div>
+      <h2>BASINÇ<br>ALARMI</h2>
+      <p class="hook">Tüplerin basıncı hiç durmadan yükselir. Onu tek başına kimse düşüremez.</p>
+      <div class="rows">
+        <div class="row"><b>AMAÇ</b><span>Basıncı sınıra varmadan boşaltmak.</span></div>
+        <div class="row"><b>KONTROL</b><span>İki oyuncu iki pompaya geçer ve ikisini aynı anda basılı tutar. Biri bırakırsa boşaltma durur.</span></div>
+        <div class="row"><b>RİSK</b><span>%75’te sarı, %90’da kırmızı siren çalar. %100’de tüpler patlar, oyun baştan başlar.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="leaf">
+    <div class="face front paper pr">
+      <div class="win"><img src="media/gecici_oksijen.jpg" alt="Oksijen istasyonu (geçici görsel)"><div class="wip"><span>GEÇİCİ · OYUN İÇİ GIF GELECEK</span></div></div>
+      <div class="cap">İki pompa, iki el, aynı an</div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">04 / RADYO VE SONAR</div>
+      <h2>ŞİFREYİ<br>DİNLE</h2>
+      <p class="hook">Çalınan Amerikan sonarı kilitlidir. Şifresi, radyodan gelen Mors sinyalinin içinde saklıdır.</p>
+      <div class="rows">
+        <div class="row"><b>AMAÇ</b><span>Kelimeyi çözüp sonarı açmak. Sonar açılınca Amerikan torpidoları görünür.</span></div>
+        <div class="row"><b>KONTROL</b><span>Sonarın verdiği frekansı iki düğmeyle tutar, yönü seçersin. Akan Mors’u duvardaki tebeşir tablosuyla çözer, kelimeyi sonarın klavyesine yazarsın (ilki: DAL).</span></div>
+        <div class="row"><b>RİSK</b><span>Şifre 4 dakikada bir değişir ve sonar yeniden kilitlenir.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="leaf">
+    <div class="face front paper pr">
+      <div class="win"><img src="media/gecici_sonar.jpg" alt="Sonar başında (geçici görsel)"><div class="wip"><span>GEÇİCİ · OYUN İÇİ GIF GELECEK</span></div></div>
+      <div class="cap">Sonarın ilk sinyali</div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">05 / SON SAYFA</div>
+      <h2>ŞİMDİ<br>SIRA<br>SİZDE</h2>
+      <p class="lead">Kulaklıkları takın. Biri dümene, biri sonara. Kuzeye gidin ve ayrılmayın.</p>
+    </div>
+  </div>
+
+  <!-- 6: ARKA KAPAK -->
+  <div class="leaf">
+    <div class="face front paper pp" style="display:flex;align-items:center;justify-content:center">
+      <div class="stamp" style="position:relative;font-size:44px;transform:rotate(-12deg)">АРХИВ · ДЕЛО ЗАКРЫТО</div>
+    </div>
+    <div class="face back cloth"></div>
+  </div>
+
+</div></div></div>
+
+<div id="hint">TIKLA / → / BOŞLUK: İLERİ  ·  ←: GERİ  ·  F: TAM EKRAN</div>
+<div id="counter"></div>
+
+<script>
+const stage=document.getElementById('stage'),book=document.getElementById('book');
+const leaves=[...document.querySelectorAll('.leaf')],N=leaves.length;
+const counter=document.getElementById('counter'),hint=document.getElementById('hint');
+let cur=0,busy=false;
+
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+function stack(){leaves.forEach((l,i)=>{l.style.zIndex=i<cur?i+1:N-i;});}
+function render(){
+  book.classList.toggle('closed-front',cur===0);
+  book.classList.toggle('closed-back',cur===N);
+  counter.textContent=cur===0?'KAPAK':cur===N?'ARKA KAPAK':`${cur} / ${N-1}`;
+}
+function go(d){
+  if(busy)return;const n=cur+d;if(n<0||n>N)return;
+  busy=true;const leaf=leaves[d>0?cur:n];
+  leaf.style.zIndex=100;leaf.classList.toggle('flipped',d>0);
+  cur=n;render();
+  setTimeout(()=>{stack();busy=false;},1150);
+  if(cur>0)hint.classList.add('hide');
+}
+stack();render();
+
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{});}
+  else if(e.key==='Home'){(function back(){if(cur>0){go(-1);setTimeout(back,1200);}})();}
+});
+addEventListener('click',e=>go(e.clientX<innerWidth/2&&cur>0?-1:1));
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
+</script>
+<div id="rotate">TELEFONU YAN ÇEVİR</div>
+<style>
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  #rotate{display:flex;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;
+    background:#111;color:#d8cfb8;font:700 22px/1.4 monospace;letter-spacing:.2em;text-align:center;padding:30px}
+}
+</style>
+</body>
+</html>

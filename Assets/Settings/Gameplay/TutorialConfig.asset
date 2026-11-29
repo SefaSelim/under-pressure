@@ -195,7 +195,7 @@ MonoBehaviour:
     subtitle: "Haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z, yolda\u015Flar. Sizi evde bekl..."
     pageTimes:
     - 11.36
-  radioName: Tutorial_Radio
+  radioName: TwoWayRadio
   darkLights:
   - name: Wire_Cabinet_Light
     litIn: 1

@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `928124eeb2` (2026-11-29).
+Index of commit `4eae2e9008` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -57,7 +57,7 @@ Turns the character's head and upper body toward where the player looks (yaw fro
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (214 l, ~2435 tok, rank 4.4)
+### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (214 l, ~2435 tok, rank 4.3)
 First-person walking and looking for the local player: Move/Look from the project-wide Input System actions, a CharacterController with gravity, Sprint (Shift) to run, Ctrl held to crouch, right mouse button held to zoom;
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar crouching, pitch

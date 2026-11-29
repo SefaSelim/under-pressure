@@ -11,10 +11,169 @@
         "Duran denizaltı dönmez."
       ]
     },
-    {},
-    {},
-    {},
-    {},
-    {}
+    {
+      "title": "HIZ KOLU (SKOR)",
+      "gif": "hiz.gif",
+      "lines": [
+        "Nişangâhı kola getir, sol tuşu basılı tut.",
+        "Yukarı bak: ileri. Aşağı bak: geri.",
+        "Dört kademe: Dur, Yavaş, Yarım, Tam.",
+        "Hız yeni kademeye yavaşça ulaşır.",
+        "Kolun altındaki yeşil yazı gerçek hızdır."
+      ]
+    },
+    {
+      "title": "DERİNLİK KOLU (DIFF)",
+      "gif": "derinlik.gif",
+      "lines": [
+        "Kolu sol tuşla tut, yukarı aşağı bak.",
+        "İleri: burun aşağı, dalar.",
+        "Geri: burun yukarı, yükselir.",
+        "Fazla yükselme! Gemiler duyar: modül bozulur, torpido gelir.",
+        "Kırmızı uyarı çıkınca hemen dal."
+      ]
+    },
+    {
+      "title": "PUSULA VE HARİTA",
+      "gif": "pusula.gif",
+      "lines": [
+        "Hep kuzey. Sonar çerçevesinde K yeşil = doğru; sarı harf = o yöne dön; kırmızı G = ters yön.",
+        "Haritada kuzey yukarıdadır; SUB sizsiniz.",
+        "Elektrik kesilince harita söner.",
+        "Kuzeyde kanyon biter: açık okyanusta tekne yüzeye çıkar."
+      ]
+    },
+    {
+      "title": "RADYO FREKANSI",
+      "gif": "frekans.gif",
+      "lines": [
+        "Hedef frekans ve yön sonar ekranında yazar.",
+        "Sol düğme tam sayı, sağ düğme küsurat.",
+        "Tekerlek 1 adım (Shift ile 10) ya da sol tıkla sürükle.",
+        "Sonra yön tuşuna bas: K, D, G, B.",
+        "Doğruysa lamba yanar, mors sinyali akar."
+      ]
+    },
+    {
+      "title": "MORS ŞİFRESİ",
+      "gif": "mors.gif",
+      "lines": [
+        "Sinyal tekrar eder. Kelime üç harflidir.",
+        "Duvardaki tebeşir tablosundan harfleri çöz.",
+        "Sonar klavyesine fareyle tıklayarak yaz.",
+        "GİR gönderir, SİL son harfi siler.",
+        "Sistem 4 dakikada bir değişir: baştan ayarla."
+      ]
+    },
+    {
+      "title": "SONAR TEMAS EKRANI",
+      "gif": "temas.gif",
+      "lines": [
+        "Ekranın üstü teknenin burnudur.",
+        "Elmas: denizaltı. Kırmızı nokta: torpido.",
+        "Ekrandaki oyuncu hedefi sesle tarif eder.",
+        "Patlamada halkanın içi yok olur.",
+        "Dört isabet alırsak batarız (KORPUS)."
+      ]
+    },
+    {
+      "title": "TORPİDO",
+      "gif": "torpido.gif",
+      "lines": [
+        "İki kişilik iş: biri sonarda, biri joystikte.",
+        "Joystiği sol tuşla tut, bakışınla nişan al.",
+        "Ateş: kırmızı PUSK düğmesine sol tıkla.",
+        "Tüp 4 saniyede dolar. Torpido sınırsız.",
+        "Joystiği tutan direksiyonu çeviremez."
+      ]
+    },
+    {
+      "title": "SİGORTA KUTUSU",
+      "gif": "sigorta.gif",
+      "lines": [
+        "Elektrik gidince radyo ve sonar da söner.",
+        "Kıç kapının yanındaki panoyu sol tıkla aç.",
+        "Lambaların rengi harfi, sayısı rakamı verir.",
+        "Rengin harfi kapağın içindeki notta yazar.",
+        "O şalteri indir. Yanlışsa yeni kod yanar."
+      ]
+    },
+    {
+      "title": "DÜMEN KABLOLARI",
+      "gif": "kablo.gif",
+      "lines": [
+        "Durum lambası kırmızıysa direksiyonun altına bak.",
+        "Yanan ışığın satırını yandaki karttan oku.",
+        "Fişi sol tuşla sürükle, simgesinin yuvasına bırak.",
+        "Yanlış kablo: baştan. Yine yanlış: kısa devre!",
+        "Elektrik yokken fişler tutulmaz."
+      ]
+    },
+    {
+      "title": "OKSİJEN BASINCI",
+      "gif": "oksijen.gif",
+      "lines": [
+        "Basınç kendiliğinden dolar. İki kişi gerekir.",
+        "%50 üstünde boşaltılır; %75 olunca alarm çalar.",
+        "İki kolu aynı anda sol tuşla basılı tutun.",
+        "Biri bırakırsa boşaltma durur.",
+        "%100 olursa tüpler patlar: oyun biter."
+      ]
+    },
+    {
+      "title": "PERİSKOP",
+      "gif": "periskop.gif",
+      "lines": [
+        "Periskoba bak ve E'ye bas: iner.",
+        "Fareyle 360° çevir. Sağ tuş yakınlaştırır.",
+        "E ya da Esc ile bırak.",
+        "Aynı anda tek kişi bakabilir.",
+        "Elektrik kesikken de çalışır."
+      ]
+    },
+    {
+      "title": "TELSİZ R-48",
+      "gif": "telsiz.gif",
+      "lines": [
+        "Merkezdeki yoldaş eğitimi buradan anlatır.",
+        "Konuşurken kırmızı tel dalgalanır, telsiz titrer.",
+        "Sözleri ekranın altında yazıyla da çıkar.",
+        "Düğmesi yoktur: yalnızca dinle.",
+        "Eğitimi atlamak için Tab'ı basılı tut."
+      ]
+    },
+    {
+      "title": "GEMİDE HAREKET",
+      "gif": "kamara.gif",
+      "lines": [
+        "W A S D yürü, Shift koş, Ctrl çömel.",
+        "Sağ tuşu basılı tut: yakınlaştır.",
+        "Nişangâh sarıysa o şey kullanılabilir.",
+        "Arkadaşını çağır: F2 (Steam), sonra DAVET.",
+        "Esc imleci bırakır; tıklayınca geri dönersin."
+      ]
+    },
+    {
+      "title": "SES ÇARKLARI",
+      "gif": "ses.gif",
+      "lines": [
+        "Kıç kapıda üç küçük çark: efekt, müzik, konuşma.",
+        "Çarka bak, sol tuşu tut, bakışınla çevir.",
+        "Saat yönünün tersi sesi açar, saat yönü kısar.",
+        "Seviye nişangâhın üstünde yazar.",
+        "Ayar yalnız senin bilgisayarında saklanır."
+      ]
+    },
+    {
+      "title": "ÇIKIŞ KAPISI",
+      "gif": "cikis.gif",
+      "lines": [
+        "Oyundan çıkış kıç kapının büyük çarkıdır.",
+        "Çarka bak: nişangâhın üstünde ÇIKIŞ yazar.",
+        "Sol tuşu yaklaşık 2,5 saniye basılı tut.",
+        "Bar dolunca oyun kapanır.",
+        "Erken bırakırsan çark geri döner."
+      ]
+    }
   ]
 }

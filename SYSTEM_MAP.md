@@ -384,7 +384,7 @@ Authority: `crouching` is owner-written (PlayerMotor syncDirection ClientToServe
 |---|---|
 | `Scripts/Tutorial/TutorialDirector.cs` | server flow of the start-of-game tutorial: lessons in order, hints on time or wrong moves, holds the events, keeps oxygen safe; SyncVars active/step/hint, RpcSay/RpcEnd |
 | `Scripts/Tutorial/TutorialPresenter.cs` | dark cabin (ShipPower), spotlight per lesson, subtitles, end crackle and lights back |
-| `Scripts/Tutorial/TutorialRadio.cs` | the radio prop: radio-filtered voice, static, click, tremble |
+| `Scripts/Tutorial/TutorialRadio.cs` | on `TwoWayRadio`: radio-filtered voice from the speaker grille, static, click; voice wire on the display, swell and tremble by loudness |
 | `Scripts/Tutorial/TutorialConfig.cs` | lessons, lines (clip + subtitle), timings, look and sound |
 | `Scripts/Editor/TutorialSetup.cs` | Under Pressure/Setup/Tutorial: config from TUTORIAL_LINES.md, scene objects, the radio cube |
 | `Scripts/Events/MandatoryEventDirector.cs` | + `Held` (no event starts on its own) |
@@ -627,3 +627,14 @@ Later the same night (levelling pass):
 | `Scripts/Audio/HullFeelAudio.cs` | recorded hull layers on rock hits, grinding (looping screech), torpedo hits and sinking; on the SubmarineDrive object |
 | `Scripts/Submarine/HullImpactFeel.cs` | + adds `HullFeelAudio`, forwards hits and scrape |
 | `Scripts/Torpedo/TorpedoPresenter.cs` | + HullHit / Sunk call `HullFeelAudio` |
+
+## 2026-11-29 — Talking radio and handbook page authoring
+
+| File | What it does |
+|---|---|
+| `Scripts/Tutorial/TutorialRadio.cs` | serialized `speaker`, `body`, `screen`, `digits`, `unlitSegments`, `traceMaterial` (set by *Under Pressure/Setup/Tutorial* → `TutorialSetup.SetupRadio`). At runtime hides `TwoWayRadio_Screen_Text`, paints the unlit segments with the glass material and adds a `LineRenderer` child `Voice_Trace` on the screen; `Level` (0..1) drives wire, scale and tremble |
+| `Models/CrewManual/Source~/CaptureHandbook.cs` | Play Mode shot list: drives the stations and renders one animation per page into `Temp/handbook_capture` |
+| `Models/CrewManual/Source~/make_handbook_gifs.py` | frames → `gifs/*.gif` with caption, click ring, hold bar |
+| `BuildCrewManual.BuildPages` | rewrites only the handbook's page list (no model or prefab rebuild) |
+
+Authority: none; the radio presentation runs on every peer from the director's `RpcSay` / `RpcEnd`. Renaming a `TwoWayRadio_*` part needs the setup run again.

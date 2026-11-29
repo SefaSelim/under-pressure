@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `928124eeb2` (2026-11-29).
+Index of commit `4eae2e9008` (2026-11-29).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -8,7 +8,7 @@ Docs: SYSTEM_MAP.md#startup-and-dependency-flow (anchor not found) · SYSTEM_MAP
 
 5 scripts, 0 networked, 960 lines.
 
-### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1282 tok, rank 3.4)
+### InviteOverlay — `Assets/Scripts/Multiplayer/InviteOverlay.cs` (128 l, ~1282 tok, rank 3.5)
 A small status line (Steam name, host/connected, players) and the F2 friend invite list.
 - types: InviteOverlay (MonoBehaviour) · ns UnderPressure.Multiplayer
 - authority: local
@@ -37,7 +37,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran
 - last commit: 2026-11-28
 
-### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 44.5)
+### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 44.3)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
 - types: SteamSettings (ScriptableObject) · ns UnderPressure.Multiplayer
 - used by: SteamBootstrap, SteamLobby · tools/tests: 2

@@ -107,8 +107,8 @@ namespace UnderPressure.Tutorial
         public Line[] lines = new Line[0];
 
         [Header("Look")]
-        [Tooltip("Scene object of the radio (the stand-in cube on the table); the voice comes from it.")]
-        public string radioName = "Tutorial_Radio";
+        [Tooltip("Scene object of the radio on the table (carries TutorialRadio); the voice comes from it.")]
+        public string radioName = "TwoWayRadio";
         [Tooltip("Scene lights that stay on in a power cut but are turned off while the tutorial runs (back on at the end), " +
                  "each kept on during its own lesson. The helm status light goes dark with the wire cabinet's lamp.")]
         public DarkLight[] darkLights =

@@ -80,25 +80,30 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Steam hâlâ Valve'ın test uygulaması (480) ile: "satışa hazır" denmez, fiyat/mağaza ima edilmez.
 - Performans için ölçülmüş sayı kayıtlı değil: sayı uydurulmaz.
 
-## Sunumun şu anki hâli
+## Sunumun şu anki hâli (2026-11-29 08:44)
 
-- `index.html`: kırmızı "ЛИЧНОЕ ДЕЛО" dosyası, 1440x810 açılımlar, referans sunumun arka planları
-  (`arkaplan_kes.py`; kaynak `Downloads/Project Silent - Afis.pptx`). Ok / boşluk / Enter / PageDown (sunum
-  kumandası) ile sayfa, F tam ekran. Sayfalar: ekip (isimler boş), görev, dümen (GIF), oksijen ve radyo-sonar
-  (geçici görsel), son. Mekanik sayfa kalıbı: etiket, başlık, tek cümle, AMAÇ / KONTROL / RİSK.
-- GIF'ler hazır: `Assets/Models/CrewManual/Source~/gifs/` (16 dosya, bu dalda commit edildi); `media/` içine kopyalanacak.
-  Bir kısmı kayıt için ayarlanarak çekildi (normal oynanış değil). `cikis.gif` eski davranışı (oyun kapanır) anlatır.
+- `index.html` önerilen sırayla tamamlandı: 13 açılım + kapak ve arka kapak. Kapak (ikon), 1 Ekip (adlar ve görevler
+  soldan sağa, `logo_solark.png`, toplu foto), 2 Intro (video yeri), 3 Biz ne yaptık (Kontrol; görsel yeri
+  `media/iki_oyuncu.jpg`), 4–7 mekanikler (oksijen, radyo-sonar, karşı torpido, dümen elektriği; her biri bir GIF),
+  8 Üç son (BATTIK, OKSİJEN BİTTİ, kazanış "hazırlanıyor") + outro video yeri, 9 Nereden nereye (konsept ↔ `kamara.gif`),
+  10 Performans (iki sayfa boş, işaretli), 11 Neden eğlenceli + Gelecek (yalnız GDD'deki ⬜ işler), 12 Kaos video yeri,
+  13 Kapanış (`logo_acilis.png`).
+- Video yerleri: `media/intro.mp4`, `media/outro.mp4`, `media/oynanis.mp4`. Dosya varsa sayfaya gelince tam ekran ve
+  sesli oynar (sayfa çevirme tuşunun içinde başlar), bitince kapanır; ileri tuşu videoyu geçer, V tekrar oynatır.
+  Dosya yoksa sayfada "BURAYA VİDEO GELECEK" ve dosya adı görünür. Sahte bir test klibiyle denendi, klip silindi.
+- GIF'ler kırpılmadan, iki yanı film şeridi olan çerçevede durur (kullanıcı: GIF yazıları çerçeveden taşıyordu).
+- Sol altta geçen süre (ilk sayfa çevrilince başlar, 5:00'ten sonra kırmızı) / 5:30; sağ altta sayfa ve planlanan
+  konuşma süresi.
+- `media/ekip_1..4.webp` kullanılmadı (kime ait oldukları yanıtlanmadı). `gecici_*.jpg` ve `direksiyon.gif` artık
+  sunumda yok.
 - Önizleme: `.claude/launch.json` › `jam-sunum` (port 8417).
-- Yayın: özel artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (sürüm 1). Güncellemeden önce okunur;
-  paylaşımı sayfa sahibi Share menüsünden açar. Karşı tarafın giriş yapmadan açıp açamadığı doğrulanmadı.
-  Sınır: dosya başına 15 MB, bir yayında toplam 64 MB (videolar buna göre sıkıştırılır).
-- Tek dosya sürümü `Downloads/ProjectSilent_Sunum.html`; üreten script eski oturumun geçici klasöründeydi,
-  yeniden yazılıp bu klasöre konmalı.
+- Yayın: özel artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ hâlâ sürüm 1 (eski sunum); bu sürüm
+  yayınlanmadı. Güncellemeden önce okunur; paylaşımı sayfa sahibi Share menüsünden açar. Sınır: dosya başına 15 MB,
+  bir yayında toplam 64 MB (videolar buna göre sıkıştırılır).
+- Tek dosya sürümü `Downloads/ProjectSilent_Sunum.html` eski; üreten script yeniden yazılmadı.
 
 ## Yapılacaklar
 
-- Ekip adları ve görevleri; "Biz ne yaptık", "Nereden nereye", mekanik, sonlar, gelecek, kapanış sayfaları.
-- Üç video yeri (`media/intro.mp4`, `media/outro.mp4`, `media/oynanis.mp4`): dosya konunca oynar, yoksa
-  "BURAYA ... GELECEK" yer tutucusu görünür. Oynatma sayfa çevirme tuşunun içinde başlatılır, yoksa tarayıcı sesi keser.
-- Performans: boş, işaretli yer.
-- "Biz ne yaptık" görseli: kabinde iki oyuncunun iki istasyonda göründüğü oyun içi görüntü.
+- Ekip: `media/intro.mp4`, `outro.mp4`, `oynanis.mp4`, `media/iki_oyuncu.jpg` dosyalarını koymak; performans sayfası.
+- Kullanıcıya sorulacak: `ekip_1..4.webp` kim; kazanış sinematiği nerede; yeni sürüm artifact'e yayınlansın mı.
+- Intro + outro 72 sn'yi geçerse mekanik bölümü kısalır ya da intro için karar gerekir.

@@ -1614,3 +1614,14 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - **Asked (user):** push it.
 - `git push -u origin v0.26-handbook-sunum` (`f99bedf`, `097e156`; 58 LFS objects, 52 MB), then this log line. No merge, tag or branch deletion. Files, scenes, prefabs, ProjectSettings: only this entry.
 - Status: committed; pushed
+
+### 2026-11-29 08:44 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation completed to the plan
+- **Asked (user):** finish `production/jam-sunum/index.html` per PLAN.md (5 min, one speaker, projector and sound): logo and icon, team names and roles, mechanics with GIFs, marked empty places for intro, outro, 30 s gameplay video and performance; videos play with sound once the files exist. Mid-task: GIF captions were cut off by the frame, needs its own design.
+- `production/jam-sunum/index.html`: 13 spreads in the plan's suggested order (cover with `ikon.png`; team with names/roles left to right and `logo_solark.png`; intro; what we made; oxygen, radio-sonar, counter-torpedo, helm wiring with GIFs; three endings + outro; concept ↔ game; performance (empty, marked); why fun + future (only GDD ⬜ items); chaos video; closing with `logo_acilis.png`). Facts checked against `origin/v0.25-main-menu:MAIN_GDD.md`; fixed the old oxygen text ("oyun baştan başlar" → OKSİJEN BİTTİ, back to main menu) and dropped "1984".
+- Video places `media/intro.mp4`, `outro.mp4`, `oynanis.mp4`: full-screen with sound, started inside the page-turn key; placeholder text when missing. Image place `media/iki_oyuncu.jpg` likewise. Elapsed-time clock and per-page talk time on screen.
+- GIFs shown uncropped in a film-strip frame (`.win.reel`), `kamara.gif` uncropped in the split view.
+- New in `media/`: `oksijen.gif`, `mors.gif`, `torpido.gif`, `kablo.gif`, `kamara.gif` (copies from `Assets/Models/CrewManual/Source~/gifs/`). `ekip_1..4.webp` not used: who is who was not answered.
+- `production/jam-sunum/PLAN.md`: current state and to-do rewritten.
+- Checked in the `jam-sunum` preview: all spreads forward to the back cover; a generated 3 s test clip as `media/intro.mp4` played full screen, unmuted, closed at the end (clip deleted afterwards); console only 404s for the missing video/image files. Not checked: projector, real videos, artifact (not republished).
+- Scenes, prefabs, ProjectSettings, game code: none. GDD: no change.
+- Status: committed; not pushed

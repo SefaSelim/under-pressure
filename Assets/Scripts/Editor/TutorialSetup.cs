@@ -92,12 +92,76 @@ namespace UnderPressure.EditorTools
                 if (clip == null) sb.AppendLine("line: MISSING clip " + id);
                 lines.Add(new TutorialConfig.Line { id = id, clip = clip, subtitle = m.Groups[2].Value.Trim() });
             }
+            int timed = 0;
+            foreach (TutorialConfig.Line line in lines)
+            {
+                line.pageTimes = PageTimes(line.clip, TutorialConfig.SplitPages(line.subtitle));
+                if (line.pageTimes.Length > 0) timed++;
+            }
+            sb.AppendLine("subtitle pages timed to the recording's pauses: " + timed + " line(s)");
             cfg.lines = lines.ToArray();
             sb.AppendLine("lines: " + lines.Count);
             cfg.clickClip = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "SFX_Radio_Click.wav");
             cfg.staticClip = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "SFX_Radio_Static.wav");
             cfg.cutoffClip = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "SFX_Radio_Cutoff.wav");
             cfg.subtitleFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SubtitleFontPath);
+        }
+
+        /// <summary>
+        /// When each subtitle page after the first should appear, seconds from the start of the voice: the length-based
+        /// estimate moved to the nearest pause in the recording (quiet stretches of at least 0.15 s), so the text
+        /// changes where the speaker breaks (user, 2026-11-29: subtitles ran ahead of the voice). Empty for one page.
+        /// </summary>
+        static float[] PageTimes(AudioClip clip, List<string> pages)
+        {
+            if (clip == null || pages == null || pages.Count < 2)
+                return new float[0];
+            var data = new float[clip.samples * clip.channels];
+            if (!clip.GetData(data, 0))
+                return new float[0];
+            const float win = 0.02f;
+            int step = Mathf.Max(1, Mathf.RoundToInt(clip.frequency * win)) * clip.channels;
+            int n = data.Length / step;
+            var rms = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                double acc = 0;
+                for (int k = 0; k < step; k++) { float v = data[i * step + k]; acc += v * v; }
+                rms[i] = (float)System.Math.Sqrt(acc / step);
+            }
+            var sorted = (float[])rms.Clone();
+            System.Array.Sort(sorted);
+            float loud = sorted[Mathf.Clamp((int)(n * 0.8f), 0, n - 1)];
+            float quiet = loud * 0.22f;
+            // Pause midpoints.
+            var pauses = new List<float>();
+            for (int i = 0; i < n; i++)
+            {
+                if (rms[i] >= quiet) continue;
+                int j = i;
+                while (j < n && rms[j] < quiet) j++;
+                if ((j - i) * win >= 0.15f && i > 0 && j < n)
+                    pauses.Add((i + j) * 0.5f * win);
+                i = j;
+            }
+            int total = 0;
+            foreach (string pg in pages) total += pg.Length;
+            float length = clip.length, acc2 = 0f, last = 0f;
+            var times = new float[pages.Count - 1];
+            for (int p = 0; p < pages.Count - 1; p++)
+            {
+                acc2 += length * pages[p].Length / Mathf.Max(1, total);
+                float best = acc2, bestD = float.MaxValue;
+                foreach (float t in pauses)
+                {
+                    if (t <= last + 0.8f || t >= length - 0.5f) continue;
+                    float d = Mathf.Abs(t - acc2);
+                    if (d < bestD && d <= length * 0.25f) { bestD = d; best = t; }
+                }
+                times[p] = Mathf.Max(best, last + 0.8f);
+                last = times[p];
+            }
+            return times;
         }
 
         static TutorialConfig.Step Step(TutorialConfig.Puzzle p, string prefix, params TutorialConfig.Spot[] spots) =>

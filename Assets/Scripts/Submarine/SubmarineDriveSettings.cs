@@ -27,15 +27,17 @@ namespace UnderPressure.SubmarineSystems
         [Tooltip("Heading change at full wheel lock and reference speed, degrees per second (scales with speed).")]
         public float maxTurnRate = 10f;
 
-        [Header("Quiet autopilot during events (not shown to the players)")]
-        [Tooltip("While a mandatory event runs, the submarine is gently steered along the nearest passage.")]
+        [Header("Autopilot during events (turns the wheel; a player taking the wheel switches it off)")]
+        [Tooltip("While a mandatory event runs, the helm steers along the nearest passage by itself.")]
         public bool autopilotDuringEvents = true;
-        [Tooltip("Largest extra turn the autopilot adds, degrees per second (full wheel is maxTurnRate).")]
-        public float autopilotMaxTurn = 4f;
-        [Tooltip("Extra turn per degree of heading error, per second.")]
-        public float autopilotGain = 0.6f;
+        [Tooltip("Wheel angle per degree of heading error toward the aim point.")]
+        public float autopilotGain = 2.5f;
+        [Tooltip("Largest wheel angle the autopilot uses, degrees (full lock is wheelMax).")]
+        public float autopilotMaxWheel = 70f;
+        [Tooltip("How fast the autopilot turns the wheel, degrees per second (slow: no sudden swing).")]
+        public float autopilotWheelRate = 30f;
         [Tooltip("It aims at the point this far ahead on the nearest passage's centre line, metres.")]
-        public float autopilotLookAhead = 14f;
+        public float autopilotLookAhead = 22f;
 
         [Header("Nose and depth")]
         [Tooltip("Nose angle at full nose lever, degrees.")]

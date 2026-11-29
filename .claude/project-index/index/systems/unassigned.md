@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `64d07c4440` (2026-11-29).
+Index of commit `1de1f671f4` (2026-11-29).
 
 Add a pattern for these in systems.json.
 
-111 scripts, 9 networked, 24559 lines.
+111 scripts, 9 networked, 24651 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 1.0)
 (no summary comment; read the file header)
@@ -13,7 +13,7 @@ Add a pattern for these in systems.json.
 - worklog: WORKLOG.md:301 2026-11-28 04:45 (UTC+3) — SefaSelim (Claude Code) — branch v0.6-submariner-character — Codex's unfinished Sub
 - last commit: 2026-11-28
 
-### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 49.6)
+### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 49.1)
 The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with a half width), clearings, junctions, dead-end bulbs and the station.
 - types: CanyonMapData (ScriptableObject), NodeKind (enum), Node, Edge · ns UnderPressure.Sea
 - used by: CanyonLane, CanyonMinimap, HelmAutopilot, SonarMapScreen, SubmarineDrive · tools/tests: 5
@@ -585,13 +585,14 @@ Detection height (MAIN_GDD: Sürüş › Tespit yüksekliği, user decision 2026
 - worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### HelmAutopilot — `Assets/Scripts/Submarine/HelmAutopilot.cs` (97 l, ~1174 tok, rank 1.3)
-A quiet steering help while a mandatory event runs (MAIN_GDD: Sürüş — event sırasında gizli yardım;
+### HelmAutopilot — `Assets/Scripts/Submarine/HelmAutopilot.cs` (128 l, ~1511 tok, rank 1.3)
+Steering help while a mandatory event runs (MAIN_GDD: Sürüş — event sırasında otopilot;
 - types: HelmAutopilot · ns UnderPressure.SubmarineSystems
-- uses: CanyonMapData, Edge, SubmarineDriveSettings
+- uses: CanyonMapData, SubmarineDriveSettings
 - used by: SubmarineDrive
 - docs: SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes
-- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
+- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
+- last commit: 2026-11-29
 
 ### HelmGauges — `Assets/Scripts/Submarine/HelmGauges.cs` (192 l, ~2327 tok, rank 2.5)
 The helm console's dials come alive (MAIN_GDD: Sürüş): each needle follows the value it shows (KURS = heading, METR = depth, RUL = wheel angle, the far-left dial = speed) with a slight, constant tremble, and lags and settles like…
@@ -677,7 +678,7 @@ Keeps the submarine's hull out of the rocks and the sea floor, and inside the ca
 - worklog: WORKLOG.md:409 2026-11-28 08:31 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon bounds, hull never inside | WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1160 2026-11-28 20:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Pull v0.15-periscope; push the final
 - last commit: 2026-11-28
 
-### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (681 l, ~8840 tok, rank 4.9)
+### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (724 l, ~9273 tok, rank 4.9)
 The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the speed, the wheel turns the heading, the nose lever tilts the bow up or down so the submarine climbs or dives (between depth limits).
 - types: SubmarineDrive (NetworkBehaviour) · ns UnderPressure.SubmarineSystems
 - authority: presentation, server
@@ -686,15 +687,15 @@ The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the 
 - used by: CanyonMinimap, DetectionAlert, HelmGauges, HelmLever, HelmLeverReadout, HelmWheel, PeriscopePresenter, PlayerAvatar, PlayerInteractor, SonarCompass, SonarMapScreen, TorpedoPresenter +1
 - placed: SampleScene x1 (SubmarineDrive)
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:507 2026-11-29 — Surfacing, detection height, retro levers, solid walls, glow vines (branch v0
-- worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
+- worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
 - last commit: 2026-11-29
 
-### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (183 l, ~2451 tok, rank 38.9)
+### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (185 l, ~2494 tok, rank 39.4)
 Tuning for the submarine drive and the helm controls (MAIN_GDD: Sürüş — the wheel steers left/right, the notched speed lever sets the speed, the nose lever tilts the bow up/down to change depth;
 - types: SubmarineDriveSettings (ScriptableObject) · ns UnderPressure.SubmarineSystems
 - used by: DetectionAlert, HelmAutopilot, HelmLever, HelmWheel, IHelmControl, PlayerInteractor, SubmarineDrive
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:498 2026-11-28 — New ocean map, compass lamps, sea floor life (branch v0.19-ocean-map, uncommi
-- worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
+- worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
 - last commit: 2026-11-29
 
 ### TorpedoBattle — `Assets/Scripts/Torpedo/Logic/TorpedoBattle.cs` (487 l, ~5174 tok, rank 39.0)
@@ -784,12 +785,12 @@ What a peer should show or play for one moment of the battle (sent with RpcFx).
 - worklog: WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only  | WORKLOG.md:1322 2026-11-29 00:04 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Torpedo battle in the sonar's ow | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
 - last commit: 2026-11-29
 
-### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (141 l, ~1605 tok, rank 114.9)
+### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (172 l, ~1975 tok, rank 115.0)
 Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each puzzle once, in order, in a darkened cabin with a spotlight on the puzzle;
 - types: TutorialConfig (ScriptableObject), Puzzle (enum), Spot, Line, Step, DarkLight · ns UnderPressure.Tutorial
 - used by: CharacterShadowLight, DetectionAlert, FishCruisers, FishSchool, IntroDirector, IntroScreens, JellyfishField, OxygenPressure, OxygenPressureTests, OxygenStation, RopeSim, RopeSimTests +5 · tools/tests: 4
 - docs: SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil | CURRENT_STATE.md:356 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
-- worklog: WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
+- worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
 - last commit: 2026-11-28
 
 ### TutorialDirector — `Assets/Scripts/Tutorial/TutorialDirector.cs` (345 l, ~3686 tok, rank 1.3)
@@ -803,14 +804,14 @@ The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side.
 - worklog: WORKLOG.md:921 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial: radio tuning and Morse  | WORKLOG.md:959 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Submarine does not move during th | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
 - last commit: 2026-11-28
 
-### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (457 l, ~4953 tok, rank 1.2)
+### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (442 l, ~4825 tok, rank 1.2)
 What every player sees and hears of the tutorial (MAIN_GDD › Başlangıç eğitimi): the cabin lights go down (the power-cut look of ShipPower, dark but not black) while it runs, a warm spotlight from the ceiling falls on the puzzle b…
 - types: TutorialPresenter (MonoBehaviour) · ns UnderPressure.Tutorial
 - uses: DarkLight, InviteOverlay, Line, PowerFuseStation, Puzzle, ShipPower, Spot, Step, TutorialConfig, TutorialDirector, TutorialRadio, WireCabinetPresenter
 - used by: - · tools/tests: 1
 - placed: SampleScene x1 (Tutorial)
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:346 2026-11-28: Orange hand icon; tutorial darkens the cabinet lamp and helm LED
-- worklog: WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
+- worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
 - last commit: 2026-11-29
 
 ### TutorialRadio — `Assets/Scripts/Tutorial/TutorialRadio.cs` (121 l, ~1207 tok, rank 1.3)

@@ -118,15 +118,25 @@ namespace UnderPressure.Tutorial
                 subtitleStart = Time.time + 0.12f;
                 subtitleUntil = subtitleStart + length + 0.3f;
                 // Long lines are shown a few sentences at a time, each page for a share of the line by its length.
-                pages = SplitPages(l.subtitle, SubtitlePageChars);
+                pages = TutorialConfig.SplitPages(l.subtitle);
                 pageEnds = new float[pages.Count];
-                int total = 0;
-                foreach (string pg in pages) total += pg.Length;
-                float acc = 0f;
-                for (int i = 0; i < pages.Count; i++)
+                if (l.pageTimes != null && l.pageTimes.Length == pages.Count - 1)
                 {
-                    acc += total > 0 ? length * pages[i].Length / total : length;
-                    pageEnds[i] = subtitleStart + acc;
+                    // Page changes at the pauses found in the recording (setup menu), so the text keeps pace with the voice.
+                    for (int i = 0; i < pages.Count - 1; i++)
+                        pageEnds[i] = subtitleStart + l.pageTimes[i];
+                    pageEnds[pages.Count - 1] = subtitleStart + length;
+                }
+                else
+                {
+                    int total = 0;
+                    foreach (string pg in pages) total += pg.Length;
+                    float acc = 0f;
+                    for (int i = 0; i < pages.Count; i++)
+                    {
+                        acc += total > 0 ? length * pages[i].Length / total : length;
+                        pageEnds[i] = subtitleStart + acc;
+                    }
                 }
                 shownPage = -1;
                 ShowPage();
@@ -134,7 +144,6 @@ namespace UnderPressure.Tutorial
         }
 
         // Subtitle pages: about two lines each, broken at sentence ends (user's long recorded lines, 2026-11-29).
-        const int SubtitlePageChars = 120;
         System.Collections.Generic.List<string> pages = new System.Collections.Generic.List<string>();
         float[] pageEnds = new float[0];
         float subtitleStart;
@@ -153,30 +162,6 @@ namespace UnderPressure.Tutorial
             }
         }
 
-        /// <summary>Splits a line into pages of about <paramref name="max"/> characters, at sentence ends where it can.</summary>
-        static System.Collections.Generic.List<string> SplitPages(string text, int max)
-        {
-            var result = new System.Collections.Generic.List<string>();
-            if (string.IsNullOrEmpty(text))
-            {
-                result.Add(string.Empty);
-                return result;
-            }
-            var sentences = System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?…])\s+");
-            string cur = "";
-            foreach (string sen in sentences)
-            {
-                if (cur.Length > 0 && cur.Length + 1 + sen.Length > max)
-                {
-                    result.Add(cur);
-                    cur = sen;
-                }
-                else
-                    cur = cur.Length > 0 ? cur + " " + sen : sen;
-            }
-            if (cur.Length > 0) result.Add(cur);
-            return result;
-        }
 
         void OnEnded()
         {

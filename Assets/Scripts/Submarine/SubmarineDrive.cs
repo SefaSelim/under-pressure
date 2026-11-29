@@ -89,7 +89,7 @@ namespace UnderPressure.SubmarineSystems
         /// <summary>Engine held (the start-of-game tutorial): the submarine stays still whatever the speed lever says;
         /// when released it speeds up to the lever's notch as usual. Set on the server.</summary>
         [SyncVar] public bool engineHeld;
-        /// <summary>Server-set: a mandatory event runs, so the quiet autopilot helps steer (never shown).</summary>
+        /// <summary>Server-set: the autopilot is turning the wheel (a mandatory event runs and nobody holds the wheel).</summary>
         [SyncVar] public bool eventAssist;
         /// <summary>Past the canyon's end, in the open ocean: the submarine rises to the surface by itself and the
         /// controls no longer steer it (MAIN_GDD: Kanyon ağı › Çıkış). Set on the server.</summary>
@@ -130,8 +130,60 @@ namespace UnderPressure.SubmarineSystems
         public float SimDepth => simDepth;
 
         readonly HelmAutopilot autopilot = new HelmAutopilot();
-        /// <summary>Server: the quiet autopilot steered this frame (for checks only; never shown).</summary>
-        public bool AutopilotActive { get; private set; }
+        bool autopilotCancelled;   // a player took the wheel during this event
+        bool autopilotCentring;    // the event ended: bring the wheel back to the middle
+
+        /// <summary>Server: the autopilot is steering now (for checks).</summary>
+        public bool AutopilotActive => eventAssist;
+
+        /// <summary>
+        /// Server: while a mandatory event runs and nobody holds the wheel, the helm turns the wheel itself toward the
+        /// nearest passage, slowly (MAIN_GDD: Sürüş). Taking the wheel switches it off until the event is over; when the
+        /// event ends the wheel is brought back to the middle unless a player has it.
+        /// </summary>
+        void ServerAutopilot(float dt)
+        {
+            bool eventOn = settings.autopilotDuringEvents && UnderPressure.Events.MandatoryEventDirector.AnyRunning
+                           && !surfacing && !engineHeld;
+            if (!eventOn)
+            {
+                if (eventAssist)
+                {
+                    eventAssist = false;
+                    autopilotCentring = helmOwner == 0;
+                }
+                autopilotCancelled = false;
+                if (autopilotCentring)
+                {
+                    if (helmOwner != 0 || Mathf.Abs(wheel) < 0.05f)
+                    {
+                        autopilotCentring = false;
+                        if (helmOwner == 0) wheel = 0f;
+                    }
+                    else
+                        wheel = Mathf.MoveTowards(wheel, 0f, settings.autopilotWheelRate * dt);
+                }
+                return;
+            }
+            if (helmOwner != 0 && eventAssist)
+            {
+                autopilotCancelled = true;   // the player has taken over: manual until the event ends
+                Debug.Log("[Helm] a player took the wheel: autopilot off until the event ends.");
+            }
+            bool on = !autopilotCancelled && helmOwner == 0;
+            if (on && !eventAssist)
+            {
+                autopilot.Reset();
+                autopilotCentring = false;
+                Debug.Log("[Helm] event running: autopilot steers along the nearest passage.");
+            }
+            if (eventAssist != on) eventAssist = on;
+            if (!on)
+                return;
+            float goal = autopilot.WheelGoal(canyonMap, simPosition, simHeading, settings, (float)NetworkTime.time, dt);
+            wheel = Mathf.MoveTowards(wheel, Mathf.Clamp(goal, -settings.wheelMax, settings.wheelMax),
+                                      settings.autopilotWheelRate * dt);
+        }
         public float SimSpeed => simSpeed;
         public float SimNose => simNose;
         /// <summary>The simulated position (x, depth, z), simulation space.</summary>
@@ -304,6 +356,8 @@ namespace UnderPressure.SubmarineSystems
                     FreeLeftControls();
                 if (!surfacing && PastCanyonEnd())
                     surfacing = true;
+                if (isServer)
+                    ServerAutopilot(dt);
                 SubmarineCollision.Result hit = Integrate(wheel, Mathf.Max(0, speedNotch), noseTarget, dt);
                 if (surfacing && !surfaced && simDepth >= settings.surfaceHeight - 0.01f)
                 {
@@ -415,18 +469,7 @@ namespace UnderPressure.SubmarineSystems
             contactMemory = Mathf.Max(0f, contactMemory - dt);
             float steerSpeed = contactMemory > 0f ? Mathf.Max(simSpeed, settings.NotchSpeed(notch)) : simSpeed;
             yawRecoil *= Mathf.Exp(-settings.recoilDamping * dt);
-            // While a mandatory event runs, a quiet autopilot nudges the bow along the nearest passage (the wheel and
-            // the hull's lean do not show it); manual only again the moment no event runs (MAIN_GDD: Sürüş).
-            if (isServer)
-            {
-                bool on = settings.autopilotDuringEvents && UnderPressure.Events.MandatoryEventDirector.AnyRunning;
-                if (eventAssist != on) eventAssist = on;   // synced so clients predict the same turn
-            }
-            float assist = 0f;
-            if (eventAssist && !surfacing && !engineHeld)
-                assist = autopilot.TurnRate(canyonMap, simPosition, simHeading, simSpeed, settings, (float)NetworkTime.time);
-            AutopilotActive = assist != 0f;
-            simHeading += (TurnRate(wheelAngle, steerSpeed) + yawRecoil + assist) * dt;
+            simHeading += (TurnRate(wheelAngle, steerSpeed) + yawRecoil) * dt;
 
             // The submarine travels where its bow points: nose up climbs, nose down dives.
             Quaternion rot = HullRotation(simHeading, simNose);

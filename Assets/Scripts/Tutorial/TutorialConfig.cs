@@ -33,6 +33,37 @@ namespace UnderPressure.Tutorial
             public string id;
             public AudioClip clip;
             [TextArea] public string subtitle;
+            [Tooltip("Seconds from the start of the voice at which each subtitle page after the first appears (one per " +
+                     "page break), found from the pauses in the recording by the setup menu. Empty: pages are timed by length.")]
+            public float[] pageTimes = new float[0];
+        }
+
+        /// <summary>Subtitle page size, characters (about two lines).</summary>
+        public const int SubtitlePageChars = 120;
+
+        /// <summary>Splits a subtitle into pages of about <paramref name="max"/> characters, at sentence ends where it can.</summary>
+        public static System.Collections.Generic.List<string> SplitPages(string text, int max = SubtitlePageChars)
+        {
+            var result = new System.Collections.Generic.List<string>();
+            if (string.IsNullOrEmpty(text))
+            {
+                result.Add(string.Empty);
+                return result;
+            }
+            string[] sentences = System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?…])\s+");
+            string cur = "";
+            foreach (string sen in sentences)
+            {
+                if (cur.Length > 0 && cur.Length + 1 + sen.Length > max)
+                {
+                    result.Add(cur);
+                    cur = sen;
+                }
+                else
+                    cur = cur.Length > 0 ? cur + " " + sen : sen;
+            }
+            if (cur.Length > 0) result.Add(cur);
+            return result;
         }
 
         [System.Serializable]

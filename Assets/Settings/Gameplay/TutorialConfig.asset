@@ -101,69 +101,100 @@ MonoBehaviour:
   - id: TUT_00
     clip: {fileID: 8300000, guid: 82e3fbe779c62c14d917cc58ebc93d25, type: 3}
     subtitle: "Yolda\u015F! Beni duyabiliyor musunuz? I\u015F\u0131klar\u0131 ben kestim. Yola \xE7\u0131kmadan \xF6nce her ar\u0131zay\u0131 bir kez \xE7\xF6zeceksiniz. Dinleyin."
+    pageTimes: []
   - id: TUT_R0
     clip: {fileID: 8300000, guid: 523e75ca771984a4292b1e46eb865ac1, type: 3}
     subtitle: "I\u015F\u0131kland\u0131rd\u0131\u011F\u0131m yere bak\u0131n. Soldaki solar sistemini g\xF6r\xFCyor musunuz? \xC7ald\u0131\u011F\u0131n\u0131z bu sisteme giri\u015F yapmak zorundas\u0131n\u0131z yoksa pe\u015Finizdekileri g\xF6remezsiniz. Radyo frekans\u0131n\u0131 sonardaki frekansa g\xF6re ayarlay\u0131n. Sol d\xFC\u011Fme say\u0131n\u0131n tam k\u0131sm\u0131n\u0131, sa\u011F d\xFC\u011Fme k\xFCs\xFCratl\u0131 sistemini de\u011Fi\u015Ftiriyor. Ayn\u0131s\u0131 olana kadar deneyin! Sonra da belirtilen y\xF6n tu\u015Funa bas\u0131n."
+    pageTimes:
+    - 3.31
+    - 10.07
+    - 12.5199995
+    - 19.359999
   - id: TUT_R1
     clip: {fileID: 8300000, guid: ae0f4880829927740aba05920fe0e098, type: 3}
     subtitle: "Yolda\u015Flar ne bekliyorsunuz? Frekans sonar ekran\u0131nda yaz\u0131yor. Ayn\u0131s\u0131n\u0131 yap\u0131n ve y\xF6n hangi y\xF6n yaz\u0131yorsa ona bas\u0131n."
+    pageTimes: []
   - id: TUT_R2
     clip: {fileID: 8300000, guid: 33d96349c0300534d95dfc224421ce76, type: 3}
     subtitle: "Yolda\u015Flar! Pe\u015Finizdeler. Ekran\u0131 okuyun! Sol tam say\u0131, sa\u011F k\xFCsurat. Sonra da ekrandaki y\xF6n."
+    pageTimes: []
   - id: TUT_R3
     clip: {fileID: 8300000, guid: e7b50051104aa2349a489c0b622e7ce1, type: 3}
     subtitle: "B\u0131kt\u0131m. Frekans\u0131n ayn\u0131s\u0131n\u0131 yapacak, sonra da y\xF6n tu\u015Funa basacaks\u0131n\u0131z sadece!"
+    pageTimes: []
   - id: TUT_M0
     clip: {fileID: 8300000, guid: fd2690a111605194d86bcc518fde276e, type: 3}
     subtitle: "Sinyali duyuyor musunuz? Merak etmeyin ayn\u0131 sinyal tekrar tekrar gelecek. Mors alfabesi ile \u015Fifrelenmi\u015F kelimeyi bulun. Soldaki klavye ile sonar sistemine girin."
+    pageTimes:
+    - 11.8
   - id: TUT_M1
     clip: {fileID: 8300000, guid: 1501c8c9a750ea7459c7443b9e7b3dd4, type: 3}
     subtitle: "Duvardaki yaz\u0131lara bak\u0131n yolda\u015Flar! Lanet Amerikal\u0131lar ak\u0131llar\u0131nda tutamad\u0131klar\u0131ndan duvara yazm\u0131\u015Flar. Sonra da klavye ile kelimeyi girin."
+    pageTimes:
+    - 7.44
   - id: TUT_M2
     clip: {fileID: 8300000, guid: 1ed081a80c52882449ce4655ae59fcbb, type: 3}
     subtitle: "Bir Amerikal\u0131 kadar akl\u0131n\u0131z yok mu sizin? Telsiz ekran\u0131ndan okuyun, tabloyla e\u015Fle\u015Ftirin. Kelime ba\u015Flang\u0131c\u0131na dikkat edin!"
+    pageTimes:
+    - 6.58
   - id: TUT_M3
     clip: {fileID: 8300000, guid: 285237de04d4e444f9e9c388e3c31545, type: 3}
     subtitle: "Son kez. Ekrandaki i\u015Faretleri tek tek tabloda bulun, kelimeyi klavye ile yaz\u0131n, G\u0130R'e bas\u0131n."
+    pageTimes: []
   - id: TUT_W0
     clip: {fileID: 8300000, guid: e99cda613b6d66449b097850deeb88a9, type: 3}
     subtitle: "Yolda\u015Flar! D\xFCmen kablolar\u0131 koptu. D\xFCmenin alt\u0131ndaki dolab\u0131 a\xE7\u0131n. \xD6nce \xFCstteki lambaya bak\u0131n. Hangi renk yan\u0131yorsa e\u015Fle\u015Fmeyi onun kombinasyonunda yap\u0131n."
+    pageTimes:
+    - 8.41
   - id: TUT_W1
     clip: {fileID: 8300000, guid: 6b896b6d8558a59408ecd8077859e4bd, type: 3}
     subtitle: "Lambaya bak\u0131n! Her lamban\u0131n rengine g\xF6re kombinasyonu var. Kablolar\u0131 s\xFCr\xFCkleyip do\u011Fru renk ile e\u015Fle\u015Ftirin"
+    pageTimes: []
   - id: TUT_W2
     clip: {fileID: 8300000, guid: f06fde48298477d4fa3ce0b287918e19, type: 3}
     subtitle: "Dikkat! Bir kez daha hata yaparsan\u0131z k\u0131sa devre olacak. Dikkat edin yolda\u015Flar!"
+    pageTimes: []
   - id: TUT_W3
     clip: {fileID: 8300000, guid: 54b960f43b3b15f49b140edb512af3c1, type: 3}
     subtitle: "Yeter. Lamban\u0131n rengini bulun, karttaki d\xF6rt i\u015Farete g\xF6re d\xF6rt kabloyu tak\u0131n. Bu kadar."
+    pageTimes: []
   - id: TUT_F0
     clip: {fileID: 8300000, guid: aa7f1699863637c47bddcf27fd7fc8f0, type: 3}
     subtitle: "Elektrik gitti. Arka kap\u0131n\u0131n yan\u0131ndaki sigorta kutusunu a\xE7\u0131n, do\u011Fru sigortay\u0131 \xE7ekin."
+    pageTimes: []
   - id: TUT_F1
     clip: {fileID: 8300000, guid: 67bba87356171324bbd5e6c4c31bc09a, type: 3}
     subtitle: "Lambalara bak\u0131n. Hangi renk lamba yan\u0131yor? Ve ka\xE7 tane yan\u0131yor? Yan yana getirin yolda\u015Flar. Do\u011Fru \u015Farteli indirin"
+    pageTimes: []
   - id: TUT_F2
     clip: {fileID: 8300000, guid: 733adec1b995fc14489498f7ad9425e5, type: 3}
     subtitle: "Kapaktaki notu okuyun! Renk harfi, lamba say\u0131s\u0131 numaray\u0131 verir."
+    pageTimes: []
   - id: TUT_F3
     clip: {fileID: 8300000, guid: fc39e83f2b842724c8d8b573b057a8ae, type: 3}
     subtitle: "B\u0131kt\u0131m sizden. Rengin harfi, lambalar\u0131n say\u0131s\u0131. O sigortay\u0131 \xE7ekin. Mesela Z \xFC\xE7."
+    pageTimes: []
   - id: TUT_O0
     clip: {fileID: 8300000, guid: f69074b650307f4439c8cff52e34ca69, type: 3}
     subtitle: "Son olarak oksijen. Bas\u0131n\xE7 y\xFCkseliyor. Pompalara birer ki\u015Fi, ayn\u0131 anda bas\u0131l\u0131 tutun."
+    pageTimes: []
   - id: TUT_O1
     clip: {fileID: 8300000, guid: c240d3bdb470c224bb3427f84f2578b3, type: 3}
     subtitle: "Tek ba\u015F\u0131n\u0131za olmaz! \u0130kiniz birden."
+    pageTimes: []
   - id: TUT_O2
     clip: {fileID: 8300000, guid: 150b431fa03a85d4b863c11ef66a5087, type: 3}
     subtitle: "B\u0131rakmay\u0131n! Bas\u0131n\xE7 bitene kadar ikiniz de tutun."
+    pageTimes: []
   - id: TUT_O3
     clip: {fileID: 8300000, guid: 8e09f74331b17084c865ac28873da8b5, type: 3}
     subtitle: "Son kez. Biriniz bir pompaya, \xF6b\xFCr\xFC di\u011Ferine. \u0130kiniz bas\u0131l\u0131 tutun, s\u0131f\u0131ra inene kadar b\u0131rakmay\u0131n."
+    pageTimes: []
   - id: TUT_99
     clip: {fileID: 8300000, guid: 37c04a2b0aaeab14383973a73039796b, type: 3}
     subtitle: "Haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z, yolda\u015Flar. Sizi evde bekl..."
+    pageTimes:
+    - 11.36
   radioName: Tutorial_Radio
   darkLights:
   - name: Wire_Cabinet_Light

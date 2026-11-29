@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 02:39 (UTC+3)
+**Son güncelleme:** 2026-11-29 03:12 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -302,7 +302,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Sürüş, takip ve kısa arızalar
 
-🟡 Gizli yardım (kullanıcı kararı 2026-11-29; oyuncuya söylenmez): bir zorunlu event sürerken (elektrik kesik, kablo arızası, torpido dalgası) denizaltı, mürettebat işle uğraşırken bir yere çarpmasın diye hafifçe en yakın geçidin ortasına ve yönüne doğru dümenlenir: en fazla saniyede 4° ek dönüş, birkaç metre ilerideki geçit ortasına doğru. Direksiyon kıpırdamaz, gövdenin yatışı da bunu göstermez; oyuncu yine istediği gibi sürer, yardım yalnızca üstüne eklenir. Event bittiği an tamamen elle sürüşe döner.
+🟡 Otopilot (kullanıcı kararları 2026-11-29): bir zorunlu event sürerken (elektrik kesik, kablo arızası, torpido dalgası) ve direksiyonu kimse tutmuyorken, mürettebat işle uğraşırken bir yere çarpılmasın diye direksiyon kendi kendine döner: önündeki geçidi yaklaşık 22 m ileriye kadar hesaplar, hangi yöne dönülecekse direksiyonu o yöne yavaş yavaş (saniyede en fazla 30°, en fazla 70° kırık) çevirir, ani dönüş yapmaz. Bir oyuncu direksiyonu tutunca otopilot o event bitene kadar kapanır. Event bitince, direksiyonu kimse tutmuyorsa direksiyon yavaşça ortaya döner ve sürüş tamamen elle olur.
 
 🟡 Denizaltı gerçekten ilerler. Hızı, direksiyonun sağındaki kademeli hız şalteri (SKOR) belirler: Dur 0, Yavaş 1,5, Yarım 3, Tam 5 m/s. Şalter bırakılınca en yakın kademeye oturur; hız yeni kademeye yavaşça (saniyede 0,6 m/s) ulaşır. Oyun Yarım (3 m/s) ile başlar. Duran denizaltı direksiyonla dönmez; dönüş hızı hızla orantılıdır.
 
@@ -368,7 +368,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ⬜ Kullanıcı kararı: eğitimin sonunda (ya da dümen dersinde) telsiz pusula hilesini söyler. Önerilen replik: “Yolunuzu kaybederseniz sonar ekranının kenarındaki lambalara bakın. K yanında yeşil yanıyorsa kuzeye gidiyorsunuz, doğru. Sarı yanan harf hangi yöne dönmeniz gerektiğini söyler. Kırmızı G yanıyorsa geri dönüyorsunuz demektir. Unutmayın: hep kuzeye.” El kitabına da aynı not girer: “Hep kuzey. Sonar çerçevesinde K yeşil = doğru; sarı harf = o yöne dön; kırmızı G = ters yön.” (Henüz eklenmedi: ses kaydı ve eğitim sırası programcılara/ekibe.)
 
-🟡 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Sesler ekibin kendi kaydettiği ve telsiz efektiyle işlediği Rusça kayıtlardır (altyazı Türkçe); bazı replikler birden çok parça olarak kaydedildi, parçalar sırayla tek replik olarak çalar. Türkçe altyazılar kullanıcının düzelttiği metinlerdir (2026-11-29); uzun altyazılar ekranda birkaç cümlelik parçalar halinde, replik ilerledikçe sırayla görünür. Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
+🟡 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Sesler ekibin kendi kaydettiği ve telsiz efektiyle işlediği Rusça kayıtlardır (altyazı Türkçe); bazı replikler birden çok parça olarak kaydedildi, parçalar sırayla tek replik olarak çalar. Türkçe altyazılar kullanıcının düzelttiği metinlerdir (2026-11-29); uzun altyazılar ekranda birkaç cümlelik parçalar halinde görünür; parça, kaydın içindeki konuşma duraklarına göre değişir, böylece altyazı konuşmanın önüne geçmez (kullanıcı: altyazı sesten hızlı ilerliyordu). Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
 
 ## Oyuncular ve bağlantı
 
@@ -507,3 +507,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.19-sonar-torpedo (Turan) ve v0.20-ocean-map-handbook (Mahmut) v0.21-merge dalında katıldı, iki taraftaki her şey korundu (v0.20’nin dümen ipucu satırları ayarlarda duruyor ama kullanıcı kararı gereği nişangâhta gösterilmez). Kullanıcı kararları: ses çarkları kapıdaki büyük çarkın etrafına dizildi ve vana gibi saat yönünün tersine açar; çıkış çarkı E yerine sol tuşla, nişangâh altında dolan bir barla; eğitim telsizinde ekibin Rusça kayıtları kullanılıyor.
 - 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: zorunlu eventler sürerken başka zorunlu event başlamaz, bitince 15–35 sn rastgele sakin süre gelir (eventlerin kendi aralıkları aynı); Amerikan denizaltısının torpido atış aralığı 30 → 45 sn; kırmızı tespit uyarısı bir kez ~2 sn görünüp kaybolur, sesi kısıldı ve tekrar etmez.
 - 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: event sürerken gizli, hafif bir otopilot en yakın geçide doğru dümenler (oyuncuya söylenmez, event bitince elle sürüş); intro seslendirmesi telsiz sesleriyle aynı yükseklikte; eğitim altyazıları kullanıcının metinleriyle değişti; torpido joystiği bakışı kilitlemez, direksiyon gibi nişangâhla çalışır; ateş düğmesi iki kat büyük, joystikle simetrik, modül plakası genişledi; “TORPİDO ATEŞLENDİ” uyarısı her yaylımda tekrarlamaz.
+- 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: otopilot artık gizli değil, direksiyonu kendisi yavaş yavaş çevirir (yolu ileriden hesaplar, ani dönüş yok); direksiyona dokunulunca o event boyunca kapanır, event bitince direksiyon ortaya döner; eğitim altyazılarının parça geçişleri kayıttaki duraklara göre ayarlandı.

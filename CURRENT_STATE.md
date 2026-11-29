@@ -532,3 +532,8 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - While a mandatory event runs the sub is quietly steered toward the nearest passage (≤ 4 °/s extra turn; wheel and lean do not show it); manual again when it ends.
 - Torpedo joystick works like the wheel (view free, crosshair point drives the tilt); fire button twice as big, mirrored with the stick on a wider plate.
 - Intro voice normalised to the radio lines' loudness; tutorial subtitles are the user's texts, paged by sentence; torpedo warning shows once per detection, not every volley.
+
+## 2026-11-29 03:12 (UTC+3) — v0.22: wheel-turning autopilot, subtitle timing
+
+- During a mandatory event the helm turns the wheel itself (≤ 30 °/s, ≤ 70°) toward a point 22 m ahead on the nearest passage; grabbing the wheel switches it off until the event ends; afterwards the wheel eases back to the middle.
+- Tutorial subtitle pages change at pauses found in each recording (setup menu).

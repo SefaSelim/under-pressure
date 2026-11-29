@@ -1586,3 +1586,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; EditMode 274/274 (new `SettingsMathTests` 8). Play Mode from MainMenu: boot, main, settings (3 tabs), credits, quit dialog captured at 1920×1080; OYNA → SampleScene, intro playing, host after the intro (1 player); `ReturnToMenu(Left)` → MainMenu, network down, toast "KIÇ KAPAKTAN AYRILDIN."; OYNA again → intro replays, a fresh manager hosts; `ServerEndGame(Sunk)` → MainMenu with "DENİZALTI BATTI…"; console 0 errors/warnings.
 - Not tested: a real two-player session (end-game message to a remote client, host leaving → client to menu, an invite accepted on the menu), gamepad by hand, display apply/revert in a build, the menu sounds by ear, a standalone build.
 - Status: committed; pushed (new branch)
+
+### 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP font atlases rebuilt
+- **Asked (user):** the intro's sonar screen text came out as garbage glyphs; why?
+- Cause: VT323 / PT Mono / Caveat Brush (and the new menu fonts) are dynamic TMP font assets: new letters are drawn into the atlas texture and added to the character table at runtime. Their files had been reverted with `git checkout` while the Editor was open (to drop that churn before commits), and the Editor crashed while letters were being added; the character table and the atlas texture got out of step, so letters sampled the wrong atlas cells.
+- Fix: `TMP_FontAsset.ClearFontAssetData(true)` on every dynamic font in `Assets/Fonts` and `Assets/Art/MainMenu/Fonts`, saved (atlases rebuild from the TTFs on demand). Static ones (Barlow Black, Black Ops One SDF) untouched.
+- `IntroConfig.asset` › editorStartShot 0 → 5 → 0 (temporary, for a check; unchanged in the end).
+- Check: an edit-mode render of VT323 (Latin + Turkish), PT Mono (Cyrillic) and Caveat Brush (Turkish) reads correctly. Not re-checked: the intro sonar screen in Play Mode.
+- From now on these font files are not reverted with git while the Editor is open.
+- Status: committed; pushed

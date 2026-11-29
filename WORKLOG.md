@@ -1678,3 +1678,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `production/jam-sunum/paket_yap.py`: also writes `~/Downloads/ProjectSilent_Sunum.html` (16.1 MB) with all media as data URIs and `notlar.html` embedded. Ran it; checked a temporary copy in the preview (14 images, 0 broken, notes page embedded, clock/counter/hint hidden), copy deleted. No Claude/AI text in the file.
 - `production/jam-sunum/PLAN.md`: single-file line. Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; pushed
+
+### 2026-11-29 09:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation on a public GitHub Pages link
+- **Asked (user):** yes, set up a public link from their GitHub account (no Claude, no sign-in for viewers).
+- Created the public repo `mbyaman/project-silent` (description "Project Silent - Solark Studio"; issues/wiki/projects off) through the GitHub API with the user's stored git credential, pushed the package from `paket_yap.py` (index.html, notlar.html, 17 media files, `.nojekyll`) as one commit "Project Silent sunumu" by Mahmut Berk Yaman with the GitHub noreply e-mail and no AI attribution (user asked for no AI traces). Enabled GitHub Pages (main, root).
+- Live: https://mbyaman.github.io/project-silent/ — checked in the browser pane: 14 images, none broken; timer/counter hidden; pages turn.
+- `production/jam-sunum/PLAN.md`: link and update steps. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed

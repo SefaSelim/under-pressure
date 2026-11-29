@@ -100,6 +100,10 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Görsel yerleri: uzantısız ad verilir; `.webp`, `.jpg`, `.png`, `.gif` hangisi varsa o açılır.
 - Çevrimdışı yedek: `production/jam-sunum/` klasörünün tamamı (videolarla birlikte) kopyalanıp `index.html`
   çift tıkla açılır.
+- **Herkese açık link (kullanıcı onayı 2026-11-29): https://mbyaman.github.io/project-silent/** — kullanıcının GitHub
+  hesabında herkese açık `mbyaman/project-silent` deposu (yalnız sunum paketi), GitHub Pages `main` / kök. Güncellemek:
+  `paket_yap.py` çalıştır, `~/Downloads/project-silent-sunum/` içeriğini o depoya kopyala, commit (noreply e-posta,
+  AI imzası yok) ve push.
 - **Tek dosya:** `paket_yap.py` ayrıca `~/Downloads/ProjectSilent_Sunum.html` üretir (16 MB; bütün resimler ve not sayfası
   içine gömülü; çift tıkla açılır, internet ve giriş gerekmez). Seyirci ekranında sayaç/süre/tuş ipucu yok (kullanıcı
   kararı); süre ve sayfa yalnız N not penceresinde.

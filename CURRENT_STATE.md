@@ -624,3 +624,8 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Losing the run (oxygen cylinders burst, or the fourth torpedo hit) plays a ~28 s in-engine defeat on every peer after the game's own ~1 s blast: the cabin's last moment (lamps out, red alarm, steam and sparks from the cylinders, same for both causes), the boat sinking in the canyon, the U.S. tracking screen losing the contact, the dark radio with the handler's three unanswered calls (subtitles only until VO_14–16 are recorded), then the PROJECT SILENT card, which stays. The old red OKSİJEN BİTTİ / BATTIK screens and the 6 s restart no longer appear (the defeat stops the stations before they would).
 - Both endings share `EndingRun` (ending the run on the server, putting the game away locally, restoring on unload). Dev key F3 (host, Editor / dev builds) loses the run with four hull hits.
 - Tested on the host in Play Mode via hull hits; not tested: an actual oxygen burst in play, two players, a build, by ear.
+
+## 2026-11-29 09:35 (UTC+3) — v0.28-merge: handbook + endings merged with the main menu
+
+- Talking R-48 radio, 16-page handbook, jam presentation (v0.26) and the victory / defeat ending films (v0.27) are in, together with the main menu and crew terminal.
+- An ending film's final card hands over to the main menu after ~6 s (or a key) for both players, with the reason line.

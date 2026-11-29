@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 09:16 (UTC+3)
+**Son güncelleme:** 2026-11-29 09:35 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -405,7 +405,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 4. **Açık deniz (18–24 sn, 40 mm):** denizden birkaç metre yukarıdan geniş, sabit kadraj. Tekne sol üçte birde, yüzeyde ağır ağır sağa ilerler; arkasında köpük izi suya karışır, pruvanın önünde ilk kez kaya duvarı değil boş ufuk vardır. Deniz canlıları ve kanyon görünmez.
 5. **Kart (24 sn'den sonra):** siyaha kesilir, açılıştaki beyaz, geniş harf aralıklı “PROJECT SILENT” başlığı çıkar. Son dalganın kuyruk sesi başlığın ilk anına taşar, 25,5 sn'de çekilir, son yarım saniye sessizdir.
 
-🟡 Kart ekranda kalır (kullanıcı kararı 2026-11-29): ileride ana menü gelince oyun ana menüye dönecek; şimdilik oyun son ekranda bekler. Final başlayınca koşu biter: oksijen dolmaz, torpidolar ve zorunlu eventler durur, sahne yeniden başlamaz; oyuncu yürüyemez, istasyon kullanamaz, ekrandaki göstergeler gizlenir ve oyunun efekt sesleri susar. Şimdilik bu ekrandan çıkmak için oyun pencereden kapatılır (çıkış çarkına ulaşılamaz).
+🟡 Kart yaklaşık 6 saniye ekranda kalır (1,5 saniyeden sonra bir tuş ya da tıklamayla da geçilir), sonra iki oyuncu da ana menüye döner; menüde nedeni yazan kısa satır çıkar (“GÖREV TAMAMLANDI. YOLDAŞLAR VATANDA.”) (kullanıcı kararı 2026-11-29: ana menü gelince oraya dönülecekti; ana menü eklendi). Final başlayınca koşu biter: oksijen dolmaz, torpidolar ve zorunlu eventler durur, sahne yeniden başlamaz; oyuncu yürüyemez, istasyon kullanamaz, ekrandaki göstergeler gizlenir ve oyunun efekt sesleri susar.
 
 🧪 **Tab** basılı tutulunca (introdaki gibi sağ üstte bar dolar) ya da Space / Enter / Esc ile final atlanır ve doğrudan karta geçilir. Introdaki atlamaya benzetilerek eklendi; kullanıcının onayını bekliyor.
 
@@ -418,9 +418,9 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 2. **Dibe (5–12 sn, 35 mm, dışarıda):** kanyonun içinde, pruvanın önünden bakılır; tekne kameranın önünden yavaşça aşağı batar, projektörleri titreyip söner, gövdeden hava kabarcıkları yükselir. Uzak gümbürtü, metal çığlığı, suyun ardından duyulan alarm.
 3. **Temas kayboldu (12–19 sn):** introdaki dosya ve sonar ekranlarının aynası, yeşil fosfor bir ABD Donanması takip ekranı (“U.S. NAVY // SOSUS // TRACK 0417-S // PROJECT SILENT”). Tarama boş bir kadranda döner, son temasın halkası söner, “SIGNAL LOST” yanıp söner; dosyanın durumu “STOLEN” çizilir, altına “LOST AT SEA - UNRECOVERED” yazılır, en altta “A> CLOSE FILE 0417-S”. Yankısız sonar ping'i ve terminal tıkırtıları.
 4. **Cevap yok (19–26,5 sn, 50 mm):** karanlık kabinde telsizin yakın planı; yalnızca çağrı lambası sıcak bir ışıkla yanıp söner. Açılıştaki Sovyet irtibatçısı aynı telsizden üç kez seslenir, cevap gelmez, aralarda cızırtı vardır: «Ответьте, товарищи.» (Cevap verin, yoldaşlar.), «Вы меня слышите? Приём.» (Beni duyuyor musunuz?), bir nefesten sonra alçak sesle «Родина ждёт.» (Vatan bekliyor.; introdaki son replik, bu kez cevapsız). Son replikten sonra lamba söner.
-5. **Kart:** siyaha kesilir, açılıştaki beyaz, geniş harf aralıklı “PROJECT SILENT” çıkar; cızırtının kuyruğu kartın ilk anına taşar, sonra sessizlik. Kart ekranda kalır (kullanıcı kararı: ileride ana menüye dönecek).
+5. **Kart:** siyaha kesilir, açılıştaki beyaz, geniş harf aralıklı “PROJECT SILENT” çıkar; cızırtının kuyruğu kartın ilk anına taşar, sonra sessizlik. Kart yaklaşık 6 saniye ekranda kalır (1,5 saniyeden sonra bir tuş ya da tıklamayla da geçilir), sonra iki oyuncu da ana menüye döner; menüde nedeni yazan kısa satır çıkar (“DENİZALTI BATTI…” ya da “OKSİJEN TÜPLERİ PATLADI.”).
 
-🟡 Koşu iyi sondaki gibi biter: oyun yeniden başlamaz, oksijen, torpidolar ve zorunlu eventler durur; oyuncu yürüyemez, göstergeler gizlenir, oyunun efekt sesleri söner. Yeniden denemek için oyun kapatılıp açılır (ana menü gelene kadar). Tekne yüzeye çıktıysa kötü son oynamaz; kötü son başladıysa iyi son oynamaz. Atlama iyi sondaki gibidir (Tab basılı tut ya da Space / Enter / Esc → kart; onay bekliyor).
+🟡 Koşu iyi sondaki gibi biter: oyun yeniden başlamaz, oksijen, torpidolar ve zorunlu eventler durur; oyuncu yürüyemez, göstergeler gizlenir, oyunun efekt sesleri söner. Yeniden denemek için ana menüden OYNA'ya basılır. Tekne yüzeye çıktıysa kötü son oynamaz; kötü son başladıysa iyi son oynamaz. Atlama iyi sondaki gibidir (Tab basılı tut ya da Space / Enter / Esc → kart; onay bekliyor).
 
 🟡 Seslendirme: üç replik henüz kaydedilmedi; kayıt gelene kadar Türkçe altyazı doğru saniyede tek başına görünür. Metin ve MiniMax girdisi `Assets/Audio/Outro/Voice/VOICE_LINES.md` dosyasındadır (VO_14–16). Ses ve görüntü henüz oyuncularla ve iki oyunculu oyunda denenmedi.
 
@@ -629,3 +629,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: tüm ışıklar açıkken kabin %80 parlaklıkta (biraz loş); kıç kapıda ses vanalarının altına DAVET ET (kırmızı) ve OYUNA KATIL (kehribar) düğmeleri; ana menü temasında arkadaş davet ve oyuna katılma listeleri (F2 de davet listesini açar).
 - 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: davet ve katılma ekranı ana menü teması yerine Sovyet saha terminali (PDA) görünümünde; iki sekme, oyuncu kartı (Steam profil resmiyle), arkadaş listesi profil resimleriyle.
 - 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: kıç kapıdaki iki düğme tek “EKİP” düğmesine indi; torpido ateş düğmesiyle aynı yapıda, yeşil kapaklı; ekip terminalini açar (davet / katıl sekmeleri).
+- 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.26-handbook-sunum (R-48 telsiz, 16 sayfalık el kitabı, jam sunumu) ve v0.27-endings (zafer finali “Güvenli sular”, kötü son “Sessizlik”) v0.28-merge dalına katıldı, iki taraftaki her şey korundu. Kullanıcının önceki kararı uygulandı: finallerin PROJECT SILENT kartı ~6 sn (ya da bir tuşla) sonra iki oyuncuyu ana menüye götürür; eski kırmızı BATTIK / OKSİJEN BİTTİ ekranları yerine filmler oynar.

@@ -39,6 +39,7 @@ namespace UnderPressure.Menu
             PendingInviteLobby = 0;
             CameFromMenu = false;
             registered = false;
+            cardEndSent = false;
         }
 
         public static bool InMenu => SceneManager.GetActiveScene().name == MenuScene;
@@ -55,6 +56,7 @@ namespace UnderPressure.Menu
 
         static void Prepare(bool joining)
         {
+            cardEndSent = false;
             Returning = false;
             CameFromMenu = true;
             Intro.IntroDirector.AllowReplay(!joining);
@@ -95,6 +97,40 @@ namespace UnderPressure.Menu
             LastReturn = ReturnReason.None;
             Returning = false;
             return r;
+        }
+
+        // ------------------------------------------------------------------ the ending films' card
+
+        /// <summary>How long the PROJECT SILENT card of an ending film stays before both players go to the menu.</summary>
+        public const float CardHoldSeconds = 6f;
+        static bool cardEndSent;
+
+        /// <summary>
+        /// Called every frame while an ending film's final card is on screen (MAIN_GDD › Zafer finali, Kötü son: "the card
+        /// stays until a main menu exists" — it exists now). After <see cref="CardHoldSeconds"/>, or a key / click once the
+        /// card has been up 1.5 s, the server ends the game for both players; a client may leave early on its own.
+        /// </summary>
+        public static void EndingCard(float cardTime, ReturnReason reason)
+        {
+            if (Returning || cardEndSent)
+                return;
+            bool pressed = cardTime > 1.5f &&
+                           ((UnityEngine.InputSystem.Keyboard.current?.anyKey.wasPressedThisFrame ?? false) ||
+                            (UnityEngine.InputSystem.Mouse.current?.leftButton.wasPressedThisFrame ?? false) ||
+                            (UnityEngine.InputSystem.Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false));
+            if (NetworkServer.active)
+            {
+                if (cardTime >= CardHoldSeconds || pressed)
+                {
+                    cardEndSent = true;
+                    ServerEndGame(reason);
+                }
+            }
+            else if (pressed || cardTime >= CardHoldSeconds + 3f)   // the host normally sends us; a late host does not hold us
+            {
+                cardEndSent = true;
+                ReturnToMenu(reason);
+            }
         }
 
         // ------------------------------------------------------------------ endings (server)

@@ -205,9 +205,11 @@ namespace UnderPressure.Intro
             run.Tick(dt);
             if (finished)
             {
-                // The card stays (user decision 2026-11-29) until a main menu exists.
+                // The card stays a few seconds (user decision 2026-11-29: until a main menu exists — it does now), then
+                // both players go back to the main menu.
                 cardTime += dt;
                 screens.SetCard(1f, cardTime);
+                UnderPressure.Menu.GameFlow.EndingCard(cardTime, UnderPressure.Menu.ReturnReason.Victory);
                 return;
             }
             int started = timeline.Advance(dt);

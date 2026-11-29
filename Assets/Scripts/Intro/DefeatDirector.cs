@@ -218,8 +218,10 @@ namespace UnderPressure.Intro
             run.Tick(dt);
             if (finished)
             {
-                cardTime += dt;   // the card stays until a main menu exists
+                cardTime += dt;   // the card stays a few seconds, then both players go to the main menu (it exists now)
                 screens.SetCard(1f, cardTime);
+                UnderPressure.Menu.GameFlow.EndingCard(cardTime, cause == DefeatStage.Cause.Torpedo
+                    ? UnderPressure.Menu.ReturnReason.Sunk : UnderPressure.Menu.ReturnReason.OxygenBurst);
                 return;
             }
             int started = timeline.Advance(dt);

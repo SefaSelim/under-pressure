@@ -1829,3 +1829,24 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks (Play Mode host): four hull hits → defeat started at +1 s; frames: cabin red alarm with steam over the cylinders and both stand-ins (3.1 s), boat sinking in the canyon with bubbles (6.7 / 10.5 s), phosphor SIGNAL LOST / STOLEN struck (16 s), radio in the dark with the amber lamp and the subtitle (21.3 / 25.1 s), card (28.5 s) held 40 s with Play Mode running; no console errors. Victory re-tested after the `EndingRun` refactor (F4 jump → surfaced → finale, SfxVolume −80, oxygen stopped, events held, no errors). One earlier run ended Play Mode right after the card with a normal shutdown in the console (transport closed); no game code was found that stops Play Mode, and the next run held; treated as a manual stop.
 - NOT tested: a real oxygen burst through play (only hull hits), two players, late join, a build, listening by ear, skip during the defeat.
 - Status: committed (branch v0.27-endings); pushed
+
+
+### 2026-11-29 09:31 (UTC+3) — Codex — branch v0.28-merge — Sovyet temalı kontrol şeması
+- Changed: production/props/kontrol-semasi.png (1536 × 1024) eklendi.
+- Why: Sol tıkla etkileşimi, sağ tıkla yakınlaştırmayı, Ctrl ile çömelmeyi ve Shift ile koşmayı tek bir basılı kartta göstermek.
+- Checks: Dört Türkçe etiket, farelerin taralı düğme yönleri ve tuş çizimleri görsel olarak doğrulandı. Sahne, prefab, fizik, paket ve ProjectSettings değişikliği yok.
+- Status: uncommitted
+
+### 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27-endings; ending cards lead to the main menu
+- **Asked (user):** commit and push everything; new branch; merge v0.26-handbook-sunum with no data loss, then v0.27-endings with no data loss; push the new branch.
+- v0.25-main-menu: last commit 1275b65 (font atlases + the user's own Editor edits saved in the scene: Crew_Button moved to (0, 1.482, −4.172), new `Chalk_Group_3_Text (1)`), pushed.
+- Branch `v0.28-merge` from v0.25-main-menu (v0.26 and v0.27 already used by the incoming branches).
+- Merge 1 `1fa1b5f` (v0.26-handbook-sunum, base 4eae2e9): 32 files changed on both sides. `SampleScene` merged object by object (scratchpad `scene_merge3.py`): 10 objects ours-only, 1 theirs-only, 1 merged line by line (SceneRoots), 83 added by us, 6 added by them, 5 removed by them (the old `Tutorial_Radio` stand-in cube and its components, replaced by the talking R-48 radio), 0 conflicts. MAIN_GDD: later "Son güncelleme", history lines from both sides by time; CURRENT_STATE / SYSTEM_MAP / WORKLOG: both sides' entries kept. Project index: ours, rebuilt after.
+- Merge 2 `49bf1a3` (v0.27-endings, base efcdf29): 29 files on both sides. `SampleScene`: 11 ours-only, 89 added by us, 6 added by them (`Outro`, `Defeat` with their directors), 5 objects we had removed (the stand-in radio, removed in merge 1) stay removed; one conflict, the SceneRoots list, resolved as the union (40 roots; the removed radio's id dropped; every parentless transform listed). MAIN_GDD: their ending texts replace our end-screen lines and the old "Kazanış sinematiği" placeholder (their newer design); the rest both sides.
+- No-data-loss check (scratchpad `verify_merge.py`, per merge): every file changed on one side equals that side; every line either side added survives, except the superseded GDD lines above and older "Son güncelleme" stamps.
+- Integration: `GameFlow.EndingCard(cardTime, reason)` (+ `CardHoldSeconds` 6): once an ending film's PROJECT SILENT card has been up 6 s (or a key/click after 1.5 s) the server ends the game for both players (EndGameMessage → menu); a client may leave early. Called from `OutroDirector` (Victory) and `DefeatDirector` (Sunk / OxygenBurst by cause). Their endings stop the oxygen/torpedo stations, so the old restart path (→ menu) only runs if a film is switched off.
+- Scene, prefabs: SampleScene as merged (no manual edits). ProjectSettings, packages: none in this step.
+- Checks: compile 0 errors; EditMode 274/274; merged scene: Outro, Defeat present, Tutorial_Radio gone, Crew_Button at the user's spot, 0 missing scripts, 40 roots. Play Mode host: four forced hull hits → defeat film → skipped to the card → main menu with "DENİZALTI BATTI. MÜRETTEBAT KAYIP."; OYNA → surfaced → victory film → card → main menu with "GÖREV TAMAMLANDI. YOLDAŞLAR VATANDA."; console 0 errors/warnings.
+- `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
+- Not tested: the endings and the card hand-off with two players; the handbook pages and the R-48 radio by hand after the merge.
+- Status: committed; pushed (new branch)

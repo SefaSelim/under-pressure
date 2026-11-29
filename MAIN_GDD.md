@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 05:28 (UTC+3)
+**Son güncelleme:** 2026-11-29 05:55 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -399,7 +399,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ⬜ Kullanıcı kararı: eğitimin sonunda (ya da dümen dersinde) telsiz pusula hilesini söyler. Önerilen replik: “Yolunuzu kaybederseniz sonar ekranının kenarındaki lambalara bakın. K yanında yeşil yanıyorsa kuzeye gidiyorsunuz, doğru. Sarı yanan harf hangi yöne dönmeniz gerektiğini söyler. Kırmızı G yanıyorsa geri dönüyorsunuz demektir. Unutmayın: hep kuzeye.” El kitabına da aynı not girer: “Hep kuzey. Sonar çerçevesinde K yeşil = doğru; sarı harf = o yöne dön; kırmızı G = ters yön.” (Henüz eklenmedi: ses kaydı ve eğitim sırası programcılara/ekibe.)
 
-🟡 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Sesler ekibin kendi kaydettiği ve telsiz efektiyle işlediği Rusça kayıtlardır (altyazı Türkçe); bazı replikler birden çok parça olarak kaydedildi, parçalar sırayla tek replik olarak çalar. Türkçe altyazılar kullanıcının düzelttiği metinlerdir (2026-11-29); uzun altyazılar ekranda birkaç cümlelik parçalar halinde görünür; parça, kaydın içindeki konuşma duraklarına göre değişir, böylece altyazı konuşmanın önüne geçmez (kullanıcı: altyazı sesten hızlı ilerliyordu). Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
+🟡 Repliklerin metni Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md dosyasındadır (22 replik). Sesler ekibin kendi kaydettiği ve telsiz efektiyle işlediği Rusça kayıtlardır (altyazı Türkçe); bazı replikler birden çok parça olarak kaydedildi, parçalar sırayla tek replik olarak çalar. Türkçe altyazılar kullanıcının düzelttiği metinlerdir (2026-11-29); uzun altyazılar ekranda birkaç cümlelik parçalar halinde görünür; parça, kaydın içindeki konuşma duraklarına göre değişir; birkaç parça halinde kaydedilmiş repliklerde (açılış, telsiz, mors, kablo) altyazı tam olarak her kayıt parçasının başladığı anda değişir, böylece altyazı konuşmanın önüne geçmez (kullanıcı: altyazı sesten hızlı ilerliyordu, özellikle eğitimin başında). Geliştirme sürümünde tek oyuncuyla 6 saniye sonra başlar (test için).
 
 ## Oyuncular ve bağlantı
 
@@ -547,3 +547,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors kelimeleri üç harfe indi: DAL (ilk), YOL, BOT, SIS, KUM, BUZ (yalnız sonar klavyesindeki A–Z harfleri).
 - 2026-11-29 04:29 (UTC+3) — Selim (Codex) — Kullanıcı isteği: güvenli sulara varışta oynayacak kazanış sinematiği açılış introsunun görsel anlatımını sürdürür.
 - 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: eğitime üç yeni ders: torpido (sonar açılınca; Amerikan denizaltısı ateş eder ama eğitimde hasar vermez, vurulunca biter), dümen (direksiyon 45°+ çevrilince biter), kıç kapıdaki çıkış ve ses vanaları (yalnızca bilgi); sıra telsiz → mors → torpido → dümen → kablolar → sigorta → oksijen → çıkış; yeni replikler ekibin kaydı, başlarına ve sonlarına diğerleri gibi telsiz cızırtısı eklendi; altyazılar kullanıcının metinleri.
+- 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — Eğitimin başındaki parça parça kaydedilmiş repliklerde (açılış, telsiz ayarı, mors, kablo) altyazı artık tam olarak her kayıt parçasının başladığı anda değişiyor.

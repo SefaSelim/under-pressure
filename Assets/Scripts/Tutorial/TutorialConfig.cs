@@ -41,28 +41,51 @@ namespace UnderPressure.Tutorial
         /// <summary>Subtitle page size, characters (about two lines).</summary>
         public const int SubtitlePageChars = 120;
 
-        /// <summary>Splits a subtitle into pages of about <paramref name="max"/> characters, at sentence ends where it can.</summary>
-        public static System.Collections.Generic.List<string> SplitPages(string text, int max = SubtitlePageChars)
+        /// <summary>Marks where the next recorded part of a line begins in its subtitle text ("//").</summary>
+        public const string PartMark = "//";
+
+        /// <summary>The subtitle's recorded parts (split at <see cref="PartMark"/>), trimmed.</summary>
+        public static string[] SplitParts(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return new[] { string.Empty };
+            string[] parts = text.Split(new[] { PartMark }, System.StringSplitOptions.None);
+            for (int i = 0; i < parts.Length; i++)
+                parts[i] = System.Text.RegularExpressions.Regex.Replace(parts[i].Trim(), @"\s+", " ");
+            return parts;
+        }
+
+        /// <summary>Splits a subtitle into pages of about <paramref name="max"/> characters, at sentence ends where it can;
+        /// a page never spans two recorded parts.</summary>
+        public static System.Collections.Generic.List<string> SplitPages(string text, int max = SubtitlePageChars) =>
+            SplitPages(text, out _, max);
+
+        /// <summary>As <see cref="SplitPages(string,int)"/>; <paramref name="partOf"/> tells which part each page is from.</summary>
+        public static System.Collections.Generic.List<string> SplitPages(string text, out System.Collections.Generic.List<int> partOf,
+                                                                         int max = SubtitlePageChars)
         {
             var result = new System.Collections.Generic.List<string>();
-            if (string.IsNullOrEmpty(text))
+            partOf = new System.Collections.Generic.List<int>();
+            string[] parts = SplitParts(text);
+            for (int p = 0; p < parts.Length; p++)
             {
-                result.Add(string.Empty);
-                return result;
-            }
-            string[] sentences = System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?…])\s+");
-            string cur = "";
-            foreach (string sen in sentences)
-            {
-                if (cur.Length > 0 && cur.Length + 1 + sen.Length > max)
+                string[] sentences = System.Text.RegularExpressions.Regex.Split(parts[p], @"(?<=[.!?…])\s+");
+                string cur = "";
+                foreach (string sen in sentences)
                 {
-                    result.Add(cur);
-                    cur = sen;
+                    if (sen.Length == 0) continue;
+                    if (cur.Length > 0 && cur.Length + 1 + sen.Length > max)
+                    {
+                        result.Add(cur);
+                        partOf.Add(p);
+                        cur = sen;
+                    }
+                    else
+                        cur = cur.Length > 0 ? cur + " " + sen : sen;
                 }
-                else
-                    cur = cur.Length > 0 ? cur + " " + sen : sen;
+                if (cur.Length > 0) { result.Add(cur); partOf.Add(p); }
             }
-            if (cur.Length > 0) result.Add(cur);
+            if (result.Count == 0) { result.Add(string.Empty); partOf.Add(0); }
             return result;
         }
 

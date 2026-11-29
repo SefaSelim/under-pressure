@@ -12,17 +12,17 @@ harsher and more explicit than the last (the third explains everything, fed up).
 
 | id | when | line |
 |---|---|---|
-| TUT_00 | opening, lights go dark | Yoldaş! Beni duyabiliyor musunuz? Işıkları ben kestim. Yola çıkmadan önce her arızayı bir kez çözeceksiniz. Dinleyin. |
-| TUT_R0 | radio tuning: start | Işıklandırdığım yere bakın. Soldaki solar sistemini görüyor musunuz? Çaldığınız bu sisteme giriş yapmak zorundasınız yoksa peşinizdekileri göremezsiniz. Radyo frekansını sonardaki frekansa göre ayarlayın. Sol düğme sayının tam kısmını, sağ düğme küsüratlı sistemini değiştiriyor. Aynısı olana kadar deneyin! Sonra da belirtilen yön tuşuna basın. |
+| TUT_00 | opening, lights go dark | Yoldaş! Beni duyabiliyor musunuz? // Işıkları ben kestim. Yola çıkmadan önce her arızayı bir kez çözeceksiniz. Dinleyin. |
+| TUT_R0 | radio tuning: start | Işıklandırdığım yere bakın. Soldaki solar sistemini görüyor musunuz? Çaldığınız bu sisteme giriş yapmak zorundasınız yoksa peşinizdekileri göremezsiniz. // Radyo frekansını sonardaki frekansa göre ayarlayın. Sol düğme sayının tam kısmını, sağ düğme küsüratlı sistemini değiştiriyor. // Aynısı olana kadar deneyin! Sonra da belirtilen yön tuşuna basın. |
 | TUT_R1 | radio tuning: hint 1 | Yoldaşlar ne bekliyorsunuz? Frekans sonar ekranında yazıyor. Aynısını yapın ve yön hangi yön yazıyorsa ona basın. |
 | TUT_R2 | radio tuning: hint 2 | Yoldaşlar! Peşinizdeler. Ekranı okuyun! Sol tam sayı, sağ küsurat. Sonra da ekrandaki yön. |
 | TUT_R3 | radio tuning: hint 3 | Bıktım. Frekansın aynısını yapacak, sonra da yön tuşuna basacaksınız sadece! |
-| TUT_M0 | Morse code: start | Sinyali duyuyor musunuz? Merak etmeyin aynı sinyal tekrar tekrar gelecek. Mors alfabesi ile şifrelenmiş kelimeyi bulun. Soldaki klavye ile sonar sistemine girin. |
+| TUT_M0 | Morse code: start | Sinyali duyuyor musunuz? Merak etmeyin aynı sinyal tekrar tekrar gelecek. // Mors alfabesi ile şifrelenmiş kelimeyi bulun. // Soldaki klavye ile sonar sistemine girin. |
 | TUT_M1 | Morse code: hint 1 | Duvardaki yazılara bakın yoldaşlar! Lanet Amerikalılar akıllarında tutamadıklarından duvara yazmışlar. Sonra da klavye ile kelimeyi girin. |
 | TUT_M2 | Morse code: hint 2 | Bir Amerikalı kadar aklınız yok mu sizin? Telsiz ekranından okuyun, tabloyla eşleştirin. Kelime başlangıcına dikkat edin! |
 | TUT_M3 | Morse code: hint 3 | Son kez. Ekrandaki işaretleri tek tek tabloda bulun, kelimeyi klavye ile yazın, GİR'e basın. |
-| TUT_W0 | helm wires: start | Yoldaşlar! Dümen kabloları koptu. Dümenin altındaki dolabı açın. Önce üstteki lambaya bakın. Hangi renk yanıyorsa eşleşmeyi onun kombinasyonunda yapın. |
-| TUT_W1 | helm wires: hint 1 | Lambaya bakın! Her lambanın rengine göre kombinasyonu var. Kabloları sürükleyip doğru renk ile eşleştirin |
+| TUT_W0 | helm wires: start | Yoldaşlar! Dümen kabloları koptu. Dümenin altındaki dolabı açın. // Önce üstteki lambaya bakın. Hangi renk yanıyorsa eşleşmeyi onun kombinasyonunda yapın. |
+| TUT_W1 | helm wires: hint 1 | Lambaya bakın! Her lambanın rengine göre kombinasyonu var. // Kabloları sürükleyip doğru renk ile eşleştirin |
 | TUT_W2 | helm wires: hint 2 | Dikkat! Bir kez daha hata yaparsanız kısa devre olacak. Dikkat edin yoldaşlar! |
 | TUT_W3 | helm wires: hint 3 | Yeter. Lambanın rengini bulun, karttaki dört işarete göre dört kabloyu takın. Bu kadar. |
 | TUT_F0 | fuse box: start | Elektrik gitti. Arka kapının yanındaki sigorta kutusunu açın, doğru sigortayı çekin. |
@@ -41,3 +41,17 @@ harsher and more explicit than the last (the third explains everything, fed up).
 | DUM_01 | helm: hint | Hadi yoldaş acele et! Direksiyonu tut ve kayalıkların arasından vatanına dön! |
 | EXT_00 | exit and volume valves (info only) | Yoldaş, bu kapıdaki vanalardan ses efektlerinizi kendinize göre ayarlayabilirsiniz. Ortadaki vanaya ise dikkat edin, oyundan çıkıp da vatanınıza dönmemeyi aklınızdan bile geçirmeyin! |
 | TUT_99 | the end, the signal breaks up | Hazırsınız. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullanıyorlar. Buradan sonra yalnızsınız, yoldaşlar. Sizi evde bekl... |
+
+## Recorded in parts (subtitle pages change exactly here)
+
+Some lines were recorded as several files and joined in order with 0.25 s after each part
+(`Source~/telsiz_rus_ogg/`). In the line text above, `//` marks where the next part begins; here is when each part
+starts in the joined file, in seconds. The setup menu turns a page exactly at these times (2026-11-29).
+
+| id | part starts |
+|---|---|
+| TUT_00 | 0, 3.677 |
+| TUT_R0 | 0, 6.497, 15.813 |
+| TUT_M0 | 0, 6.497, 11.453 |
+| TUT_W0 | 0, 5.817 |
+| TUT_W1 | 0, 4.957 |

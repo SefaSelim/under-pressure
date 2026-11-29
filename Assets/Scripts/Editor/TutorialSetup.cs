@@ -106,10 +106,22 @@ namespace UnderPressure.EditorTools
                 if (clip == null) sb.AppendLine("line: MISSING clip " + id);
                 lines.Add(new TutorialConfig.Line { id = id, clip = clip, subtitle = m.Groups[2].Value.Trim() });
             }
+            // When each recorded part starts in a joined line (table "part starts" in the lines file).
+            var partStarts = new Dictionary<string, float[]>();
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| ([0-9., ]+) \|\s*$"))
+            {
+                string[] bits = m.Groups[2].Value.Split(',');
+                var t = new float[bits.Length];
+                for (int k = 0; k < bits.Length; k++)
+                    t[k] = float.Parse(bits[k].Trim(), System.Globalization.CultureInfo.InvariantCulture);
+                partStarts[m.Groups[1].Value] = t;
+            }
             int timed = 0;
             foreach (TutorialConfig.Line line in lines)
             {
-                line.pageTimes = PageTimes(line.clip, TutorialConfig.SplitPages(line.subtitle));
+                List<string> pages = TutorialConfig.SplitPages(line.subtitle, out List<int> partOf);
+                partStarts.TryGetValue(line.id, out float[] starts);
+                line.pageTimes = PageTimes(line.clip, pages, partOf, starts);
                 if (line.pageTimes.Length > 0) timed++;
             }
             sb.AppendLine("subtitle pages timed to the recording's pauses: " + timed + " line(s)");
@@ -126,10 +138,36 @@ namespace UnderPressure.EditorTools
         /// estimate moved to the nearest pause in the recording (quiet stretches of at least 0.15 s), so the text
         /// changes where the speaker breaks (user, 2026-11-29: subtitles ran ahead of the voice). Empty for one page.
         /// </summary>
-        static float[] PageTimes(AudioClip clip, List<string> pages)
+        static float[] PageTimes(AudioClip clip, List<string> pages, List<int> partOf, float[] partStarts)
         {
             if (clip == null || pages == null || pages.Count < 2)
                 return new float[0];
+            if (partStarts != null && partOf != null && partOf.Count == pages.Count && partStarts.Length > partOf[partOf.Count - 1])
+            {
+                // A line recorded in parts: a page that starts a part appears exactly when that part starts; pages inside
+                // one part share that part's time by their length (user, 2026-11-29: the opening lines' text drifted).
+                var partTimes = new float[pages.Count - 1];
+                for (int pg = 1; pg < pages.Count; pg++)
+                {
+                    int part = partOf[pg];
+                    if (partOf[pg - 1] != part)
+                    {
+                        partTimes[pg - 1] = partStarts[part];
+                        continue;
+                    }
+                    int first = pg;
+                    while (first > 0 && partOf[first - 1] == part) first--;
+                    int lastPg = pg;
+                    while (lastPg + 1 < pages.Count && partOf[lastPg + 1] == part) lastPg++;
+                    float start = partStarts[part];
+                    float end = part + 1 < partStarts.Length ? partStarts[part + 1] - 0.25f : clip.length - 0.25f;
+                    int partChars = 0, before = 0;
+                    for (int k = first; k <= lastPg; k++) partChars += pages[k].Length;
+                    for (int k = first; k < pg; k++) before += pages[k].Length;
+                    partTimes[pg - 1] = start + (end - start) * before / Mathf.Max(1, partChars);
+                }
+                return partTimes;
+            }
             var data = new float[clip.samples * clip.channels];
             if (!clip.GetData(data, 0))
                 return new float[0];

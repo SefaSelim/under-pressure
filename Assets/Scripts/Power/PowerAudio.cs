@@ -63,7 +63,7 @@ namespace UnderPressure.Power
             loopSource.volume = 1f;
             loopSource.Play();
 
-            oneShots = new AudioSource[4];
+            oneShots = new AudioSource[6]; // the door creak (PS1 pack) rides beside the synth latch
             for (int i = 0; i < oneShots.Length; i++)
             {
                 var go = new GameObject("PowerOneShot_" + i);
@@ -139,6 +139,22 @@ namespace UnderPressure.Power
                 s.transform.position = position;
             }
             s.pitch = 1f + Random.Range(-jitter, jitter);
+            bool door = cue == Cue.DoorOpen || cue == Cue.DoorClose;
+            Audio.CabinSoundConfig rec = door ? Audio.CabinSoundConfig.Load() : null;
+            AudioClip creak = rec == null ? null : cue == Cue.DoorOpen ? rec.doorOpenCreak : rec.doorCloseCreak;
+            if (creak != null)
+            {
+                // The recorded hinge creak of the steel door (PS1 pack), the synth latch stays under it for the click.
+                s.PlayOneShot(clip, Mathf.Clamp01(baseVolume * volumeScale * rec.doorSynthUnder));
+                AudioSource c = oneShots[nextOneShot];
+                nextOneShot = (nextOneShot + 1) % oneShots.Length;
+                c.transform.position = position;
+                Vector2 pr = cue == Cue.DoorOpen ? rec.doorOpenPitch : rec.doorClosePitch;
+                c.pitch = Random.Range(pr.x, pr.y);
+                float v = cue == Cue.DoorOpen ? rec.doorOpenVolume : rec.doorCloseVolume;
+                c.PlayOneShot(Audio.PackClips.Loud(creak, rec.doorLoudnessDb), Mathf.Clamp01(v * volumeScale));
+                return;
+            }
             s.PlayOneShot(clip, Mathf.Clamp01(baseVolume * volumeScale));
         }
 

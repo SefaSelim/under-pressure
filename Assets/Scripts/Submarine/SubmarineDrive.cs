@@ -544,6 +544,14 @@ namespace UnderPressure.SubmarineSystems
                 impactFeel.Play(strength);
         }
 
+        /// <summary>
+        /// One random hull stress sound the server picked (MAIN_GDD › Ses ve ortam): every peer plays the same sound at
+        /// the same spot (<see cref="Audio.CabinAmbience"/>). Sent on this always-present scene object so a peer whose
+        /// ambience is not up yet simply ignores it.
+        /// </summary>
+        [ClientRpc]
+        public void RpcHullSound(Audio.HullSoundMessage m) => Audio.CabinAmbience.OnHullSound(m);
+
         void OnDestroy() => collision.Dispose();
 
         void UpdateAttitude(float dt)

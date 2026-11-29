@@ -61,6 +61,9 @@ namespace UnderPressure.Player
             // Periscope pose (eyes on the eyepiece, hands on the grips), driven by the periscope on every peer.
             if (animator != null && animator.GetComponent<PlayerPeriscopePose>() == null)
                 animator.gameObject.AddComponent<PlayerPeriscopePose>();
+            // Boots on the deck (every peer: own steps flat, the other player's from their feet).
+            if (GetComponent<UnderPressure.Audio.PlayerFootsteps>() == null)
+                gameObject.AddComponent<UnderPressure.Audio.PlayerFootsteps>().motor = motor;
         }
 
         public override void OnStartLocalPlayer()
@@ -77,6 +80,14 @@ namespace UnderPressure.Player
                 baseNearClip = viewCamera.nearClipPlane;
             }
             Hud = CrosshairHUD.Create();
+            var steps = GetComponent<UnderPressure.Audio.PlayerFootsteps>();
+            if (steps != null)
+            {
+                steps.local = true;
+                steps.Configure();
+            }
+            // The deep-water ambience starts once this player is in the cabin (not during the intro).
+            UnderPressure.Audio.CabinAmbience.Ensure();
         }
 
         public override void OnStopLocalPlayer()

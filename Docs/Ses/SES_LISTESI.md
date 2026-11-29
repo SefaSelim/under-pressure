@@ -359,6 +359,6 @@ Depo herkese açıksa, indirilen ses dosyalarını depoya koymak “tek başına
 
 1. Ana menü olacak mı? (Şu an yok.)
 2. Müzik: yalnız açılış ve bitiş parçaları (önerilen) / buna ek son bölüm nabzı / hiç müzik yok.
-3. Rastgele gövde seslerini iki oyuncu aynı anda mı duysun? (Öneri: evet, “duydun mu?” anı için.)
+3. ~~Rastgele gövde seslerini iki oyuncu aynı anda mı duysun?~~ Karar (2026-11-29, kullanıcı): evet, aynı anda ve aynı yerden. Kayıtlı paket (`Assets/Audio/PS1`) gövde, taban, adım ve oksijen seslerine bağlandı (bkz. `MAIN_GDD.md` › Ses ve ortam).
 4. Sesli konuşma oyun dışında mı (Discord, Steam) yoksa oyun içinde mi?
 5. Kazanma ve kaybetme nasıl olacak?

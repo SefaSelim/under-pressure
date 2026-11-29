@@ -143,6 +143,7 @@ namespace UnderPressure.Torpedo
                 case TorpedoFx.HullHit:
                 {
                     audioFx.Play(TorpedoSound.Cue.HullHit);
+                    if (Audio.HullFeelAudio.Instance != null) Audio.HullFeelAudio.Instance.TorpedoHit(); // recorded hull
                     if (feel != null) feel.AddTrauma(1f);
                     if (shipPower != null) shipPower.PlayJolt(0.5f + 0.15f * value);
                     ViewKick.Add(-11f, Random.Range(-7f, 7f));
@@ -151,6 +152,7 @@ namespace UnderPressure.Torpedo
                 }
                 case TorpedoFx.Sunk:
                     audioFx.Play(TorpedoSound.Cue.Sink);
+                    if (Audio.HullFeelAudio.Instance != null) Audio.HullFeelAudio.Instance.Sink();
                     if (feel != null) feel.AddTrauma(1f);
                     ViewKick.Add(-14f, Random.Range(-9f, 9f));
                     sunkAt = now;

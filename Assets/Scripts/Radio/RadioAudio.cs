@@ -27,6 +27,9 @@ namespace UnderPressure.Radio
 
         // Snapshot read by the audio thread (written on the main thread; the arrays are replaced, never edited).
         volatile bool morseActive;
+
+        /// <summary>True while a Morse signal is sounding (the cabin ambience ducks under it).</summary>
+        public bool MorseActive => morseActive;
         MorseTimeline cachedLoop;
         int[] markStart = new int[0];
         int[] markEnd = new int[0];

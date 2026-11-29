@@ -1,0 +1,434 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08114aa9d67d32b4396cf4a0096ee976, type: 3}
+  m_Name: UP_CabinSound
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Audio.CabinSoundConfig
+  bedLoudnessDb: -20
+  deepPressure: {fileID: 8300000, guid: 175c8e98c3a2b7449a1d39b57b012a03, type: 3}
+  deepPressureVolume: 0.6
+  waterBed: {fileID: 8300000, guid: 5aad0ff863fbd494989d6f69c7139b04, type: 3}
+  waterBedVolume: 0.5
+  waterBedSpatial: 0.8
+  waterBedMinDistance: 2
+  waterBedMaxDistance: 14
+  waterBedPoint: {x: 0, y: 1.7850002, z: 4.6100006}
+  fadeInSeconds: 3
+  fadeOutSeconds: 1.2
+  morseDuck: 0.6
+  sirenBedDuck: 0.7
+  bigPreDuck: 0.7
+  bigPreDuckSeconds: 0.8
+  cutDeepLevel: 0.3
+  cutWaterLevel: 0.6
+  cutDipSeconds: 0.25
+  cutGroanDelay: {x: 1.5, y: 2}
+  cutGroanVolume: 0.9
+  cutGroanPitch: {x: 0.9, y: 0.95}
+  cutRecoverSeconds: 3
+  impactVolume: 0.9
+  impactHeavyFrom: 0.45
+  impactRivetChance: 0.35
+  grindFrom: 0.2
+  grindVolume: 0.6
+  torpedoHitVolume: 1
+  intervalScale: 0.55
+  hullLoudnessDb: -10
+  hull:
+  - id: hull_bolt_tick
+    clip: {fileID: 8300000, guid: 015c781d19e639a48941dedfbdfafbb4, type: 3}
+    enabled: 1
+    interval: {x: 15, y: 30}
+    volume: {x: 0.3, y: 0.45}
+    pitch: {x: 0.88, y: 1.12}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 1
+    burstChance: 0.25
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.15, y: 0.45}
+  - id: hull_thermal_expand
+    clip: {fileID: 8300000, guid: 56e7022aa24f2f24c9236bcbcae8c7e7, type: 3}
+    enabled: 1
+    interval: {x: 8, y: 20}
+    volume: {x: 0.25, y: 0.4}
+    pitch: {x: 0.9, y: 1.1}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 1
+    burstChance: 0.3
+    burstCount: {x: 2, y: 4}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_thermal_contract
+    clip: {fileID: 8300000, guid: d0151fd7e0491b14cbc4d8f201dbc532, type: 3}
+    enabled: 1
+    interval: {x: 20, y: 40}
+    volume: {x: 0.25, y: 0.4}
+    pitch: {x: 0.92, y: 1.08}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 1
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_bolt_tighten
+    clip: {fileID: 8300000, guid: 5d4d6c07b5b561e44b7906d4ad9de03f, type: 3}
+    enabled: 1
+    interval: {x: 35, y: 70}
+    volume: {x: 0.35, y: 0.55}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_steel_strain
+    clip: {fileID: 8300000, guid: 7d8fbb16771b2964bb791f67d5c709e1, type: 3}
+    enabled: 1
+    interval: {x: 20, y: 40}
+    volume: {x: 0.4, y: 0.6}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_strap_creak
+    clip: {fileID: 8300000, guid: 5a50fae32a96b7c45a9a14bdf91e99cb, type: 3}
+    enabled: 1
+    interval: {x: 45, y: 90}
+    volume: {x: 0.3, y: 0.45}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 4
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_pipe_knock
+    clip: {fileID: 8300000, guid: e33311dd7b2a0d144a214a0ba8d7f43b, type: 3}
+    enabled: 1
+    interval: {x: 40, y: 90}
+    volume: {x: 0.4, y: 0.6}
+    pitch: {x: 0.92, y: 1.08}
+    spatial: 1
+    anchor: 1
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_pipe_creak
+    clip: {fileID: 8300000, guid: 8aa8bff2a1563f1419fec47519119cea, type: 3}
+    enabled: 1
+    interval: {x: 50, y: 100}
+    volume: {x: 0.35, y: 0.5}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 1
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_hatch_aft_creak
+    clip: {fileID: 8300000, guid: d5fdcffc762e7a54996d596358b0c986, type: 3}
+    enabled: 1
+    interval: {x: 70, y: 140}
+    volume: {x: 0.4, y: 0.55}
+    pitch: {x: 0.95, y: 1.05}
+    spatial: 1
+    anchor: 2
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_hatch_top_creak
+    clip: {fileID: 8300000, guid: 106983d98b26e4b48b2f50c8353f074b, type: 3}
+    enabled: 1
+    interval: {x: 90, y: 160}
+    volume: {x: 0.35, y: 0.5}
+    pitch: {x: 0.95, y: 1.05}
+    spatial: 1
+    anchor: 3
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_drip
+    clip: {fileID: 8300000, guid: 3fb13b21a0babab45ad1a8f4d0472bec, type: 3}
+    enabled: 0
+    interval: {x: 15, y: 40}
+    volume: {x: 0.2, y: 0.3}
+    pitch: {x: 0.9, y: 1.1}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_groan_low
+    clip: {fileID: 8300000, guid: 4870a301e6b1d874883e2ccaaa3ea601, type: 3}
+    enabled: 1
+    interval: {x: 60, y: 100}
+    volume: {x: 0.55, y: 0.75}
+    pitch: {x: 0.9, y: 1.04}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 20
+    priority: 120
+    big: 1
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_groan_swell
+    clip: {fileID: 8300000, guid: ea91976710db7d442888f194ff924463, type: 3}
+    enabled: 1
+    interval: {x: 120, y: 200}
+    volume: {x: 0.5, y: 0.7}
+    pitch: {x: 0.92, y: 1.02}
+    spatial: 0
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 120
+    big: 1
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_distant_boom
+    clip: {fileID: 8300000, guid: 13efd89cb64523b48881e656d024fb43, type: 3}
+    enabled: 1
+    interval: {x: 90, y: 180}
+    volume: {x: 0.45, y: 0.65}
+    pitch: {x: 0.88, y: 1}
+    spatial: 0
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 120
+    big: 1
+    perRun: {x: 0, y: 0}
+    earliest: 0
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_steam_hiss
+    clip: {fileID: 8300000, guid: 47385aafe1a23b84089ae193a0821172, type: 3}
+    enabled: 1
+    interval: {x: 60, y: 120}
+    volume: {x: 0.4, y: 0.55}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 150
+    big: 0
+    perRun: {x: 2, y: 4}
+    earliest: 60
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_pressure_thud
+    clip: {fileID: 8300000, guid: 2e860badd4b24794db79890be243fca2, type: 3}
+    enabled: 1
+    interval: {x: 90, y: 150}
+    volume: {x: 0.75, y: 0.9}
+    pitch: {x: 0.92, y: 1}
+    spatial: 1
+    anchor: 0
+    minDistance: 3
+    maxDistance: 25
+    priority: 100
+    big: 1
+    perRun: {x: 2, y: 3}
+    earliest: 60
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_metal_screech
+    clip: {fileID: 8300000, guid: bcaca4eeef79e604593a8d32e10de44b, type: 3}
+    enabled: 1
+    interval: {x: 120, y: 240}
+    volume: {x: 0.6, y: 0.8}
+    pitch: {x: 0.95, y: 1.03}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 22
+    priority: 100
+    big: 1
+    perRun: {x: 1, y: 3}
+    earliest: 90
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  - id: hull_rivet_pop
+    clip: {fileID: 8300000, guid: de9c56e74d2f3334db9f08eb3fa7bff8, type: 3}
+    enabled: 1
+    interval: {x: 60, y: 120}
+    volume: {x: 0.7, y: 0.85}
+    pitch: {x: 0.94, y: 1.06}
+    spatial: 1
+    anchor: 0
+    minDistance: 1.5
+    maxDistance: 16
+    priority: 110
+    big: 1
+    perRun: {x: 1, y: 2}
+    earliest: 240
+    calm: 0
+    burstChance: 0
+    burstCount: {x: 2, y: 3}
+    burstGap: {x: 0.3, y: 0.9}
+  minGap: 2.5
+  bigGap: 25
+  maxSimultaneous: 2
+  calmSeconds: 45
+  calmMultiplier: 1.3
+  lateSeconds: 240
+  lateMultiplier: 0.8
+  eventMultiplier: 0.6
+  sirenMaxClipSeconds: 1.2
+  sirenHullVolume: 0.7
+  sirenBigHoldSeconds: 5
+  emitterSpread: 2
+  cabinMin: {x: -1.7, y: 0.4, z: -4.1}
+  cabinMax: {x: 1.7, y: 2.3, z: 4.3}
+  pipePoints:
+  - {x: -0.97607756, y: 2.171455, z: -3.1825006}
+  - {x: 0.9613075, y: 2.171455, z: -0.9875004}
+  - {x: -0.97607756, y: 2.171455, z: 1.2074997}
+  - {x: 0.9613075, y: 2.171455, z: 3.4025}
+  aftHatchPoint: {x: 0, y: 1.23, z: -4.144}
+  topHatchPoint: {x: 0, y: 2.9900002, z: -3.0300002}
+  usDevicePoint: {x: -1.66, y: 1.03, z: 0.8}
+  stepOwn: {fileID: 8300000, guid: 6dcab68224c4b364c8d7f066a8593e10, type: 3}
+  stepRemote: {fileID: 8300000, guid: 00532b298c491454c99f1cd9bdf7049a, type: 3}
+  stride: 0.75
+  crouchStride: 0.55
+  firstStep: 0.15
+  standSpeed: 0.3
+  stepLoudnessDb: -8
+  walkVolume: 0.76
+  runVolume: 0.96
+  crouchVolume: 0.42
+  stepVolumeJitter: {x: 0.88, y: 1}
+  stepPitchJitter: 0.04
+  leftPitch: 0.97
+  rightPitch: 1.025
+  runPitch: 1.03
+  crouchPitch: 0.96
+  stepMinInterval: 0.12
+  remoteMinDistance: 1
+  remoteMaxDistance: 12
+  doorOpenCreak: {fileID: 8300000, guid: 106983d98b26e4b48b2f50c8353f074b, type: 3}
+  doorCloseCreak: {fileID: 8300000, guid: 5a50fae32a96b7c45a9a14bdf91e99cb, type: 3}
+  doorLoudnessDb: -10
+  doorOpenVolume: 0.75
+  doorCloseVolume: 0.85
+  doorOpenPitch: {x: 1.22, y: 1.32}
+  doorClosePitch: {x: 1.05, y: 1.15}
+  doorSynthUnder: 0.55
+  oxyLoudnessDb: -10
+  oxyPumpGrab: {fileID: 8300000, guid: a52e844e1f3ed044ba495fb9b8b61ea7, type: 3}
+  oxyPumpPush: {fileID: 8300000, guid: 1c23bc314e61a7c4e86eceb39d03f674, type: 3}
+  oxyPumpReturn: {fileID: 8300000, guid: 3f48e4816ead64f4fb1c93be93f73265, type: 3}
+  oxyReleaseHiss: {fileID: 8300000, guid: 5763bf2f79a21e54892f5cdd15fe8140, type: 3}
+  oxyBottleHiss: {fileID: 8300000, guid: d28621f160b9041489876b90a5c54c73, type: 3}
+  oxyBottleStrain: {fileID: 8300000, guid: 629e1557f04a03b4e8bf15e419aecf90, type: 3}
+  oxyExplosion: {fileID: 8300000, guid: a1d4ee20deebb82449a5fdc9db589fa2, type: 3}
+  oxyGaugeTick: {fileID: 8300000, guid: 412b13982fa22ff46b932ef59d431555, type: 3}
+  oxyVentLayer: 0.5
+  oxyLeakMin: 0.04
+  oxyLeakMax: 0.18
+  oxyGaugeVolume: {x: 0.25, y: 0.4}
+  oxyGaugeInterval: {x: 1.2, y: 0.35}
+  oxyGaugeFrom: 70
+  oxyGaugeVentStep: 5

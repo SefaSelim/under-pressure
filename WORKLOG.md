@@ -1664,3 +1664,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `production/jam-sunum/PLAN.md`: sharing section. Not done: the upload itself (Netlify Drop needs the user's drag and sign-in).
 - Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; pushed
+
+### 2026-11-29 09:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Old claude.ai presentation link deleted
+- **Asked (user):** delete the old claude.ai link.
+- Deleted the artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (link no longer works; not restorable). The deck stays in `production/jam-sunum/` and the plain HTML package in `~/Downloads/project-silent-sunum/`.
+- `production/jam-sunum/PLAN.md`: sharing line updated. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed

@@ -103,7 +103,7 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - **Paylaşım (kullanıcı kararı 2026-11-29): Claude linki değil, düz bir HTML sitesi.** `python production/jam-sunum/paket_yap.py`
   `~/Downloads/project-silent-sunum/` klasörünü ve `.zip`'ini üretir (yalnız kullanılan dosyalar; PNG gömülü bilgileri
   temizlenir; Claude/AI izi yok). Klasör https://app.netlify.com/drop sayfasına sürüklenir (Netlify hesabıyla girilirse
-  link kalıcı olur). Claude artifact'i (https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ, sürüm 5) ayrıca duruyor.
+  link kalıcı olur). Eski Claude artifact linki kullanıcı isteğiyle silindi (2026-11-29).
 - Önizleme: `.claude/launch.json` › `jam-sunum` (port 8417).
 
 ## Ekibin çekeceği kareler (oyundan ekran görüntüsü, `media/` içine)

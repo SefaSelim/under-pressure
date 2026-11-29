@@ -54,6 +54,9 @@ namespace UnderPressure.Menu
         MenuButton resetButton, revertButton, applyButton;
         RectTransform tabUnderline;
         readonly List<TextMeshProUGUI> tabLabels = new List<TextMeshProUGUI>();
+        TextMeshProUGUI qeHint;   // "[Q] SEKME [E]" beside the tabs (its keys can be clicked)
+        int hoverTab = -1;        // tab under the mouse
+        string hoverLink;         // clickable hint word under the mouse (prev / next / back)
         RectTransform rowsRoot;
         TextMeshProUGUI subtitlePreview;
         List<SettingsMath.Mode> modes;
@@ -452,8 +455,9 @@ namespace UnderPressure.Menu
                 MenuUI.Place(t.rectTransform, tabX[i], 112, 200, 40);
                 tabLabels.Add(t);
             }
-            TextMeshProUGUI qe = MenuUI.Text(card, config.crtFont, "[Q]  SEKME  [E]", 26, MenuColors.Phosphor.A(0.6f), TextAlignmentOptions.TopRight);
-            MenuUI.Place(qe.rectTransform, 620, 118, 300, 30);
+            qeHint = MenuUI.Text(card, config.crtFont, QeText(), 26, MenuColors.Phosphor.A(0.6f), TextAlignmentOptions.TopRight);
+            MenuUI.Place(qeHint.rectTransform, 620, 118, 300, 30);
+            hoverTab = -1;
             tabUnderline = MenuUI.Box(card, MenuColors.Red).rectTransform;
             MenuUI.Place(tabUnderline, tabX[0], 154, 60, 3);
             Image hair = MenuUI.Box(card, MenuColors.Bone.A(0.18f));
@@ -472,12 +476,91 @@ namespace UnderPressure.Menu
             ShowTab(0, true);
         }
 
+        // the open tab is bright, a tab under the mouse half-way, the others dim
+        void PaintTabs()
+        {
+            for (int i = 0; i < tabLabels.Count; i++)
+            {
+                Color c = i == tab ? MenuColors.Bone : i == hoverTab ? Color.Lerp(MenuColors.BoneDim, MenuColors.Bone, 0.6f) : MenuColors.BoneDim;
+                tabLabels[i].DOColor(c, 0.12f).Link(gameObject);
+            }
+        }
+
+        /// <summary>The tab label under the mouse (its drawn word, not its whole slot), or -1.</summary>
+        int TabAt(Vector2 mp)
+        {
+            for (int i = 0; i < tabLabels.Count; i++)
+            {
+                RectTransform rt = tabLabels[i].rectTransform;
+                if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, mp, null, out Vector2 lp)) continue;
+                float w = tabLabels[i].preferredWidth;
+                if (lp.x >= -12f && lp.x <= w + 12f && lp.y <= 8f && lp.y >= -rt.rect.height - 8f) return i;
+            }
+            return -1;
+        }
+
+        // a clickable word in a hint line: bright and underlined while the mouse is on it
+        string Link(string id, string text) =>
+            id == hoverLink ? $"<link={id}><color=#E6DCC3><u>{text}</u></color></link>" : $"<link={id}>{text}</link>";
+
+        string QeText() => Link("prev", "[Q]") + "  SEKME  " + Link("next", "[E]");
+
+        static string LinkAt(TextMeshProUGUI t, Vector2 mp)
+        {
+            if (t == null || !t.isActiveAndEnabled) return null;
+            int i = TMP_TextUtilities.FindIntersectingLink(t, mp, null);
+            return i >= 0 && i < t.textInfo.linkCount ? t.textInfo.linkInfo[i].GetLinkID() : null;
+        }
+
+        void PrevTab() { if (tab > 0) { ClearSelection(); ShowTab(tab - 1); } }
+        void NextTab() { if (tab < 2) { ClearSelection(); ShowTab(tab + 1); } }
+
+        /// <summary>
+        /// Mouse on the settings tabs and on the clickable hint words ([Q]/[E], Q/E SEKME, ESC GERİ): hover lights them,
+        /// a left click acts like the key. True when the click was used here.
+        /// </summary>
+        bool PointerOnTabsAndHints(Vector2 mp, bool click)
+        {
+            bool settings = screen == ScreenId.Settings && dialog == null;
+            int ht = settings ? TabAt(mp) : -1;
+            if (ht != hoverTab)
+            {
+                hoverTab = ht;
+                if (settings) PaintTabs();
+                if (ht >= 0 && ht != tab) audioFx.Play(MenuAudio.Cue.Hover, 0.35f, 0.06f);
+            }
+            string hl = dialog != null ? null : (settings ? LinkAt(qeHint, mp) : null) ?? LinkAt(hint, mp);
+            if (hl != hoverLink)
+            {
+                hoverLink = hl;
+                if (qeHint != null) qeHint.text = QeText();
+                UpdateHint();
+                if (hl != null) audioFx.Play(MenuAudio.Cue.Hover, 0.35f, 0.06f);
+            }
+            if (!click) return false;
+            if (ht >= 0)
+            {
+                if (ht != tab) { ClearSelection(); ShowTab(ht); }
+                return true;
+            }
+            switch (hl)
+            {
+                case "prev": if (settings) PrevTab(); return true;
+                case "next": if (settings) NextTab(); return true;
+                case "back":
+                    hoverLink = null;
+                    Back();
+                    UpdateHint();
+                    return true;
+            }
+            return false;
+        }
+
         void ShowTab(int t, bool first = false)
         {
             if (!first && t == tab) return;
             tab = t;
-            for (int i = 0; i < tabLabels.Count; i++)
-                tabLabels[i].DOColor(i == t ? MenuColors.Bone : MenuColors.BoneDim, 0.12f).Link(gameObject);
+            PaintTabs();
             TextMeshProUGUI lab = tabLabels[t];
             lab.ForceMeshUpdate();
             float w = Mathf.Max(40f, lab.preferredWidth);
@@ -882,7 +965,8 @@ namespace UnderPressure.Menu
                 if (mouseMoved && dragging == null)
                     for (int i = 0; i < focus.Count; i++)
                         if (focus[i].Enabled && focus[i].Contains(mp, null)) { if (i != sel) Select(i); break; }
-                if (mouse.leftButton.wasPressedThisFrame)
+                bool usedClick = dragging == null && PointerOnTabsAndHints(mp, mouse.leftButton.wasPressedThisFrame);
+                if (mouse.leftButton.wasPressedThisFrame && !usedClick)
                 {
                     for (int i = 0; i < focus.Count; i++)
                     {
@@ -912,8 +996,8 @@ namespace UnderPressure.Menu
             {
                 bool prevTab = (kb != null && kb.qKey.wasPressedThisFrame) || (pad != null && pad.leftShoulder.wasPressedThisFrame);
                 bool nextTab = (kb != null && kb.eKey.wasPressedThisFrame) || (pad != null && pad.rightShoulder.wasPressedThisFrame);
-                if (prevTab && tab > 0) { ClearSelection(); ShowTab(tab - 1); }
-                if (nextTab && tab < 2) { ClearSelection(); ShowTab(tab + 1); }
+                if (prevTab) PrevTab();
+                if (nextTab) NextTab();
                 if (pad != null && pad.buttonNorth.wasPressedThisFrame && pending) ApplyPending();
             }
 
@@ -981,8 +1065,9 @@ namespace UnderPressure.Menu
             if (hint == null) return;
             string s = screen switch
             {
-                ScreenId.Settings => lastPad ? "←→ DEĞİŞTİR   LB/RB SEKME   B GERİ" : "←→ DEĞİŞTİR   Q/E SEKME   ESC GERİ",
-                ScreenId.Credits => lastPad ? "B GERİ" : "ESC GERİ",
+                ScreenId.Settings => lastPad ? "←→ DEĞİŞTİR   LB/RB SEKME   B GERİ"
+                    : "←→ DEĞİŞTİR   " + Link("prev", "Q") + "/" + Link("next", "E") + " SEKME   " + Link("back", "ESC GERİ"),
+                ScreenId.Credits => lastPad ? "B GERİ" : Link("back", "ESC GERİ"),
                 _ => lastPad ? "↑↓ SEÇ   A ONAYLA   B GERİ" : "↑↓ SEÇ   ENTER ONAYLA   ESC GERİ",
             };
             hint.text = s;

@@ -73,6 +73,7 @@ namespace UnderPressure.EditorTools
             cfg.creaks = new[] { "hull_pipe_creak", "hull_strap_creak", "hull_steel_strain", "hull_thermal_contract", "hull_rivet_pop", "hull_hatch_top_creak" }
                 .Select(n => AssetDatabase.LoadAssetAtPath<AudioClip>(a + "Hull/" + n + ".wav")).Where(c => c != null).ToArray();
             cfg.groan = AssetDatabase.LoadAssetAtPath<AudioClip>(a + "Hull/hull_groan_swell.wav");
+            cfg.music = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Menu/menu_theme.wav");
             EditorUtility.SetDirty(cfg);
             AssetDatabase.SaveAssets();
 

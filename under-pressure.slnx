@@ -11,6 +11,7 @@
   <Project Path="UnderPressure.Periscope.Logic.csproj" />
   <Project Path="UnderPressure.Power.Logic.csproj" />
   <Project Path="Mirror.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="VolFx.Editor.csproj" />
   <Project Path="SimpleWebTransport.csproj" />
   <Project Path="UnderPressure.Intro.Logic.csproj" />
@@ -19,9 +20,10 @@
   <Project Path="Mirror.Authenticators.csproj" />
   <Project Path="Mirror.Transports.csproj" />
   <Project Path="EncryptionTransportEditor.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="UnderPressure.Radio.Logic.csproj" />
   <Project Path="Telepathy.csproj" />
+  <Project Path="UnderPressure.Torpedo.Tests.csproj" />
   <Project Path="VolFx.Samples.csproj" />
   <Project Path="UnderPressure.Radio.Tests.csproj" />
   <Project Path="Tools.Runtime.csproj" />
@@ -32,6 +34,11 @@
   <Project Path="UnderPressure.Oxygen.Logic.csproj" />
   <Project Path="ScreenFx.Samples.csproj" />
   <Project Path="Mirror.CompilerSymbols.csproj" />
+  <Project Path="UnderPressure.Handbook.Tests.csproj" />
+  <Project Path="UnderPressure.Menu.Tests.csproj" />
+  <Project Path="UnderPressure.Handbook.Logic.csproj" />
+  <Project Path="UnderPressure.Menu.Logic.csproj" />
   <Project Path="UnderPressure.Intro.Tests.csproj" />
   <Project Path="UnderPressure.Periscope.Tests.csproj" />
+  <Project Path="UnderPressure.Torpedo.Logic.csproj" />
 </Solution>

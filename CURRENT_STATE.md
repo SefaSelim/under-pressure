@@ -629,3 +629,12 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 
 - Talking R-48 radio, 16-page handbook, jam presentation (v0.26) and the victory / defeat ending films (v0.27) are in, together with the main menu and crew terminal.
 - An ending film's final card hands over to the main menu after ~6 s (or a key) for both players, with the reason line.
+
+## 2026-11-29 10:31 (UTC+3) — Main menu music
+- The main menu plays the team's theme (`Assets/Audio/Menu/menu_theme.wav`, 67.5 s stereo, Vorbis q0.7, streaming) through `MenuAudio` on the Music channel: starts at 3.3 s (skips the silent head) with the bed's 2 s fade-in, volume 0.85; the ambient bed runs under it at 60 %; after the track's own fade-out it restarts after 2.5 s; ducks with dialogs; on OYNA a low-pass sweep to 500 Hz and a fade out with the dive. Tunables in `MainMenuConfig` (music, musicVolume, musicStart, musicGap, bedUnderMusic).
+- Checked in Play Mode (menu scene): playing on the Music mixer group at 0.85, loop restart seen, OYNA → cabin loads with the music gone, 0 console errors. Not checked: listening by ear, the duck and the mid-dive fade values, a build.
+
+## 2026-11-29 10:44 (UTC+3) — In-game music
+- `GameMusic` (Assets/Scripts/Audio) plays the team's "Sovyet Chill Edit 1" through the run on the Music channel at 0.30, made by the local player next to `CabinAmbience` (`PlayerAvatar.OnStartLocalPlayer`). Held (silent) while `IntroDirector.Active` (new static), `OutroDirector.Playing`, `DefeatDirector.Pending` or `EndingRun.Any`; fade in 6 s (squared curve), out 2.5 s. Config `Resources/Audio/UP_GameMusic.asset` (`GameMusicConfig`).
+- Loop: source analysed offline (132 BPM, the 96-beat section repeats); the head `game_theme_intro.wav` (0–6.776 s, 298 834 samples) plays once, then `game_theme_loop.wav` (6.776–72.236 s = 144 beats, 65.455 s; the last beat equal-power crossfaded into the beat before the loop start, seam aligned −4.67 ms by cross-correlation) is `PlayScheduled` right after it on the DSP clock and loops (Vorbis q0.7, compressed in memory). Seam band difference 0.38 vs 0.61 for ordinary neighbouring windows inside the track.
+- Checked in Play Mode (host, from the menu): silent through the opening; head → loop handover without a gap; loop wrap at 65.45 s with no drift; victory film → volume 0; 0 console errors. Not checked: by ear, the defeat film path, a client peer, a build.

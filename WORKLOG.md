@@ -1878,3 +1878,39 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene `SampleScene` › new root `Decor_ControlsPoster` (Quad, collider removed, no shadows) at (−2.054, 1.25, 3.72), rot (0, −90, 0), scale (0.54, 0.36, 1), on the port wall panel (visible surface x −2.058) past the hull rib right of the chalk chart; children `Tape_0`, `Tape_1` (8 × 2.4 cm, existing `M_LidarMap_Tape`). No physics colliders.
 - Checks: renders from the radio corner and close up (readable, flat on the wall, clear of the rib and the chart).
 - Status: committed; pushed
+
+### 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music
+- **Asked (user):** add our main menu music (given .wav) so it plays nicely in the main menu.
+- New `Assets/Audio/Menu/menu_theme.wav` (+ folder and file .meta; import: Vorbis, quality 0.7, Streaming, load in background, normalize off, 2D).
+- `MainMenuConfig.cs`: + `music`, `musicVolume` 0.85, `musicStart` 3.3 s, `musicGap` 2.5 s, `bedUnderMusic` 0.6.
+- `MenuAudio.cs`: + `MenuMusic` source (Music channel, low-pass): fades in with the bed, plays from 3.3 s, restarts 2.5 s after it ends, ducks with dialogs (×0.63), on the dive sweeps 22 kHz → 500 Hz and fades out; the bed is lowered to 60 % when music is set.
+- `MainMenuSetup.cs`: the setup menu also fills `music`.
+- Asset `Assets/Art/MainMenu/MainMenuConfig.asset` › `music` (none → menu_theme.wav). Scenes, prefabs, physics, ProjectSettings, packages: none.
+- Checks: recompile 0 errors; Play Mode in MainMenu: `MenuMusic` playing, volume 0.85, mixer group Music, bed 0.36; track ended and restarted (t 63.9 → 9.7 s ~12 s later); OYNA → SampleScene, music gone; console 0 errors. Not tested: by ear, duck, mid-dive values, a build.
+- Status: uncommitted
+
+### 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut loop
+- **Asked (user):** our game music ("Sovyet Chill Edit 1.wav") plays in the background all through the game, not during intros or outros, quiet but not too quiet (chill bed); the loop must start and end in a good place.
+- Audio: new `Assets/Audio/Game/game_theme_intro.wav` (0–6.776 s of the source) and `game_theme_loop.wav` (6.776–72.236 s, 144 beats at 132 BPM, last beat crossfaded into the pre-loop beat); folder + file .meta (Vorbis q0.7, Compressed In Memory, preload, 2D, normalize off). Made with scratchpad scripts (`analyse.py`, `loops2.py`, `render.py`); the source file itself is not in the project.
+- Code: new `Assets/Scripts/Audio/GameMusic.cs`, `GameMusicConfig.cs`; `IntroDirector.cs` + static `Active`; `PlayerAvatar.cs` calls `GameMusic.Ensure()` after `CabinAmbience.Ensure()`.
+- Asset: new `Assets/Resources/Audio/UP_GameMusic.asset` (intro, loop, volume 0.3, fadeIn 6, fadeOut 2.5). Scenes, prefabs, physics, ProjectSettings, packages: none.
+- Checks: compile 0 errors; Play Mode host via menu OYNA: music none during the opening, then head playing → loop at 0.00 after 6.78 s, vol 0.300, group Music; loop wrapped (t 60.17 → 16.01 over 21.3 s, exact); `OutroDirector.PlayNow()` → held, vol 0.000; console 0 errors. Project index rebuilt. Not tested: by ear, defeat, client, build.
+- Status: uncommitted
+
+### 2026-11-29 10:56 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Game music 20 % louder
+- **Asked (user):** raise the music's volume by 20 %.
+- Asset `Assets/Resources/Audio/UP_GameMusic.asset` › `volume` 0.3 → 0.36. Code, scenes, prefabs, ProjectSettings: none.
+- Checks: Editor reimported, config reads 0.36. Not listened to.
+- Status: uncommitted
+
+### 2026-11-29 10:58 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Game music 10 % louder again
+- **Asked (user):** raise it another 10 %.
+- Asset `Assets/Resources/Audio/UP_GameMusic.asset` › `volume` 0.36 → 0.396. Code, scenes, prefabs, ProjectSettings: none.
+- Checks: Editor reimported, config reads 0.396. Not listened to.
+- Status: uncommitted
+
+### 2026-11-29 11:05 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu: settings tabs and hint keys clickable with the mouse
+- **Asked (user):** the settings tabs only change with Q/E; make them clickable, and anything else like that in the main menu.
+- `Assets/Scripts/Menu/MainMenuController.cs`: tab words (SES / GÖRÜNTÜ / OYNANIŞ) hover-lit and clickable (hit on the drawn word, not the 200 px slot); "[Q] SEKME [E]" beside the tabs and the footer hint's Q, E and ESC GERİ (settings; ESC GERİ in credits) are TMP links: underlined and bright on hover, click = the key. + `PaintTabs`, `TabAt`, `Link`, `QeText`, `LinkAt`, `PrevTab`/`NextTab`, `PointerOnTabsAndHints`. Scenes, prefabs, ProjectSettings: none.
+- Checks: compile 0 errors; Play Mode: clicks on each tab, the gap between tabs (no hit), [Q]/[E], footer Q/E and ESC GERİ (→ main) all as expected; user tried the tabs: works. Game music during the tutorial (user's question): measured playing at 0.396, Music mixer 0 dB, level 1.0 while the radio talks; user confirmed it plays.
+- Status: uncommitted

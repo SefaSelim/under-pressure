@@ -67,6 +67,9 @@ namespace UnderPressure.Intro
         /// </summary>
         public static void AllowReplay(bool play) => HasPlayed = !play;
 
+        /// <summary>True while the opening plays on this peer, or is set up to play this scene (the game music waits).</summary>
+        public static bool Active => instance != null && (instance.running || instance.WillPlay);
+
         public static bool DeferHost(Action host)
         {
             if (instance == null || !instance.WillPlay)

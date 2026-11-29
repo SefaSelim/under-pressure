@@ -89,6 +89,8 @@ namespace UnderPressure.Player
             }
             // The deep-water ambience starts once this player is in the cabin (not during the intro).
             UnderPressure.Audio.CabinAmbience.Ensure();
+            // The calm background music too (waits for the opening, goes away for the ending films).
+            UnderPressure.Audio.GameMusic.Ensure();
         }
 
         public override void OnStopLocalPlayer()

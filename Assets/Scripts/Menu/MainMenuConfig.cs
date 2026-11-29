@@ -34,6 +34,17 @@ namespace UnderPressure.Menu
         public AudioClip[] creaks = new AudioClip[0];
         public AudioClip groan;
 
+        [Header("Music (Music channel)")]
+        [Tooltip("The main menu theme. Plays over the ambient bed, loops with a short breath between plays.")]
+        public AudioClip music;
+        [Range(0f, 1f)] public float musicVolume = 0.85f;
+        [Tooltip("Seconds of silence at the head of the file that are skipped (the track starts at 3.5 s).")]
+        public float musicStart = 3.3f;
+        [Tooltip("Pause between the end of one play and the next (the bed carries the room).")]
+        public float musicGap = 2.5f;
+        [Tooltip("The ambient bed is lowered to this share while the music plays.")]
+        [Range(0f, 1f)] public float bedUnderMusic = 0.6f;
+
         [Header("Credits")]
         public string[] team = { "Sefa Selim Tura", "Turan", "Mahmut Berk Yaman" };
         public string[] thirdParty = { "Mirror", "Steamworks.NET", "FizzySteamworks", "DOTween (Demigiant)", "QuickOutline", "TextMeshPro (Unity)" };

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175fe8b1f255f9418042daa49a7d0bf, type: 3}
+  m_Name: UP_GameMusic
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Audio.GameMusicConfig
+  intro: {fileID: 8300000, guid: 1dd239c1d6744dbe938f7c5c3fa83362, type: 3}
+  loop: {fileID: 8300000, guid: fa3e792e4b1747eab522e4d6f4a97f53, type: 3}
+  volume: 0.396
+  fadeIn: 6
+  fadeOut: 2.5

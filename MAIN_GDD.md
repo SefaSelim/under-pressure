@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 09:43 (UTC+3)
+**Son güncelleme:** 2026-11-29 11:05 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -337,9 +337,11 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Ayak sesleri (kayıtlı): oyuncular metal güvertede yürürken her adımda bot sesi duyulur (yaklaşık 0,75 m’de bir; koşarken aynı adım daha sık ve biraz daha yüksek; çömelince kısık ve seyrek). Kendi adımın düz, diğer oyuncunun adımı onun ayaklarından gelir; iki oyuncu birbirinin adımını duyar. Sol ve sağ adım hafifçe farklı tınlar.
 
-🟡 Radyo ve sonar istasyonunun, sigorta panosunun ve geminin elektriğinin sesleri vardır (yukarıdaki bölümler); henüz kulakla denenmedi. Müzik yoktur.
+🟡 Radyo ve sonar istasyonunun, sigorta panosunun ve geminin elektriğinin sesleri vardır (yukarıdaki bölümler); henüz kulakla denenmedi.
 
-Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK — Müzik olacak mı; olacaksa nerede çalacağı (ana menüde şimdilik müzik değil, Müzik kanalında çalan derin gövde uğultusu, su ve gıcırtılar vardır).
+🟡 **Oyun müziği** (kullanıcı kararı 2026-11-29, kullanıcının verdiği “Sovyet Chill” parçası): oyun boyunca kabinin arkasında sakin bir fon müziği çalar; açılış introsunda ve zafer/kötü son filmlerinde çalmaz. Intro bitince parçanın başından ~6 sn içinde yumuşakça yükselir; kısıktır ama duyulur (Müzik kanalında ~%40: gövde sesleri, telsiz ve uyarıların önüne geçmez). Parçanın başı (ilk ~6,8 sn) bir kez çalar, sonra 144 vuruşluk (~65,5 sn) bir bölüm vuruşa denk kesilmiş ekleme yeri duyulmadan sonsuz döner. Bir final filmi başlayınca ~2,5 sn’de söner. Ayarlardaki müzik sesi ve kabindeki müzik çarkı onu da ayarlar. Her oyuncu kendi kopyasını duyar (eşleme yok).
+
+Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana menünün kendi müziği vardır (kullanıcı kararı 2026-11-29, kullanıcının verdiği parça): menü açılınca baştaki sessizlik atlanarak 2 sn içinde yükselerek başlar, derin gövde uğultusu, su ve gıcırtılar onun altında biraz kısılarak sürer; parça kendi sönüşüyle bitince ~2,5 sn nefes payından sonra yeniden başlar; bir onay penceresi açıkken kısılır; OYNA’ya basınca pencerelere dalışla birlikte suyun altına girmiş gibi boğuklaşarak ~1 sn’de söner. Müzik kanalındadır (ayarlardaki müzik sesi ve kabindeki müzik çarkı onu da ayarlar). Oyun içinde de müzik vardır (bkz. Oyun müziği).
 
 ## Sürüş, takip ve kısa arızalar
 
@@ -475,11 +477,11 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 
 🟡 **Açılış (yaklaşık 3 sn, herhangi bir tuşla geçilir):** karanlıktan resim belirir, pencere ışıkları iki kez yanıp söner ve yanar, uzak sonar sesi, başlık harf harf belirir, Kiril alt başlık daktiloyla yazılır, damga sesle “güm” diye basılır (panel hafifçe sarsılır), seçenekler sırayla kayarak gelir ve OYNA seçili olur.
 
-🟡 **Seçim:** fare, klavye (oklar/WASD, Enter/Boşluk, Esc/Backspace) ve kol (D-pad/sol çubuk, A, B, LB/RB) tek bir seçimi paylaşır. Seçili seçenekte solda kırmızı çubuk büyür, numaranın yerine dönerek kırmızı yıldız gelir, yazı sağa kayar ve parlar, yıldız yavaşça nefes alır; basınca kısa bir “punch” ve şalter sesi. Esc ana ekranda önce ÇIKIŞ'ı seçer, ikinci Esc çıkışı sorar. Her geçişin ve hareketin kendi sesi vardır (bakalit röle tıkı, şalter, kâğıt, teleks zili, damga); menü sesleri Efekt kanalında, arka plan uğultusu (derin gövde basıncı, dış su, rastgele gövde gıcırtıları) Müzik kanalındadır.
+🟡 **Seçim:** fare, klavye (oklar/WASD, Enter/Boşluk, Esc/Backspace) ve kol (D-pad/sol çubuk, A, B, LB/RB) tek bir seçimi paylaşır. Seçili seçenekte solda kırmızı çubuk büyür, numaranın yerine dönerek kırmızı yıldız gelir, yazı sağa kayar ve parlar, yıldız yavaşça nefes alır; basınca kısa bir “punch” ve şalter sesi. Esc ana ekranda önce ÇIKIŞ'ı seçer, ikinci Esc çıkışı sorar. Her geçişin ve hareketin kendi sesi vardır (bakalit röle tıkı, şalter, kâğıt, teleks zili, damga); menü sesleri Efekt kanalında, menü müziği ve arka plan uğultusu (derin gövde basıncı, dış su, rastgele gövde gıcırtıları) Müzik kanalındadır.
 
 🟡 **OYNA (yaklaşık 1,2 sn):** öbür yazılar söner, OYNA'nın yıldızı döner ve harfleri dağılır; resim kulenin ışıklı pencerelerine doğru dalar, deniz karı dalış gibi yukarı akar, kabarcıklar artar, derin bir sonar sesi ve gövde iniltisi gelir, arka plan sesi boğularak söner; ekran kararır (en son pencere ışıkları kaybolur) ve kabin yüklenir; açılış introsu karanlıkta başlar. Intro, oyun menüden her başlatıldığında oynar (Tab basılı tutularak geçilir); başlangıç eğitimi açılışta bir kez kalır.
 
-🟡 **AYARLAR:** üç sekme: SES / GÖRÜNTÜ / OYNANIŞ (Q/E ya da LB/RB). Satırlarda kaydırıcı (%5 adım, tutunca hızlanır, kırmızı dolgu ve değer), ‹ değer › seçici (kolla da kullanılır) ve AÇIK/KAPALI anahtarı vardır; değişen değer küçük bir sıçrama ve tık sesi yapar, sınırda kırmızı yanıp “tok” ses çıkar.
+🟡 **AYARLAR:** üç sekme: SES / GÖRÜNTÜ / OYNANIŞ (Q/E, LB/RB ya da fareyle sekmenin adına tıklayarak; üstteki [Q] [E] ve alttaki ipucu satırında Q, E ve ESC GERİ de tıklanır, fare üstündeyken parlar). Satırlarda kaydırıcı (%5 adım, tutunca hızlanır, kırmızı dolgu ve değer), ‹ değer › seçici (kolla da kullanılır) ve AÇIK/KAPALI anahtarı vardır; değişen değer küçük bir sıçrama ve tık sesi yapar, sınırda kırmızı yanıp “tok” ses çıkar.
 - SES: ana ses, efekt sesi, müzik sesi, konuşma sesi (kabindeki ses vanalarıyla aynı düzeyler).
 - GÖRÜNTÜ: pencere modu (tam ekran / özel tam ekran / pencere), çözünürlük, dikey senkron, kare sınırı (30–240 / sınırsız; dikey senkron açıkken kapalı), grafik kalitesi (düşük / yüksek), parlaklık (yanında kalibrasyon kareleri). Pencere modu ve çözünürlük UYGULA ile uygulanır ve 15 saniyelik “korunsun mu?” sorusu çıkar (varsayılan GERİ AL; süre bitince eski ayara döner); öbürleri anında uygulanır.
 - OYNANIŞ: fare hassasiyeti (0,2–3×), Y eksenini ters çevir, görüş alanı (55–95°, varsayılan 62,6°), kamera sarsıntısı (%0–100), altyazı boyutu (küçük / normal / büyük / çok büyük; altında canlı örnek satır), tehlike işaretleri (açık/kapalı), hareketi azalt (menüdeki kayma, sarsıntı ve parçacıkları azaltır).
@@ -499,7 +501,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 
 🟡 **Ses çarkları:** kapının üstünde, ortadaki büyük çarkın etrafına 120° aralıklarla dizilmiş, kapı çarkının küçük üç kopyası vardır (kullanıcı kararı): efekt sesi, müzik sesi, konuşma sesi. Direksiyon gibi kullanılır: nişangâhla bakıp sol tuş basılı tutulur ve bakışla çevrilir; vana gibi, saat yönünün tersine çevirmek sesi açar, saat yönüne çevirmek kısar (kullanıcı kararı). %0’dan %100’e yaklaşık 300° döner; çarkın dönüklüğü seviyeyi gösterir, her %5’te küçük bir cırcır tıkı duyulur. Nişangâhın üstünde ad ve seviye yazar (ör. “MÜZİK SESİ · %70”). Seviyeler oyuncunun kendi bilgisayarında saklanır, her oyuncu kendi sesini ayarlar.
 - Efekt: konuşma ve müzik dışındaki bütün sesler.
-- Müzik: introdaki müzik (uğultu, madalya çınlaması, başlık vuruşu) ve zafer finalinin sesleri. Oyun içinde henüz müzik yoktur.
+- Müzik: ana menü müziği, oyun boyunca çalan fon müziği, introdaki müzik (uğultu, madalya çınlaması, başlık vuruşu) ve zafer finalinin sesleri.
 - Konuşma: introdaki ve zafer finalindeki Rusça seslendirme ve eğitim telsizinin sesi.
 
 ## Değişiklik geçmişi
@@ -633,3 +635,8 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.26-handbook-sunum (R-48 telsiz, 16 sayfalık el kitabı, jam sunumu) ve v0.27-endings (zafer finali “Güvenli sular”, kötü son “Sessizlik”) v0.28-merge dalına katıldı, iki taraftaki her şey korundu. Kullanıcının önceki kararı uygulandı: finallerin PROJECT SILENT kartı ~6 sn (ya da bir tuşla) sonra iki oyuncuyu ana menüye götürür; eski kırmızı BATTIK / OKSİJEN BİTTİ ekranları yerine filmler oynar.
 - 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: tehlike işareti daha saydam (uzakta %75, bakarak yaklaşınca 6 m → 1,5 m arasında %4'e iner; hale ve ışıma hafifledi).
 - 2026-11-29 09:43 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors tablosunun yanına temel kontrolleri anlatan kâğıt KONTROLLER afişi (sol tık etkileşim, sağ tık yakınlaştırma, Ctrl çömelme, Shift koşma).
+- 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: ana menüde kullanıcının verdiği müzik çalar (yükselerek başlar, döngüde kısa nefes payı, pencerede kısılır, OYNA ile boğuklaşıp söner; Müzik kanalı). Oyun içi müzik sorusu açık kalır.
+- 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun boyunca kısık (Müzik kanalında %30) sakin bir fon müziği çalar, intro ve final filmlerinde çalmaz; parçanın başı bir kez, sonra vuruşa denk kesilmiş ~65,5 sn’lik bölüm duyulmadan döner. Oyun içi müzik sorusu kapandı.
+- 2026-11-29 10:56 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun müziği %20 daha yüksek (Müzik kanalında %30 → %36).
+- 2026-11-29 10:58 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: oyun müziği %10 daha yüksek (Müzik kanalında %36 → ~%40).
+- 2026-11-29 11:05 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: ana menü ayarlarında sekmeler fareyle tıklanır; [Q]/[E] ve ipucu satırındaki Q, E, ESC GERİ de tıklanabilir (emeği geçenlerde ESC GERİ de).

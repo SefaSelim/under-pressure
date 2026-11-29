@@ -15,7 +15,11 @@ namespace UnderPressure.Menu
         public enum Cue { Hover, Select, Back, Page, Tab, Slider, ToggleOn, ToggleOff, Stepper, Denied, Dialog, Countdown, Relay, Ping, Type, Stamp, PlaySelect, PlayPing }
 
         MainMenuConfig cfg;
-        AudioSource ui, bed, water, creak;
+        AudioSource ui, bed, water, creak, music;
+        AudioLowPassFilter musicLowPass;
+        bool musicOn;          // the menu wants the music (false after the dive)
+        float musicRestartAt = -1f;
+        float musicTarget;     // current volume target (ducking)
         AudioClip[] clips;
         readonly float[] lastPlayed = new float[32];
         int sr;
@@ -82,6 +86,17 @@ namespace UnderPressure.Menu
             clips[(int)Cue.PlaySelect] = Clack("mPlay", 0.16f, 520f, 1.2f);
             clips[(int)Cue.PlayPing] = PingClip("mPlayPing", 820f, 4.5f, 0.9f);
 
+            if (!uiOnly && cfg.music != null)
+            {
+                music = Src("MenuMusic", AudioChannel.Music, false);
+                music.clip = cfg.music;
+                music.volume = 0f;
+                music.priority = 0;
+                musicLowPass = music.gameObject.AddComponent<AudioLowPassFilter>();
+                musicLowPass.cutoffFrequency = 22000f;
+                bedVolume *= cfg.bedUnderMusic;
+            }
+
             if (!uiOnly && cfg.bedLoop != null) { bed.clip = cfg.bedLoop; bed.volume = 0f; bed.Play(); }
             if (!uiOnly && cfg.waterLoop != null) { water.clip = cfg.waterLoop; water.volume = 0f; water.Play(); }
             nextCreak = Time.unscaledTime + Random.Range(6f, 10f);
@@ -99,6 +114,19 @@ namespace UnderPressure.Menu
         {
             bed.DOFade(bedVolume, seconds).SetUpdate(true).SetLink(gameObject);
             water.DOFade(bedVolume * 0.55f, seconds).SetUpdate(true).SetLink(gameObject);
+            StartMusic(seconds);
+        }
+
+        /// <summary>Starts the theme past its silent head and fades it in.</summary>
+        void StartMusic(float seconds)
+        {
+            if (music == null) return;
+            musicOn = true;
+            musicTarget = cfg.musicVolume;
+            music.time = Mathf.Clamp(cfg.musicStart, 0f, music.clip.length - 1f);
+            music.Play();
+            music.DOKill();
+            music.DOFade(musicTarget, Mathf.Max(0.1f, seconds)).SetUpdate(true).SetLink(gameObject);
         }
 
         /// <summary>Ducks the bed while a dialog is open.</summary>
@@ -108,6 +136,12 @@ namespace UnderPressure.Menu
             float k = on ? 0.63f : 1f;
             bed.DOFade(bedVolume * k, 0.2f).SetUpdate(true).SetLink(gameObject);
             water.DOFade(bedVolume * 0.55f * k, 0.2f).SetUpdate(true).SetLink(gameObject);
+            if (music != null && musicOn)
+            {
+                musicTarget = cfg.musicVolume * k;
+                music.DOKill();
+                music.DOFade(musicTarget, 0.25f).SetUpdate(true).SetLink(gameObject);
+            }
         }
 
         /// <summary>OYNA: the bed sinks (low-pass sweep) and fades out.</summary>
@@ -116,6 +150,15 @@ namespace UnderPressure.Menu
             DOTween.To(() => lowPass.cutoffFrequency, v => lowPass.cutoffFrequency = v, 800f, seconds).SetUpdate(true).SetLink(gameObject);
             bed.DOFade(0f, seconds).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
             water.DOFade(0f, seconds * 0.8f).SetUpdate(true).SetLink(gameObject);
+            if (music != null)
+            {
+                // the theme goes under water with the boat: muffled first, then gone
+                musicOn = false;
+                music.DOKill();
+                DOTween.To(() => musicLowPass.cutoffFrequency, v => musicLowPass.cutoffFrequency = v, 500f, seconds * 0.7f)
+                    .SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
+                music.DOFade(0f, seconds).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
+            }
             if (cfg.groan != null) creak.PlayOneShot(cfg.groan, 0.6f);
         }
 
@@ -131,6 +174,19 @@ namespace UnderPressure.Menu
 
         void Update()
         {
+            // the theme ends on its own fade-out; after a short breath it starts again (past the silent head)
+            if (music != null && musicOn && !music.isPlaying)
+            {
+                if (musicRestartAt < 0f) musicRestartAt = Time.unscaledTime + cfg.musicGap;
+                else if (Time.unscaledTime >= musicRestartAt)
+                {
+                    musicRestartAt = -1f;
+                    music.time = Mathf.Clamp(cfg.musicStart, 0f, music.clip.length - 1f);
+                    music.volume = musicTarget;
+                    music.Play();
+                }
+            }
+
             if (!uiOnly && cfg.creaks != null && cfg.creaks.Length > 0 && Time.unscaledTime >= nextCreak && bed.volume > 0.05f)
             {
                 nextCreak = Time.unscaledTime + Random.Range(9f, 16f);

@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `319c3801c1` (2026-11-29).
+Index of commit `a433eb353d` (2026-11-29).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -37,7 +37,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - worklog: WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
 - last commit: 2026-11-29
 
-### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 30.4)
+### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 30.3)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
 - types: SteamSettings (ScriptableObject) · ns UnderPressure.Multiplayer
 - used by: SteamBootstrap, SteamLobby · tools/tests: 2
@@ -45,7 +45,7 @@ How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### UPNetworkManager — `Assets/Scripts/Multiplayer/UPNetworkManager.cs` (252 l, ~2553 tok, rank 2.3)
+### UPNetworkManager — `Assets/Scripts/Multiplayer/UPNetworkManager.cs` (252 l, ~2553 tok, rank 2.2)
 The game's Mirror manager. Two players, one scene (the cabin), no online/offline scenes.
 - types: UPNetworkManager (NetworkManager) · ns UnderPressure.Multiplayer
 - uses: GameFlow, IntroDirector, ReturnReason, SteamBootstrap, SteamLobby

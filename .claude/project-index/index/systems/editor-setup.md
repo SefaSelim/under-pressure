@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `319c3801c1` (2026-11-29).
+Index of commit `a433eb353d` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-26 scripts, 0 networked, 6983 lines.
+27 scripts, 0 networked, 7036 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.8)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -187,6 +187,13 @@ Repeatable setup for the two-player FPS base: character import, arms-only mesh, 
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:62 2026-11-28 — View arms and sprint | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:73 2026-11-28 — Submariner character wired into the Player
 - worklog: WORKLOG.md:321 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.7-fp-arms-sprint — Separate first-person arms,  | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no 
 - last commit: 2026-11-28
+
+### WindowCullingSetup — `Assets/Scripts/Editor/WindowCullingSetup.cs` (53 l, ~618 tok, rank 0.8)
+Under Pressure/Setup/Window Culling: makes (or updates) the scene root Render_WindowCulling with WindowCulling, linked to the bow glass Forward_Observation_Glass and the outside world root Env_UnderwaterWorld.
+- types: WindowCullingSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/Window Culling
+- docs: SYSTEM_MAP.md:711 2026-11-29: window culling
+- worklog: WORKLOG.md:1952 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
 
 ### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 5.3)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.

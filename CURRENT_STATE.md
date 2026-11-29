@@ -641,3 +641,7 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 ## 2026-11-29: tutorial starts alone, invite lesson first
 - The tutorial starts ~3 s after the first player is in the cabin (it used to wait for two, so a lone host's release build never started it). Lesson 1 is the invite (green EKİP button); it holds until the second player is aboard, and skipping is refused meanwhile (red "İKİNCİ OYUNCU BEKLENİYOR" bottom right).
 - Not tested: a real Steam friend joining mid-lesson, a fresh build.
+
+## 2026-11-29: window (portal) culling
+- From inside the cabin, outside-world objects that cannot be seen through the bow glass are not drawn (MeshRenderers set to shadows-only, flora patches skipped); about 40–70 % of the 1851 outside renderers from the middle and back of the cabin. Switches itself off for the periscope, the intro and the ending films. Local only (each peer for its own camera).
+- Not tested: two peers at once, a build; frame-time gain not measured reliably (Editor).

@@ -51,6 +51,16 @@ namespace UnderPressure.Sea
             return away / d * ((limit - d) / margin);
         }
 
+        /// <summary>
+        /// Set by the cabin's window culler (UnderPressure.SubmarineSystems.WindowCulling) while it runs: true when a
+        /// sphere (centre, radius) cannot be seen through the bow glass. Null otherwise (everything is drawn).
+        /// </summary>
+        public static System.Func<Vector3, float, bool> OutsideWindowTest;
+
+        /// <summary>Window culling for draw-only life: nothing of it can be seen through the cabin window.</summary>
+        public static bool OutsideWindow(Vector3 centre, float radius) =>
+            Application.isPlaying && OutsideWindowTest != null && OutsideWindowTest(centre, radius);
+
         // Distance culling for draw-only life: far from the camera (or the scene view camera) means skip.
         public static bool Culled(Vector3 worldPos, float distance)
         {

@@ -5166,6 +5166,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4194050203969877206, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
   m_PrefabInstance: {fileID: 303491388}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &303491391 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8712085387811827816, guid: 69f374d57854db840a97ac0cdf4864e0, type: 3}
+  m_PrefabInstance: {fileID: 303491388}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &306373388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5645,14 +5650,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322622261}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.054, y: 1.43, z: 4.005}
+  m_LocalRotation: {x: -0.029709619, y: -0.7064824, z: 0.029709611, w: 0.7064824}
+  m_LocalPosition: {x: -2.054, y: 1.24, z: 3.654}
   m_LocalScale: {x: 0.34, y: 0.51, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 361189075}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 4.816}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -12576,15 +12581,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133819790}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -2.054, y: 1.25, z: 3.72}
+  m_LocalRotation: {x: 0.058345415, y: -0.7046956, z: -0.0583454, w: 0.7046956}
+  m_LocalPosition: {x: -2.054, y: 1.507, z: 4.184}
   m_LocalScale: {x: 0.54, y: 0.36, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 482743759}
   - {fileID: 388054321}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: -9.466}
 --- !u!1 &1154182803
 GameObject:
   m_ObjectHideFlags: 0
@@ -16855,6 +16860,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1633435751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1633435753}
+  - component: {fileID: 1633435752}
+  m_Layer: 0
+  m_Name: Render_WindowCulling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1633435752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633435751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5a26818e8099b54a99ee1191a4c6b3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.WindowCulling
+  glass: {fileID: 303491391}
+  world: {fileID: 1019127501}
+  margin: 0.3
+  cabin:
+    m_Center: {x: 0, y: 1.5, z: 0.15}
+    m_Extent: {x: 2.15, y: 1.6, z: 4.7}
+--- !u!4 &1633435753
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633435751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1634030499 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 897512637386159084, guid: 1e6215e495906fa43b17a5bb2aa97d1b, type: 3}
@@ -19210,6 +19265,7 @@ MonoBehaviour:
   step: -1
   hint: 0
   finished: 0
+  crewAboard: 0
 --- !u!114 &1827932680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23209,3 +23265,4 @@ SceneRoots:
   - {fileID: 890004165}
   - {fileID: 1133819793}
   - {fileID: 639268592}
+  - {fileID: 1633435753}

@@ -253,6 +253,8 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 #hint.hide{opacity:0}
 #counter{position:fixed;right:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
 #clock{position:fixed;left:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
+/* seyirci ekranında sayaç, süre ve tuş ipucu görünmez; süre ve sayfa bilgisi yalnız not penceresinde (N) */
+#clock,#counter,#hint{display:none!important}
 #clock.late{color:#ff6a4d}
 #toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);font:bold 14px Consolas,monospace;letter-spacing:.14em;
   color:#f0dfb8;background:rgba(149,43,32,.92);padding:8px 16px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:600}
@@ -631,7 +633,10 @@ function post(){if(!notes||notes.closed)return;
   const k=Math.min(cur,N-1);let nx=cur+1;while(nx>0&&nx<N&&skip(nx))nx++;
   notes.postMessage({jam:1,cur,N,mode:showMode,title:title(cur),next:title(nx),note:cur<N?leaves[k].dataset.note||'':'',
     sec:cur>0&&cur<N?+leaves[cur].dataset.sec:0,elapsed:elapsed(),page:Math.floor((Date.now()-tPage)/1000)},'*');}
-function openNotes(){notes=window.open('notlar.html','jamNotlar','width=900,height=620');
+function openNotes(){
+  if(window.NOTES_HTML){notes=window.open('','jamNotlar','width=900,height=620');   // tek dosya sürümü: not sayfası gömülü
+    if(notes){notes.document.open();notes.document.write(window.NOTES_HTML);notes.document.close();}}
+  else notes=window.open('notlar.html','jamNotlar','width=900,height=620');
   if(!notes)say('NOT PENCERESİ AÇILAMADI (AÇILIR PENCERE ENGELİ)');else setTimeout(post,600);}
 addEventListener('message',e=>{const m=e.data;if(!m||!m.jamCmd)return;
   if(m.jamCmd==='next')go(1);else if(m.jamCmd==='prev')go(-1);else if(m.jamCmd==='video'){if(!stopVideo())playHere();}else if(m.jamCmd==='hello')post();});

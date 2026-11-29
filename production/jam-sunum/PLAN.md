@@ -100,6 +100,9 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Görsel yerleri: uzantısız ad verilir; `.webp`, `.jpg`, `.png`, `.gif` hangisi varsa o açılır.
 - Çevrimdışı yedek: `production/jam-sunum/` klasörünün tamamı (videolarla birlikte) kopyalanıp `index.html`
   çift tıkla açılır.
+- **Tek dosya:** `paket_yap.py` ayrıca `~/Downloads/ProjectSilent_Sunum.html` üretir (16 MB; bütün resimler ve not sayfası
+  içine gömülü; çift tıkla açılır, internet ve giriş gerekmez). Seyirci ekranında sayaç/süre/tuş ipucu yok (kullanıcı
+  kararı); süre ve sayfa yalnız N not penceresinde.
 - **Paylaşım (kullanıcı kararı 2026-11-29): Claude linki değil, düz bir HTML sitesi.** `python production/jam-sunum/paket_yap.py`
   `~/Downloads/project-silent-sunum/` klasörünü ve `.zip`'ini üretir (yalnız kullanılan dosyalar; PNG gömülü bilgileri
   temizlenir; Claude/AI izi yok). Klasör https://app.netlify.com/drop sayfasına sürüklenir (Netlify hesabıyla girilirse

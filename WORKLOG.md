@@ -1670,3 +1670,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Deleted the artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (link no longer works; not restorable). The deck stays in `production/jam-sunum/` and the plain HTML package in `~/Downloads/project-silent-sunum/`.
 - `production/jam-sunum/PLAN.md`: sharing line updated. Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; pushed
+
+### 2026-11-29 09:27 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: no on-screen timer; single-file HTML
+- **Asked (user):** remove the clock in the lower left and the other helper text the audience does not need; give the deck as HTML without anyone signing in anywhere, like yesterday.
+- Found: yesterday's no-login link was the claude.ai artifact (deleted today at the user's request) plus the single file `Downloads/ProjectSilent_Sunum.html`. The GitHub repo is private, so no public link can be made from it.
+- `production/jam-sunum/index.html`: `#clock`, `#counter`, `#hint` hidden (timing and page number only in the N notes window); `openNotes` writes an embedded notes page into a blank window when `window.NOTES_HTML` exists (single-file build).
+- `production/jam-sunum/paket_yap.py`: also writes `~/Downloads/ProjectSilent_Sunum.html` (16.1 MB) with all media as data URIs and `notlar.html` embedded. Ran it; checked a temporary copy in the preview (14 images, 0 broken, notes page embedded, clock/counter/hint hidden), copy deleted. No Claude/AI text in the file.
+- `production/jam-sunum/PLAN.md`: single-file line. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed

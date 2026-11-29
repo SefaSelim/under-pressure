@@ -53,6 +53,23 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         if p.is_file():
             z.write(p, p.relative_to(DEST).as_posix())
 
+# Tek dosya: bütün medya data URI olarak, not sayfası da gömülü (çift tıkla açılır, internet gerekmez)
+import base64
+import json
+import mimetypes
+
+single = html_out
+for f in sorted(files, key=len, reverse=True):
+    mime = mimetypes.guess_type(f)[0] or "application/octet-stream"
+    data = base64.b64encode((DEST / f).read_bytes()).decode("ascii")
+    single = single.replace(f, f"data:{mime};base64,{data}")
+notes = (SRC / "notlar.html").read_text(encoding="utf-8")
+inject = "<script>window.NOTES_HTML=" + json.dumps(notes).replace("</", "<\\/") + ";</script>\n</body>"
+single = single[::-1].replace("</body>"[::-1], inject[::-1], 1)[::-1]
+single_path = DEST.parent / "ProjectSilent_Sunum.html"
+single_path.write_text(single, encoding="utf-8")
+print(f"{single_path}  ({single_path.stat().st_size / 1e6:.1f} MB, tek dosya)")
+
 size = sum(p.stat().st_size for p in DEST.rglob("*") if p.is_file())
 print(f"{DEST}  ({len(files) + 2} dosya, {size / 1e6:.1f} MB)")
 print(f"{zip_path}  ({zip_path.stat().st_size / 1e6:.1f} MB)")

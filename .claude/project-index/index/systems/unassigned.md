@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `52af4cc0b2` (2026-11-29).
+Index of commit `c6bfe2bc47` (2026-11-29).
 
 Add a pattern for these in systems.json.
 
-133 scripts, 9 networked, 30432 lines.
+133 scripts, 9 networked, 30474 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.9)
 (no summary comment; read the file header)
@@ -282,7 +282,7 @@ Tuning and asset links for the opening intro (MAIN_GDD › Açılış introsu). 
 - types: IntroConfig (ScriptableObject), VoiceLine · ns UnderPressure.Intro
 - used by: IntroDirector, IntroScreens · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT") | CURRENT_STATE.md:339 2026-11-28: Revised crew model in game and intro; one shadow per character
-- worklog: WORKLOG.md:972 2026-11-28 19:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Wire lesson card lit; softer  | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe
+- worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam
 - last commit: 2026-11-29
 
 ### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (738 l, ~8240 tok, rank 2.1)
@@ -320,6 +320,7 @@ Why the game sent the player back to the main menu (shown as a short line on the
 - used by: ExitHandwheel, MainMenuController, OxygenStation, SteamLobby, TorpedoStation, UPNetworkManager
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### GameSettings — `Assets/Scripts/Menu/GameSettings.cs` (196 l, ~2221 tok, rank 4.4)
 The player's settings from the main menu (MAIN_GDD › Ana menü › Ayarlar), saved on this computer (PlayerPrefs) and read by the systems they change: master volume (the listener), display (window mode, resolution, vsync, frame cap,…
@@ -328,6 +329,7 @@ The player's settings from the main menu (MAIN_GDD › Ana menü › Ayarlar), s
 - used by: DangerMarkersHUD, GameFlow, HullImpactFeel, IntroScreens, MainMenuController, MenuBackdrop, MenuWidgets, PlayerAvatar, PlayerMotor, TutorialPresenter
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### SettingsMath — `Assets/Scripts/Menu/Logic/SettingsMath.cs` (93 l, ~1090 tok, rank 4.5)
 Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges and defaults, frame caps, the screen resolutions offered (one per size, the highest refresh rate kept), brightness as exposure, slider stepping.
@@ -335,7 +337,8 @@ Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges a
 - uses: Step
 - used by: GameSettings, MainMenuController, MenuWidgets, SettingsMathTests, TutorialPresenter
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1553 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Subtitles of the mul | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1590 2026-11-29 08:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Garbled UI text: dynamic TMP fon | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam
+- last commit: 2026-11-29
 
 ### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (62 l, ~774 tok, rank 18.4)
 Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and filled by the setup menu (Under Pressure/Setup/Main Menu); the menu builds everything else in code.
@@ -343,6 +346,7 @@ Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and fille
 - used by: MainMenuController, MenuAudio, MenuBackdrop, MenuWidgets · tools/tests: 1
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### MainMenuController — `Assets/Scripts/Menu/MainMenuController.cs` (1010 l, ~12367 tok, rank 1.2)
 The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ, the settings tabs, the credits dossier and the confirm dialogs, all built in code on a 1920×1080 frame and animated with…
@@ -352,6 +356,7 @@ The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AY
 - placed: MainMenu x1 (MainMenu)
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (274 l, ~2966 tok, rank 1.3)
 Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are made in code like the torpedo's (bakelite relay ticks, toggle clacks, a teletype bell, a rubber stamp, sonar pings) and play on the Effects channel;
@@ -360,6 +365,7 @@ Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are mad
 - used by: MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter, TorpedoPresenter, WireCabinetPresenter
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### MenuBackdrop — `Assets/Scripts/Menu/MenuBackdrop.cs` (568 l, ~6495 tok, rank 0.9)
 The living key art behind the main menu (MAIN_GDD › Ana menü): the painting drifts slowly (Ken Burns) and leans with the mouse or stick (parallax); the sail windows and the lamp glow warm and flicker like old bulbs;
@@ -368,6 +374,7 @@ The living key art behind the main menu (MAIN_GDD › Ana menü): the painting d
 - used by: MainMenuController
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### MenuWidgets — `Assets/Scripts/Menu/MenuWidgets.cs` (644 l, ~7259 tok, rank 1.2)
 Layout and drawing helpers of the main menu (1920×1080 reference, origin top-left like the UX spec).
@@ -376,6 +383,7 @@ Layout and drawing helpers of the main menu (1920×1080 reference, origin top-le
 - used by: MainMenuController
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### OxygenPressure — `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (277 l, ~2722 tok, rank 4.5)
 What a Step call changed. One value per step (None when nothing notable happened).
@@ -996,13 +1004,13 @@ Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip
 - worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29
 
-### DangerMarkersHUD — `Assets/Scripts/UI/DangerMarkersHUD.cs` (248 l, ~3042 tok, rank 2.0)
+### DangerMarkersHUD — `Assets/Scripts/UI/DangerMarkersHUD.cs` (290 l, ~3738 tok, rank 2.0)
 Small "!" markers on the local player's screen over the part that needs the crew right now (MAIN_GDD › Arayüz › Tehlike işaretleri, user 2026-11-29): the torpedo controls during a torpedo attack (yellow while the American torpedoe…
 - types: DangerMarkersHUD (MonoBehaviour), Want (struct), Marker · ns UnderPressure.UI
 - uses: ContactKind, GameSettings, OxygenStation, PowerFuseStation, RadioModuleState, RadioSonarStation, Screen, Spot, Step, TorpedoContactNet, TorpedoStation, TutorialConfig +2
 - used by: CrosshairHUD
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam
 - last commit: 2026-11-29
 
 ### RopeSim — `Assets/Scripts/Wire/Logic/RopeSim.cs` (505 l, ~6220 tok, rank 1.3)
@@ -1088,6 +1096,7 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 - types: SettingsMathTests · ns UnderPressure.Menu.Tests
 - uses: Mode, SettingsMath, Step
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- last commit: 2026-11-29
 
 ### MorseCodeTests — `Assets/Tests/EditMode/MorseCodeTests.cs` (180 l, ~1584 tok, rank 0.9)
 MorseCode / MorseTimeline. MAIN_GDD › Radyo ve sonar.

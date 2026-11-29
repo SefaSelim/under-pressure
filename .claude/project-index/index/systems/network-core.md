@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `52af4cc0b2` (2026-11-29).
+Index of commit `c6bfe2bc47` (2026-11-29).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -35,7 +35,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - used by: GameFlow, InviteOverlay, MainMenuController, SteamBootstrap, UPNetworkManager
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 33.5)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
@@ -53,4 +53,4 @@ The game's Mirror manager. Two players, one scene (the cabin), no online/offline
 - placed: SampleScene x1 (Network)
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:334 2026-11-28 — Oxygen pressure station (code) | SYSTEM_MAP.md:365 2026-11-28 — Opening intro | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT")
 - worklog: WORKLOG.md:785 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code | WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
-- last commit: 2026-11-28
+- last commit: 2026-11-29

@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `52af4cc0b2` (2026-11-29).
+Index of commit `c6bfe2bc47` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -66,7 +66,7 @@ First-person walking and looking for the local player: Move/Look from the projec
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
 - worklog: WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only  | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### PlayerPeriscopePose — `Assets/Scripts/Player/PlayerPeriscopePose.cs` (257 l, ~3159 tok, rank 3.0)
 The body pose of a player using the periscope (MAIN_GDD: Periskop — the other players see the user with the eye against the eyecup and the hands on the handles), through the Humanoid IK pass: both hands on the grips, elbows out an…

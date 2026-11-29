@@ -10,38 +10,42 @@ namespace UnderPressure.UI
     /// torpedoes are far, red when one is close), the helm wire cabinet while its wires are faulted, the fuse box while
     /// the power is cut, the radio while the sonar is locked, the oxygen pumps when the pressure is high (yellow / red at
     /// the alarm levels). During the tutorial only the current lesson's places are marked (yellow).
-    /// A marker off screen sits on the screen edge in its direction; one the player is already working at (close and in
-    /// the middle of the view) fades so it does not cover the work. Purely local: reads synced state on every peer.
+    /// The mark is a dot matrix of small LED dots. Off screen it sits on the screen edge in its direction; looking toward it
+    /// while coming closer makes it fade smoothly (near x looked-at), so it never covers the work. Purely local: reads synced state on every peer.
     /// </summary>
     public sealed class DangerMarkersHUD : MonoBehaviour
     {
-        [Tooltip("Marker size at 1080p, pixels.")]
-        public float size = 34f;
+        [Tooltip("Height of the dotted exclamation mark at 1080p, pixels.")]
+        public float size = 66f;
         [Tooltip("Gap kept from the screen edge for a marker that is off screen, pixels at 1080p.")]
         public float edgeMargin = 70f;
         public Color yellow = new Color(1f, 0.81f, 0.19f, 1f);
         public Color red = new Color(1f, 0.25f, 0.18f, 1f);
         [Tooltip("An American torpedo closer than this share of the sonar range turns the torpedo marker red.")]
         [Range(0f, 1f)] public float torpedoRedShare = 0.45f;
-        [Tooltip("A marker closer than this (metres) and near the middle of the view fades to the 'working here' opacity.")]
-        public float workDistance = 2.2f;
-        [Range(0f, 1f)] public float workAlpha = 0.25f;
+        [Tooltip("Looking toward the marker, it starts to fade at this distance (metres)...")]
+        public float fadeStart = 4.5f;
+        [Tooltip("...and is faintest at this distance (the player is at the part).")]
+        public float fadeEnd = 1.2f;
+        [Range(0f, 1f)] public float nearAlpha = 0.12f;
+        [Tooltip("How far from the middle of the view still counts as looking at it (share of the screen height).")]
+        [Range(0.05f, 0.6f)] public float lookRadius = 0.3f;
 
         struct Want { public Vector3 pos; public bool red; }
 
         sealed class Marker
         {
             public RectTransform rt;
-            public RawImage disc;
-            public Text mark;
+            public RawImage shade, glow, bang;
             public CanvasGroup group;
+            public float alpha = 1f;
+            public float seed;
         }
 
         readonly List<Marker> pool = new List<Marker>();
         readonly List<Want> wants = new List<Want>();
         RectTransform root;
-        Texture2D discTex;
-        Font font;
+        Texture2D bangTex, glowTex;
 
         Torpedo.TorpedoStation torpedo;
         Wire.WireCabinetStation wires;
@@ -70,29 +74,55 @@ namespace UnderPressure.UI
             root.anchorMax = Vector2.one;
             root.offsetMin = root.offsetMax = Vector2.zero;
             root.SetAsFirstSibling();   // under the crosshair, label and warning line
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            discTex = MakeDisc(64);
+            bangTex = MakeDotBang();
+            glowTex = MakeGlow(64);
         }
 
         void OnDestroy()
         {
-            if (discTex != null) Destroy(discTex);
+            if (bangTex != null) Destroy(bangTex);
+            if (glowTex != null) Destroy(glowTex);
         }
 
-        static Texture2D MakeDisc(int n)
+        // The exclamation mark as a dot matrix of soft round LED dots (user, 2026-11-29: "nokta nokta").
+        static readonly string[] BangRows = { ".###.", ".###.", ".###.", ".###.", "..#..", "..#..", ".....", ".###.", ".###." };
+        const int Cell = 14;
+
+        static Texture2D MakeDotBang()
         {
-            // a filled disc with a dark rim (tinted by the marker colour); the "!" is drawn on top as text
-            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "DangerDisc" };
+            int cols = BangRows[0].Length, rows = BangRows.Length;
+            int w = cols * Cell, h = rows * Cell;
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "DangerDotBang" };
+            var px = new Color32[w * h];
+            const float radius = Cell * 0.43f;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int col = x / Cell, row = rows - 1 - y / Cell;   // texture rows run bottom-up
+                    if (BangRows[row][col] != '#') continue;
+                    float cx = col * Cell + Cell * 0.5f - 0.5f, cy = (y / Cell) * Cell + Cell * 0.5f - 0.5f;
+                    float d = Mathf.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+                    float core = Mathf.Clamp01(radius - d + 0.5f);
+                    float halo = Mathf.Exp(-Mathf.Pow(d / (radius * 1.25f), 2f)) * 0.45f;
+                    float a = Mathf.Max(core, halo);
+                    byte v = (byte)Mathf.RoundToInt(255f * Mathf.Lerp(0.82f, 1f, core));   // bright centres
+                    px[y * w + x] = new Color32(v, v, v, (byte)Mathf.RoundToInt(255f * a));
+                }
+            t.SetPixels32(px);
+            t.Apply();
+            return t;
+        }
+
+        static Texture2D MakeGlow(int n)
+        {
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "DangerGlow" };
             var px = new Color32[n * n];
-            float c = (n - 1) * 0.5f, r = n * 0.5f - 1f;
+            float c = (n - 1) * 0.5f;
             for (int y = 0; y < n; y++)
                 for (int x = 0; x < n; x++)
                 {
-                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
-                    float a = Mathf.Clamp01(r - d + 0.5f);
-                    float rim = Mathf.Clamp01((d - (r - 5f)) / 1.5f);   // the outer 5 px are dark
-                    byte v = (byte)Mathf.RoundToInt(255f * (1f - 0.8f * rim));
-                    px[y * n + x] = new Color32(v, v, v, (byte)Mathf.RoundToInt(255f * a));
+                    float d = Mathf.Clamp01(Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(255 * Mathf.Pow(1f - d, 2f)));
                 }
             t.SetPixels32(px);
             t.Apply();
@@ -111,25 +141,28 @@ namespace UnderPressure.UI
                 m.group.interactable = false;
                 m.rt.anchorMin = m.rt.anchorMax = Vector2.zero;
                 m.rt.pivot = new Vector2(0.5f, 0.5f);
-                m.disc = go.AddComponent<RawImage>();
-                m.disc.texture = discTex;
-                m.disc.raycastTarget = false;
-                var tg = new GameObject("Mark", typeof(RectTransform));
-                tg.transform.SetParent(go.transform, false);
-                m.mark = tg.AddComponent<Text>();
-                m.mark.font = font;
-                m.mark.text = "!";
-                m.mark.fontStyle = FontStyle.Bold;
-                m.mark.alignment = TextAnchor.MiddleCenter;
-                m.mark.color = new Color(0.08f, 0.05f, 0.03f, 1f);
-                m.mark.raycastTarget = false;
-                var trt = m.mark.rectTransform;
-                trt.anchorMin = Vector2.zero;
-                trt.anchorMax = Vector2.one;
-                trt.offsetMin = trt.offsetMax = Vector2.zero;
+                // dark halo (readable on bright walls), coloured glow, then the dotted mark
+                m.shade = Layer(go.transform, "Shade", glowTex, new Color(0f, 0f, 0f, 0.42f), 2.1f);
+                m.glow = Layer(go.transform, "Glow", glowTex, Color.white, 1.7f);
+                m.bang = Layer(go.transform, "Bang", bangTex, Color.white, 1f);
+                m.seed = pool.Count * 1.7f;
                 pool.Add(m);
             }
             return pool[i];
+        }
+
+        static RawImage Layer(Transform parent, string name, Texture tex, Color c, float scale)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var img = go.AddComponent<RawImage>();
+            img.texture = tex;
+            img.color = c;
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.localScale = Vector3.one * scale;
+            return img;
         }
 
         void Find()
@@ -225,19 +258,28 @@ namespace UnderPressure.UI
                         float ky = d.y != 0f ? (centre.y - margin) / Mathf.Abs(d.y) : float.MaxValue;
                         p = centre + d * Mathf.Min(kx, ky);
                     }
-                    float alpha = 1f;
+                    // Closer and looked at = more see-through, so the mark never covers the work (user, 2026-11-29):
+                    // how near x how directly the view points at it, eased each frame.
                     float dist = Vector3.Distance(cam.transform.position, w.pos);
-                    if (onScreen && dist < workDistance && (p - centre).magnitude < canvas.y * 0.28f)
-                        alpha = workAlpha;   // the player is working right here
+                    float near = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeStart, fadeEnd, dist));
+                    float look = onScreen ? Mathf.SmoothStep(0f, 1f, 1f - Mathf.Clamp01((p - centre).magnitude / (canvas.y * lookRadius))) : 0f;
+                    float target = Mathf.Lerp(1f, nearAlpha, near * look);
 
+                    bool fresh = used >= pool.Count || !pool[used].rt.gameObject.activeSelf;
                     Marker m = Get(used++);
                     m.rt.gameObject.SetActive(true);
                     m.rt.anchoredPosition = p;
-                    float s = sz * (w.red ? pulse * 1.08f : 1f) * (onScreen ? 1f : 0.85f);
-                    m.rt.sizeDelta = new Vector2(s, s);
-                    m.mark.fontSize = Mathf.RoundToInt(s * 0.72f);
-                    m.disc.color = w.red ? red : yellow;
-                    m.group.alpha = alpha;
+                    m.alpha = fresh ? target : Mathf.Lerp(m.alpha, target, 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+                    float h = sz * (w.red ? pulse * 1.06f : 1f) * (onScreen ? 1f : 0.85f);
+                    m.bang.rectTransform.sizeDelta = new Vector2(h * 5f / 9f, h);
+                    m.glow.rectTransform.sizeDelta = new Vector2(h, h);
+                    m.shade.rectTransform.sizeDelta = new Vector2(h, h);
+                    Color c = w.red ? red : yellow;
+                    // the LED dots shimmer a little, like a phosphor matrix
+                    float shimmer = 0.9f + 0.1f * Mathf.PerlinNoise(m.seed, Time.unscaledTime * 6f);
+                    m.bang.color = new Color(c.r, c.g, c.b, shimmer);
+                    m.glow.color = new Color(c.r, c.g, c.b, w.red ? 0.38f * pulse : 0.26f);
+                    m.group.alpha = m.alpha;
                 }
             }
             for (int i = used; i < pool.Count; i++)

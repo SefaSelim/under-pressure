@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 08:23 (UTC+3)
+**Son güncelleme:** 2026-11-29 08:52 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -178,7 +178,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 
 ## Tehlike işaretleri
 
-🟡 Tehlikeli bir olay sürerken ekranda, ilgilenilmesi gereken parçanın üstünde küçük, yuvarlak bir **ünlem (!)** işareti durur (kullanıcı kararı 2026-11-29; denge uygulamada seçildi):
+🟡 Tehlikeli bir olay sürerken ekranda, ilgilenilmesi gereken parçanın üstünde, küçük parlak LED noktalarından oluşan (nokta vuruşlu) bir **ünlem (!)** işareti durur; arkasında hafif renkli bir ışıma ve okunsun diye koyu bir hale vardır, noktalar fosfor ekran gibi hafifçe titrer (kullanıcı kararı 2026-11-29; önceden içinde ünlem olan dolu bir daireydi) (kullanıcı kararı 2026-11-29; denge uygulamada seçildi):
 - Torpido saldırısı: torpido joystiğinin üstünde; Amerikan torpidoları uzaktayken **sarı**, biri yakına (ekran menzilinin %45'inden içeri) girince **kırmızı**.
 - Dümen kablo arızası: kablo dolabında, kırmızı (dümen kilitli).
 - Elektrik kesintisi: sigorta kutusunda, kırmızı.
@@ -186,7 +186,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 - Oksijen basıncı alarm düzeyinde: pompalarda, %75'te sarı, %90'da kırmızı.
 - Eğitimde yalnızca o derste kullanılacak yerler sarı işaretlenir (ders kendi arızasını zaten başlattığından çift işaret olmaz).
 
-Kırmızı işaretler hafifçe nabız gibi büyüyüp küçülür (renk tek ipucu olmasın diye). Parça ekranın dışındaysa işaret ekranın kenarında o yöne doğru durur; arkadaysa ters kenarda. Oyuncu parçanın başında çalışırken (yakın ve ekranın ortasında) işaret soluklaşır, işi kapatmaz. Olay bitince işaret kaybolur. Her oyuncu kendi ekranında görür.
+Kırmızı işaretler hafifçe nabız gibi büyüyüp küçülür (renk tek ipucu olmasın diye). Parça ekranın dışındaysa işaret ekranın kenarında o yöne doğru durur; arkadaysa ters kenarda. Oyuncu işarete doğru bakarak yaklaştıkça işaret yumuşakça saydamlaşır: yaklaşık 4,5 m'den başlar, 1,2 m'de neredeyse görünmezdir (yaklaşık %12); ne kadar yakın ve ne kadar doğrudan bakılıyorsa o kadar saydam olur, başka yere bakınca yine belirginleşir; böylece işi kapatmaz (kullanıcı kararı 2026-11-29). Olay bitince işaret kaybolur. Her oyuncu kendi ekranında görür.
 
 ## Oksijen basınç istasyonu
 
@@ -589,3 +589,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — Eğitimin başındaki parça parça kaydedilmiş repliklerde (açılış, telsiz ayarı, mors, kablo) altyazı artık tam olarak her kayıt parçasının başladığı anda değişiyor.
 - 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: mors kelime arası 24 → 36 birim; direksiyonun yazısı DÜMEN; el kitabı E yerine sol tıkla açılır/kapanır; torpido ekranında LOADING çubuğu, yüzde ve torpido resmi sıfırdan gerçek dolumla dolar, dolunca kısa ses; dümen kablo arızasında direksiyon kilitlenir ve otomatik pilot çalışmaz; sonar kilitliyken ve elektrik kesikken de Amerikalılar torpido atar (sonar bir kez açıldıktan sonra); tehlike işaretleri (!): torpido (uzak sarı, yakın kırmızı), kablo dolabı, sigorta, telsiz, oksijen, eğitimde ders yerleri; ilk yardım kutusunun soluna en kısa yolu çizili kâğıt kanyon taraması haritası; mors tablosunun yeni yerine göre spot ayarlandı.
 - 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: ana menü eklendi (kullanıcının resmi canlı arka plan: titreyen pencere ışıkları, ışık huzmeleri, deniz karı, kabarcık, sis, sonar halkası; Sovyet gizli dosya dili; OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ; açılış animasyonu; OYNA ile pencerelere dalış ve intro). Ayrıntılı ayarlar: ses (ana, efekt, müzik, konuşma), görüntü (pencere modu, çözünürlük + 15 sn onay, dikey senkron, kare sınırı, kalite, parlaklık), oynanış (fare hassasiyeti, Y ters, görüş alanı, sarsıntı, altyazı boyutu, tehlike işaretleri, hareketi azalt). Kıç kapının çarkı ve oyun bitişleri (batma, oksijen) artık ana menüye döndürür (önceden oyun kapanıyor / baştan başlıyordu); ev sahibi ayrılınca katılan oyuncu da menüye döner; intro menüden her başlatmada oynar.
+- 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: tehlike işareti artık LED noktalarından oluşan (nokta vuruşlu) bir ünlem; oyuncu ona doğru bakarak yaklaştıkça yumuşakça saydamlaşır (4,5 m → 1,2 m, en az %12).

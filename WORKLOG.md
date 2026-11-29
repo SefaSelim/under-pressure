@@ -1595,3 +1595,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Check: an edit-mode render of VT323 (Latin + Turkish), PT Mono (Cyrillic) and Caveat Brush (Turkish) reads correctly. Not re-checked: the intro sonar screen in Play Mode.
 - From now on these font files are not reverted with git while the Editor is open.
 - Status: committed; pushed
+
+### 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclamation, fades as you approach looking at it
+- **Asked (user):** the "!" marker should be an exclamation mark like this and turn see-through the closer you come while looking toward it; or use a VolFx effect, e.g. make it dotted.
+- VolFx in the project only has full-screen camera passes (grain, scanlines, chromatic, posterize, dissolve...); none draws dots, and none reaches the screen-space overlay HUD. So the dotted look is drawn directly.
+- `Assets/Scripts/UI/DangerMarkersHUD.cs`: the disc + legacy "!" text replaced by a code-made dot-matrix "!" (5×9 cells, soft round LED dots with halo), a coloured glow and a dark halo behind; dots shimmer slightly; size 34 → 66 px (1080p). Fade: alpha = lerp(1, nearAlpha 0.12, near × look), near = smoothstep 4.5 m → 1.2 m, look = how close to the view centre (0.3 × screen height), eased per frame (was: a fixed 25 % inside 2.2 m and near the centre).
+- `IntroConfig.asset` › playInEditor true → false → true (temporary, for the check; unchanged).
+- Checks: compile 0 errors. Play Mode host, tutorial skipped, wire fault forced: from mid-cabin a yellow dotted "!" on the radio (sonar locked) and a red one on the wire cabinet at full alpha; standing at the helm looking at the cabinet the red one fades to 0.25; the radio's marker sits on the screen edge (off screen). Not tested: on a second peer.
+- Font atlas churn left unstaged (not reverted under the open Editor).
+- Status: committed; pushed

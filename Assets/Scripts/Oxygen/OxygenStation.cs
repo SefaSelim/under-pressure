@@ -166,16 +166,10 @@ namespace UnderPressure.Oxygen
 
         void ServerRestart()
         {
+            // An ending sends both players to the main menu (user, 2026-11-29; was: reload the cabin and play again).
             restartIssued = true;
-            NetworkManager nm = NetworkManager.singleton;
-            string scene = SceneManager.GetActiveScene().name;
-            if (nm == null)
-            {
-                Debug.LogError("[O2] no NetworkManager: cannot restart.", this);
-                return;
-            }
-            Debug.Log($"[O2] restarting the game: reloading '{scene}' for everybody.");
-            nm.ServerChangeScene(scene);
+            Debug.Log("[O2] the game is over: back to the main menu for everybody.");
+            UnderPressure.Menu.GameFlow.ServerEndGame(UnderPressure.Menu.ReturnReason.OxygenBurst);
         }
 
         static int ServerPlayerCount()

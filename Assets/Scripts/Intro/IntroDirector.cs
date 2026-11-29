@@ -65,6 +65,8 @@ namespace UnderPressure.Intro
         /// Called by the network manager instead of hosting at once: when the intro is about to play (or playing),
         /// <paramref name="host"/> runs when it ends and this returns true. Otherwise false: host now.
         /// </summary>
+        public static void AllowReplay(bool play) => HasPlayed = !play;
+
         public static bool DeferHost(Action host)
         {
             if (instance == null || !instance.WillPlay)

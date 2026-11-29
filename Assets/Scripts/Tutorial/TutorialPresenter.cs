@@ -421,7 +421,7 @@ namespace UnderPressure.Tutorial
             tgo.transform.SetParent(cgo.transform, false);
             subtitle = tgo.AddComponent<TextMeshProUGUI>();
             if (config.subtitleFont != null) subtitle.font = config.subtitleFont;
-            subtitle.fontSize = config.subtitleSize;
+            subtitle.fontSize = config.subtitleSize * UnderPressure.Menu.GameSettings.SubtitleScale;   // main menu › Oynanış
             subtitle.color = config.subtitleColor;
             subtitle.alignment = TextAlignmentOptions.Bottom;
             subtitle.textWrappingMode = TextWrappingModes.Normal;

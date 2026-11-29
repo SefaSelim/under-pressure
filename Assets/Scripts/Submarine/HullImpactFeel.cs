@@ -115,7 +115,7 @@ namespace UnderPressure.SubmarineSystems
             }
             else
                 nextBump = 0f;
-            float s = trauma * trauma * shakeScale;
+            float s = trauma * trauma * shakeScale * UnderPressure.Menu.GameSettings.CameraShake;   // main menu › Oynanış
             if (s <= 0f)
             {
                 ShakeRotation = Quaternion.identity;

@@ -87,18 +87,12 @@ namespace UnderPressure.Settings
             leaving = true;
             TurnSound(0f);
             PlayOnce(stopClip, 1f, 1f);
-            Debug.Log("[Exit] aft hatch wheel turned: leaving the game.");
+            Debug.Log("[Exit] aft hatch wheel turned: back to the main menu.");
             AudioLevels.Save();
             Invoke(nameof(Quit), 0.45f);
         }
 
-        void Quit()
-        {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-        }
+        // The way out of the boat leads to the main menu (user, 2026-11-29; was: quit the game).
+        void Quit() => UnderPressure.Menu.GameFlow.ReturnToMenu(UnderPressure.Menu.ReturnReason.Left);
     }
 }

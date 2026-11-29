@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2e60fd057be1d48ba262a459efc6b7, type: 3}
+  m_Name: MainMenuConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Menu.MainMenuConfig
+  keyArt: {fileID: 2800000, guid: 15085312599326c4381966f9ac8deee5, type: 3}
+  windowLights:
+  - {x: 0.694, y: 0.684}
+  - {x: 0.717, y: 0.684}
+  - {x: 0.74, y: 0.684}
+  - {x: 0.761, y: 0.677}
+  lampLight: {x: 0.574, y: 0.481}
+  bubbleSources:
+  - {x: 0.664, y: 0.31}
+  - {x: 0.62, y: 0.3}
+  - {x: 0.44, y: 0.18}
+  additive: {fileID: 2100000, guid: ea825341e458acc4ebde1960b87d0867, type: 2}
+  titleFont: {fileID: 11400000, guid: 55ce6300328a8d54b992ebc4917b3a22, type: 2}
+  itemFont: {fileID: 11400000, guid: 65239be37d8d2f54088bfb6d43920f3b, type: 2}
+  boldFont: {fileID: 11400000, guid: 806787fd0b7fbfa45ae363c7e8ccbd82, type: 2}
+  bodyFont: {fileID: 11400000, guid: 532f3dd05dcd11343a25e7a42e522d42, type: 2}
+  monoFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  crtFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
+  handFont: {fileID: 11400000, guid: 7beff2f49a5691043a6a9b81d306a45f, type: 2}
+  bedLoop: {fileID: 8300000, guid: 175c8e98c3a2b7449a1d39b57b012a03, type: 3}
+  waterLoop: {fileID: 8300000, guid: 5aad0ff863fbd494989d6f69c7139b04, type: 3}
+  creaks:
+  - {fileID: 8300000, guid: 8aa8bff2a1563f1419fec47519119cea, type: 3}
+  - {fileID: 8300000, guid: 5a50fae32a96b7c45a9a14bdf91e99cb, type: 3}
+  - {fileID: 8300000, guid: 7d8fbb16771b2964bb791f67d5c709e1, type: 3}
+  - {fileID: 8300000, guid: d0151fd7e0491b14cbc4d8f201dbc532, type: 3}
+  - {fileID: 8300000, guid: de9c56e74d2f3334db9f08eb3fa7bff8, type: 3}
+  - {fileID: 8300000, guid: 106983d98b26e4b48b2f50c8353f074b, type: 3}
+  groan: {fileID: 8300000, guid: ea91976710db7d442888f194ff924463, type: 3}
+  team:
+  - Sefa Selim Tura
+  - Turan
+  - Mahmut Berk Yaman
+  thirdParty:
+  - Mirror
+  - Steamworks.NET
+  - FizzySteamworks
+  - DOTween (Demigiant)
+  - QuickOutline
+  - TextMeshPro (Unity)
+  fonts:
+  - Black Ops One
+  - Barlow Semi Condensed
+  - PT Mono
+  - VT323
+  - Caveat Brush

@@ -54,8 +54,16 @@ namespace UnderPressure.Multiplayer
                 return;
             }
             // Started by Steam from an invite: SteamLobby joins the friend; hosting first would only race it.
-            if (SteamBootstrap.Ready && SteamLobby.LaunchedFromInvite)
+            if (SteamBootstrap.Ready && SteamLobby.LaunchedFromInvite && !Menu.GameFlow.CameFromMenu)
                 return;
+            // A friend's invite accepted on the main menu: join it instead of hosting (MAIN_GDD › Ana menü).
+            if (Menu.GameFlow.PendingInviteLobby != 0 && SteamLobby.Instance != null)
+            {
+                var lobby = new Steamworks.CSteamID(Menu.GameFlow.PendingInviteLobby);
+                Menu.GameFlow.PendingInviteLobby = 0;
+                SteamLobby.Instance.JoinFromInvite(lobby);
+                return;
+            }
             // The opening intro plays first (MAIN_GDD › Açılış introsu); the cabin goes live when it ends.
             if (autoHost && !Intro.IntroDirector.DeferHost(HostNow))
                 HostNow();
@@ -204,15 +212,23 @@ namespace UnderPressure.Multiplayer
             return starts[Mathf.Min(index, starts.Count - 1)];
         }
 
+        public override void OnStartClient()
+        {
+            base.OnStartClient();
+            Menu.GameFlow.RegisterClient();   // the server's "the game is over" message
+        }
+
         public override void OnClientDisconnect()
         {
             base.OnClientDisconnect();
-            // A pure client lost its host (or never reached it): leave the Steam room and host again.
+            if (Menu.GameFlow.Returning)
+                return;   // we are leaving for the menu ourselves
+            // A pure client lost its host (or never reached it): back to the main menu (MAIN_GDD › Ana menü; it used to
+            // host alone). A join from an invite that failed rehosts as before (SteamLobby).
             if (!NetworkServer.active && !SteamLobby.Joining)
             {
-                Debug.Log("[Net] disconnected from host, hosting again");
-                SteamLobby.Leave();
-                ScheduleRehost();
+                Debug.Log("[Net] disconnected from host: back to the main menu");
+                Menu.GameFlow.ReturnToMenu(Menu.ReturnReason.ConnectionLost);
             }
         }
 

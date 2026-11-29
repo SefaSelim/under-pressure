@@ -328,7 +328,7 @@ namespace UnderPressure.Torpedo
                 float total = cfg != null ? cfg.restartSeconds : 6f;
                 int left = Mathf.Max(0, Mathf.CeilToInt(total - (float)(NetworkTime.time - station.SunkAt)));
                 Label(new Rect(0f, cy + 112f * scale, Screen.width, 40f * scale),
-                      left > 0 ? $"oyun yeniden başlıyor…  {left}" : "oyun yeniden başlıyor…", smallStyle,
+                      left > 0 ? $"ana menüye dönülüyor…  {left}" : "ana menüye dönülüyor…", smallStyle,
                       new Color(1f, 1f, 1f, 0.6f * textA), scale);
             }
             GUI.color = Color.white;

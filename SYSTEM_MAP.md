@@ -644,3 +644,17 @@ Later the same night (levelling pass):
 | `Scripts/Torpedo/TorpedoPresenter.cs` / `TorpedoSound.cs` / `TorpedoConfig.cs` | loading frames by `LoadProgress`; `Cue.Loaded` |
 | `Scripts/Oxygen/OxygenStation.cs` | `AlarmYellow`, `AlarmRed`, `HasConfig` |
 | `Models/CabinDecor/LidarMap/Source~/make_lidar_map.py` | paper canyon map texture with the shortest route |
+
+| Script (2026-11-29, main menu) | What it does |
+|---|---|
+| `Scripts/Menu/GameFlow.cs` | menu ↔ cabin: StartGame, ReturnToMenu (network shutdown, DDOL manager destroyed), ServerEndGame (`EndGameMessage` to clients), pending Steam invite |
+| `Scripts/Menu/GameSettings.cs` | player settings in PlayerPrefs and their apply (listener volume, display, exposure volume, play values read by PlayerMotor/PlayerAvatar/HullImpactFeel/subtitles/DangerMarkersHUD) |
+| `Scripts/Menu/Logic/SettingsMath.cs` | pure settings rules (ranges, frame caps, resolution list, stepping); tested |
+| `Scripts/Menu/MainMenuController.cs` | the menu: canvas, screens, selection/input, boot, OYNA dive, settings, credits, dialogs |
+| `Scripts/Menu/MenuBackdrop.cs` | living key art layers |
+| `Scripts/Menu/MenuWidgets.cs` | menu UI helpers and widgets |
+| `Scripts/Menu/MenuAudio.cs` | menu sounds (procedural UI on SFX, ambient bed on Music) |
+| `Scripts/Menu/MainMenuConfig.cs` | menu assets (key art, fonts, clips, credits) |
+| `Scripts/Editor/MainMenuSetup.cs` | builds config, fonts, material, MainMenu scene, build order |
+
+Network note: the end of a game is server-decided (`GameFlow.ServerEndGame`); each client returns on the message, the host 0.4 s later. A pure client that loses its host returns to the menu itself.

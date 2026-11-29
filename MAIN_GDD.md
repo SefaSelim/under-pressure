@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 06:52 (UTC+3)
+**Son güncelleme:** 2026-11-29 08:23 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -65,7 +65,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Torpido **sınırsızdır**, her atıştan sonra tüp **4 saniyede** dolar (kullanıcı kararı). Dolarken atış olmaz: düğme boş tıklar, sonardaki nişangâh halkası kırmızı yanıp söner, basana "TÜP DOLUYOR %…" yazar.
 
-🟡 **Gövde: 4 isabette denizaltı batar** (kullanıcı kararı). Her isabette sert sarsıntı, patlama sesi, kabin lambaları titreyip geri gelir, ekranda yazı çıkmaz (kullanıcı kararı: sarsıntı ve patlama sesi yeter). Dördüncüde: beyaz-kırmızı parlama, ekran kararır, büyük kırmızı **BATTIK**, altında "denizaltı torpidolandı" ve geri sayım; yaklaşık 6 saniye sonra oyun iki oyuncu için baştan başlar (oksijen patlaması gibi).
+🟡 **Gövde: 4 isabette denizaltı batar** (kullanıcı kararı). Her isabette sert sarsıntı, patlama sesi, kabin lambaları titreyip geri gelir, ekranda yazı çıkmaz (kullanıcı kararı: sarsıntı ve patlama sesi yeter). Dördüncüde: beyaz-kırmızı parlama, ekran kararır, büyük kırmızı **BATTIK**, altında "denizaltı torpidolandı" ve geri sayım; yaklaşık 6 saniye sonra (geri sayım “ana menüye dönülüyor…”) iki oyuncu da ana menüye döner (kullanıcı kararı 2026-11-29: oyun bitişleri ana menüye bağlanır; önceden oyun baştan başlıyordu).
 
 🟡 **Torpido yalnızca Amerikan denizaltısından çıkar** (kullanıcı kararı 2026-11-28): dalgalarda yalnızca denizaltılar gelir; ekrandaki her Amerikan torpidosunu ekrandaki bir denizaltı atmıştır. Nişangâhla hem denizaltı hem torpido vurulabilir; vurulan denizaltı bir daha atamaz, attığı torpido ise yolda kalır.
 
@@ -207,7 +207,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Boşaltma: basınç %50 ve üzerindeyken başlatılabilir. İki oyuncu ayrı pompalara nişangâhla bakıp sol tıkı **aynı anda basılı tutar**; kollar pompa gibi yavaşça içine iner, tüplerin vanalarının yanından “psss” sesiyle basınç atılır ve basınç sıfıra iner. Süre doluluğa göredir: 7 sn × basınç / 100 (%50’de 3,5 sn, %75’te yaklaşık 5 sn, %100’de 7 sn; en az 3 sn). Biri bırakırsa boşaltma durur, düşen basınç düşmüş kalır ve dolum yeniden başlar. Tek oyuncunun basması basıncı düşürmez: tek başına basılan kol **hiç inmez**, kol tok bir sesle kilitli kalır ve oyuncunun nişangâhının üstünde kırmızı **“İKİNCİ OYUNCU GEREKLİ”** uyarısı çıkar (kullanıcı kararı). Basınç %50’nin altındayken iki pompa birlikte basılırsa da kollar inmez ve “BASINÇ DÜŞÜK” uyarısı çıkar. Bir oyuncu tek pompa tutabilir; pompadan uzaklaşan ya da başka yere bakan oyuncunun eli kendiliğinden bırakır. Boşaltma bittikten sonra yeni boşaltma için pompaların bırakılıp yeniden basılması gerekir. Boşaltma sırasında denizaltı son yönünde ve derinliğinde süzülür.
 
-🟡 **%100:** tüpler patlar ve oyun biter: güçlü bir patlama sesi, beyaz bir parlama, buhar bulutu ve kıvılcımlar, sert bir kamera sarsıntısı ve kulak çınlaması; ekran kararır ve ortasında büyük kırmızı harflerle **“OKSİJEN BİTTİ”** yazar, altında “oksijen tüpleri patladı” ve geri sayımla “oyun yeniden başlıyor…”. Yaklaşık 6 saniye sonra oyun iki oyuncu için de baştan başlar (her şey ilk haline döner) (kullanıcı kararı). %100’den önce boşaltmaya başlamak yeter.
+🟡 **%100:** tüpler patlar ve oyun biter: güçlü bir patlama sesi, beyaz bir parlama, buhar bulutu ve kıvılcımlar, sert bir kamera sarsıntısı ve kulak çınlaması; ekran kararır ve ortasında büyük kırmızı harflerle **“OKSİJEN BİTTİ”** yazar, altında “oksijen tüpleri patladı” ve geri sayımla “ana menüye dönülüyor…”. Yaklaşık 6 saniye sonra iki oyuncu da ana menüye döner (kullanıcı kararı 2026-11-29; önceden oyun baştan başlıyordu). %100’den önce boşaltmaya başlamak yeter.
 
 🟡 Basınç barı her dilimi %5’tir ve dolulukla alttan yukarı yanar: **%0–74 yeşil, %75–89 sarı, %90 ve üstü kırmızı.** İbre aynı değeri gösterir.
 
@@ -332,7 +332,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Radyo ve sonar istasyonunun, sigorta panosunun ve geminin elektriğinin sesleri vardır (yukarıdaki bölümler); henüz kulakla denenmedi. Müzik yoktur.
 
-❓ AÇIK — Oyunda ana menü olacak mı (şu an oyun menüsüz açılır) ve müzik olacak mı; olacaksa nerede çalacağı.
+Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK — Müzik olacak mı; olacaksa nerede çalacağı (ana menüde şimdilik müzik değil, Müzik kanalında çalan derin gövde uğultusu, su ve gıcırtılar vardır).
 
 ## Sürüş, takip ve kısa arızalar
 
@@ -416,7 +416,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ## Oyuncular ve bağlantı
 
-🟡 Oyun iki kişiliktir ve menüsüzdür: oyun açılınca açılış introsu oynar (yukarıda), ardından oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır. Bağlantı koparsa kendi kabinine geri döner. Kabin en fazla iki kişiliktir.
+🟡 Oyun iki kişiliktir ve ana menüyle açılır (bkz. Ana menü): OYNA'ya basınca açılış introsu oynar (yukarıda), ardından oyuncu doğrudan kabine girer ve kendi denizaltısının sahibi (host) olur. Arkadaşını Steam üzerinden davet eder; şimdilik Valve'ın test uygulaması Spacewar (480) kullanılır, bu yüzden arkadaş daveti kabul etmeden önce oyunu açmış olmalıdır. Daveti kabul eden oyuncu kendi kabininden çıkar ve arkadaşının kabinine katılır; daveti ana menüdeyken kabul ederse oyun doğrudan arkadaşın kabinine açılır (intro oynamaz). Ev sahibi oyundan ayrılır ya da bağlantı koparsa katılan oyuncu ana menüye döner (“bağlantı koptu”; önceden kendi kabininde tek başına sürdürüyordu); katılan oyuncu ayrılırsa ev sahibi tek başına sürdürür ve yeniden davet edebilir (2026-11-29). Kabin en fazla iki kişiliktir.
 
 🟡 F2 tuşu Steam arkadaş listesini açar; listeden DAVET ile çağrı gönderilir. Steam katmanı (Shift+Tab) açıksa oradan da davet edilebilir. Ekranın sol üstündeki küçük satır Steam adını ve bağlantı durumunu gösterir.
 
@@ -432,11 +432,37 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 ✅ Oyuncu karakteri, referanstaki gibi yıpranmış zeytin-haki tulum ve koyu camlı bir gaz maskesi giyen kukuletalı bir Sovyet denizaltıcısıdır. Ekipmanında şu ayrıntılar görülür: göğüste boğumlu maske hortumu, kayışlar, sırtta çanta, lastik eldiven ve botlar, sol kolda kırmızı yıldız. Durma ve yürüme animasyonları bu karaktere özeldir; yürüyüş adımı 2 m/s yürüme hızına göre ayarlıdır.
 
+## Ana menü
+
+🟡 Oyun ana menüyle açılır (kullanıcı kararı 2026-11-29: Sovyet temalı, gerçekçi, DOTween ile canlandırılmış, oyun hissi yüksek bir menü). Tasarım planı `Docs/MainMenu/PLAN.md`, ekran/hareket/ses ayrıntıları `Docs/MainMenu/UX_SPEC.md`.
+
+🟡 **Görünüm:** arka planda kullanıcının verdiği resim: karanlık su altı kanyonunda, kulesinde kırmızı yıldız olan paslı, zeytin yeşili bir Sovyet denizaltısı. Resim durgun değildir: çok yavaş yaklaşıp uzaklaşır, fareye (ya da kola) göre hafifçe yana kayar (derinlik hissi); kule pencereleri ve fener sıcak, eski ampul gibi titrer, arada bir pencere bir an söner; yukarıdan süzülen ışık huzmeleri sallanır; önde üç derinlikte deniz karı (yakındakiler daha büyük ve hızlı) süzülür; gövdeden kabarcıklar yükselir; dipte sis süzülür; arada denizaltıdan soluk bir sonar halkası yayılır ve uzak bir sonar sesi gelir; kenarlar kararır, ince bir film greni vardır. Menü solda, resmin boş, karanlık su kısmındadır.
+
+🟡 **Yazılar:** başlık şablon harflerle iki satır PROJECT / SILENT, altında Kiril «ПРОЕКТ ТИШИНА» ve eğik, kırmızı “СОВЕРШЕННО СЕКРЕТНО” damgası. Seçenekler: 01 OYNA, 02 AYARLAR, 03 EMEĞİ GEÇENLER, 04 ÇIKIŞ (seçilince altında Kiril karşılığı belirir). Altta yeşil fosfor yazıyla sürüm ve Steam durumu, sağ altta tuş ipuçları (kol kullanılınca kol tuşlarına döner).
+
+🟡 **Açılış (yaklaşık 3 sn, herhangi bir tuşla geçilir):** karanlıktan resim belirir, pencere ışıkları iki kez yanıp söner ve yanar, uzak sonar sesi, başlık harf harf belirir, Kiril alt başlık daktiloyla yazılır, damga sesle “güm” diye basılır (panel hafifçe sarsılır), seçenekler sırayla kayarak gelir ve OYNA seçili olur.
+
+🟡 **Seçim:** fare, klavye (oklar/WASD, Enter/Boşluk, Esc/Backspace) ve kol (D-pad/sol çubuk, A, B, LB/RB) tek bir seçimi paylaşır. Seçili seçenekte solda kırmızı çubuk büyür, numaranın yerine dönerek kırmızı yıldız gelir, yazı sağa kayar ve parlar, yıldız yavaşça nefes alır; basınca kısa bir “punch” ve şalter sesi. Esc ana ekranda önce ÇIKIŞ'ı seçer, ikinci Esc çıkışı sorar. Her geçişin ve hareketin kendi sesi vardır (bakalit röle tıkı, şalter, kâğıt, teleks zili, damga); menü sesleri Efekt kanalında, arka plan uğultusu (derin gövde basıncı, dış su, rastgele gövde gıcırtıları) Müzik kanalındadır.
+
+🟡 **OYNA (yaklaşık 1,2 sn):** öbür yazılar söner, OYNA'nın yıldızı döner ve harfleri dağılır; resim kulenin ışıklı pencerelerine doğru dalar, deniz karı dalış gibi yukarı akar, kabarcıklar artar, derin bir sonar sesi ve gövde iniltisi gelir, arka plan sesi boğularak söner; ekran kararır (en son pencere ışıkları kaybolur) ve kabin yüklenir; açılış introsu karanlıkta başlar. Intro, oyun menüden her başlatıldığında oynar (Tab basılı tutularak geçilir); başlangıç eğitimi açılışta bir kez kalır.
+
+🟡 **AYARLAR:** üç sekme: SES / GÖRÜNTÜ / OYNANIŞ (Q/E ya da LB/RB). Satırlarda kaydırıcı (%5 adım, tutunca hızlanır, kırmızı dolgu ve değer), ‹ değer › seçici (kolla da kullanılır) ve AÇIK/KAPALI anahtarı vardır; değişen değer küçük bir sıçrama ve tık sesi yapar, sınırda kırmızı yanıp “tok” ses çıkar.
+- SES: ana ses, efekt sesi, müzik sesi, konuşma sesi (kabindeki ses vanalarıyla aynı düzeyler).
+- GÖRÜNTÜ: pencere modu (tam ekran / özel tam ekran / pencere), çözünürlük, dikey senkron, kare sınırı (30–240 / sınırsız; dikey senkron açıkken kapalı), grafik kalitesi (düşük / yüksek), parlaklık (yanında kalibrasyon kareleri). Pencere modu ve çözünürlük UYGULA ile uygulanır ve 15 saniyelik “korunsun mu?” sorusu çıkar (varsayılan GERİ AL; süre bitince eski ayara döner); öbürleri anında uygulanır.
+- OYNANIŞ: fare hassasiyeti (0,2–3×), Y eksenini ters çevir, görüş alanı (55–95°, varsayılan 62,6°), kamera sarsıntısı (%0–100), altyazı boyutu (küçük / normal / büyük / çok büyük; altında canlı örnek satır), tehlike işaretleri (açık/kapalı), hareketi azalt (menüdeki kayma, sarsıntı ve parçacıkları azaltır).
+- SIFIRLA yalnızca açık sekmeyi, onay sorusundan sonra varsayılana döndürür. Ayarlar bu bilgisayarda saklanır; her oyuncu kendininkini ayarlar.
+
+🟡 **EMEĞİ GEÇENLER:** gizli bir Sovyet dosyası (“ДЕЛО № 0417-С · ЛИЧНЫЙ СОСТАВ”) gibi bir kart: damga basılır; GELİŞTİRME EKİBİ: Sefa Selim Tura, Turan, Mahmut Berk Yaman (adlar introdaki gibi siyah bantla kapalı başlar, sırayla açılır; görev adı yazılmaz); ÜÇÜNCÜ TARAF: Mirror, Steamworks.NET, FizzySteamworks, DOTween, QuickOutline, TextMeshPro; yazı tipleri (SIL Open Font License 1.1); köşede el yazısıyla “Oynadığın için teşekkürler, yoldaş.”
+
+🟡 **ÇIKIŞ:** “OYUNDAN ÇIKILSIN MI?” sorusu (varsayılan HAYIR); EVET'te ekran kararır ve oyun kapanır.
+
+🟡 **Menüye dönüş:** kıç kapının çıkış çarkı, oyun bitişleri (batma, oksijen patlaması; ileride kazanış) ve ev sahibinin ayrılması oyuncuyu ana menüye getirir; menüde nedenini yazan kısa bir yeşil satır daktiloyla yazılır (ör. “DENİZALTI BATTI. MÜRETTEBAT KAYIP.”).
+
 ## Ayarlar (ses çarkları ve çıkış)
 
-🟡 Oyunda menü arayüzü yoktur; ayarlar kabindeki çarklarla yapılır (kullanıcı kararı).
+🟡 Oyun içinde menü (duraklatma menüsü) yoktur; ayarlar ana menüdeki AYARLAR ekranında ve kabindeki ses çarklarında yapılır (kullanıcı kararı 2026-11-29: ana menü eklendi).
 
-🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) oyundan çıkıştır. Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **Sol tuş** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar ve nişangâhın hemen altında küçük sarı bir bar dolar (ne zaman çıkılacağı belli olsun diye); yaklaşık 2,5 saniye basılı tutunca bar dolar, çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyun kapanır. Daha önce bırakılırsa çark geri döner ve bar boşalır (kullanıcı kararı: E değil sol tuş). Yalnız çarkı çeviren oyuncu oyundan çıkar.
+🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) kabinden ana menüye çıkıştır (kullanıcı kararı 2026-11-29; önceden oyunu kapatıyordu). Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **Sol tuş** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar ve nişangâhın hemen altında küçük sarı bir bar dolar (ne zaman çıkılacağı belli olsun diye); yaklaşık 2,5 saniye basılı tutunca bar dolar, çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyuncu ana menüye döner (menüde “kıç kapaktan ayrıldın” yazar). Daha önce bırakılırsa çark geri döner ve bar boşalır (kullanıcı kararı: E değil sol tuş). Yalnız çarkı çeviren oyuncu çıkar (o ev sahibiyse arkadaşı da ana menüye döner). Oyunu kapatmak ana menüdeki ÇIKIŞ'tandır.
 
 🟡 **Ses çarkları:** kapının üstünde, ortadaki büyük çarkın etrafına 120° aralıklarla dizilmiş, kapı çarkının küçük üç kopyası vardır (kullanıcı kararı): efekt sesi, müzik sesi, konuşma sesi. Direksiyon gibi kullanılır: nişangâhla bakıp sol tuş basılı tutulur ve bakışla çevrilir; vana gibi, saat yönünün tersine çevirmek sesi açar, saat yönüne çevirmek kısar (kullanıcı kararı). %0’dan %100’e yaklaşık 300° döner; çarkın dönüklüğü seviyeyi gösterir, her %5’te küçük bir cırcır tıkı duyulur. Nişangâhın üstünde ad ve seviye yazar (ör. “MÜZİK SESİ · %70”). Seviyeler oyuncunun kendi bilgisayarında saklanır, her oyuncu kendi sesini ayarlar.
 - Efekt: konuşma ve müzik dışındaki bütün sesler.
@@ -562,3 +588,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: eğitime üç yeni ders: torpido (sonar açılınca; Amerikan denizaltısı ateş eder ama eğitimde hasar vermez, vurulunca biter), dümen (direksiyon 45°+ çevrilince biter), kıç kapıdaki çıkış ve ses vanaları (yalnızca bilgi); sıra telsiz → mors → torpido → dümen → kablolar → sigorta → oksijen → çıkış; yeni replikler ekibin kaydı, başlarına ve sonlarına diğerleri gibi telsiz cızırtısı eklendi; altyazılar kullanıcının metinleri.
 - 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — Eğitimin başındaki parça parça kaydedilmiş repliklerde (açılış, telsiz ayarı, mors, kablo) altyazı artık tam olarak her kayıt parçasının başladığı anda değişiyor.
 - 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: mors kelime arası 24 → 36 birim; direksiyonun yazısı DÜMEN; el kitabı E yerine sol tıkla açılır/kapanır; torpido ekranında LOADING çubuğu, yüzde ve torpido resmi sıfırdan gerçek dolumla dolar, dolunca kısa ses; dümen kablo arızasında direksiyon kilitlenir ve otomatik pilot çalışmaz; sonar kilitliyken ve elektrik kesikken de Amerikalılar torpido atar (sonar bir kez açıldıktan sonra); tehlike işaretleri (!): torpido (uzak sarı, yakın kırmızı), kablo dolabı, sigorta, telsiz, oksijen, eğitimde ders yerleri; ilk yardım kutusunun soluna en kısa yolu çizili kâğıt kanyon taraması haritası; mors tablosunun yeni yerine göre spot ayarlandı.
+- 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: ana menü eklendi (kullanıcının resmi canlı arka plan: titreyen pencere ışıkları, ışık huzmeleri, deniz karı, kabarcık, sis, sonar halkası; Sovyet gizli dosya dili; OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ; açılış animasyonu; OYNA ile pencerelere dalış ve intro). Ayrıntılı ayarlar: ses (ana, efekt, müzik, konuşma), görüntü (pencere modu, çözünürlük + 15 sn onay, dikey senkron, kare sınırı, kalite, parlaklık), oynanış (fare hassasiyeti, Y ters, görüş alanı, sarsıntı, altyazı boyutu, tehlike işaretleri, hareketi azalt). Kıç kapının çarkı ve oyun bitişleri (batma, oksijen) artık ana menüye döndürür (önceden oyun kapanıyor / baştan başlıyordu); ev sahibi ayrılınca katılan oyuncu da menüye döner; intro menüden her başlatmada oynar.

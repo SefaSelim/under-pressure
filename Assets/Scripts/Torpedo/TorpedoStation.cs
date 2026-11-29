@@ -266,16 +266,10 @@ namespace UnderPressure.Torpedo
 
         void ServerRestart()
         {
+            // An ending sends both players to the main menu (user, 2026-11-29; was: reload the cabin and play again).
             restartIssued = true;
-            NetworkManager nm = NetworkManager.singleton;
-            if (nm == null)
-            {
-                Debug.LogError("[Torpedo] no NetworkManager: cannot restart.", this);
-                return;
-            }
-            string scene = SceneManager.GetActiveScene().name;
-            Debug.Log($"[Torpedo] restarting the game: reloading '{scene}' for everybody.");
-            nm.ServerChangeScene(scene);
+            Debug.Log("[Torpedo] the game is over: back to the main menu for everybody.");
+            UnderPressure.Menu.GameFlow.ServerEndGame(UnderPressure.Menu.ReturnReason.Sunk);
         }
 
         void ServerReleaseHolder()

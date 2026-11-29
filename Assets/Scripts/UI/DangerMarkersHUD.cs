@@ -147,6 +147,8 @@ namespace UnderPressure.UI
         void Collect()
         {
             wants.Clear();
+            if (!Menu.GameSettings.DangerMarkers)
+                return;   // switched off in the main menu › Oynanış
             if (Time.unscaledTime >= nextFind)
             {
                 nextFind = Time.unscaledTime + 2f;

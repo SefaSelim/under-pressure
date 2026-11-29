@@ -588,3 +588,11 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Handbook opens and closes with left click. Morse word gap 36 units.
 - Paper lidar map with the shortest route on the wall left of the first aid kit.
 - Not tested: markers for a client peer, the loaded sound by ear.
+
+## 2026-11-29 08:23 (UTC+3) — Main menu
+
+- The game starts in `MainMenu` (build index 0): living key art, Soviet dossier styling, OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ, boot animation, shared mouse/keyboard/gamepad selection, procedural UI sounds + ambient bed.
+- OYNA dives into the sub's windows, loads the cabin, the intro plays (every time), then the game hosts.
+- Settings: sound (master + the three wheel channels), display (window mode, resolution with 15 s keep/revert, vsync, frame cap, quality, brightness), play (sensitivity, invert Y, FOV, shake, subtitle size, danger markers, reduced motion), saved in PlayerPrefs.
+- Exit wheel, sinking and oxygen burst return to the menu with a reason line; a client whose host leaves goes to the menu; a Steam invite accepted on the menu loads the cabin and joins.
+- Not tested: two real players, gamepad by hand, display changes in a build.

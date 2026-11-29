@@ -76,7 +76,8 @@ namespace UnderPressure.Player
                 Debug.LogError("[Player] no Main Camera in the scene to look through.");
             else
             {
-                baseFov = viewCamera.fieldOfView;
+                baseFov = UnderPressure.Menu.GameSettings.FieldOfView;   // main menu › Oynanış (default = the scene camera's 62.6°)
+                viewCamera.fieldOfView = baseFov;
                 baseNearClip = viewCamera.nearClipPlane;
             }
             Hud = CrosshairHUD.Create();

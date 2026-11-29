@@ -158,8 +158,9 @@ namespace UnderPressure.Player
             Mouse mouseNow = Mouse.current;
             bool zoom = !blocked && mouseNow != null && mouseNow.rightButton.isPressed;
             ZoomAmount = Mathf.MoveTowards(ZoomAmount, zoom ? 1f : 0f, zoomRate * Time.deltaTime);
-            float sens = lookSensitivity * Mathf.Lerp(1f, zoomLookFactor, ZoomAmount);
+            float sens = lookSensitivity * UnderPressure.Menu.GameSettings.MouseSensitivity * Mathf.Lerp(1f, zoomLookFactor, ZoomAmount);
             Vector2 look = !blocked && !lookLocked && !stationLocked && lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
+            if (UnderPressure.Menu.GameSettings.InvertY) look.y = -look.y;   // main menu › Oynanış (cached per frame: cheap PlayerPrefs read)
             transform.Rotate(0f, look.x * sens, 0f, Space.Self);
             localPitch = Mathf.Clamp(localPitch - look.y * sens, -pitchLimit, pitchLimit);
             if (cameraPivot != null)

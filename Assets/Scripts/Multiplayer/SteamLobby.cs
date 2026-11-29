@@ -186,6 +186,13 @@ namespace UnderPressure.Multiplayer
             if (id == lobby)
                 return;   // our own room
             UPNetworkManager manager = UPNetworkManager.Instance;
+            if (manager == null && Menu.GameFlow.InMenu)
+            {
+                // Accepted on the main menu: load the cabin, which joins this lobby instead of hosting.
+                Menu.GameFlow.PendingInviteLobby = id.m_SteamID;
+                Menu.GameFlow.StartGame(joining: true);
+                return;
+            }
             if (manager == null)
             {
                 Fail("NetworkManager yok");

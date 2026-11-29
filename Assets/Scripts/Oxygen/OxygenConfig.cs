@@ -61,7 +61,7 @@ namespace UnderPressure.Oxygen
         [Tooltip("Explosion camera kick for a player standing at the station (scaled down with distance).")]
         [Min(0f)] public float blastKickPitch = 90f;
         [Min(0f)] public float blastKickRoll = 70f;
-        [Range(0f, 1f)] public float sirenVolume = 0.55f;
+        [Range(0f, 1f)] public float sirenVolume = 0.385f;   // user 2026-11-29: sirens 30 % quieter (was 0.55)
         [Range(0f, 1f)] public float hissVolume = 0.7f;
         [Range(0f, 1f)] public float creakVolume = 0.45f;
         [Range(0f, 1f)] public float blastVolume = 1f;

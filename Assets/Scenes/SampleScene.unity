@@ -6528,8 +6528,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Events.MandatoryEventDirector
   minGapSeconds: 60
-  calmMinSeconds: 15
-  calmMaxSeconds: 35
+  calmMinSeconds: 40
+  calmMaxSeconds: 50
 --- !u!4 &446891980
 Transform:
   m_ObjectHideFlags: 0

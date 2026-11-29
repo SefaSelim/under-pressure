@@ -24,8 +24,8 @@ namespace UnderPressure.Events
         [Min(0f)] public float minGapSeconds = 60f;
         [Tooltip("After the running event ends (power back, wires fixed, torpedo wave over), a quiet time drawn at " +
                  "random in this range must pass before the next one may start, seconds.")]
-        [Min(0f)] public float calmMinSeconds = 15f;
-        [Min(0f)] public float calmMaxSeconds = 35f;
+        [Min(0f)] public float calmMinSeconds = 40f;    // user 2026-11-29: about 45 s of quiet after each problem on average (was 15)
+        [Min(0f)] public float calmMaxSeconds = 50f;    // (was 35)
 
         public static MandatoryEventDirector Instance { get; private set; }
 

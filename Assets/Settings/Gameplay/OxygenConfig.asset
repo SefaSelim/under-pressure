@@ -45,7 +45,7 @@ MonoBehaviour:
   sparkMaterial: {fileID: 2100000, guid: 1709c0d02e0d15041805ecfcfddfb9a5, type: 2}
   blastKickPitch: 90
   blastKickRoll: 70
-  sirenVolume: 0.55
+  sirenVolume: 0.385
   hissVolume: 0.7
   creakVolume: 0.45
   blastVolume: 1

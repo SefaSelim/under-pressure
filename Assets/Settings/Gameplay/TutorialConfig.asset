@@ -61,7 +61,7 @@ MonoBehaviour:
       lampOffset: {x: 1.1, y: 1.3, z: -0.3}
       angle: 0
     - target: Morse_Chalk_Chart
-      aimOffset: {x: 0, y: 0, z: 0}
+      aimOffset: {x: -2.0540001, y: 1.1010273, z: 2.630011}
       lampOffset: {x: 1.6, y: 0.15, z: 0}
       angle: 70
     outlines:

@@ -1991,3 +1991,24 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Conflicts: `MAIN_GDD.md` (Son güncelleme: the later one, 11:05; history lines from both sides in time order), `WORKLOG.md` and `CURRENT_STATE.md` (both sides' entries kept; WORKLOG in time order), three TMP font atlases (Caveat Brush, PT Mono, VT323 SDF: theirs, our side was only Editor atlas drift), project index (rebuilt). `IntroDirector.cs` and `M_ControlsPoster.mat` merged by git without conflict (our `Active` kept beside their Space-hold skip).
 - Checks: no-data-loss script: every line either side added since fe3b6b15 is in the merge (0 lost; generated files excluded); recompile 0 errors. Not tested: Play Mode after the merge, two players.
 - Status: committed; pushed
+
+### 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the floor; events one at a time with a minute's calm; sirens 30 % quieter
+- **Asked (user):** in the online build, during the Morse lesson a "!" and a light were on the floor: find and fix. Events come back to back (torpedo, power cut, helm at once): after a ship problem no new one for 1 minute (not the tutorial); torpedo is an event too. Then: all sirens (torpedo, oxygen, …) 30 % quieter.
+- Helpers: `unity:unity-cli` (Editor recompile and checks); no agent fit a three-line fix of this size (`mirror-netcode` rules followed: server-only gate).
+- Cause of the floor mark: `TutorialSetup` re-run in commit a433eb3 ran with MainMenu open, so `ClusterCentreOffset("Morse_Chalk_Chart")` found nothing and wrote `aimOffset` (0,0,0). The chart's pivot is the world origin (on the floor), so the spotlight aimed at the floor. The tutorial "!" (`DangerMarkersHUD`) used the target's pivot and never the aim offset, so it sat on the floor too.
+- `Assets/Settings/Gameplay/TutorialConfig.asset` › SonarCode step › spot `Morse_Chalk_Chart` › `aimOffset` (0, 0, 0) → (-2.054, 1.101, 2.630) (the value from 319c380; recomputed live in the Editor: identical).
+- `Assets/Scripts/UI/DangerMarkersHUD.cs`: lesson marks go to target position + the spot's `aimOffset` (where the light aims), not the pivot.
+- Cause of the pile-ups (no build log on this machine; from the code): after the tutorial every overdue timer queued and each started 15–35 s after the last one was fixed; detection-height punishments broke the helm wiring, then the power (short circuit), then the sonar every 10 s without asking the gate.
+- `Assets/Scenes/SampleScene.unity` › MandatoryEventDirector › MandatoryEventDirector › `calmMinSeconds` 15 → 60, `calmMaxSeconds` 35 → 75 (code defaults in `MandatoryEventDirector.cs` changed the same). `minGapSeconds` stays 60.
+- `Assets/Scripts/Submarine/DetectionAlert.cs`: stages 1–2 (module breaks) wait for `MandatoryEventDirector.CanBegin("detection")`; the stage does not advance until allowed. Torpedo waves were already gated. The wrong-wire short circuit is unchanged (cuts the power at once).
+- Sirens ×0.7: `Assets/Settings/Gameplay/OxygenConfig.asset` › `sirenVolume` 0.55 → 0.385 (+ code defaults in `OxygenConfig.cs`, `OxygenAudio.cs`); `TorpedoSound.cs` WaveAlert 0.75/0.18 → 0.525/0.126; `CrosshairHUD.cs` `warningVolume` 0.16 → 0.112 (runtime-made, no serialized copy).
+- Docs: `MAIN_GDD.md` (Zorunlu eventler, Tespit yüksekliği, oksijen alarmı, Son güncelleme, history), `CURRENT_STATE.md`. Prefabs, physics, ProjectSettings, packages: none.
+- Checks: recompile 0 errors; Editor: config aim (-2.054, 1.101, 2.630), chart pivot (0,0,0), live cluster offset equal; director 60 / 60–75; oxygen siren 0.385. Not tested: Play Mode (marker at the Morse lesson, event spacing over a long run), by ear, a new build, two players online.
+- Status: uncommitted
+
+### 2026-11-29 11:19 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Calm after an event: about 45 s
+- **Asked (user):** the 60–75 s calm after an event is a bit much; make it 45 s on average.
+- `Assets/Scenes/SampleScene.unity` › MandatoryEventDirector › MandatoryEventDirector › `calmMinSeconds` 60 → 40, `calmMaxSeconds` 75 → 50 (code defaults in `MandatoryEventDirector.cs` the same). `minGapSeconds` stays 60 (between starts).
+- Docs: `MAIN_GDD.md` (Zorunlu eventler, Son güncelleme, history), `CURRENT_STATE.md`. Prefabs, physics, ProjectSettings: none.
+- Checks: recompile 0 errors; Editor reads gap 60, calm 40–50. Not tested: Play Mode, a build.
+- Status: uncommitted

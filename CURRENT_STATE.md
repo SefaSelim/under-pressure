@@ -523,7 +523,7 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 
 ## 2026-11-29 02:21 (UTC+3) — Event spacing, torpedo rate, brief warnings
 
-- No mandatory event starts while another is running (power out, wire fault, torpedo wave); after it ends a random 15–35 s calm, plus the old 60 s between starts. Each event's own timer is unchanged.
+- No mandatory event starts while another is running (power out, wire fault, torpedo wave); after it ends a random 40–50 s calm (about 45 s on average; was 15–35, then 60–75, user 2026-11-29), plus the old 60 s between starts. Detection-height module breaks (`DetectionAlert`) also wait for the gate now (event id `detection`); the wrong-wire short circuit still cuts the power at once. Each event's own timer is unchanged.
 - The American submarine fires every 45 s (was 30).
 - The red top-of-screen warning shows once for 2 s with one quiet beep per new stage.
 

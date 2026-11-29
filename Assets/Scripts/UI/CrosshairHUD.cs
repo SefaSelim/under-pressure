@@ -201,7 +201,7 @@ namespace UnderPressure.UI
         [Tooltip("How long a red warning stays on screen when it appears, seconds.")]
         public float warningShowSeconds = 2f;
         [Tooltip("Warning beep volume (one beep per warning).")]
-        [Range(0f, 1f)] public float warningVolume = 0.16f;
+        [Range(0f, 1f)] public float warningVolume = 0.112f;   // sirens 30 % quieter (user 2026-11-29; was 0.16)
         string warningWanted = string.Empty;
         float warningUntil;
 

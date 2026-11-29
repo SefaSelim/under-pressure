@@ -94,7 +94,7 @@ namespace UnderPressure.Torpedo
                 case Cue.Blip: One(scopeSrc, blip, 0.35f * volume, 1f); break;
                 case Cue.BlipHot: One(scopeSrc, blipHot, 0.5f * volume, 1f); break;
                 case Cue.EnemyLaunch: One(scopeSrc, enemyLaunch, 0.8f * volume, pitch); break;
-                case Cue.WaveAlert: One(scopeSrc, alert, 0.75f * volume, 1f); One(flat, alert, 0.18f * volume, 1f); break;
+                case Cue.WaveAlert: One(scopeSrc, alert, 0.525f * volume, 1f); One(flat, alert, 0.126f * volume, 1f); break;   // sirens 30 % quieter (user 2026-11-29; was 0.75 / 0.18)
                 case Cue.HomingPing: One(flat, homing, 0.28f * volume, 1f); One(scopeSrc, homing, 0.35f * volume, 1f); break;
                 case Cue.DistantBoom: One(flat, boom, 0.8f * volume, pitch); break;
                 case Cue.KillChirp: One(scopeSrc, chirp, 0.7f * volume, 1f); break;

@@ -58,7 +58,9 @@ namespace UnderPressure.UI
         Transform torpedoAt, radioAt;
         float nextFind;
         int tutorialStepCached = -2;
-        readonly List<Transform> lessonTargets = new List<Transform>();
+        // The lesson's spotlight targets with their aim offsets (world, as the spotlight uses them): a pivot can sit far from
+        // what it names (the Morse chart's pivot is on the floor), so the mark goes where the light aims.
+        readonly List<(Transform t, Vector3 aim)> lessonTargets = new List<(Transform, Vector3)>();
 
         public static DangerMarkersHUD Create(Transform canvasRoot)
         {
@@ -202,11 +204,11 @@ namespace UnderPressure.UI
                         foreach (Tutorial.TutorialConfig.Spot s in st.spots)
                         {
                             GameObject g = s != null && !string.IsNullOrEmpty(s.target) ? GameObject.Find(s.target) : null;
-                            if (g != null) lessonTargets.Add(g.transform);
+                            if (g != null) lessonTargets.Add((g.transform, s.aimOffset));
                         }
                 }
-                foreach (Transform t in lessonTargets)
-                    if (t != null) wants.Add(new Want { pos = t.position, red = false });
+                foreach ((Transform t, Vector3 aim) in lessonTargets)
+                    if (t != null) wants.Add(new Want { pos = t.position + aim, red = false });
                 return;
             }
             tutorialStepCached = -2;

@@ -215,7 +215,7 @@ namespace UnderPressure.Oxygen
         {
             if (!ready)
                 return;
-            float v = cfg != null ? cfg.sirenVolume : 0.55f;
+            float v = cfg != null ? cfg.sirenVolume : 0.385f;
             float k = 1f - Mathf.Exp(-dt * 9f);
             sirenSlow.volume += ((tier == 1 ? v : 0f) - sirenSlow.volume) * k;
             sirenFast.volume += ((tier == 2 ? v * 1.1f : 0f) - sirenFast.volume) * k;

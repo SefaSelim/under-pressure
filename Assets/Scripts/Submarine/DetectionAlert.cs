@@ -10,7 +10,7 @@ namespace UnderPressure.SubmarineSystems
     /// Detection height (MAIN_GDD: Sürüş › Tespit yüksekliği, user decision 2026-11-28): above
     /// <see cref="SubmarineDriveSettings.detectionDepth"/> the boat can be heard from the surface, and staying there is
     /// punished harder and harder to force the crew back down:
-    /// stage 1 (at once): a module breaks; stage 2 (+10 s still high): another module breaks; stage 3 (+10 s): a volley of
+    /// stage 1 (at once, or as soon as the mandatory-event gap allows): a module breaks; stage 2 (+10 s still high): another module breaks; stage 3 (+10 s): a volley of
     /// 4–5 torpedoes is fired; stage 4 and on (every further 10 s): 7–8 torpedoes. Going below the height resets it.
     /// Modules broken, in order of what is not already broken: the helm wiring, the power (short circuit), the sonar
     /// (its code changes and it locks). Torpedoes do not exist in the game yet: <see cref="TorpedoVolley"/> is raised
@@ -53,23 +53,23 @@ namespace UnderPressure.SubmarineSystems
                 return;
             }
             highFor += Time.deltaTime;
-            if (stage == 0)
-            {
-                Step(s);
+            if ((stage == 0 || highFor >= nextStepAt) && Step(s))
                 nextStepAt = highFor + s.detectionEscalateEvery;
-            }
-            else if (highFor >= nextStepAt)
-            {
-                Step(s);
-                nextStepAt = highFor + s.detectionEscalateEvery;
-            }
         }
 
-        void Step(SubmarineDriveSettings s)
+        const string DetectionEventId = "detection";
+
+        /// <summary>Advances one stage; returns false when the module break must wait for the mandatory-event gap.</summary>
+        bool Step(SubmarineDriveSettings s)
         {
             int next = stage + 1;
             if (next <= 2)
             {
+                // A broken module is a ship problem like any other (user, 2026-11-29: no new problem within a minute
+                // of the last one, and none while one is running): it waits for the mandatory-event gap; the stage
+                // does not advance until it may, so the punishment comes in turn instead of on top of other events.
+                if (!Events.MandatoryEventDirector.CanBegin(DetectionEventId))
+                    return false;
                 string broke = BreakModule();
                 Debug.Log($"[Detection] stage {next}: {broke}");
             }
@@ -82,6 +82,7 @@ namespace UnderPressure.SubmarineSystems
                 TorpedoVolley?.Invoke(count);
             }
             stage = next;
+            return true;
         }
 
         /// <summary>Breaks the first module that is not already broken; returns what broke.</summary>

@@ -29,8 +29,8 @@ namespace UnderPressure.Tutorial
         TutorialRadio radio;
         // One light per spot of the current lesson (pooled); none during the opening.
         readonly System.Collections.Generic.List<Light> spots = new System.Collections.Generic.List<Light>();
-        readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp)> targets =
-            new System.Collections.Generic.List<(Transform, Vector3, Vector3)>();
+        readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp, float angle)> targets =
+            new System.Collections.Generic.List<(Transform, Vector3, Vector3, float)>();
         float spotLevel;
         bool darkened, ended;
         int shownStep = -2;
@@ -224,6 +224,8 @@ namespace UnderPressure.Tutorial
                 Vector3 aim = targets[i].t.position + targets[i].aim;
                 Vector3 from = aim + targets[i].lamp;
                 l.transform.SetPositionAndRotation(from, Quaternion.LookRotation(aim - from));
+                l.spotAngle = targets[i].angle;
+                l.innerSpotAngle = targets[i].angle * 0.55f;
             }
 
             ShowPage();
@@ -243,7 +245,7 @@ namespace UnderPressure.Tutorial
                 foreach (TutorialConfig.Spot sp in s.spots)
                 {
                     GameObject t = sp != null ? GameObject.Find(sp.target) : null;
-                    if (t != null) targets.Add((t.transform, sp.aimOffset, sp.lampOffset));
+                    if (t != null) targets.Add((t.transform, sp.aimOffset, sp.lampOffset, sp.angle > 0f ? sp.angle : config.spotAngle));
                     else if (sp != null) Debug.LogWarning("[Tutorial] spotlight target not found: " + sp.target);
                 }
             }

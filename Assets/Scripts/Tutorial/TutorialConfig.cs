@@ -25,6 +25,8 @@ namespace UnderPressure.Tutorial
             public Vector3 aimOffset;
             [Tooltip("Where the light hangs, from the aim point, metres (clear of the console and walls).")]
             public Vector3 lampOffset = new Vector3(0f, 1.5f, 0f);
+            [Tooltip("This light's cone, degrees; 0 = the shared spotAngle (a big target such as the Morse chart gets a wider one).")]
+            public float angle;
         }
 
         [System.Serializable]

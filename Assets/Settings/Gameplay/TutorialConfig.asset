@@ -28,6 +28,7 @@ MonoBehaviour:
     - target: Radio_Pressed_Case
       aimOffset: {x: 0.25, y: 0, z: -0.05}
       lampOffset: {x: 1.1, y: 1.3, z: -0.4}
+      angle: 0
     outlines:
     - Radio_Knob_Left_Pivot
     - Radio_Knob_Right_Pivot
@@ -42,12 +43,15 @@ MonoBehaviour:
     - target: Radio_Pressed_Case
       aimOffset: {x: 0.25, y: 0, z: -0.05}
       lampOffset: {x: 1.1, y: 1.3, z: -0.4}
+      angle: 0
     - target: Screen_Sonar_Code
       aimOffset: {x: 0.05, y: -0.12, z: -0.2}
       lampOffset: {x: 1.1, y: 1.3, z: -0.3}
+      angle: 0
     - target: Morse_Chalk_Chart
-      aimOffset: {x: -1.0088888, y: 1.1410272, z: -0.57290345}
-      lampOffset: {x: 1.4, y: 1.2, z: -0.2}
+      aimOffset: {x: -2.0540001, y: 1.1010273, z: 2.630011}
+      lampOffset: {x: 1.6, y: 0.15, z: 0}
+      angle: 70
     outlines:
     - Keyboard_Key_*_Pivot
     intro: TUT_M0
@@ -60,9 +64,11 @@ MonoBehaviour:
     - target: Listening_Contact_CRT_Display_Layers
       aimOffset: {x: 0, y: 0.03, z: 0.1}
       lampOffset: {x: 1.1, y: 1.2, z: -0.3}
+      angle: 0
     - target: Helm_Torpedo_Joystick
       aimOffset: {x: 0, y: 0.02, z: -0.02}
       lampOffset: {x: -0.2, y: 0.95, z: -1.4}
+      angle: 0
     outlines:
     - Torpedo_Joystick_Grip
     - Torpedo_Fire_Button
@@ -76,6 +82,7 @@ MonoBehaviour:
     - target: Helm_Bakelite_Wheel_Rim
       aimOffset: {x: 0, y: 0, z: 0}
       lampOffset: {x: 0.1, y: 1, z: -1.5}
+      angle: 0
     outlines:
     - Helm_Bakelite_Wheel_Rim
     - Helm_Wheel_*
@@ -87,9 +94,11 @@ MonoBehaviour:
     - target: WireCabinetStation
       aimOffset: {x: 0, y: 0.1, z: -0.3}
       lampOffset: {x: 0.2, y: 0.9, z: -1.7}
+      angle: 0
     - target: Wire_Note_Paper
       aimOffset: {x: 0, y: -0.000000059604645, z: -0.0010001659}
       lampOffset: {x: -0.15, y: 0.85, z: -1.5}
+      angle: 0
     outlines:
     - Wire_Plug_*_Pivot
     intro: TUT_W0
@@ -102,6 +111,7 @@ MonoBehaviour:
     - target: PowerFuseStation
       aimOffset: {x: 0, y: 0, z: 0}
       lampOffset: {x: -1.1, y: 0.95, z: 0.9}
+      angle: 0
     outlines:
     - Fuse_Door_Pivot
     - Fuse_Switch_*_Pivot
@@ -115,6 +125,7 @@ MonoBehaviour:
     - target: OxygenPressureStation
       aimOffset: {x: 0, y: 0.4, z: 0.3}
       lampOffset: {x: -1.4, y: 1.4, z: -0.2}
+      angle: 0
     outlines:
     - Oxygen_Release_A_Pivot
     - Oxygen_Release_B_Pivot
@@ -128,6 +139,7 @@ MonoBehaviour:
     - target: Aft_Hatch_Handwheel_Pivot
       aimOffset: {x: 0, y: 0.05, z: 0}
       lampOffset: {x: 0.3, y: 1, z: 1.5}
+      angle: 0
     outlines:
     - Aft_Hatch_Handwheel_Pivot
     - Volume_Wheel_*
@@ -138,6 +150,7 @@ MonoBehaviour:
     - target: Crew_Button
       aimOffset: {x: 0, y: -0.03, z: 0}
       lampOffset: {x: 0.25, y: 0.95, z: 1.4}
+      angle: 0
     outlines:
     - Crew_Button_Cap
     - Crew_Button_Bezel

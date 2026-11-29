@@ -1923,3 +1923,14 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks (Play Mode, host): victory (surfaced): WIN_00 window 10.80–12.87 s, sampled playing 0.09 s in at 10.87 s; WIN_01 14.00–16.60 s, 0.49 s in at 14.47 s. Defeat (sunk): LOS_00 19.80–21.73 s; LOS_02 24.40–25.84 s, 0.81 s in at 25.19 s; LOS_01 linked, 22.00–23.96 s (between samples). Subtitle windows = clip lengths. No "no recording" log, 0 console errors. Not tested: two players, a build.
 - Status: committed
 
+
+### 2026-11-29 10:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: Morse chart spotlight centred and widened
+- **Asked (user):** the Morse lesson's light falls a little to one side; centre it and make sure it covers the whole chart, widen it if needed.
+- Helpers: `unity:unity-cli` (Editor); no agent fits a one-light fix.
+- Cause: the aim point came from the bounds of every renderer under `Morse_Chalk_Chart`, and one chalk word, `Chalk_Group_3_Text (1)`, sits on the aft door at (−0.03, 1.18, −4.14), so the "centre" was (−1.01, 1.10, −0.49) instead of the chart's (−2.05, 1.10, 2.63). Also the lamp hung high, and a slanted light is brightest level with the lamp, so the top rows were lit and V–Z sat in the dim edge. (The chalk word on the door was left where it is.)
+- `Assets/Scripts/Tutorial/TutorialConfig.cs`: `Spot` + `angle` (0 = the shared `spotAngle` 42°).
+- `Assets/Scripts/Tutorial/TutorialPresenter.cs`: each lesson light takes its spot's own cone (inner = 0.55 × angle).
+- `Assets/Scripts/Editor/TutorialSetup.cs`: new `ClusterCentreOffset` (bounds of the renderers within 1.5 m of their median); Morse chart spot aim = chart cluster centre (−2.054, 1.101, 2.630), lamp offset (1.4, 1.2, −0.2) → (1.6, 0.15, 0) (straight in front, level with the chart), cone 42° → 70°. The other two Morse lights (radio, sonar) unchanged.
+- `Assets/Settings/Gameplay/TutorialConfig.asset`: re-filled by *Under Pressure/Setup/Tutorial*. Scene: setup re-saved SampleScene, no change. Prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, Morse lesson): the light's ray hits the wall at (−2.01, 1.00, 2.63); renders from the cabin and from the helm side show the whole chart (E/T to R–W, A to Z) in the bright pool, centred; 0 compile errors.
+- Status: committed

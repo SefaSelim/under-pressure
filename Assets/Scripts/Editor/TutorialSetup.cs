@@ -62,7 +62,9 @@ namespace UnderPressure.EditorTools
                 Outline(Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
-                    Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart") + new Vector3(0f, 0.04f, -0.08f), new Vector3(1.4f, 1.2f, -0.2f))),   // a little toward the E/T column
+                    // centred on the chart's letters on the wall (a stray chalk word elsewhere is left out), straight in front
+                    // of it, with a wider cone so the whole chart is in the bright part (user, 2026-11-29: it fell to one side)
+                    Spot("Morse_Chalk_Chart", ClusterCentreOffset("Morse_Chalk_Chart"), new Vector3(1.6f, 0.15f, 0f), 70f)),   // at the chart's height: a slanted light is brightest level with the lamp
                     "Keyboard_Key_*_Pivot"),
                 // 3. Torpedo (the sonar is open now): the contact screen and the joystick module; one American submarine
                 //    comes (it fires, but cannot hurt the boat in the tutorial). Four lines: intro and three hints.
@@ -250,8 +252,32 @@ namespace UnderPressure.EditorTools
             return b.center - go.transform.position;
         }
 
-        static TutorialConfig.Spot Spot(string target, Vector3 aim, Vector3 lamp) =>
-            new TutorialConfig.Spot { target = target, aimOffset = aim, lampOffset = lamp };
+        static TutorialConfig.Spot Spot(string target, Vector3 aim, Vector3 lamp, float angle = 0f) =>
+            new TutorialConfig.Spot { target = target, aimOffset = aim, lampOffset = lamp, angle = angle };
+
+        /// <summary>
+        /// Like <see cref="CentreOffset"/>, but only over the renderers within 1.5 m of their median position, so one piece
+        /// that wandered elsewhere (a chalk word copied onto the aft door) does not pull the light off the main group.
+        /// </summary>
+        static Vector3 ClusterCentreOffset(string name)
+        {
+            GameObject go = GameObject.Find(name);
+            if (go == null) return Vector3.zero;
+            Renderer[] rs = go.GetComponentsInChildren<Renderer>();
+            if (rs.Length == 0) return Vector3.zero;
+            float[] xs = new float[rs.Length], ys = new float[rs.Length], zs = new float[rs.Length];
+            for (int i = 0; i < rs.Length; i++) { Vector3 c = rs[i].bounds.center; xs[i] = c.x; ys[i] = c.y; zs[i] = c.z; }
+            System.Array.Sort(xs); System.Array.Sort(ys); System.Array.Sort(zs);
+            var median = new Vector3(xs[rs.Length / 2], ys[rs.Length / 2], zs[rs.Length / 2]);
+            bool any = false;
+            Bounds b = default;
+            foreach (Renderer r in rs)
+            {
+                if (Vector3.Distance(r.bounds.center, median) > 1.5f) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            }
+            return (any ? b.center : median) - go.transform.position;
+        }
 
         static string EnsureSceneObjects(TutorialConfig cfg)
         {

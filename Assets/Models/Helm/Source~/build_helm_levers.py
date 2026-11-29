@@ -193,7 +193,7 @@ def lever(name, x, notched):
     else:
         for k, (word, a) in enumerate((("DAL", MAX_ANGLE * 0.68), ("DÜZ", 0.0), ("ÇIK", -MAX_ANGLE * 0.68))):
             text_mesh(word, root, name + "_Scale_" + str(k), (-0.060, slot_y(a), sz + 0.0002), 0.0088)   # ASCII object names
-    text_mesh(("SKOR · HIZ" if notched else "DIFF · DERİNLİK"), root, name + "_Name", (PLATE_X, 0.106, sz + 0.0002), 0.0100)
+    text_mesh(("SPEED · HIZ" if notched else "TRIM · DERİNLİK"), root, name + "_Name", (PLATE_X, 0.106, sz + 0.0002), 0.0100)
     return root
 
 

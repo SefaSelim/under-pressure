@@ -614,7 +614,7 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 ## 2026-11-29 05:08 (UTC+3) — Victory finale "Güvenli sular"
 - When the boat surfaces at the exit (`SubmarineDrive.surfaced`), every peer plays a 26 s in-engine finale in the opening's style (`OutroDirector` on scene object `Outro`, config `Assets/Settings/Gameplay/OutroConfig.asset`, rebuilt by *Under Pressure/Setup/Outro*): the water line at a leaden dawn (wave-mesh sea and dawn sky shaders, runoff and spray), the strap and buckle on the American sonar (DOF), the two stand-in comrades while the opening's handler speaks twice on the radio, the boat on an empty sea, then the black PROJECT SILENT card, which stays on screen (no menu yet; quit by closing the window).
 - The run ends with it: the server holds forced events and stops the oxygen and torpedo stations (no restart); each peer's input, HUD, other cameras, player bodies and game effect sounds (mixer `SfxVolume` −80) are put away; Tab-hold / Space / Enter / Esc skip to the card.
-- Radio lines VO_12 / VO_13 are not recorded: their subtitles show alone at 10.8 s and 14.0 s. Drop the WAVs in `Assets/Audio/Outro/Voice/` and run the setup menu.
+- Radio lines recorded (2026-11-29): WIN_00 at 10.8 s and WIN_01 at 14.0 s, each subtitle shown for its clip's length.
 - Tested on the host in Play Mode (real surfacing trigger, frames captured, card held 90 s). Not tested: two players, late join, a build, listening by ear.
 
 ## 2026-11-29 06:11 (UTC+3) — Finale: water on the lens
@@ -638,3 +638,15 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - `GameMusic` (Assets/Scripts/Audio) plays the team's "Sovyet Chill Edit 1" through the run on the Music channel at 0.30, made by the local player next to `CabinAmbience` (`PlayerAvatar.OnStartLocalPlayer`). Held (silent) while `IntroDirector.Active` (new static), `OutroDirector.Playing`, `DefeatDirector.Pending` or `EndingRun.Any`; fade in 6 s (squared curve), out 2.5 s. Config `Resources/Audio/UP_GameMusic.asset` (`GameMusicConfig`).
 - Loop: source analysed offline (132 BPM, the 96-beat section repeats); the head `game_theme_intro.wav` (0–6.776 s, 298 834 samples) plays once, then `game_theme_loop.wav` (6.776–72.236 s = 144 beats, 65.455 s; the last beat equal-power crossfaded into the beat before the loop start, seam aligned −4.67 ms by cross-correlation) is `PlayScheduled` right after it on the DSP clock and loops (Vorbis q0.7, compressed in memory). Seam band difference 0.38 vs 0.61 for ordinary neighbouring windows inside the track.
 - Checked in Play Mode (host, from the menu): silent through the opening; head → loop handover without a gap; loop wrap at 65.45 s with no drift; victory film → volume 0; 0 console errors. Not checked: by ear, the defeat film path, a client peer, a build.
+
+## 2026-11-29: tutorial invite lesson
+- The tutorial has 9 lessons; the last one (after the exit valves) plays INV_00 and points at the green EKİP button on the aft door: spotlight, blinking outline on its parts, the cap pulses brighter. Info only: the tutorial ends when the line ends. The button (and F2) open the crew terminal at any time.
+- Not tested: outline blink in the real game view, two players over Steam.
+
+## 2026-11-29: ending radio lines recorded
+- Victory finale plays WIN_00 (10.80–12.87 s) and WIN_01 (14.00–16.60 s); the defeat plays LOS_00 (19.80–21.73 s), LOS_01 (22.00–23.96 s), LOS_02 (24.40–25.84 s). Subtitles start with each clip and fade after it (the windows follow the real clip lengths).
+- Not tested: two players, a real build.
+
+## 2026-11-29: tutorial starts alone, invite lesson first
+- The tutorial starts ~3 s after the first player is in the cabin (it used to wait for two, so a lone host's release build never started it). Lesson 1 is the invite (green EKİP button); it holds until the second player is aboard, and skipping is refused meanwhile (red "İKİNCİ OYUNCU BEKLENİYOR" bottom right).
+- Not tested: a real Steam friend joining mid-lesson, a fresh build.

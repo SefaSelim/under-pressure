@@ -40,6 +40,7 @@ harsher and more explicit than the last (the third explains everything, fed up).
 | DUM_00 | helm: start | Direksiyonu tutup sağa ve sola çevirebilirsin. Vatana dönüş yolu zorludur hele ki denizin dibinde. Kayalıklara dikkat et. |
 | DUM_01 | helm: hint | Hadi yoldaş acele et! Direksiyonu tut ve kayalıkların arasından vatanına dön! |
 | EXT_00 | exit and volume valves (info only) | Yoldaş, bu kapıdaki vanalardan ses efektlerinizi kendinize göre ayarlayabilirsiniz. Ortadaki vanaya ise dikkat edin, oyundan çıkıp da vatanınıza dönmemeyi aklınızdan bile geçirmeyin! |
+| INV_00 | invite: the green crew button (info only) | İşte burdan da diğer yoldaşınızı davet edebiliyosunuz. Deneyin tuşa basın! |
 | TUT_99 | the end, the signal breaks up | Hazırsınız. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullanıyorlar. Buradan sonra yalnızsınız, yoldaşlar. Sizi evde bekl... |
 
 ## Recorded in parts (subtitle pages change exactly here)

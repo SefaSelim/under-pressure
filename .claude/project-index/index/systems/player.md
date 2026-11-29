@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `fe3b6b158d` (2026-11-29).
+Index of commit `21f2b05093` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -23,8 +23,8 @@ What each player looks like. The local player sees no limbs of their own (the fu
 - uses: CabinAmbience, CharacterShadowLight, CrosshairHUD, GameMusic, GameSettings, PlayerCrouchPose, PlayerFootsteps, PlayerMotor, PlayerPeriscopePose, SubmarineDrive, ViewKick
 - used by: CrewVerify, PeriscopePresenter, PlayerInteractor, StationInteractor · tools/tests: 1
 - placed: prefabs Player
-- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1468 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
+- docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:477 2026-11-28 — Periscope (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:637 2026-11-29 10:44 (UTC+3) — In-game music
+- worklog: WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut
 - last commit: 2026-11-29
 
 ### PlayerCrouchPose — `Assets/Scripts/Player/PlayerCrouchPose.cs` (94 l, ~1206 tok, rank 0.9)
@@ -46,7 +46,7 @@ Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the whe
 - worklog: WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular"
 - last commit: 2026-11-29
 
-### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 3.4)
+### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 3.3)
 Turns the character's head and upper body toward where the player looks (yaw from the body, pitch from pitch), through the Humanoid look-at IK. Sits on the Body (next to the Animator); the Animator layer needs IK Pass on.
 - types: PlayerLookIK (MonoBehaviour) · ns UnderPressure.Player
 - authority: presentation

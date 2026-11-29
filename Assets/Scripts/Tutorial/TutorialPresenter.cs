@@ -13,7 +13,7 @@ namespace UnderPressure.Tutorial
     /// falls on the puzzle being taught (none during the opening), the radio speaks each line (with a
     /// Turkish subtitle at the bottom of the screen), and at the end the radio cuts out and the lights come back.
     /// The things the crew must use in the current lesson blink with a soft white outline (QuickOutline), and any
-    /// player can hold Tab to skip the tutorial for everyone.
+    /// player can hold Space to skip the tutorial for everyone.
     /// </summary>
     /// <remarks>
     /// Reads the director's SyncVars and events only; no gameplay. The fuse lesson's real power cut and repair also
@@ -29,8 +29,8 @@ namespace UnderPressure.Tutorial
         TutorialRadio radio;
         // One light per spot of the current lesson (pooled); none during the opening.
         readonly System.Collections.Generic.List<Light> spots = new System.Collections.Generic.List<Light>();
-        readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp)> targets =
-            new System.Collections.Generic.List<(Transform, Vector3, Vector3)>();
+        readonly System.Collections.Generic.List<(Transform t, Vector3 aim, Vector3 lamp, float angle)> targets =
+            new System.Collections.Generic.List<(Transform, Vector3, Vector3, float)>();
         float spotLevel;
         bool darkened, ended;
         int shownStep = -2;
@@ -224,6 +224,8 @@ namespace UnderPressure.Tutorial
                 Vector3 aim = targets[i].t.position + targets[i].aim;
                 Vector3 from = aim + targets[i].lamp;
                 l.transform.SetPositionAndRotation(from, Quaternion.LookRotation(aim - from));
+                l.spotAngle = targets[i].angle;
+                l.innerSpotAngle = targets[i].angle * 0.55f;
             }
 
             ShowPage();
@@ -243,7 +245,7 @@ namespace UnderPressure.Tutorial
                 foreach (TutorialConfig.Spot sp in s.spots)
                 {
                     GameObject t = sp != null ? GameObject.Find(sp.target) : null;
-                    if (t != null) targets.Add((t.transform, sp.aimOffset, sp.lampOffset));
+                    if (t != null) targets.Add((t.transform, sp.aimOffset, sp.lampOffset, sp.angle > 0f ? sp.angle : config.spotAngle));
                     else if (sp != null) Debug.LogWarning("[Tutorial] spotlight target not found: " + sp.target);
                 }
             }
@@ -324,38 +326,50 @@ namespace UnderPressure.Tutorial
             return System.Text.RegularExpressions.Regex.IsMatch(name, rx);
         }
 
-        // ------------------------------------------------------------------ skip (hold Tab)
+        // ------------------------------------------------------------------ skip (hold Space)
 
         TextMeshProUGUI skipText;
         Image skipFill;
         float skipHeld;
         bool skipSent;
+        float waitingShownUntil;
 
         void UpdateSkip()
         {
             bool can = !director.finished && !ended && !skipSent;
             bool focused = Application.isFocused && !UnderPressure.Multiplayer.InviteOverlay.IsOpen;
             Keyboard kb = Keyboard.current;
-            bool held = can && focused && kb != null && kb.tabKey.isPressed;
-            skipHeld = held ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
+            bool held = can && focused && kb != null && kb.spaceKey.isPressed;   // was Tab (user, 2026-11-29)
+            // Alone: no skipping; trying shows a red "second player awaited" for a moment (user, 2026-11-29).
+            bool alone = director.WaitingForCrew;
+            if (held && alone) waitingShownUntil = Time.unscaledTime + 2f;
+            bool showWaiting = can && Time.unscaledTime < waitingShownUntil;
+            skipHeld = held && !alone ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
             float need = Mathf.Max(0.1f, config.skipHoldSeconds);
-            if (held && skipHeld >= need)
+            if (held && !alone && skipHeld >= need)
             {
                 skipSent = true;
                 if (Mirror.NetworkClient.active) director.CmdSkip();
             }
             if (skipText != null)
             {
-                float a = can ? (held ? 1f : 0.55f) : 0f;
+                string want = showWaiting ? config.waitingForCrewText : config.skipHint;
+                if (skipText.text != want)
+                {
+                    skipText.text = want;
+                    skipText.color = showWaiting ? config.waitingForCrewColor : SkipGrey;
+                    if (showWaiting) skipText.alpha = 1f;
+                }
+                float a = can ? (held || showWaiting ? 1f : 0.55f) : 0f;
                 skipText.alpha = Mathf.MoveTowards(skipText.alpha, a, Time.unscaledDeltaTime * 4f);
                 if (skipFill != null)
                 {
                     skipFill.rectTransform.sizeDelta = new Vector2(SkipBarWidth * Mathf.Clamp01(skipHeld / need), 5f);
                     Color fc = skipFill.color;
-                    fc.a = skipText.alpha;
+                    fc.a = showWaiting ? 0f : skipText.alpha;
                     skipFill.color = fc;
                     Color tc = skipTrack.color;
-                    tc.a = skipText.alpha * 0.3f;
+                    tc.a = showWaiting ? 0f : skipText.alpha * 0.3f;
                     skipTrack.color = tc;
                 }
             }
@@ -368,8 +382,8 @@ namespace UnderPressure.Tutorial
             skipText = tgo.AddComponent<TextMeshProUGUI>();
             if (config.subtitleFont != null) skipText.font = config.subtitleFont;
             skipText.fontSize = 22f;
-            skipText.color = config.subtitleColor;
-            skipText.alignment = TextAlignmentOptions.TopRight;
+            skipText.color = SkipGrey;
+            skipText.alignment = TextAlignmentOptions.Center;
             skipText.textWrappingMode = TextWrappingModes.NoWrap;
             skipText.raycastTarget = false;
             skipText.outlineWidth = 0.18f;
@@ -377,9 +391,11 @@ namespace UnderPressure.Tutorial
             skipText.text = config.skipHint;
             skipText.alpha = 0f;
             var rt = skipText.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(-40f, -32f);
-            rt.sizeDelta = new Vector2(700f, 34f);
+            // bottom right, centred over its bar, greyish white (user, 2026-11-29: was Tab at the top right)
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(-280f, 34f);
+            rt.sizeDelta = new Vector2(480f, 30f);
 
             // Bar under the hint that fills while Tab is held: a dim track and a fill that grows from the left.
             // (A "Filled" Image does nothing without a sprite, so the fill's width is set instead.)
@@ -387,7 +403,8 @@ namespace UnderPressure.Tutorial
             skipFill = MakeBar(tgo.transform, "SkipFill", 0f);
         }
 
-        const float SkipBarWidth = 300f;
+        const float SkipBarWidth = 260f;
+        static readonly Color SkipGrey = new Color(0.80f, 0.82f, 0.84f, 1f);
         Image skipTrack;
 
         Image MakeBar(Transform parent, string name, float width)
@@ -396,11 +413,11 @@ namespace UnderPressure.Tutorial
             go.transform.SetParent(parent, false);
             var img = go.AddComponent<Image>();
             img.raycastTarget = false;
-            img.color = config.subtitleColor;
+            img.color = SkipGrey;
             var rt = img.rectTransform;
-            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);   // centred under the hint
             rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(-SkipBarWidth, -6f);
+            rt.anchoredPosition = new Vector2(-SkipBarWidth * 0.5f, -6f);
             rt.sizeDelta = new Vector2(width, 5f);
             return img;
         }

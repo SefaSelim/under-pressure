@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Tutorial.TutorialConfig
   playTutorial: 1
   playersToStart: 2
-  soloStartSeconds: 6
   startDelay: 3
   hintDelay: 20
   stepGap: 2.5
@@ -23,11 +22,25 @@ MonoBehaviour:
   oxygenCap: 85
   helmLessonWheel: 45
   steps:
+  - puzzle: 8
+    spots:
+    - target: Crew_Button
+      aimOffset: {x: 0, y: -0.03, z: 0}
+      lampOffset: {x: 0.25, y: 0.95, z: 1.4}
+      angle: 0
+    outlines:
+    - Crew_Button_Cap
+    - Crew_Button_Bezel
+    - Crew_Button_Base
+    - Crew_Button_Plate
+    intro: INV_00
+    hints: []
   - puzzle: 4
     spots:
     - target: Radio_Pressed_Case
       aimOffset: {x: 0.25, y: 0, z: -0.05}
       lampOffset: {x: 1.1, y: 1.3, z: -0.4}
+      angle: 0
     outlines:
     - Radio_Knob_Left_Pivot
     - Radio_Knob_Right_Pivot
@@ -42,12 +55,15 @@ MonoBehaviour:
     - target: Radio_Pressed_Case
       aimOffset: {x: 0.25, y: 0, z: -0.05}
       lampOffset: {x: 1.1, y: 1.3, z: -0.4}
+      angle: 0
     - target: Screen_Sonar_Code
       aimOffset: {x: 0.05, y: -0.12, z: -0.2}
       lampOffset: {x: 1.1, y: 1.3, z: -0.3}
+      angle: 0
     - target: Morse_Chalk_Chart
-      aimOffset: {x: -2.05, y: 1.14, z: 2.55}
-      lampOffset: {x: 1.4, y: 1.2, z: -0.2}
+      aimOffset: {x: 0, y: 0, z: 0}
+      lampOffset: {x: 1.6, y: 0.15, z: 0}
+      angle: 70
     outlines:
     - Keyboard_Key_*_Pivot
     intro: TUT_M0
@@ -60,9 +76,11 @@ MonoBehaviour:
     - target: Listening_Contact_CRT_Display_Layers
       aimOffset: {x: 0, y: 0.03, z: 0.1}
       lampOffset: {x: 1.1, y: 1.2, z: -0.3}
+      angle: 0
     - target: Helm_Torpedo_Joystick
       aimOffset: {x: 0, y: 0.02, z: -0.02}
       lampOffset: {x: -0.2, y: 0.95, z: -1.4}
+      angle: 0
     outlines:
     - Torpedo_Joystick_Grip
     - Torpedo_Fire_Button
@@ -76,6 +94,7 @@ MonoBehaviour:
     - target: Helm_Bakelite_Wheel_Rim
       aimOffset: {x: 0, y: 0, z: 0}
       lampOffset: {x: 0.1, y: 1, z: -1.5}
+      angle: 0
     outlines:
     - Helm_Bakelite_Wheel_Rim
     - Helm_Wheel_*
@@ -87,9 +106,11 @@ MonoBehaviour:
     - target: WireCabinetStation
       aimOffset: {x: 0, y: 0.1, z: -0.3}
       lampOffset: {x: 0.2, y: 0.9, z: -1.7}
+      angle: 0
     - target: Wire_Note_Paper
-      aimOffset: {x: 0, y: -0.000000059604645, z: -0.0010001659}
+      aimOffset: {x: 0, y: 0, z: 0}
       lampOffset: {x: -0.15, y: 0.85, z: -1.5}
+      angle: 0
     outlines:
     - Wire_Plug_*_Pivot
     intro: TUT_W0
@@ -102,6 +123,7 @@ MonoBehaviour:
     - target: PowerFuseStation
       aimOffset: {x: 0, y: 0, z: 0}
       lampOffset: {x: -1.1, y: 0.95, z: 0.9}
+      angle: 0
     outlines:
     - Fuse_Door_Pivot
     - Fuse_Switch_*_Pivot
@@ -115,6 +137,7 @@ MonoBehaviour:
     - target: OxygenPressureStation
       aimOffset: {x: 0, y: 0.4, z: 0.3}
       lampOffset: {x: -1.4, y: 1.4, z: -0.2}
+      angle: 0
     outlines:
     - Oxygen_Release_A_Pivot
     - Oxygen_Release_B_Pivot
@@ -128,6 +151,7 @@ MonoBehaviour:
     - target: Aft_Hatch_Handwheel_Pivot
       aimOffset: {x: 0, y: 0.05, z: 0}
       lampOffset: {x: 0.3, y: 1, z: 1.5}
+      angle: 0
     outlines:
     - Aft_Hatch_Handwheel_Pivot
     - Volume_Wheel_*
@@ -265,6 +289,10 @@ MonoBehaviour:
     subtitle: "Yolda\u015F, bu kap\u0131daki vanalardan ses efektlerinizi kendinize g\xF6re ayarlayabilirsiniz. Ortadaki vanaya ise dikkat edin, oyundan \xE7\u0131k\u0131p da vatan\u0131n\u0131za d\xF6nmemeyi akl\u0131n\u0131zdan bile ge\xE7irmeyin!"
     pageTimes:
     - 4.72
+  - id: INV_00
+    clip: {fileID: 8300000, guid: f8d867db88b431d4382767dfba6af754, type: 3}
+    subtitle: "\u0130\u015Fte burdan da di\u011Fer yolda\u015F\u0131n\u0131z\u0131 davet edebiliyosunuz. Deneyin tu\u015Fa bas\u0131n!"
+    pageTimes: []
   - id: TUT_99
     clip: {fileID: 8300000, guid: 37c04a2b0aaeab14383973a73039796b, type: 3}
     subtitle: "Haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z, yolda\u015Flar. Sizi evde bekl..."
@@ -283,7 +311,9 @@ MonoBehaviour:
   blinkPeriod: 1.2
   blinkMin: 0.2
   skipHoldSeconds: 2
-  skipHint: "TAB BASILI TUT  \xB7  E\u011E\u0130T\u0130M\u0130 ATLA"
+  skipHint: "SPACE BASILI TUT  \xB7  E\u011E\u0130T\u0130M\u0130 ATLA"
+  waitingForCrewText: "\u0130K\u0130NC\u0130 OYUNCU BEKLEN\u0130YOR"
+  waitingForCrewColor: {r: 0.92, g: 0.22, b: 0.18, a: 1}
   spotColor: {r: 1, g: 0.92, b: 0.78, a: 1}
   spotIntensity: 7
   spotAngle: 42

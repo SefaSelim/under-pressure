@@ -36,18 +36,18 @@ MonoBehaviour:
   metalScreech: {fileID: 8300000, guid: bcaca4eeef79e604593a8d32e10de44b, type: 3}
   steamHiss: {fileID: 8300000, guid: 47385aafe1a23b84089ae193a0821172, type: 3}
   voiceLines:
-  - id: VO_14
-    clip: {fileID: 0}
+  - id: LOS_00
+    clip: {fileID: 8300000, guid: 8269eeeb9e73be84fb16561407c311b5, type: 3}
     shot: 3
     offset: 0.8
     subtitle: "Cevap verin, yolda\u015Flar."
-  - id: VO_15
-    clip: {fileID: 0}
+  - id: LOS_01
+    clip: {fileID: 8300000, guid: 4e444792c35c7164d80c5cfca6e4cf05, type: 3}
     shot: 3
     offset: 3
     subtitle: Beni duyuyor musunuz?
-  - id: VO_16
-    clip: {fileID: 0}
+  - id: LOS_02
+    clip: {fileID: 8300000, guid: f0b59a72852f8004abc6ef1b40dc8de6, type: 3}
     shot: 3
     offset: 5.4
     subtitle: Vatan bekliyor.

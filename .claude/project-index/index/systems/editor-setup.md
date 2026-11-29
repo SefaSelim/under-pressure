@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `fe3b6b158d` (2026-11-29).
+Index of commit `21f2b05093` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-25 scripts, 0 networked, 6778 lines.
+26 scripts, 0 networked, 6984 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.8)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -86,12 +86,18 @@ Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 20
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 5.3)
+### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 5.3)
+Under Pressure/Setup/English Labels (user, 2026-11-29: the boat is American, so its own panels read English; the two Soviet radios on the desk keep their Russian).
+- types: EnglishLabelsSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/English Labels
+- worklog: WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
+
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 5.3)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | SYSTEM_MAP.md:169 2026-11-28 — Fuse panel hookup (for the programmer) | CURRENT_STATE.md:233 2026-11-28 — Handwritten notes in Caveat Brush; darker wire cabinet colours
-- worklog: WORKLOG.md:1307 2026-11-28 23:33 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Bigger fire button, slower Ameri | WORKLOG.md:1358 2026-11-29 00:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Crew handbook with an il | WORKLOG.md:1671 2026-11-29 05:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation: 
+- worklog: WORKLOG.md:1358 2026-11-29 00:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Crew handbook with an il | WORKLOG.md:1671 2026-11-29 05:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation:  | WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
 - last commit: 2026-11-28
 
 ### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (211 l, ~2617 tok, rank 0.8)
@@ -107,15 +113,15 @@ Under Pressure/Setup/Main Menu (MAIN_GDD › Ana menü): makes the menu's dynami
 - types: MainMenuSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Main Menu
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1882 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music
+- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music
 - last commit: 2026-11-29
 
-### OutroSetup — `Assets/Scripts/Editor/OutroSetup.cs` (261 l, ~3182 tok, rank 0.8)
+### OutroSetup — `Assets/Scripts/Editor/OutroSetup.cs` (285 l, ~3526 tok, rank 0.8)
 Repeatable setup for the victory finale "Güvenli sular" (MAIN_GDD › Zafer finali): the sea, sky, spray, strap and buckle materials, the config asset with its links and radio lines, and the scene object Outro with OutroDirector.
 - types: OutroSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Outro
 - docs: SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular"
-- worklog: WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of | WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not 
+- worklog: WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of | WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1916 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victo
 - last commit: 2026-11-29
 
 ### OxygenStationSetup — `Assets/Scripts/Editor/OxygenStationSetup.cs` (141 l, ~1661 tok, rank 0.8)
@@ -157,20 +163,20 @@ Writes steam_appid.txt (the app id from SteamSettings, 480 = Spacewar) next to a
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base
 - last commit: 2026-11-28
 
-### TorpedoStationSetup — `Assets/Scripts/Editor/TorpedoStationSetup.cs` (211 l, ~2976 tok, rank 0.8)
+### TorpedoStationSetup — `Assets/Scripts/Editor/TorpedoStationSetup.cs` (211 l, ~2990 tok, rank 0.8)
 Repeatable scene setup for the counter-torpedo station (MAIN_GDD › Karşı torpido): the config asset (shader, screen pictures, fonts), the networked TorpedoStation object at the helm's TORPEDA joystick (station, sonar scope present…
 - types: TorpedoStationSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Torpedo Station
 - docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick)
-- worklog: WORKLOG.md:1322 2026-11-29 00:04 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Torpedo battle in the sonar's ow | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
+- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
 - last commit: 2026-11-29
 
-### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (297 l, ~4252 tok, rank 0.8)
+### TutorialSetup — `Assets/Scripts/Editor/TutorialSetup.cs` (337 l, ~4932 tok, rank 0.8)
 When each subtitle page after the first should appear, seconds from the start of the voice: the length-based estimate moved to the nearest pause in the recording (quiet stretches of at least 0.15 s), so the text changes where the…
 - types: TutorialSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Tutorial
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial)
-- worklog: WORKLOG.md:1553 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Subtitles of the mul | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1687 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio
+- worklog: WORKLOG.md:1902 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: last lesson points at the  | WORKLOG.md:1927 2026-11-29 10:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: Morse chart spotlight cent | WORKLOG.md:1956 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson
 - last commit: 2026-11-29
 
 ### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 1.0)

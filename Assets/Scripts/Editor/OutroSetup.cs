@@ -33,18 +33,20 @@ namespace UnderPressure.EditorTools
         const string HullDir = "Assets/Audio/PS1/Hull/";
 
         // The defeat's radio (shot 4 "Cevap yok" starts at 19 s): the handler calls, nobody answers.
+        // Recordings LOS_00–02 (user, 2026-11-29; planned as VO_14–16).
         static readonly (string id, int shot, float offset, string subtitle)[] DefeatVoiceTable =
         {
-            ("VO_14", 3, 0.8f, "Cevap verin, yoldaşlar."),
-            ("VO_15", 3, 3.0f, "Beni duyuyor musunuz?"),
-            ("VO_16", 3, 5.4f, "Vatan bekliyor."),
+            ("LOS_00", 3, 0.8f, "Cevap verin, yoldaşlar."),
+            ("LOS_01", 3, 3.0f, "Beni duyuyor musunuz?"),
+            ("LOS_02", 3, 5.4f, "Vatan bekliyor."),
         };
 
         // The handler's two lines in shot 3 (PDF: 10.8–12.6 s and 14.0–16.5 s; shot 3 starts at 10 s).
+        // Recordings WIN_00–01 (user, 2026-11-29; planned as VO_12–13).
         static readonly (string id, int shot, float offset, string subtitle)[] VoiceTable =
         {
-            ("VO_12", 2, 0.8f, "Sovyet sularındasınız."),
-            ("VO_13", 2, 4.0f, "Hoş geldiniz, yoldaşlar."),
+            ("WIN_00", 2, 0.8f, "Sovyet sularındasınız."),
+            ("WIN_01", 2, 4.0f, "Hoş geldiniz, yoldaşlar."),
         };
 
         [MenuItem("Under Pressure/Setup/Outro")]
@@ -103,12 +105,7 @@ namespace UnderPressure.EditorTools
                     cfg.voiceLines[i] = new IntroConfig.VoiceLine { id = v.id, shot = v.shot, offset = v.offset, subtitle = v.subtitle };
                 }
             }
-            foreach (var l in cfg.voiceLines)
-            {
-                if (l.clip == null)
-                    l.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceFolder + l.id + ".wav");
-                sb.AppendLine($"voice {l.id}: {(l.clip != null ? l.clip.name : "no recording yet (subtitle only)")}");
-            }
+            LinkVoice(cfg.voiceLines, DefeatVoiceTable, sb);
             EditorUtility.SetDirty(cfg);
 
             GameObject go = GameObject.Find(DefeatRootName);
@@ -139,12 +136,39 @@ namespace UnderPressure.EditorTools
                     cfg.voiceLines[i] = new IntroConfig.VoiceLine { id = v.id, shot = v.shot, offset = v.offset, subtitle = v.subtitle };
                 }
             }
-            foreach (var l in cfg.voiceLines)
+            LinkVoice(cfg.voiceLines, VoiceTable, sb);
+        }
+
+        /// <summary>
+        /// Links each line to its recording in <see cref="VoiceFolder"/>, by the table's id at the same index (timings and
+        /// subtitles already in the config are kept; an id renamed in the table follows, and its old clip is dropped).
+        /// </summary>
+        public static void LinkVoice(IntroConfig.VoiceLine[] lines, (string id, int shot, float offset, string subtitle)[] table, StringBuilder sb)
+        {
+            for (int i = 0; i < lines.Length; i++)
             {
+                IntroConfig.VoiceLine l = lines[i];
+                if (i < table.Length && l.id != table[i].id)
+                {
+                    l.id = table[i].id;
+                    l.clip = null;
+                }
                 if (l.clip == null)
                     l.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceFolder + l.id + ".wav");
-                sb.AppendLine($"voice {l.id}: {(l.clip != null ? l.clip.name : "no recording yet (subtitle only)")}");
+                sb.AppendLine($"voice {l.id}: {(l.clip != null ? $"{l.clip.name} {l.clip.length:F2} s" : "no recording yet (subtitle only)")}");
             }
+        }
+
+        /// <summary>Links the arrived recordings of both endings without re-running the rest of the setup. Saves the configs.</summary>
+        public static string LinkVoiceOnly()
+        {
+            var sb = new StringBuilder();
+            var outro = AssetDatabase.LoadAssetAtPath<OutroConfig>(ConfigPath);
+            var defeat = AssetDatabase.LoadAssetAtPath<DefeatConfig>(DefeatConfigPath);
+            if (outro != null) { LinkVoice(outro.voiceLines, VoiceTable, sb); EditorUtility.SetDirty(outro); }
+            if (defeat != null) { LinkVoice(defeat.voiceLines, DefeatVoiceTable, sb); EditorUtility.SetDirty(defeat); }
+            AssetDatabase.SaveAssets();
+            return sb.ToString();
         }
 
         static Material Sea(StringBuilder sb)

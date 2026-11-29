@@ -21,6 +21,7 @@ namespace UnderPressure.EditorTools
     public static class TutorialSetup
     {
         const string ConfigPath = "Assets/Settings/Gameplay/TutorialConfig.asset";
+        const string CabinScene = "SampleScene";
         const string VoiceDir = "Assets/Audio/Tutorial/Voice/";
         const string SfxDir = "Assets/Audio/Tutorial/";
         const string LinesFile = VoiceDir + "TUTORIAL_LINES.md";
@@ -30,6 +31,14 @@ namespace UnderPressure.EditorTools
         [MenuItem("Under Pressure/Setup/Tutorial")]
         public static string RunAll()
         {
+            // The tutorial lives in the cabin scene; run elsewhere (the main menu) it would add a stray Tutorial object and save it.
+            string active = EditorSceneManager.GetActiveScene().name;
+            if (active != CabinScene)
+            {
+                string why = $"[TutorialSetup] open {CabinScene} first (the active scene is {active}); nothing changed.";
+                Debug.LogWarning(why);
+                return why;
+            }
             var sb = new StringBuilder();
             TutorialConfig cfg = AssetDatabase.LoadAssetAtPath<TutorialConfig>(ConfigPath);
             if (cfg == null)
@@ -53,6 +62,11 @@ namespace UnderPressure.EditorTools
             // Lessons in order; spotlight targets are the station roots (world positions noted for reference).
             cfg.steps = new[]
             {
+                // 0. Invite, first (user, 2026-11-29: the tutorial starts with one player; the green crew button on the aft
+                //    door is shown and nothing goes on until the second player is aboard). One line; the cap also glows.
+                Outline(StepLines(TutorialConfig.Puzzle.Invite, "INV_00", new string[0],
+                    Spot("Crew_Button", new Vector3(0f, -0.03f, 0f), new Vector3(0.25f, 0.95f, 1.4f))),
+                    "Crew_Button_Cap", "Crew_Button_Bezel", "Crew_Button_Base", "Crew_Button_Plate"),
                 // 1. Radio: the two knobs and the direction keys (the radio case, port side, z 2.0).
                 Outline(Step(TutorialConfig.Puzzle.RadioTuning, "TUT_R",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f))),
@@ -62,7 +76,9 @@ namespace UnderPressure.EditorTools
                 Outline(Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
-                    Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart") + new Vector3(0f, 0.04f, -0.08f), new Vector3(1.4f, 1.2f, -0.2f))),   // a little toward the E/T column
+                    // centred on the chart's letters on the wall (a stray chalk word elsewhere is left out), straight in front
+                    // of it, with a wider cone so the whole chart is in the bright part (user, 2026-11-29: it fell to one side)
+                    Spot("Morse_Chalk_Chart", ClusterCentreOffset("Morse_Chalk_Chart"), new Vector3(1.6f, 0.15f, 0f), 70f)),   // at the chart's height: a slanted light is brightest level with the lamp
                     "Keyboard_Key_*_Pivot"),
                 // 3. Torpedo (the sonar is open now): the contact screen and the joystick module; one American submarine
                 //    comes (it fires, but cannot hurt the boat in the tutorial). Four lines: intro and three hints.
@@ -98,7 +114,7 @@ namespace UnderPressure.EditorTools
 
             var lines = new List<TutorialConfig.Line>();
             string md = File.ReadAllText(LinesFile, Encoding.UTF8);
-            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| [^|]* \| (.+?) \|\s*$"))
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT|INV)_\w+) \| [^|]* \| (.+?) \|\s*$"))
             {
                 string id = m.Groups[1].Value;
                 var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceDir + id + ".wav");
@@ -107,7 +123,7 @@ namespace UnderPressure.EditorTools
             }
             // When each recorded part starts in a joined line (table "part starts" in the lines file).
             var partStarts = new Dictionary<string, float[]>();
-            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| ([0-9., ]+) \|\s*$"))
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT|INV)_\w+) \| ([0-9., ]+) \|\s*$"))
             {
                 string[] bits = m.Groups[2].Value.Split(',');
                 var t = new float[bits.Length];
@@ -245,8 +261,32 @@ namespace UnderPressure.EditorTools
             return b.center - go.transform.position;
         }
 
-        static TutorialConfig.Spot Spot(string target, Vector3 aim, Vector3 lamp) =>
-            new TutorialConfig.Spot { target = target, aimOffset = aim, lampOffset = lamp };
+        static TutorialConfig.Spot Spot(string target, Vector3 aim, Vector3 lamp, float angle = 0f) =>
+            new TutorialConfig.Spot { target = target, aimOffset = aim, lampOffset = lamp, angle = angle };
+
+        /// <summary>
+        /// Like <see cref="CentreOffset"/>, but only over the renderers within 1.5 m of their median position, so one piece
+        /// that wandered elsewhere (a chalk word copied onto the aft door) does not pull the light off the main group.
+        /// </summary>
+        static Vector3 ClusterCentreOffset(string name)
+        {
+            GameObject go = GameObject.Find(name);
+            if (go == null) return Vector3.zero;
+            Renderer[] rs = go.GetComponentsInChildren<Renderer>();
+            if (rs.Length == 0) return Vector3.zero;
+            float[] xs = new float[rs.Length], ys = new float[rs.Length], zs = new float[rs.Length];
+            for (int i = 0; i < rs.Length; i++) { Vector3 c = rs[i].bounds.center; xs[i] = c.x; ys[i] = c.y; zs[i] = c.z; }
+            System.Array.Sort(xs); System.Array.Sort(ys); System.Array.Sort(zs);
+            var median = new Vector3(xs[rs.Length / 2], ys[rs.Length / 2], zs[rs.Length / 2]);
+            bool any = false;
+            Bounds b = default;
+            foreach (Renderer r in rs)
+            {
+                if (Vector3.Distance(r.bounds.center, median) > 1.5f) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            }
+            return (any ? b.center : median) - go.transform.position;
+        }
 
         static string EnsureSceneObjects(TutorialConfig cfg)
         {

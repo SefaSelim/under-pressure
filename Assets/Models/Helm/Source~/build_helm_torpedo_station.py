@@ -256,7 +256,7 @@ def joystick():
     for sx in (-1, 1):
         base.cylinder((JOY_X + sx * 0.056, 0.108, PLATE_T + 0.0054), 0.0028, 0.0014, "UP_steel", segments=6)
     base.object("Torpedo_Joystick_Base")
-    text_mesh("Torpedo_Joystick_Legend_Text", "TORPEDA", None, (JOY_X, 0.108, PLATE_T + 0.0054), 0.019)
+    text_mesh("Torpedo_Joystick_Legend_Text", "TORPEDO", None, (JOY_X, 0.108, PLATE_T + 0.0054), 0.019)
 
     # The tilting stick: its origin is the gimbal point. No root empty and no empty pivots: the baked-axis export
     # turns objects a quarter from the third level of a hierarchy down.
@@ -432,7 +432,7 @@ def torpedo_screen():
     for sx in (-1, 1):
         case.box((sx * (CASE_W / 2 + 0.0015), 0.022, top - 0.020), (0.006, 0.020, 0.046), "UP_iron", bevel=0.0018)
     case.object("Torpedo_Screen_Casing")
-    plate = text_mesh("Torpedo_Screen_Plate_Text", "EKRAN T-1", None, (-0.004, BEZEL_Y + 0.0028, low), 0.0135)
+    plate = text_mesh("Torpedo_Screen_Plate_Text", "DISPLAY T-1", None, (-0.004, BEZEL_Y + 0.0028, low), 0.0135)
     plate.rotation_euler = (math.pi / 2, 0, math.pi)     # upright on the front face, read from +Y
 
     bracket = Part()                                     # two hinge knuckles holding it on the module plate

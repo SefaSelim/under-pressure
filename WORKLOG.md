@@ -1879,6 +1879,62 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: renders from the radio corner and close up (readable, flat on the wall, clear of the rib and the chart).
 - Status: committed; pushed
 
+### 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in English
+- **Asked (user):** translate all Russian text in the submarine to English (it is an American submarine). Decision (asked): the two Soviet radios on the desk (R-4 receiver: RADIOPRIEMNIK / USILENIE; R-48: RADIOSTANTSIYA, SDELANO V SSSR, …) stay Russian.
+- Found by scanning the scene texts, the code, the Source~ generators and close-up renders (Cyrillic + transliterated Russian). Not changed: spoken Russian voice lines (the Soviet handler), the main menu (outside the boat), Turkish helper words.
+- New editor `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (Under Pressure/Setup/English Labels): hides the Russian letters modelled into meshes and lays an English TextMeshPro (PT Mono SDF; printed-ink labels dark 0.09/0.08/0.07, cream ones keep their colour) in the same plane (thin local axis turned to the cabin), place and size: Torpedo_Joystick_Legend_Text TORPEDA→TORPEDO; Torpedo_Screen_Plate_Text EKRAN T-1→DISPLAY T-1; Lever_SKOR_Name_Text SKOR · HIZ→SPEED · HIZ; Lever_DIFF_Name_Text DIFF · DERİNLİK→TRIM · DERİNLİK; Helm_Rudder_Scale_Legend (1) RUL→SPEED (it is the speed dial); Helm_Rudder_Scale_Legend RUL→RUDDER; Helm_Heading_Scale_Legend KURS→HEADING; Helm_Depth_Scale_Legend METR→DEPTH (dial legends one fixed size 0.1); Helm_Reset_Legend RUL / SBROS→RUDDER / RESET; Helm_Bureau_Lettering POST 01 / SHCH-17→POST 01 / SSN-417; Wire_Cabinet_Junction_Print RUL 27 V→RUDDER 27 V. Scene texts: Fire_Button_Label PUSK→FIRE; Hand_Wire_Note_Header_Text POST 01 / RUL→POST 01 / RUDDER.
+- Scene `SampleScene`: new root `English_Labels` (11 TextMeshPro children); the 11 label MeshRenderers above `enabled` true → false; 2 TMP texts changed. No colliders/physics.
+- Textures regenerated: torpedo screen (`make_torpedo_screen.py`: TORPEDA SYSTEM→TORPEDO SYSTEM, SHCH-17→SSN-417; Ready/Loading/Empty, the layer PNGs and the 21 loading frames); paper map (`make_lidar_map.py`: Щ-17 / 1986→SSN-417 / 1986).
+- Code: `CrewPanel.cs` terminal "ПОЛЕВОЙ ТЕРМИНАЛ ПТ-17"→"FIELD TERMINAL FT-17", "МАТРОС-ПОДВОДНИК"→"SUBMARINER". Sources for later rebuilds: `TorpedoStationSetup.cs` (FIRE), `HandwrittenNotesSetup.cs` (POST 01 / RUDDER), `build_helm_torpedo_station.py` (TORPEDO, DISPLAY T-1), `build_helm_levers.py` (SPEED · HIZ, TRIM · DERİNLİK) — the FBX models were not rebuilt (the overlay labels cover them).
+- Checks: compile 0 errors; renders of the helm, the dials, the levers, the torpedo module and the wire cabinet (all English, readable, in place).
+- Not changed (not Russian words): the hull marking K-27 outside on the sail; "POST 01" kept (English word).
+- Status: committed; pushed
+
+### 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — No top status line; intro and tutorial skip by holding Space (bottom right, grey-white); user's canyon map
+- **Asked (user):** remove the F2 / join text at the top; the intro's Tab skip at the top right goes: hold Space at the bottom right, same logic, text centred, greyish white instead of green; replace the paper map with the given picture.
+- `InviteOverlay.cs`: the OnGUI status line (Steam · host · F2) removed (the F2 list fallback stays).
+- `IntroDirector.cs`: Space held fills the bar (was Tab); the instant skip on Space/Enter/Esc removed. `IntroScreens.cs`: hint and bar anchored to the bottom-right corner (centre 240 px from the right, bar 26 px up), centred, grey-white 0.80/0.82/0.84 (track 0.55/0.57/0.60). `IntroConfig.cs` + `IntroConfig.asset` › skipHintText "TAB BASILI TUT - GEÇ" → "SPACE BASILI TUT · GEÇ".
+- Tutorial too (same "hold Tab at the top right at the start" prompt): `TutorialPresenter.cs` Space held (was Tab), hint bottom right (−280, 34), centred over a centred 260 px bar, grey-white; `TutorialConfig.cs` + `TutorialConfig.asset` › skipHint "TAB BASILI TUT · EĞİTİMİ ATLA" → "SPACE BASILI TUT · EĞİTİMİ ATLA". Space has no other use in the cabin (no jump).
+- Map: `Assets/Models/CabinDecor/LidarMap/T_LidarMap.png` replaced with the user's drawing (`production/props/kanyon-taramasi.png`, 1024×1536, lossless; the pasted copy kept as `Source~/kanyon_taramasi_user.webp`); `make_lidar_map.py` now writes only `Source~/generated_preview.png`.
+- Checks: compile 0 errors; Play Mode captures: intro prompt bottom right, centred over its bar; tutorial prompt bottom right; no text at the top; render of the new map beside the first aid kit. Not tested: holding Space by hand (keyboard input not simulated).
+- Status: committed; pushed
+
+### 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: last lesson points at the green crew (invite) button
+- **Asked (user):** add the recorded `INV_00.wav` ("İşte burdan da diğer yoldaşınızı davet edebiliyosunuz. Deneyin tuşa basın!") as the last lesson, after the exit valves and before the end; inviting stays possible before and after; light up the green invite button and do not forget its outline.
+- Helpers: `unity:unity-cli` (Editor), `project-docs-update`; no agent fits a one-step lesson addition built on the existing lesson pattern.
+- `Assets/Scripts/Tutorial/TutorialConfig.cs`: `Puzzle` + `Invite = 8` (existing values unchanged).
+- `Assets/Scripts/Editor/TutorialSetup.cs`: 9th lesson `Invite` (intro INV_00, no hints): spot on `Crew_Button` (offset (0, −0.03, 0), light from (0.25, 0.95, 1.4)), outlines `Crew_Button_Cap`, `Crew_Button_Bezel`, `Crew_Button_Base`, `Crew_Button_Plate`; both line regexes accept `INV_`.
+- `Assets/Scripts/Tutorial/TutorialDirector.cs`: `Invite` solved at once like `ExitValves` (info only: moves on when the line ends).
+- `Assets/Scripts/Menu/CrewButton.cs`: while the tutorial is active on the Invite lesson the cap emission pulses 2.5×–6× (sine, ~1.6 s period); otherwise back to 1× (3.5× on hover as before). The tutorial director is found with `FindObjectsInactive.Include` (the networked scene object is inactive until spawned; the first try found nothing).
+- `Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md`: row INV_00 before TUT_99.
+- `Assets/Audio/Tutorial/Voice/INV_00.wav` (user's recording, 32 kHz mono 4.06 s) processed like the other new lines: `Source~/add_radio_ends.py` list + INV_00 → trimmed speech 3.83 s, −16 LUFS, radio bursts from TUT_O1, 44.1 kHz mono 4.40 s; original kept in `Source~/new_lines_original/INV_00.wav`. The other seven lines re-ran from their kept originals byte-identical (TOR_00 md5 unchanged).
+- `Assets/Settings/Gameplay/TutorialConfig.asset`: re-filled by `Under Pressure/Setup/Tutorial` (30 lines, 9 lessons). Scene: setup re-saved SampleScene, no change in the file. Prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, host): log `lesson 9/9: Invite` → `Invite solved after 0 hint(s)` → `finished`; 4 outlines on the button parts; cap emission (0.13, 0.56, 0.13) ×2.5+ during the lesson, (0.05, 0.22, 0.05) after; render: spot centred on the button, cap glowing; 0 console errors. Not checked: the outline blink in the real game camera (QuickOutline does not draw in the off-screen render camera), a second player over Steam.
+- Not committed: the dynamic TMP font assets (runtime glyph churn) and the user's new untracked `Assets/Audio/Outro/Voice/LOS_00–02, WIN_00–01.wav`.
+- Status: committed
+
+### 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victory) and LOS_00–02 (defeat)
+- **Asked (user):** put the recordings in `Assets/Audio/Outro/Voice` into the endings in step with the subtitles: WIN for the victory, LOS for the defeat, in order from 00.
+- Helpers: `unity:unity-cli` (Editor), `project-docs-update`; no agent fits linking recordings to existing voice slots.
+- Recordings (user's, 32 kHz mono): levelled with ffmpeg 9.0.2 loudnorm I −16 LUFS / TP −1.5 dB / LRA 11, 32 kHz mono kept, like the intro lines: WIN_00 −21.7 → −16.5, WIN_01 −24.2 → −17.3, LOS_00 −23.1 → −17.3, LOS_01 −23.2 → −16.0, LOS_02 −22.5 → −16.0 LUFS; originals in `Assets/Audio/Outro/Voice/Source~/original/`. Lead-in silence 0.12–0.16 s.
+- `Assets/Scripts/Editor/OutroSetup.cs`: voice tables use the recordings' names (VO_12/13 → WIN_00/01, VO_14/15/16 → LOS_00/01/02; timings and subtitles unchanged); new `LinkVoice` (renames the config's line id by index, keeps timings, links the clip) and `LinkVoiceOnly()` (links both endings' recordings without rebuilding materials or scene objects). The full Outro setup was not re-run.
+- `Assets/Settings/Gameplay/OutroConfig.asset` › voiceLines[0..1] › id VO_12/VO_13 → WIN_00/WIN_01, clip none → WIN_00/WIN_01.wav. `Assets/Settings/Gameplay/DefeatConfig.asset` › voiceLines[0..2] › id VO_14/15/16 → LOS_00/01/02, clip none → LOS_00/01/02.wav.
+- `Assets/Audio/Outro/Voice/VOICE_LINES.md`: names, real lengths. Scenes, prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, host): victory (surfaced): WIN_00 window 10.80–12.87 s, sampled playing 0.09 s in at 10.87 s; WIN_01 14.00–16.60 s, 0.49 s in at 14.47 s. Defeat (sunk): LOS_00 19.80–21.73 s; LOS_02 24.40–25.84 s, 0.81 s in at 25.19 s; LOS_01 linked, 22.00–23.96 s (between samples). Subtitle windows = clip lengths. No "no recording" log, 0 console errors. Not tested: two players, a build.
+- Status: committed
+
+
+### 2026-11-29 10:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: Morse chart spotlight centred and widened
+- **Asked (user):** the Morse lesson's light falls a little to one side; centre it and make sure it covers the whole chart, widen it if needed.
+- Helpers: `unity:unity-cli` (Editor); no agent fits a one-light fix.
+- Cause: the aim point came from the bounds of every renderer under `Morse_Chalk_Chart`, and one chalk word, `Chalk_Group_3_Text (1)`, sits on the aft door at (−0.03, 1.18, −4.14), so the "centre" was (−1.01, 1.10, −0.49) instead of the chart's (−2.05, 1.10, 2.63). Also the lamp hung high, and a slanted light is brightest level with the lamp, so the top rows were lit and V–Z sat in the dim edge. (The chalk word on the door was left where it is.)
+- `Assets/Scripts/Tutorial/TutorialConfig.cs`: `Spot` + `angle` (0 = the shared `spotAngle` 42°).
+- `Assets/Scripts/Tutorial/TutorialPresenter.cs`: each lesson light takes its spot's own cone (inner = 0.55 × angle).
+- `Assets/Scripts/Editor/TutorialSetup.cs`: new `ClusterCentreOffset` (bounds of the renderers within 1.5 m of their median); Morse chart spot aim = chart cluster centre (−2.054, 1.101, 2.630), lamp offset (1.4, 1.2, −0.2) → (1.6, 0.15, 0) (straight in front, level with the chart), cone 42° → 70°. The other two Morse lights (radio, sonar) unchanged.
+- `Assets/Settings/Gameplay/TutorialConfig.asset`: re-filled by *Under Pressure/Setup/Tutorial*. Scene: setup re-saved SampleScene, no change. Prefabs, ProjectSettings, packages: none.
+- Checks (Play Mode, Morse lesson): the light's ray hits the wall at (−2.01, 1.00, 2.63); renders from the cabin and from the helm side show the whole chart (E/T to R–W, A to Z) in the bright pool, centred; 0 compile errors.
+- Status: committed
+
 ### 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music
 - **Asked (user):** add our main menu music (given .wav) so it plays nicely in the main menu.
 - New `Assets/Audio/Menu/menu_theme.wav` (+ folder and file .meta; import: Vorbis, quality 0.7, Streaming, load in background, normalize off, 2D).
@@ -1897,6 +1953,19 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; Play Mode host via menu OYNA: music none during the opening, then head playing → loop at 0.00 after 6.78 s, vol 0.300, group Music; loop wrapped (t 60.17 → 16.01 over 21.3 s, exact); `OutroDirector.PlayNow()` → held, vol 0.000; console 0 errors. Project index rebuilt. Not tested: by ear, defeat, client, build.
 - Status: uncommitted
 
+### 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson first, holds until the second player is aboard
+- **Asked (user):** in the build the tutorial never starts; find and fix it. Then (answer to the question): start it alone, make the invite lesson the first one, do not let the tutorial go on (or be skipped) before the other player joins; trying to skip shows red "İKİNCİ OYUNCU BEKLENİYOR".
+- Helpers: `unity:unity-cli` (Editor), `mirror-netcode` rules (server-only check in the Command, SyncVar for peers), `project-docs-update`.
+- Cause (Player.log of the build, `%LOCALAPPDATA%Low/DefaultCompany/Project Silent`): no `[Tutorial] started.` in either run, the host alone (`[SteamNet] no clients`). `TutorialDirector.ReadyToStart` waited for `playersToStart` (2) players; one player only started it when `Debug.isDebugBuild` (Editor, Development builds), so a release build alone waited forever; the second run's `[Tutorial] skipped.` was the user skipping the waiting tutorial.
+- `Assets/Scripts/Tutorial/TutorialDirector.cs`: SyncVar `crewAboard` (server count each frame) and `WaitingForCrew`; `ReadyToStart` starts `startDelay` (3 s) after the first player (debug-build branch removed); `Invite` is solved only when the crew is complete (was: at once); `CmdSkip` is refused while `WaitingForCrew`.
+- `Assets/Scripts/Tutorial/TutorialConfig.cs`: `soloStartSeconds` removed; `playersToStart` now means the crew the invite lesson waits for; + `waitingForCrewText` "İKİNCİ OYUNCU BEKLENİYOR", `waitingForCrewColor` (0.92, 0.22, 0.18).
+- `Assets/Scripts/Tutorial/TutorialPresenter.cs`: holding Space while alone shows the red text in place of the skip hint for 2 s, the bar stays empty and hidden; nothing is sent.
+- `Assets/Scripts/Editor/TutorialSetup.cs`: the Invite lesson moved from 9th to 1st; `RunAll` refuses to run unless SampleScene is the active scene (see below).
+- `Assets/Settings/Gameplay/TutorialConfig.asset`: re-filled (9 lessons, Invite first; new text and colour; `soloStartSeconds` dropped).
+- Mistake caught and undone: the first setup re-run happened with MainMenu open, so it added a `Tutorial` object (NetworkIdentity, director, presenter) to `Assets/Scenes/MainMenu.unity` and saved it (+85 lines); deleted in the Editor and saved: `git diff` of MainMenu.unity empty again. The new scene guard prevents it. Scenes, prefabs, ProjectSettings, packages: no net change.
+- Checks (Play Mode from the main menu, host alone): `[Tutorial] started.` ~3 s after the intro, `lesson 1/9: Invite`, still lesson 1 after 30 s with 1 aboard; host `CmdSkip` refused (step 0, not finished); red "İKİNCİ OYUNCU BEKLENİYOR" bottom right in the game view, bar hidden; with the crew requirement set to 1 at runtime (stand-in for the second player, restored to 2, not saved) → `Invite solved` → `lesson 2/9: RadioTuning`; scene guard returns its message with MainMenu open. Not tested: a real second player over Steam joining mid-lesson, a new build.
+- Status: committed
+
 ### 2026-11-29 10:56 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Game music 20 % louder
 - **Asked (user):** raise the music's volume by 20 %.
 - Asset `Assets/Resources/Audio/UP_GameMusic.asset` › `volume` 0.3 → 0.36. Code, scenes, prefabs, ProjectSettings: none.
@@ -1914,3 +1983,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `Assets/Scripts/Menu/MainMenuController.cs`: tab words (SES / GÖRÜNTÜ / OYNANIŞ) hover-lit and clickable (hit on the drawn word, not the 200 px slot); "[Q] SEKME [E]" beside the tabs and the footer hint's Q, E and ESC GERİ (settings; ESC GERİ in credits) are TMP links: underlined and bright on hover, click = the key. + `PaintTabs`, `TabAt`, `Link`, `QeText`, `LinkAt`, `PrevTab`/`NextTab`, `PointerOnTabsAndHints`. Scenes, prefabs, ProjectSettings: none.
 - Checks: compile 0 errors; Play Mode: clicks on each tab, the gap between tabs (no hit), [Q]/[E], footer Q/E and ESC GERİ (→ main) all as expected; user tried the tabs: works. Game music during the tutorial (user's question): measured playing at 0.396, Music mixer 0 dB, level 1.0 while the radio talks; user confirmed it plays.
 - Status: uncommitted
+
+
+### 2026-11-29 11:09 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Merge the new v0.28-merge commits into v0.29-menu-music
+- **Asked (user):** pull the new pushes on v0.28-merge into this branch, keep both sides' work.
+- Merged origin/v0.28-merge (07266e84; 7 commits since fe3b6b15: English labels on the American boat, Space-hold skip, tutorial invite lesson and solo start, ending radio lines, Morse spotlight). SampleScene and every other file changed on one side only: that side, merged by git.
+- Conflicts: `MAIN_GDD.md` (Son güncelleme: the later one, 11:05; history lines from both sides in time order), `WORKLOG.md` and `CURRENT_STATE.md` (both sides' entries kept; WORKLOG in time order), three TMP font atlases (Caveat Brush, PT Mono, VT323 SDF: theirs, our side was only Editor atlas drift), project index (rebuilt). `IntroDirector.cs` and `M_ControlsPoster.mat` merged by git without conflict (our `Active` kept beside their Space-hold skip).
+- Checks: no-data-loss script: every line either side added since fe3b6b15 is in the merge (0 lost; generated files excluded); recompile 0 errors. Not tested: Play Mode after the merge, two players.
+- Status: committed; pushed

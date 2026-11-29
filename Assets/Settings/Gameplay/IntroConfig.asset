@@ -16,7 +16,7 @@ MonoBehaviour:
   playInEditor: 1
   skipFade: 0.45
   skipHoldSeconds: 1.2
-  skipHintText: "TAB BASILI TUT  -  GE\xC7"
+  skipHintText: "SPACE BASILI TUT  \xB7  GE\xC7"
   editorStartShot: 0
   medalSeconds: 11.8
   dossierSeconds: 10.5

@@ -14,7 +14,7 @@ namespace UnderPressure.Tutorial
     {
         /// <summary>RadioTuning: knobs and direction until the Morse signal comes; SonarCode: decode it with the chalk
         /// chart and type the word on the sonar keyboard.</summary>
-        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4, Torpedo = 5, Helm = 6, ExitValves = 7 }
+        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4, Torpedo = 5, Helm = 6, ExitValves = 7, Invite = 8 }
 
         [System.Serializable]
         public sealed class Spot
@@ -25,6 +25,8 @@ namespace UnderPressure.Tutorial
             public Vector3 aimOffset;
             [Tooltip("Where the light hangs, from the aim point, metres (clear of the console and walls).")]
             public Vector3 lampOffset = new Vector3(0f, 1.5f, 0f);
+            [Tooltip("This light's cone, degrees; 0 = the shared spotAngle (a big target such as the Morse chart gets a wider one).")]
+            public float angle;
         }
 
         [System.Serializable]
@@ -107,11 +109,10 @@ namespace UnderPressure.Tutorial
         [Header("Play")]
         [Tooltip("Off: no tutorial; the game starts with the lights on and the events on their timers.")]
         public bool playTutorial = true;
-        [Tooltip("Players needed before it starts (the game is for two).")]
+        [Tooltip("Players the crew needs: the tutorial starts with the first one, but does not go past the invite lesson " +
+                 "(the first) and cannot be skipped until this many are aboard (user, 2026-11-29; the game is for two).")]
         public int playersToStart = 2;
-        [Tooltip("Editor and development builds: start with one player after this many seconds (for testing).")]
-        public float soloStartSeconds = 6f;
-        [Tooltip("Pause after both players are in, seconds.")]
+        [Tooltip("Pause after the first player is in the cabin, seconds.")]
         public float startDelay = 3f;
 
         [Header("Flow")]
@@ -163,7 +164,10 @@ namespace UnderPressure.Tutorial
         [Header("Skip")]
         [Tooltip("Seconds the skip key (Tab) must be held to skip the tutorial for everyone.")]
         public float skipHoldSeconds = 2f;
-        public string skipHint = "TAB BASILI TUT  ·  EĞİTİMİ ATLA";
+        public string skipHint = "SPACE BASILI TUT  ·  EĞİTİMİ ATLA";
+        [Tooltip("Shown in red instead of the skip hint when someone tries to skip before the second player is aboard.")]
+        public string waitingForCrewText = "İKİNCİ OYUNCU BEKLENİYOR";
+        public Color waitingForCrewColor = new Color(0.92f, 0.22f, 0.18f, 1f);
 
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;

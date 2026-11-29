@@ -1,6 +1,6 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `1de1f671f4` (2026-11-29).
+Index of commit `855c0bb26b` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
@@ -16,7 +16,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 6.9)
+### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 6.6)
 (no summary comment; read the file header)
 - types: UnderwaterWindowBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater Window
@@ -70,7 +70,7 @@ Menu Under Pressure/Setup/Cabin Settings Wheels (MAIN_GDD: Ayarlar): builds scen
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t
 - last commit: 2026-11-29
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 6.9)
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 6.6)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
@@ -139,7 +139,7 @@ When each subtitle page after the first should appear, seconds from the start of
 - menu: Under Pressure/Setup/Tutorial
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial)
 - worklog: WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 1.3)
 Repeatable setup for the two-player FPS base: character import, arms-only mesh, Animator controller, Player prefab, network objects in the cabin scene and Steam settings.
@@ -149,12 +149,12 @@ Repeatable setup for the two-player FPS base: character import, arms-only mesh, 
 - worklog: WORKLOG.md:321 2026-11-28 05:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.7-fp-arms-sprint — Separate first-person arms,  | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:342 2026-11-28 06:15 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm wheel: left-click drag, no 
 - last commit: 2026-11-28
 
-### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 6.9)
+### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 6.6)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.
 - types: WireCabinetIconsSetup, Icon (enum), Kind (enum), Op · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Military Icons
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | CURRENT_STATE.md:239 2026-11-28 — Wire cabinet military icons
-- worklog: WORKLOG.md:647 2026-11-28 11:04 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Wire cabinet shapes become military
+- worklog: WORKLOG.md:647 2026-11-28 11:04 (UTC+3) — Turan (Claude Code) — branch v0.9-power-notes — Wire cabinet shapes become military | WORKLOG.md:1449 2026-11-29 03:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — App icon and boot splash wit
 - last commit: 2026-11-28
 
 ### WireCabinetSetup — `Assets/Scripts/Editor/WireCabinetSetup.cs` (147 l, ~1744 tok, rank 1.0)

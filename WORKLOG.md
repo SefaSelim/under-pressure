@@ -1455,3 +1455,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: test build to the session scratchpad Succeeded (0 errors, 75 warnings); exe icon extracted and viewed; window captured at start-up: splash and window icon correct, no Unity logo. Not tested: intro after the splash, two peers.
 - Warning: `.meta` files modified on this machine before this session carry new asset ids (grips, hatch-wheel sounds, torpedo voices, intro art, DOTween); restore them before the release build.
 - Status: uncommitted
+
+### 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirme_geçici (handbook pages, app icon, splash)
+- **Asked (user):** merge the latest work from `mby-merge_birleştirme_geçici` (new boot logo and app icon, crew handbook physics, pages in progress) into this branch and resolve the conflicts without losing it.
+- Merged `origin/mby-merge_birleştirme_geçici` (f1637db, Mahmut, "Temporary checkpoint: crew handbook pages, app icon and boot splash"; base d67d0ca) → 855c0bb. Incoming: `Assets/Scripts/Handbook/**` (CrewHandbook, CrewHandbookConfig, HandbookArrow, HandbookSheet, Logic + asmdef), `Assets/Models/CrewManual/**` (config, pages Page_01–06, gif page, materials, mesh, prefab), `Assets/Art/Branding/AppIcon.png`, `Splash.png`, `StationInteractor.cs` (+3 lines: the manual desk's box is skipped by the aim ray), handbook EditMode tests, `production/icon-refs/**`, `production/props/crew-manual/**`, ProjectSettings (splash: black, Unity logo off, own logo 3 s; app icon; `DOTWEEN` define added on every platform, the existing Standalone defines kept; productName still Project Silent).
+- Conflicts only in docs (both sides kept; MAIN_GDD later Son güncelleme 03:42, history sorted) and the generated project index (ours, rebuilt). No scene conflict (they did not change the scene).
+- Data-loss check: their 70 one-sided files byte-identical to their branch; our 38 one-sided files unchanged.
+- Checks: compile 0 errors; EditMode 264/264 passed (incl. handbook tests); Play Mode host: intro → cabin, `CrewHandbook` on `Decor_CrewManual`, console 0 errors.
+- Not tested: opening the handbook with E and turning pages by hand; the splash/icon in a build.
+- Status: committed; pushed

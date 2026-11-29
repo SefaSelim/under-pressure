@@ -520,3 +520,17 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - Merged v0.19-sonar-torpedo (counter-torpedo) and v0.20-ocean-map-handbook (new map, compass, detection warning, crew handbook) on top of v0.18-merge; v0.20's helm hint lines are not shown (labels only).
 - Volume wheels sit around the hatch wheel and open counter-clockwise; the exit wheel turns while the left mouse button is held, with a bar under the crosshair.
 - Tutorial radio uses the team's recorded Russian lines (converted from Opus to WAV; continuation parts joined). Torpedo voice lines are in `Assets/Audio/Torpedo/Voice/`, unused yet.
+
+## 2026-11-29 03:13 — Crew handbook opens and turns pages (branch v0.21-merge, uncommitted)
+
+- Replaces the "not built yet" line of the 2026-11-29 cover section. Crosshair on the book + E opens/closes it; faded red arrows (crosshair + left click) turn pages with a bending leaf (a timed shape, not a physics simulation). The book keeps its page when closed.
+- 6 pages: page 1 = DİREKSİYON with a 40-frame in-game animation of the helm wheel; pages 2–6 blank.
+- Local only: the other player sees nothing change (open question in the GDD).
+- Authoring: `Assets/Models/CrewManual/Source~/pages.json` + GIFs in `gifs/` → `paint_handbook_pages.py` → `BuildCrewManual.Build`.
+- Checked: EditMode 259/259 (5 handbook tests); Play Mode (host) with a script: aim at closed/open book and both arrows, open, turn forward and back, close, pictures from the player's eye. Not checked: real E key and mouse clicks by a player, two peers, a build, frame rate. No page-turn sound. In the dark tutorial cabin the pages are barely readable.
+- This machine: 24 `.meta` files were already modified before this task, many with new asset ids (wheel grips, hatch-wheel sounds, torpedo voices and intro art lose their links here).
+
+## 2026-11-29 03:24 — App icon and boot splash (branch v0.21-merge, uncommitted)
+- `Assets/Art/Branding/AppIcon.png` is the default app icon; `Splash.png` (studio logo, icon, PROJECT SILENT) is the only splash logo, 3 s, static, black background, Unity logo off.
+- Rebuild both pictures with `python production/icon-refs/make_splash.py` (sources `ikon_v1.png`, `solark_studio.png`).
+- Checked in a Windows build (Succeeded, 0 errors, 75 warnings, ~17 min): exe/window icon and the splash appear, no Unity logo. Not checked: the intro after the splash, two peers. The build was made with this machine's changed `.meta` ids, so it is not a release candidate.

@@ -1379,3 +1379,45 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors after both merges; scene opens (38 roots, Cabin_Settings, Env_SeabedAtmosphere, Tutorial, SubmarineDrive present; torpedo scope builds). Play Mode (host): intro ends at 62.4 s; tutorial starts with the new clips (TUT_00 11.52 s, TUT_R0 21.69 s, TUT_99 13.06 s); SFX wheel from 50 %: 60° counter-clockwise → 70 %, 120° clockwise → 30 %; exit hold: bar 66 of 76 px after 2.2 s, then "[Exit] … leaving the game" and Play Mode stopped; door render shows the three wheels around the hatch wheel; console 0 errors.
 - Not tested: real mouse/keyboard input (driven through the same code paths), listening to the new voices, two players (torpedo and map features from the merged branches were not played through).
 - Status: committed; pushed with branch v0.21-merge
+
+### 2026-11-29 02:58 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Icon and splash-logo prompt references
+- Asked: screenshots and an AI image prompt (ChatGPT, Gemini) for a PS1/retro, slightly Soviet app icon (submarine seen bow-on) and a title logo for the splash screen.
+- Changed (new, `production/icon-refs/`): `1_denizalti_onden.png` (bow-on render of `UnderPressure_Submarine.blend` in background Blender; the .blend was not saved), copies of `Gemi.png` (`2_denizalti_yandan.png`), `ocean-map/branch_from_cabin.png` (`3_oyun_ici_kabin.png`) and `Denizaltici.png` (`ek_sovyet_denizaltici.png`); `PROMPT.md` (icon prompt, title-logo prompt, textless fallback).
+- No scene, prefab, asset or ProjectSettings change. No GDD change (no design decision yet).
+- Status: uncommitted
+
+### 2026-11-29 03:01 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Icon prompt without the game submarine
+- Asked: the generated icon copied the game submarine, whose unfinished exterior must not be the reference.
+- Changed: `production/icon-refs/PROMPT.md` prompt A now uses only the user's silhouette logo, with a stronger PS1 style; the game renders in that folder are no longer used by it.
+- User decision: the icon is not based on the in-game submarine model. No scene, asset or ProjectSettings change.
+- Status: uncommitted
+
+### 2026-11-29 03:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Icon candidate touched up by script
+- Asked: the star on the generated icon looked like a sticker; the generator also turned the foam into bricks.
+- Changed (new): `production/icon-refs/ikon_v1.png` (2000x2000) from the user's latest generated image: smaller faded star painted on the tower, pixel foam instead of the bricks, dark blob left of the hull removed. Checked at 32/48/64/128 px. Source kept as `ikon_kaynak.jpg`, script `fix_icon.py` (`python fix_icon.py ikon_kaynak.jpg ikon_v1.png`); `PROMPT.md` title-logo prompts now ask for the diagonal bands instead of rays.
+- Not added to Unity yet; no scene, asset or ProjectSettings change.
+- Status: uncommitted
+
+### 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold over, in-game steering animation
+- **Asked (user):** can the book show GIFs; then: E opens the cover, faded red arrows at the page sides turn pages with a soft folding animation, a simple steering right/left GIF; mid-task: use realistic in-game footage instead of a drawing.
+- Code (new): `Assets/Scripts/Handbook/` (`CrewHandbook`, `HandbookSheet`, `HandbookArrow`, `CrewHandbookConfig`, `Logic/HandbookLogic` + asmdef), `Assets/Tests/EditMode/Handbook/` (`HandbookTests.cs` + asmdef). Changed: `StationInteractor.Aim` skips the `ManualStation` collider (its top is above the open pages).
+- Assets (new, `Assets/Models/CrewManual/`): `CrewHandbookConfig.asset` (6 pages), `Materials/UP_manual_page.mat` (URP Lit, emission 0.22, page picture as emission map), `UP_manual_arrow.mat` (emission 0.1), `Textures/Pages/Page_01..06.png`, `Gif_direksiyon.png` (8 x 5 sheet, 40 frames, 12.5 fps), `Source~/pages.json`, `pages_manifest.tsv`, `paint_handbook_pages.py`, `CaptureSteering.cs`, `make_steering_gif.py`, `gifs/direksiyon.gif`.
+- Prefab `Decor_CrewManual.prefab` (rebuilt by `BuildCrewManual`, meshes asset rebuilt): `Page_Content` removed; `Page_Block` half height; new `Cover_Hinge/Page_Block_Left`; `Cover_Hinge` local y 0.05 → 0.029; `Front_Board`, `Corner_Caps` offset +0.021 in hinge space (closed look unchanged; open cover rests on the shelf, corner caps 1.8 mm into it); root + `CrewHandbook` (config, hinge, spine, materials, page origin (-0.22, 0.029, -0.208), page size 0.427 x 0.416). No saved colliders or Rigidbody (aim triggers are made at runtime).
+- Scene: not saved or changed by this task. ProjectSettings: no intended change, see below.
+- Capture: Play Mode, temporary camera; this machine's `Helm_Wheel_Grip.fbx.meta` has a new id, so the grips were assigned in memory for the recording only.
+- Side effects left uncommitted for the user to decide (a `git checkout` was blocked by the permission check): `ProjectSettings.asset` (DOTween added `DOTWEEN` scripting defines for all platforms), `Fonts/CaveatBrush`, `PTMono`, `VT323` SDF assets and `Gemi/Materials/UP_o2_steam.mat` (Play Mode changes saved with the build step). None belong to this change.
+- Found, not changed: 24 `.meta` files modified before this task (new ids on grips, handwheel sounds, torpedo voices, intro art, DOTween).
+- Checks: compile 0 errors; EditMode 259/259 (5 new). Play Mode (host), driven by script: closed book and next arrow found by the crosshair ray from standing; open; forward and back turns photographed mid-bend; close; lowest renderer y 1.039 on the 1.041 shelf. An E press injected through the Input System did nothing with the Editor unfocused, so the real E key is NOT verified.
+- Second Play Mode pass: the previous-page arrow found by the crosshair ray and clicked (turned back); picture at the real right-button zoom (FOV 26.3), taken in the dark tutorial cabin: the pages are barely readable there (open question). Test class renamed to `HandbookTests`. Pictures: `production/props/crew-manual/handbook_*.png`.
+- Not tested: real keyboard/mouse, two peers, a build, performance. No page-turn sound.
+- Status: uncommitted
+
+### 2026-11-29 03:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — App icon and boot splash with the studio logo
+- **Asked (user):** use the icon; replace the Unity logo at start-up with the studio logo on the left and the small icon with the project name under it.
+- New: `Assets/Art/Branding/AppIcon.png` (default texture, no mips, uncompressed, max 1024), `Splash.png` (sprite, no mips, uncompressed, max 2048); `production/icon-refs/solark_studio.png`, `make_splash.py`.
+- ProjectSettings › Player: Default Icon none → AppIcon; Splash: Show Unity Logo on → off, background #231F20 → black, animation Dolly → Static, Logos [] → [Splash, 3 s]. The file's DOTween scripting defines were already there (not from this task).
+- Saved with `AssetDatabase.SaveAssets`; `QualitySettings.asset` and `PC_Renderer.asset` compared before/after: unchanged. Scenes, prefabs, physics: none. Scripts: none (index not rebuilt).
+- Docs: `MAIN_GDD.md` (new section Uygulama ikonu ve açılış ekranı), `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`.
+- Checks: test build to the session scratchpad Succeeded (0 errors, 75 warnings); exe icon extracted and viewed; window captured at start-up: splash and window icon correct, no Unity logo. Not tested: intro after the splash, two peers.
+- Warning: `.meta` files modified on this machine before this session carry new asset ids (grips, hatch-wheel sounds, torpedo voices, intro art, DOTween); restore them before the release build.
+- Status: uncommitted

@@ -1,16 +1,20 @@
 // Crew handbook (MAIN_GDD: Mürettebat el kitabı): a closed linen binder with the illustrated cover.
 // Built in the Editor because the cabin's Blender is not on this machine; same layout as the CabinDecor props
 // (Source~ builder, Textures, Materials, one prefab placed at the scene root).
-// Run (Editor open): unity command script run --file "Assets/Models/CrewManual/Source~/BuildCrewManual.cs" --entry BuildCrewManual.Build
+// Run (Editor open, scripts compiled): unity command script run --file "Assets/Models/CrewManual/Source~/BuildCrewManual.cs" --entry BuildCrewManual.Build
+// Pages come from Source~/pages.json through paint_handbook_pages.py (run that first); this writes them into
+// CrewHandbookConfig.asset (the config's tuning values are kept).
 //
 // Prefab Decor_CrewManual (origin = bottom centre of the book, local +X = spine → fore edge, +Z = top of the cover):
-//   Back_Board, Spine, Page_Block       fixed parts
-//   Page_Content                        the first page (blank UP_cream quad) — the programmer puts the pages here
-//   Cover_Hinge                         pivot on the spine's top edge; rotate local Z 0 → 180 to open the cover
+//   Back_Board, Spine, Page_Block       fixed parts (Page_Block = the right-hand half of the pages)
+//   Cover_Hinge                         pivot beside the spine at half the book's page height; local Z 0 → 180 opens
+//     Page_Block_Left                   the left-hand half of the pages: it lands on the shelf with the cover
 //     Front_Board                       cover board with T_CrewManual_Cover on its top face
-//     Corner_*                          iron corner caps
-// Models only: no colliders, no scripts.
+//     Corner_Caps                       iron corner caps
+// The root carries CrewHandbook (E opens it, arrows turn pages; pages, arrows and the aim boxes are made at runtime).
+// No saved colliders.
 using System.Collections.Generic;
+using UnderPressure.Handbook;
 using UnityEditor;
 using UnityEngine;
 
@@ -69,6 +73,52 @@ public static class BuildCrewManual
         }
     }
 
+    const float PageT = H / 2, Mid = T + PageT;    // each half of the pages; the height the open pages lie at
+
+    static Texture2D PageTexture(string name, int maxSize)
+    {
+        string path = $"{Dir}/Textures/Pages/{name}.png";
+        AssetDatabase.ImportAsset(path);
+        var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+        imp.wrapMode = TextureWrapMode.Clamp; imp.maxTextureSize = maxSize; imp.mipmapEnabled = true; imp.anisoLevel = 8;
+        imp.npotScale = TextureImporterNPOTScale.None; imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        imp.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+    }
+
+    static CrewHandbookConfig Config()
+    {
+        string path = $"{Dir}/CrewHandbookConfig.asset";
+        var config = AssetDatabase.LoadAssetAtPath<CrewHandbookConfig>(path);
+        if (config == null) { config = ScriptableObject.CreateInstance<CrewHandbookConfig>(); AssetDatabase.CreateAsset(config, path); }
+        // One page per line: image, gif sheet ("-" = none), columns, rows, frames, fps, then the gif's x, y, width, height.
+        var lines = System.IO.File.ReadAllLines($"{Dir}/Source~/pages_manifest.tsv");
+        var pages = new CrewHandbookConfig.Page[lines.Length];
+        for (int i = 0; i < pages.Length; i++)
+        {
+            var e = lines[i].Split('\t');
+            float N(int k) => float.Parse(e[k], System.Globalization.CultureInfo.InvariantCulture);
+            pages[i] = new CrewHandbookConfig.Page
+            {
+                image = PageTexture(e[0], 1024), gifSheet = e[1] == "-" ? null : PageTexture(e[1], 4096),
+                columns = (int)N(2), rows = (int)N(3), frames = (int)N(4), framesPerSecond = N(5), gifRect = new Rect(N(6), N(7), N(8), N(9)),
+            };
+        }
+        config.pages = pages; EditorUtility.SetDirty(config); return config;
+    }
+
+    // Lit paper with a faint glow of its own picture, so a page stays readable in the dim cabin.
+    static Material PaperMat(string name, float glow)
+    {
+        string path = $"{Dir}/Materials/{name}.mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
+        m.SetColor("_BaseColor", Color.white); m.SetFloat("_Smoothness", 0.05f);
+        m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+        m.SetColor("_EmissionColor", new Color(glow, glow, glow, 1f));
+        EditorUtility.SetDirty(m); return m;
+    }
+
     static Material Mat(string name, string tex)
     {
         string path = $"{Dir}/Materials/{name}.mat";
@@ -93,7 +143,9 @@ public static class BuildCrewManual
         var cover = Mat("UP_manual_cover", "T_CrewManual_Cover");
         var binding = Mat("UP_manual_binding", "T_CrewManual_Binding");
         var iron = AssetDatabase.LoadAssetAtPath<Material>("Assets/Models/Gemi/Materials/UP_iron.mat");
-        var cream = AssetDatabase.LoadAssetAtPath<Material>("Assets/Models/Gemi/Materials/UP_cream.mat");
+        var paper = PaperMat("UP_manual_page", 0.22f);
+        var arrow = PaperMat("UP_manual_arrow", 0.1f);
+        var config = Config();
 
         float x0 = -W / 2, x1 = W / 2, z0 = -D / 2, z1 = D / 2, top = T + H;
         var meshes = new Dictionary<string, Mesh>();
@@ -110,19 +162,21 @@ public static class BuildCrewManual
         foreach (var f in new[] { F.PY, F.NY, F.PZ, F.NZ, F.PX }) p.Face(0, lo, hi, f, Plain);
         meshes["Spine"] = p.Bake("CrewManual_Spine");
 
-        // Page block, inset from the boards on the three open edges; page lines run along the edges.
-        p = new Part(); lo = new(x0, T, z0 + Over); hi = new(x1 - Over, top, z1 - Over);
-        foreach (var f in new[] { F.PX, F.PZ, F.NZ }) p.Face(0, lo, hi, f, Pages);
+        // Page block in two halves, inset from the boards on the three open edges; page lines run along the edges.
+        var halfLines = new Rect(Pages.x, Pages.y, Pages.width, Pages.height / 2);
+        p = new Part(); lo = new(x0, T, z0 + Over); hi = new(x1 - Over, Mid, z1 - Over);
+        foreach (var f in new[] { F.PX, F.PZ, F.NZ }) p.Face(0, lo, hi, f, halfLines);
         p.Face(0, lo, hi, F.PY, Px(300, 900, 4, 4));
         meshes["Page_Block"] = p.Bake("CrewManual_Page_Block");
 
-        // First page: blank, a hair above the block, for the programmer to fill.
-        p = new Part(); lo = new(x0 + 0.004f, top + 0.0004f, z0 + Over + 0.004f); hi = new(x1 - Over - 0.004f, top + 0.0004f, z1 - Over - 0.004f);
-        p.Face(0, lo, hi, F.PY, Full);
-        meshes["Page_Content"] = p.Bake("CrewManual_Page_Content");
+        // The other half, in hinge space (x from 0 at the spine, y from the hinge): turned over with the cover.
+        p = new Part(); lo = new(0, 0, z0 + Over); hi = new(W - Over, PageT, z1 - Over);
+        foreach (var f in new[] { F.PX, F.PZ, F.NZ }) p.Face(0, lo, hi, f, halfLines);
+        p.Face(0, lo, hi, F.NY, Px(300, 900, 4, 4));
+        meshes["Page_Block_Left"] = p.Bake("CrewManual_Page_Block_Left");
 
-        // Front board in hinge space (x from 0 at the spine): the cover image on top, the image's top at +Z.
-        p = new Part(); lo = new(0, 0, z0); hi = new(W, T, z1);
+        // Front board in hinge space: the cover image on top, the image's top at +Z.
+        p = new Part(); lo = new(0, PageT, z0); hi = new(W, PageT + T, z1);
         p.Face(0, lo, hi, F.PY, Full);
         p.Face(1, lo, hi, F.NY, Plain);
         foreach (var f in new[] { F.PX, F.PZ, F.NZ }) p.Face(1, lo, hi, f, Plain);
@@ -132,8 +186,8 @@ public static class BuildCrewManual
         p = new Part(); const float e = 0.0015f, cy = T + 0.0018f;
         foreach (var (cx, cz, sx, sz) in new[] { (0f, z0, 1f, 1f), (0f, z1, 1f, -1f), (W, z0, -1f, 1f), (W, z1, -1f, -1f) })
         {
-            var c0 = new Vector3(cx - sx * e, 0, cz - sz * e); var ca = new Vector3(cx + sx * Leg, 0, cz - sz * e); var cb = new Vector3(cx - sx * e, 0, cz + sz * Leg);
-            Vector3 U(Vector3 q) => new(q.x, cy, q.z);
+            var c0 = new Vector3(cx - sx * e, PageT, cz - sz * e); var ca = new Vector3(cx + sx * Leg, PageT, cz - sz * e); var cb = new Vector3(cx - sx * e, PageT, cz + sz * Leg);
+            Vector3 U(Vector3 q) => new(q.x, PageT + cy, q.z);
             bool flip = sx * sz < 0; var uvs = new[] { Vector2.zero, Vector2.right * 0.1f, Vector2.up * 0.1f };
             if (!flip) p.Tri(0, U(c0), U(cb), U(ca), uvs[0], uvs[2], uvs[1]); else p.Tri(0, U(c0), U(ca), U(cb), uvs[0], uvs[1], uvs[2]);
             void Side(Vector3 a, Vector3 b) { if (!flip) p.Quad(0, a, U(a), U(b), b, Vector2.zero, Vector2.up * .05f, Vector2.one * .05f, Vector2.right * .05f); else p.Quad(0, b, U(b), U(a), a, Vector2.zero, Vector2.up * .05f, Vector2.one * .05f, Vector2.right * .05f); }
@@ -158,11 +212,17 @@ public static class BuildCrewManual
         Add("Back_Board", root.transform, meshes["Back_Board"], binding);
         Add("Spine", root.transform, meshes["Spine"], binding);
         Add("Page_Block", root.transform, meshes["Page_Block"], binding);
-        Add("Page_Content", root.transform, meshes["Page_Content"], cream);
         var hinge = Add("Cover_Hinge", root.transform, null);
-        hinge.transform.localPosition = new Vector3(x0, top, 0);
+        hinge.transform.localPosition = new Vector3(x0, Mid, 0);
+        Add("Page_Block_Left", hinge.transform, meshes["Page_Block_Left"], binding);
         Add("Front_Board", hinge.transform, meshes["Front_Board"], cover, binding);
         Add("Corner_Caps", hinge.transform, meshes["Corners"], iron);
+        var book = root.AddComponent<CrewHandbook>();
+        book.config = config; book.coverHinge = hinge.transform; book.spine = root.transform.Find("Spine");
+        book.pageMaterial = paper; book.arrowMaterial = arrow;
+        book.gutter = 0.001f; book.pageOrigin = new Vector3(x0, Mid, z0 + Over + 0.004f);
+        book.pageSize = new Vector2(W - Over - 0.005f, D - 2 * Over - 0.008f);
+        book.spineOpenScale = T / (top + T);
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Dir}/Decor_CrewManual.prefab");
         Object.DestroyImmediate(root);
         AssetDatabase.SaveAssets();

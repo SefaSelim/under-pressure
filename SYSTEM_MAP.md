@@ -573,3 +573,17 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 | `Scripts/Player/PlayerInteractor.cs` | helm label + v0.20 detection warning; v0.20 helm hints not shown |
 | `Audio/Tutorial/Voice/TUT_*.wav` | team recordings (Opus originals in `Source~/telsiz_rus_ogg`) |
 | `Audio/Torpedo/Voice/` | five recorded torpedo lines, not used yet |
+
+## 2026-11-29 — Crew handbook (code)
+
+| Script / asset | What it does |
+|---|---|
+| `Assets/Scripts/Handbook/CrewHandbook.cs` | on `Decor_CrewManual`: E opens/closes, page turns, arrow visibility; IAimTarget for the book |
+| `Assets/Scripts/Handbook/HandbookSheet.cs` | `HandbookSheet` bends the page grid; `HandbookFace` prints a page and its sprite-sheet animation on one side |
+| `Assets/Scripts/Handbook/HandbookArrow.cs` | page arrow (IAimTarget), runtime mesh and aim box |
+| `Assets/Scripts/Handbook/CrewHandbookConfig.cs` | pages and tuning (`Assets/Models/CrewManual/CrewHandbookConfig.asset`) |
+| `Assets/Scripts/Handbook/Logic/HandbookLogic.cs` | spreads, page-curl angle, flipbook cell (tests in `Assets/Tests/EditMode/Handbook`) |
+| `Assets/Models/CrewManual/Source~/` | cover and prefab builder, page painter, in-game wheel capture and GIF composer |
+| `Scripts/Radio/StationInteractor.cs` | crosshair ray now passes the `ManualStation` block box |
+
+Authority: none; each client opens and reads its own handbook (no network state).

@@ -183,6 +183,9 @@ namespace UnderPressure.Radio
                 // The oxygen station's block box encloses both pump handles (SYSTEM_MAP); same.
                 if (h.collider.name == "OxygenStation")
                     continue;
+                // The manual desk's block box stands over the shelf where the open handbook lies; same.
+                if (h.collider.name == "ManualStation")
+                    continue;
                 return null; // a wall or desk is in the way
             }
             return null;

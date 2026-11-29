@@ -1,0 +1,20 @@
+{
+  "pages": [
+    {
+      "title": "DİREKSİYON",
+      "gif": "direksiyon.gif",
+      "lines": [
+        "Nişangâhı direksiyona getir: sarıya döner.",
+        "Sol tuşu basılı tut, bakışını çevir.",
+        "Saat yönü sağa, tersi sola döndürür.",
+        "Bıraktığın açıda kalır. Kırmızı tutamaç tepedeyse düzdür.",
+        "Duran denizaltı dönmez."
+      ]
+    },
+    {},
+    {},
+    {},
+    {},
+    {}
+  ]
+}

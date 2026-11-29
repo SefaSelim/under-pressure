@@ -80,30 +80,44 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Steam hâlâ Valve'ın test uygulaması (480) ile: "satışa hazır" denmez, fiyat/mağaza ima edilmez.
 - Performans için ölçülmüş sayı kayıtlı değil: sayı uydurulmaz.
 
-## Sunumun şu anki hâli (2026-11-29 08:44)
+## Sunumun şu anki hâli (2026-11-29, ikinci tur)
 
-- `index.html` önerilen sırayla tamamlandı: 13 açılım + kapak ve arka kapak. Kapak (ikon), 1 Ekip (adlar ve görevler
-  soldan sağa, `logo_solark.png`, toplu foto), 2 Intro (video yeri), 3 Biz ne yaptık (Kontrol; görsel yeri
-  `media/iki_oyuncu.jpg`), 4–7 mekanikler (oksijen, radyo-sonar, karşı torpido, dümen elektriği; her biri bir GIF),
-  8 Üç son (BATTIK, OKSİJEN BİTTİ, kazanış "hazırlanıyor") + outro video yeri, 9 Nereden nereye (konsept ↔ `kamara.gif`),
-  10 Performans (iki sayfa boş, işaretli), 11 Neden eğlenceli + Gelecek (yalnız GDD'deki ⬜ işler), 12 Kaos video yeri,
-  13 Kapanış (`logo_acilis.png`).
-- Video yerleri: `media/intro.mp4`, `media/outro.mp4`, `media/oynanis.mp4`. Dosya varsa sayfaya gelince tam ekran ve
-  sesli oynar (sayfa çevirme tuşunun içinde başlar), bitince kapanır; ileri tuşu videoyu geçer, V tekrar oynatır.
-  Dosya yoksa sayfada "BURAYA VİDEO GELECEK" ve dosya adı görünür. Sahte bir test klibiyle denendi, klip silindi.
-- GIF'ler kırpılmadan, iki yanı film şeridi olan çerçevede durur (kullanıcı: GIF yazıları çerçeveden taşıyordu).
-- Sol altta geçen süre (ilk sayfa çevrilince başlar, 5:00'ten sonra kırmızı) / 5:30; sağ altta sayfa ve planlanan
-  konuşma süresi.
-- `media/ekip_1..4.webp` kullanılmadı (kime ait oldukları yanıtlanmadı). `gecici_*.jpg` ve `direksiyon.gif` artık
-  sunumda yok.
+- `index.html`: 14 açılım + kapak ve arka kapak. Sıra: 1 Ekip (adlar, görevler, iğneli kişisel portreler; toplu foto),
+  2 Intro videosu, 3 Kontrol iki kişide (co-op iki kare), 4–7 mekanikler (oksijen ve torpidoda co-op polaroidi),
+  8 Üç son (BATTIK / OKSİJEN BİTTİ kartları, kazanış) + outro videosu, 9 Çizimden kabine, 10 UI/UX (boş, işaretli),
+  11 Performans (boş, işaretli), 12 Neden eğlenceli + Gelecek, 13 Kaos videosu, 14 Kapanış.
+- Portreler (kullanıcı yanıtı): Serhat = `ekip_2`, Sefa = `ekip_1`, Mahmut Berk = `ekip_3`, Turan = `ekip_4`.
+- Mekanik sayfaları: tek satır başlık, tek cümle, tek KONTROL satırı; GIF sağ sayfanın tamamında, kırmızı çerçevede,
+  kırpılmadan.
+- Tuşlar: → / boşluk ileri, ← geri, F tam ekran, V video, **N not penceresi** (`notlar.html`: sayfanın notu, süre,
+  sayfa süresi çubuğu, sıradaki sayfa; tuşları sunumu çevirir), **P sunum modu** (adreste `?sunum` de açar; eksik
+  görseller "СЕКРЕТНО" damgasıyla gizlenir, dosyası olmayan intro / UI/UX / performans / kaos açılımları atlanır),
+  R süreyi sıfırlar. Notlar her yaprağın `data-note` alanında.
+- Video yerleri: `media/intro.mp4`, `outro.mp4`, `oynanis.mp4` (tam ekran, sesli). Not penceresinden V ile açılan
+  video, sunum penceresine önce bir kez tıklanmış ya da tuşa basılmışsa sesli oynar.
+- Ses yerleri (Serhat): `media/ses_sayfa.mp3` (her sayfa çevirişi), `ses_kapak.mp3` (kapak açılışı), `ses_son.mp3`
+  (sonlar sayfası). Dosya yoksa sessiz.
+- Görsel yerleri: uzantısız ad verilir; `.webp`, `.jpg`, `.png`, `.gif` hangisi varsa o açılır.
+- Çevrimdışı yedek: `production/jam-sunum/` klasörünün tamamı (videolarla birlikte) kopyalanıp `index.html`
+  çift tıkla açılır.
+- Yayın: özel artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ hâlâ sürüm 1 (eski sunum). Dosya başına 15 MB,
+  bir yayında 64 MB sınırı.
 - Önizleme: `.claude/launch.json` › `jam-sunum` (port 8417).
-- Yayın: özel artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ hâlâ sürüm 1 (eski sunum); bu sürüm
-  yayınlanmadı. Güncellemeden önce okunur; paylaşımı sayfa sahibi Share menüsünden açar. Sınır: dosya başına 15 MB,
-  bir yayında toplam 64 MB (videolar buna göre sıkıştırılır).
-- Tek dosya sürümü `Downloads/ProjectSilent_Sunum.html` eski; üreten script yeniden yazılmadı.
+
+## Ekibin çekeceği kareler (oyundan ekran görüntüsü, `media/` içine)
+
+| Dosya | Ne | Sayfa |
+|---|---|---|
+| `coop_kabin` | Kıçtan bakış: iki oyuncu aynı karede, biri dümende biri sonarda | 3 |
+| `coop_tarif` | Sonardaki oyuncu, joystikteki arkadaşına dönmüş; karakteri görünür | 3 |
+| `coop_oksijen` | İki oyuncu iki pompada yan yana, kollar basılı | 4 |
+| `coop_torpido` | Joystikteki oyuncunun omzunun üstünden sonardaki arkadaşı | 6 |
+| `son_battik` | BATTIK ekranı | 8 |
+| `son_oksijen` | OKSİJEN BİTTİ ekranı | 8 |
+| `ui_ana_menu`, `ui_oyun_ici` | Ana menü ve oyun içi arayüz (Sefa) | 10 |
 
 ## Yapılacaklar
 
-- Ekip: `media/intro.mp4`, `outro.mp4`, `oynanis.mp4`, `media/iki_oyuncu.jpg` dosyalarını koymak; performans sayfası.
-- Kullanıcıya sorulacak: `ekip_1..4.webp` kim; kazanış sinematiği nerede; yeni sürüm artifact'e yayınlansın mı.
-- Intro + outro 72 sn'yi geçerse mekanik bölümü kısalır ya da intro için karar gerekir.
+- Ekip: yukarıdaki kareler, üç video, üç ses, UI/UX sol sayfasının metni, performans sayfası.
+- Kullanıcıya sorulacak: kazanış sinematiği nerede; yeni sürüm artifact'e yayınlansın mı.
+- Konuşma toplamı ≈3:29 + kaos 0:30; intro + outro için ≈91 sn kalır (5:30 sınırı).

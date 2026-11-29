@@ -155,21 +155,39 @@ ul.rules b{font-weight:700}
 .cover .badge img{display:block;width:100%;height:100%;border-radius:9px}
 .cover .title{margin-top:24px}
 
+/* projektör için daha büyük yazı */
+.pl .hook{font-size:24px;line-height:1.36}
+.pl .lead{font-size:23px;line-height:1.38}
+
 /* ekip listesi */
-.namelist{margin-top:26px;border-top:2px solid #252720}
-.namelist div{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid rgba(37,39,32,.22)}
+.namelist{margin-top:16px;border-top:2px solid #252720}
+.namelist div{display:grid;grid-template-columns:34px 66px 1fr;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid rgba(37,39,32,.22)}
 .namelist em{font:bold 14px/2 Consolas,monospace;color:#952b20;font-style:normal}
-.namelist b{display:block;font:30px/1.05 Impact,"Arial Narrow",sans-serif;letter-spacing:.01em}
+.namelist b{display:block;font:28px/1.05 Impact,"Arial Narrow",sans-serif;letter-spacing:.01em}
 .namelist span{font:bold 14px Consolas,monospace;letter-spacing:.06em;color:#952b20}
+.namelist em{align-self:center}
+.pin{position:relative;display:block;width:60px;height:60px;background:#f8efd6;padding:4px;
+  box-shadow:0 4px 8px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.namelist div:nth-child(even) .pin{transform:rotate(2.5deg)}
+.pin img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.12) contrast(1.03)}
+.pin::before{content:"";position:absolute;left:50%;top:-7px;width:15px;height:15px;margin-left:-7px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 35%,#ff8a73,#b8261b 55%,#6e140e);box-shadow:1px 2px 2px rgba(0,0,0,.45)}
+/* ekip listesi sonu */
 .studio{position:absolute;right:66px;top:150px;width:112px;height:112px;background:#000;padding:6px;
   transform:rotate(4deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .studio img{display:block;width:100%;height:100%}
 
+/* mekanik sayfası: tek satır başlık, tek KONTROL satırı */
+.pl h2.one{font-size:68px;white-space:nowrap}
+.ctl{margin-top:24px;border-top:3px solid #252720;padding-top:12px;max-width:600px}
+.ctl b{display:block;font:bold 14px Consolas,monospace;letter-spacing:.16em;color:#952b20}
+.ctl span{display:block;margin-top:6px;font-size:23px;line-height:1.36;color:#2c2b24}
+
 /* işaretli boş yerler (video, görsel, performans) */
 .slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   background:repeating-linear-gradient(135deg,#1d1e1a 0 18px,#24251f 18px 36px);color:#f0dfb8;text-align:center;
-  font:bold 15px Consolas,monospace;letter-spacing:.1em;outline:3px dashed rgba(240,223,184,.55);outline-offset:-14px}
-.slot big{font:44px Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;color:#ff6a4d}
+  font:bold 15px Consolas,monospace;letter-spacing:.1em;outline:3px dashed rgba(240,223,184,.55);outline-offset:-14px;padding:20px}
+.slot big{font:40px Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;color:#ff6a4d}
 .slot small{font:13px Consolas,monospace;letter-spacing:.06em;opacity:.7}
 .slot.ready{background:#11120f}
 .slot.ready big{color:#9fe08a}
@@ -177,41 +195,55 @@ ul.rules b{font-weight:700}
   font:bold 18px Consolas,monospace;letter-spacing:.12em;color:#952b20;text-align:center;padding:20px}
 .empty big{font:40px Impact,sans-serif;letter-spacing:.04em}
 
-/* iki yarım pencere: konsept ↔ oyun */
-.win.split{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#1d1e1a}
-.win.split figure{position:relative;overflow:hidden}
-.win.split img{position:absolute;inset:0}
-.win.split figcaption{position:absolute;left:8px;top:8px;font:bold 13px Consolas,monospace;letter-spacing:.12em;
-  color:#fff3d6;background:rgba(149,43,32,.88);padding:3px 8px}
+/* kırmızı çerçeveli resim (sağ sayfalar) */
+.duo{position:absolute;left:146px;right:146px;top:94px;display:flex;flex-direction:column;gap:30px}
+.rf{position:relative;background:#a3261c;padding:12px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.rf::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,226,190,.55);pointer-events:none;z-index:2}
+.rf img{display:block;width:100%;filter:sepia(.1) contrast(1.03)}
+.rf .slot{position:relative;inset:auto;height:236px}
+.rf figcaption{position:absolute;left:24px;bottom:-14px;z-index:3;font:bold 14px Consolas,monospace;letter-spacing:.12em;
+  color:#fff3d6;background:#252720;padding:4px 10px}
+/* mekanik GIF'i: sağ sayfanın tamamı, kırpılmadan */
+.bigshot{position:absolute;left:46px;right:46px;top:170px}
+.bigshot .rf{transform:rotate(.8deg)}
+.bigshot figcaption{font-size:16px}
 
-/* sonlar */
-.ends .row b{font-size:12px}
-.ends .row span b{font:bold 18px Impact,sans-serif;color:#a3261c;letter-spacing:.04em;margin-right:6px}
+/* co-op polaroidi (sol sayfa) */
+.coop{position:absolute;right:64px;top:452px;width:250px;transform:rotate(2.5deg);z-index:3}
+.coop .photo{padding:8px 8px 40px}
+.coop .slot{position:relative;inset:auto;height:150px;font-size:11px;gap:6px;outline-offset:-8px;padding:10px}
+.coop .slot big{font-size:22px}
+.coop .photo img{aspect-ratio:16/10;object-fit:cover}
+.coop figcaption{font-size:13px}
+.coop .tape{left:85px;top:-14px;transform:rotate(-4deg)}
+
+/* sonlar: iki kart */
+.endcards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;max-width:600px}
+.endcards figure{position:relative}
+.endcards .shot{position:relative;aspect-ratio:16/9;background:#11120f;overflow:hidden}
+.endcards .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.endcards .slot{font-size:10px;gap:4px;outline-offset:-7px;padding:8px}
+.endcards .slot big{font-size:18px}
+.endcards figcaption b{display:block;margin-top:8px;font:26px Impact,sans-serif;color:#a3261c;letter-spacing:.03em}
+.endcards figcaption span{font-size:17px;line-height:1.3}
+.win3{margin-top:16px;max-width:600px;border-top:3px solid #252720;padding-top:10px;font-size:19px;line-height:1.35}
+.win3 b{font:bold 14px Consolas,monospace;letter-spacing:.16em;color:#952b20;margin-right:8px}
 
 /* düz sağ sayfa (kırmızı çerçevesiz) */
 .pp .inner{position:absolute;left:70px;right:70px;top:120px}
 .pp h3{font:46px/1 Impact,"Arial Narrow",sans-serif;color:#252720;margin-top:12px}
+.pp ul.rules li{font-size:21px}
 
 /* kapanış logosu */
 .closing{position:absolute;left:70px;right:70px;top:150px;background:#000;padding:10px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
 .closing img{display:block;width:100%}
 
-/* GIF penceresi: kırpmadan, iki yanda film şeridi (GIF'lerin alt yazısı kesilmesin) */
-.win.reel{background:#0d0e0b}
-.win.reel img{object-fit:contain;filter:none;position:relative;z-index:1}
-.win.reel::before,.win.reel::after{content:"";position:absolute;top:0;bottom:0;width:27px;z-index:2;
-  background:#0d0e0b repeating-linear-gradient(180deg,transparent 0 9px,#d9cfb4 9px 19px,transparent 19px 26px) center/12px 100% no-repeat}
-.win.reel::before{left:0}.win.reel::after{right:0}
-.win.split figure.fit{background:#0d0e0b}
-.win.split figure.fit img{object-fit:contain}
-
-/* nereden nereye: iki kırmızı çerçeve, resimler kırpılmadan */
-.duo{position:absolute;left:118px;right:118px;top:58px;display:flex;flex-direction:column;gap:30px}
-.rf{position:relative;background:#a3261c;padding:12px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
-.rf::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,226,190,.55);pointer-events:none}
-.rf img{display:block;width:100%;filter:sepia(.1) contrast(1.03)}
-.rf figcaption{position:absolute;left:24px;bottom:-14px;font:bold 14px Consolas,monospace;letter-spacing:.12em;
-  color:#fff3d6;background:#252720;padding:4px 10px}
+/* sunum modu: eksik yerler görünmez, dosyası olmayan sayfalar atlanır */
+body.sunum .coop.missing,body.sunum .endcards .missing-card .shot{display:none}
+body.sunum .slot.missing{outline:none;background:#151612}
+body.sunum .slot.missing > *{display:none}
+body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consolas,monospace;letter-spacing:.3em;color:#a3261c;
+  border:4px solid #a3261c;padding:6px 18px;transform:rotate(-6deg);opacity:.75}
 
 /* ---------- arayüz ---------- */
 #hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
@@ -221,6 +253,9 @@ ul.rules b{font-weight:700}
 #counter{position:fixed;right:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
 #clock{position:fixed;left:22px;bottom:16px;font:bold 13px Consolas,monospace;color:rgba(240,225,190,.4)}
 #clock.late{color:#ff6a4d}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);font:bold 14px Consolas,monospace;letter-spacing:.14em;
+  color:#f0dfb8;background:rgba(149,43,32,.92);padding:8px 16px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:600}
+#toast.on{opacity:1}
 
 /* tam ekran video */
 #theater{position:fixed;inset:0;z-index:500;background:#000;display:flex;align-items:center;justify-content:center;
@@ -233,9 +268,18 @@ ul.rules b{font-weight:700}
 <body>
 <div id="desk"></div>
 <div id="stage"><div id="scene"><div id="book" class="closed-front">
+<!--
+  YAPI: her .leaf bir yapraktır. Açılım k = leaves[k-1]'in ARKA yüzü (sol sayfa) + leaves[k]'in ÖN yüzü (sağ sayfa).
+  data-sec   : açılım k'nın planlanan konuşma süresi (saniye) — leaves[k] üstünde.
+  data-note  : açılım k için sunucu notu (N tuşuyla açılan not penceresinde görünür).
+  data-skip  : sunum modunda (P) bu açılımın bir yeri eksikse açılım atlanır.
+  data-sound : bu açılıma gelince çalan ses (dosya yoksa sessiz).
+  Görsel yeri: <img data-slot="AD|media/dosya"> — .webp .jpg .png .gif uzantılarından hangisi varsa o açılır.
+  Video yeri:  <div class="slot" data-video="media/dosya.mp4"> — dosya varsa tam ekran ve sesli oynar.
+-->
 
-  <!-- KAPAK (0) | 1 sol: EKİP -->
-  <div class="leaf" data-sec="5">
+  <!-- KAPAK (açılım 0) | 1 sol: EKİP -->
+  <div class="leaf" data-sec="5" data-note="Kapak. Kendini kısaca tanıt, ileri.">
     <div class="face front cloth cover">
       <div class="ministry ink">МИНИСТЕРСТВО ОБОРОНЫ СОЮЗА ССР</div>
       <div class="badge"><img src="media/ikon.png" alt="Project Silent oyun ikonu"></div>
@@ -245,7 +289,7 @@ ul.rules b{font-weight:700}
       <div class="fields ink">
         <div><span>студия / stüdyo</span><b>SOLARK STUDIO</b></div>
         <div><span>тема / jam konusu</span><b>KONTROL</b></div>
-        <div><span>экипаж / mürettebat</span><b>2 OYUNCU</b></div>
+        <div><span>экипаж / mürettebat</span><b>2 OYUNCU · CO-OP</b></div>
       </div>
     </div>
     <div class="face back paper page pl">
@@ -253,17 +297,17 @@ ul.rules b{font-weight:700}
       <h2>SOLARK<br>STUDIO</h2>
       <div class="studio"><img src="media/logo_solark.png" alt="Solark Studio logosu"></div>
       <div class="namelist">
-        <div><em>01</em><p><b>SERHAT CAN BAKIR</b><span>SES SANATÇIMIZ</span></p></div>
-        <div><em>02</em><p><b>SEFA SELİM TURA</b><span>UI/UX VE GAME DEVELOPER</span></p></div>
-        <div><em>03</em><p><b>MAHMUT BERK YAMAN</b><span>3D ARTIST AND LEVEL DESIGNER</span></p></div>
-        <div><em>04</em><p><b>TURAN AKGÜN</b><span>MAIN DEVELOPER</span></p></div>
+        <div><em>01</em><i class="pin"><img src="media/ekip_2.webp" alt="Serhat Can Bakir portresi"></i><p><b>SERHAT CAN BAKIR</b><span>SES SANATÇIMIZ</span></p></div>
+        <div><em>02</em><i class="pin"><img src="media/ekip_1.webp" alt="Sefa Seli̇m Tura portresi"></i><p><b>SEFA SELİM TURA</b><span>UI/UX VE GAME DEVELOPER</span></p></div>
+        <div><em>03</em><i class="pin"><img src="media/ekip_3.webp" alt="Mahmut Berk Yaman portresi"></i><p><b>MAHMUT BERK YAMAN</b><span>3D ARTIST AND LEVEL DESIGNER</span></p></div>
+        <div><em>04</em><i class="pin"><img src="media/ekip_4.webp" alt="Turan Akgün portresi"></i><p><b>TURAN AKGÜN</b><span>MAIN DEVELOPER</span></p></div>
       </div>
     </div>
     <div class="ribbon"></div>
   </div>
 
   <!-- 1 sağ: toplu foto | 2 sol: INTRO -->
-  <div class="leaf" data-sec="20">
+  <div class="leaf" data-sec="20" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım.">
     <div class="face front paper pr">
       <div class="win"><img src="media/ekip_toplu.webp" alt="Ekibin toplu portresi"></div>
       <div class="cap">Soldan sağa: Serhat · Sefa · Mahmut Berk · Turan</div>
@@ -277,7 +321,7 @@ ul.rules b{font-weight:700}
   </div>
 
   <!-- 2 sağ: INTRO videosu | 3 sol: BİZ NE YAPTIK -->
-  <div class="leaf" data-sec="0">
+  <div class="leaf" data-sec="0" data-skip data-note="“Önce oyunun açılışını izleyelim.” Video kendiliğinden açılır; bitince ileri.">
     <div class="face front paper pr">
       <div class="win"><div class="slot" data-video="media/intro.mp4" data-name="INTRO VİDEOSU"></div></div>
       <div class="cap">Açılış introsu (Rusça, Türkçe altyazılı)</div>
@@ -285,108 +329,91 @@ ul.rules b{font-weight:700}
     <div class="face back paper page pl">
       <div class="label">03 / JAM KONUSU: KONTROL</div>
       <h2>KONTROL<br>İKİ KİŞİDE</h2>
-      <p class="lead">1980’ler. İki Sovyet denizaltıcısı, çaldıkları Amerikan sonarını dar bir kaya kanyonundan Sovyet sularına götürür.</p>
-      <p class="lead">Denizaltının kontrolü tek bir kişide değil. Elektrik kesilir, kablolar arıza yapar, oksijen basıncı yükselir, torpidolar gelir. Hepsi aynı kabinde, konuşarak çözülür.</p>
+      <p class="lead">İki Sovyet denizaltıcısı, çaldıkları Amerikan sonarını dar bir kaya kanyonundan Sovyet sularına kaçırır.</p>
+      <p class="lead">Denizaltının kontrolü tek kişide değil: biri görür, öbürü yönetir. Konuşmadan hiçbir şey çözülmez.</p>
       <div class="stats">
-        <div class="stat"><b>2</b><span>OYUNCU</span></div>
+        <div class="stat"><b>2</b><span>OYUNCU · CO-OP</span></div>
         <div class="stat"><b>7–10</b><span>DAKİKA</span></div>
         <div class="stat"><b>1</b><span>KABİN</span></div>
       </div>
     </div>
   </div>
 
-  <!-- 3 sağ: iki oyuncu görseli | 4 sol: OKSİJEN -->
-  <div class="leaf" data-sec="30">
-    <div class="face front paper pr">
-      <div class="win"><img src="media/iki_oyuncu.jpg" alt="Kabinde iki oyuncu, iki istasyonda" data-slot="KABİNDE İKİ OYUNCU|media/iki_oyuncu.jpg"></div>
-      <div class="cap">Bir kabin, iki istasyon, iki oyuncu</div>
+  <!-- 3 sağ: CO-OP iki kare | 4 sol: OKSİJEN -->
+  <div class="leaf" data-sec="25" data-note="Jam konusu Kontrol. Bizde kontrol tek kişide değil: iki kişi, tek denizaltı, tek kabin. 1980'ler; çalınan Amerikan sonarı kanyondan Sovyet sularına kaçırılıyor. Bir tur 7–10 dakika. (Sağdaki iki kare: kabinde birbirimizi gördüğümüz anlar.)">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Kabinde iki oyuncu" data-slot="KABİNDE İKİ OYUNCU|media/coop_kabin"><figcaption>CO-OP · AYNI KABİNDE</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Bir oyuncu öbürüne tarif ediyor" data-slot="BİRİ GÖRÜR, ÖBÜRÜ YÖNETİR|media/coop_tarif"><figcaption>CO-OP · BİRİ GÖRÜR, ÖBÜRÜ YÖNETİR</figcaption></figure>
+      </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">04 / OKSİJEN</div>
-      <h2>BASINÇ<br>ALARMI</h2>
-      <p class="hook">Tüplerin basıncı hiç durmadan yükselir. Onu tek başına kimse düşüremez.</p>
-      <div class="rows">
-        <div class="row"><b>AMAÇ</b><span>Basıncı %100’e varmadan boşaltmak.</span></div>
-        <div class="row"><b>KONTROL</b><span>İki oyuncu iki pompanın kolunu aynı anda basılı tutar. Biri bırakırsa boşaltma durur.</span></div>
-        <div class="row"><b>RİSK</b><span>%75’te sarı, %90’da kırmızı siren. %100’de tüpler patlar: OKSİJEN BİTTİ.</span></div>
-      </div>
+      <div class="label">04 / OKSİJEN · İKİ KİŞİLİK</div>
+      <h2 class="one">BASINÇ ALARMI</h2>
+      <p class="hook">Basınç hiç durmadan yükselir; %100’de tüpler patlar.</p>
+      <div class="ctl"><b>KONTROL</b><span>İki oyuncu iki pompayı aynı anda basılı tutar. Biri bırakırsa boşaltma durur.</span></div>
+      <figure class="coop photo"><div class="tape"></div><img alt="İki oyuncu iki pompada" data-slot="İKİ POMPADA İKİ OYUNCU|media/coop_oksijen"><figcaption>İki kişi, iki pompa</figcaption></figure>
     </div>
   </div>
 
   <!-- 4 sağ: oksijen.gif | 5 sol: RADYO VE SONAR -->
-  <div class="leaf" data-sec="15">
-    <div class="face front paper pr">
-      <div class="win reel"><img src="media/oksijen.gif" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"></div>
-      <div class="cap">Oyundan kayıt: iki kol, aynı an</div>
+  <div class="leaf" data-sec="14" data-note="Basınç hep yükselir. İki kişi iki pompayı aynı anda basılı tutmazsa düşmez. %75 sarı, %90 kırmızı siren; %100'de “OKSİJEN BİTTİ”.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/oksijen.gif" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"><figcaption>OYUNDAN KAYIT · İKİ KOL, AYNI AN</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
       <div class="label">05 / RADYO VE SONAR</div>
-      <h2>ŞİFREYİ<br>DİNLE</h2>
-      <p class="hook">Çalınan Amerikan sonarı kilitlidir. Şifresi, radyodan gelen Mors sinyalinin içinde saklıdır.</p>
-      <div class="rows">
-        <div class="row"><b>AMAÇ</b><span>Kelimeyi çözüp sonarı açmak. Açılınca Amerikan denizaltıları ve torpidoları görünür.</span></div>
-        <div class="row"><b>KONTROL</b><span>Frekansı iki düğmeyle tut, yönü seç. Akan Mors’u duvardaki tebeşir tablosuyla çöz, sonarın klavyesine yaz (ilki: DAL).</span></div>
-        <div class="row"><b>RİSK</b><span>4 dakikada bir şifre değişir, sonar yeniden kilitlenir.</span></div>
-      </div>
+      <h2 class="one">ŞİFREYİ DİNLE</h2>
+      <p class="hook">Çalınan Amerikan sonarı kilitli. Şifre, radyodaki Mors sinyalinin içinde.</p>
+      <div class="ctl"><b>KONTROL</b><span>Frekansı iki düğmeyle tut, Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonarın klavyesine yaz.</span></div>
     </div>
   </div>
 
   <!-- 5 sağ: mors.gif | 6 sol: KARŞI TORPİDO -->
-  <div class="leaf" data-sec="15">
-    <div class="face front paper pr">
-      <div class="win reel"><img src="media/mors.gif" alt="Oyundan kayıt: Mors kelimesi sonarın klavyesine yazılıyor"></div>
-      <div class="cap">Oyundan kayıt: kelimeyi sonara yaz</div>
+  <div class="leaf" data-sec="14" data-note="Sonar kilitli. Radyodan Mors gelir; duvardaki tebeşir tablosuyla çözülür, sonar klavyesine yazılır (ilki DAL). 4 dakikada bir şifre değişir.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/mors.gif" alt="Oyundan kayıt: Mors kelimesi sonarın klavyesine yazılıyor"><figcaption>OYUNDAN KAYIT · KELİMEYİ SONARA YAZ</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">06 / KARŞI TORPİDO</div>
-      <h2>KÖR<br>ATIŞ</h2>
-      <p class="hook">Joystiği tutan ekranı göremez. Ekranı gören joystiğe yetişemez.</p>
-      <div class="rows">
-        <div class="row"><b>AMAÇ</b><span>Gelen Amerikan torpidolarını ve denizaltılarını vurmak.</span></div>
-        <div class="row"><b>KONTROL</b><span>Sonardaki oyuncu tarif eder: “sola, biraz yukarı… ATEŞ!” Dümendeki oyuncu joystiği oynatır, kırmızı PUSK düğmesine basar.</span></div>
-        <div class="row"><b>RİSK</b><span>4 isabette denizaltı batar: BATTIK.</span></div>
-      </div>
+      <div class="label">06 / KARŞI TORPİDO · İKİ KİŞİLİK</div>
+      <h2 class="one">KÖR ATIŞ</h2>
+      <p class="hook">Ekranı gören ateş edemez, ateş eden ekranı göremez.</p>
+      <div class="ctl"><b>KONTROL</b><span>Sonardaki tarif eder: “sola, biraz yukarı… ATEŞ!” Dümendeki joystiği oynatır, PUSK’a basar.</span></div>
+      <figure class="coop photo"><div class="tape"></div><img alt="Joystikteki oyuncu ve sonardaki arkadaşı" data-slot="SONAR VE JOYSTİK|media/coop_torpido"><figcaption>Biri tarif eder, biri ateşler</figcaption></figure>
     </div>
   </div>
 
   <!-- 6 sağ: torpido.gif | 7 sol: DÜMEN ELEKTRİĞİ -->
-  <div class="leaf" data-sec="15">
-    <div class="face front paper pr">
-      <div class="win reel"><img src="media/torpido.gif" alt="Oyundan kayıt: torpido joystiği ve ateş düğmesi"></div>
-      <div class="cap">Oyundan kayıt: TORPEDA joystiği, PUSK</div>
+  <div class="leaf" data-sec="14" data-note="En sevdiğimiz an: ekranı gören ateş edemez, ateş eden göremez. “Sola, biraz yukarı… ATEŞ!” 4 isabette batıyoruz.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/torpido.gif" alt="Oyundan kayıt: torpido joystiği ve ateş düğmesi"><figcaption>OYUNDAN KAYIT · TORPEDA JOYSTİĞİ, PUSK</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
       <div class="label">07 / DÜMEN ELEKTRİĞİ</div>
-      <h2>KABLOLARI<br>TAK</h2>
+      <h2 class="one">KABLOLARI TAK</h2>
       <p class="hook">Arıza çıkınca direksiyon kilitlenir. Kimse dümeni tutamaz.</p>
-      <div class="rows">
-        <div class="row"><b>AMAÇ</b><span>Dört kabloyu doğru yuvalara takıp direksiyonu geri almak.</span></div>
-        <div class="row"><b>KONTROL</b><span>Dolapta yanan LED’e bak, karttaki simgelere göre fişleri sürükleyip tak.</span></div>
-        <div class="row"><b>RİSK</b><span>Yanlış kablo bulmacayı baştan başlatır. Bir daha yanlışta kısa devre: elektrik kesilir.</span></div>
-      </div>
+      <div class="ctl"><b>KONTROL</b><span>Yanan LED’e bak, karttaki simgelere göre dört fişi sürükleyip tak. Yanlışta kısa devre: elektrik kesilir.</span></div>
     </div>
   </div>
 
   <!-- 7 sağ: kablo.gif | 8 sol: OYUNUN SONU -->
-  <div class="leaf" data-sec="15">
-    <div class="face front paper pr">
-      <div class="win reel"><img src="media/kablo.gif" alt="Oyundan kayıt: kablo fişleri yuvalara takılıyor"></div>
-      <div class="cap">Oyundan kayıt: karttaki yuvaya tak</div>
+  <div class="leaf" data-sec="14" data-note="Arıza çıkınca direksiyon kilitlenir. Karttaki simgelere göre dört kablo takılır; yanlışta kısa devre ve karanlık.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/kablo.gif" alt="Oyundan kayıt: kablo fişleri yuvalara takılıyor"><figcaption>OYUNDAN KAYIT · KARTTAKİ YUVAYA TAK</figcaption></figure></div>
     </div>
-    <div class="face back paper page pl ends">
+    <div class="face back paper page pl">
       <div class="label">08 / OYUNUN SONU</div>
-      <h2>ÜÇ<br>SON</h2>
-      <p class="hook">Her son iki oyuncuyu birlikte ana menüye döndürür.</p>
-      <div class="rows">
-        <div class="row"><b>BATIŞ</b><span><b>BATTIK</b>Dördüncü torpido isabetinde ekran kararır.</span></div>
-        <div class="row"><b>OKSİJEN</b><span><b>OKSİJEN BİTTİ</b>Basınç %100’e varır, tüpler patlar.</span></div>
-        <div class="row"><b>KAZANIŞ</b><span>Kanyondan çıkan denizaltı açık okyanusta yüzeye çıkar ve sonar Sovyet sularına ulaşır. Kapanış sinematiği hazırlanıyor.</span></div>
+      <h2 class="one">ÜÇ SON</h2>
+      <div class="endcards">
+        <figure><div class="shot"><img alt="BATTIK ekranı" data-slot="BATTIK EKRANI|media/son_battik"></div><figcaption><b>BATTIK</b><span>Dördüncü torpido isabeti.</span></figcaption></figure>
+        <figure><div class="shot"><img alt="OKSİJEN BİTTİ ekranı" data-slot="OKSİJEN BİTTİ EKRANI|media/son_oksijen"></div><figcaption><b>OKSİJEN BİTTİ</b><span>Basınç %100, tüpler patlar.</span></figcaption></figure>
       </div>
+      <div class="win3"><b>KAZANIŞ</b>Kanyondan çıkan denizaltı açık okyanusta yüzeye çıkar, sonar Sovyet sularına ulaşır.</div>
     </div>
   </div>
 
   <!-- 8 sağ: OUTRO videosu | 9 sol: NEREDEN NEREYE -->
-  <div class="leaf" data-sec="15">
+  <div class="leaf" data-sec="15" data-sound="media/ses_son.mp3" data-note="Üç son: torpidoyla batmak, oksijen patlaması ya da kanyondan çıkıp yüzeye varmak. Her son iki oyuncuyu ana menüye döndürür. (Outro hazırsa kendiliğinden açılır.)">
     <div class="face front paper pr">
       <div class="win"><div class="slot" data-video="media/outro.mp4" data-name="OUTRO · KAZANIŞ SİNEMATİĞİ"></div></div>
       <div class="cap">Kazanış: yüzeye çıkış</div>
@@ -403,8 +430,8 @@ ul.rules b{font-weight:700}
     </div>
   </div>
 
-  <!-- 9 sağ: konsept ↔ oyun | 10 sol: PERFORMANS -->
-  <div class="leaf" data-sec="25">
+  <!-- 9 sağ: konsept ↔ oyun | 10 sol: UI/UX -->
+  <div class="leaf" data-sec="20" data-note="İlk gün tek bir konsept çizimi vardı; bugün kabindeki her istasyon çalışıyor. 9 yol, 1,3 km kanyon, 16 sayfalık el kitabı.">
     <div class="face front paper pp">
       <div class="duo">
         <figure class="rf" style="transform:rotate(-1.4deg)"><img src="media/konsept_ilk.webp" alt="İlk konsept çizimi"><figcaption>ÖNCE · İLK KONSEPT ÇİZİMİ</figcaption></figure>
@@ -412,33 +439,48 @@ ul.rules b{font-weight:700}
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">10 / PERFORMANS</div>
+      <div class="label">10 / UI · UX</div>
+      <h2>ANA<br>MENÜ</h2>
+      <div class="empty" style="margin-top:30px;height:250px"><big>UI/UX SAYFASI</big>ANA MENÜ VE ARAYÜZ ANLATIMI GELECEK</div>
+    </div>
+  </div>
+
+  <!-- 10 sağ: UI/UX görselleri | 11 sol: PERFORMANS -->
+  <div class="leaf" data-sec="15" data-skip data-note="(UI/UX — Sefa dolduracak.) Ana menü ve oyun içi arayüz.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Ana menü" data-slot="ANA MENÜ|media/ui_ana_menu"><figcaption>UI · ANA MENÜ</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Oyun içi arayüz" data-slot="OYUN İÇİ ARAYÜZ|media/ui_oyun_ici"><figcaption>UI · OYUN İÇİ</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">11 / PERFORMANS</div>
       <h2>ÖLÇÜMLER</h2>
       <div class="empty" style="margin-top:34px;height:300px"><big>BOŞ SAYFA</big>YAZILIMCILAR DOLDURACAK</div>
     </div>
   </div>
 
-  <!-- 10 sağ: PERFORMANS | 11 sol: NEDEN EĞLENCELİ -->
-  <div class="leaf" data-sec="20">
+  <!-- 11 sağ: PERFORMANS | 12 sol: NEDEN EĞLENCELİ -->
+  <div class="leaf" data-sec="20" data-skip data-note="(Performans — yazılımcılar dolduracak.)">
     <div class="face front paper pp">
       <div class="inner">
         <div class="empty" style="height:520px"><big>BOŞ SAYFA</big>PERFORMANS · YAZILIMCILAR DOLDURACAK</div>
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">11 / NEDEN EĞLENCELİ</div>
+      <div class="label">12 / NEDEN EĞLENCELİ</div>
       <h2>KONUŞMADAN<br>OLMAZ</h2>
       <ul class="rules">
-        <li><b>Hiçbir iş tek kişilik değil.</b> Oksijeni iki kişi boşaltır, torpidoyu biri görür, öbürü atar.</li>
+        <li><b>Hiçbir iş tek kişilik değil.</b> Oksijeni iki kişi boşaltır; torpidoyu biri görür, öbürü atar.</li>
         <li><b>Her şey aynı anda bozulur.</b> Elektrik, kablo, şifre ve torpido dalgası üst üste gelir.</li>
         <li><b>Kısa bir tur.</b> 7–10 dakikada biter; batınca yeniden denemek kolay.</li>
-        <li><b>Kılavuz kabinde.</b> Bulmacaların cevabı masadaki el kitabında; oyuncular okuyup birbirine anlatır.</li>
+        <li><b>Kılavuz kabinde.</b> Cevaplar masadaki el kitabında; okuyan anlatır.</li>
       </ul>
     </div>
   </div>
 
-  <!-- 11 sağ: GELECEK | 12 sol: KAOS -->
-  <div class="leaf" data-sec="25">
+  <!-- 12 sağ: GELECEK | 13 sol: KAOS -->
+  <div class="leaf" data-sec="25" data-note="Neden eğlenceli: hiçbir iş tek kişilik değil, her şey aynı anda bozulur, tur kısa. Sırada: kazanış sinematiği, kırmızı acil ışık, periskop görüntüsü, telsizden pusula ipucu.">
     <div class="face front paper pp">
       <div class="inner">
         <div class="label">SIRADA</div>
@@ -452,28 +494,28 @@ ul.rules b{font-weight:700}
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">12 / OYNANIŞ KAYDI</div>
+      <div class="label">13 / OYNANIŞ KAYDI</div>
       <h2>30 SANİYE<br>KAOS</h2>
       <p class="hook">Gerçek bir tur, iki oyuncunun sesiyle.</p>
     </div>
   </div>
 
-  <!-- 12 sağ: OYNANIŞ videosu | 13 sol: KAPANIŞ -->
-  <div class="leaf" data-sec="0">
+  <!-- 13 sağ: OYNANIŞ videosu | 14 sol: KAPANIŞ -->
+  <div class="leaf" data-sec="0" data-skip data-note="“Son olarak 30 saniyelik gerçek bir tur.” Video kendiliğinden açılır; bitince ileri.">
     <div class="face front paper pr">
       <div class="win"><div class="slot" data-video="media/oynanis.mp4" data-name="30 SN OYNANIŞ VİDEOSU"></div></div>
       <div class="cap">Gerçek oynanış, sesli</div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">13 / DOSYA KAPANDI</div>
+      <div class="label">14 / DOSYA KAPANDI</div>
       <h2>СПАСИБО<br>TEŞEKKÜRLER</h2>
       <p class="lead">Project Silent · Solark Studio</p>
       <p class="hook">Serhat Can Bakır · Sefa Selim Tura<br>Mahmut Berk Yaman · Turan Akgün</p>
     </div>
   </div>
 
-  <!-- 13 sağ: logo | ARKA KAPAK -->
-  <div class="leaf" data-sec="8">
+  <!-- 14 sağ: logo | ARKA KAPAK -->
+  <div class="leaf" data-sec="8" data-note="Teşekkürler. Sorular?">
     <div class="face front paper pp">
       <div class="closing"><img src="media/logo_acilis.png" alt="Solark Studio ve Project Silent logosu"></div>
       <div class="stamp" style="left:110px;top:540px;font-size:36px;transform:rotate(-8deg)">АРХИВ · ДЕЛО ЗАКРЫТО</div>
@@ -484,34 +526,44 @@ ul.rules b{font-weight:700}
 </div></div></div>
 
 <div id="theater"><video playsinline preload="auto"></video><div class="skip">→ / BOŞLUK: GEÇ</div></div>
-<div id="hint">TIKLA / → / BOŞLUK: İLERİ  ·  ←: GERİ  ·  F: TAM EKRAN  ·  V: VİDEOYU TEKRAR</div>
+<div id="hint">→ / BOŞLUK: İLERİ · ←: GERİ · F: TAM EKRAN · V: VİDEO · N: NOTLAR · P: SUNUM MODU</div>
 <div id="clock"></div>
 <div id="counter"></div>
+<div id="toast"></div>
 
 <script>
 const stage=document.getElementById('stage'),book=document.getElementById('book');
 const leaves=[...document.querySelectorAll('.leaf')],N=leaves.length;
 const counter=document.getElementById('counter'),hint=document.getElementById('hint'),clock=document.getElementById('clock');
-const theater=document.getElementById('theater'),tv=theater.querySelector('video');
-let cur=0,busy=false,t0=null;
+const theater=document.getElementById('theater'),tv=theater.querySelector('video'),toast=document.getElementById('toast');
+let cur=0,busy=false,t0=null,tPage=Date.now();
 
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);
   stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),1600);}
 
-/* işaretli görsel yerleri: dosya yoksa "BURAYA ... GELECEK" */
+/* ---- sunum modu (P ya da adreste ?sunum): eksik yerler gizlenir, dosyası olmayan açılımlar atlanır ---- */
+let showMode=new URLSearchParams(location.search).has('sunum');
+try{if(localStorage.getItem('jamSunum')==='1')showMode=true;}catch(e){}
+function applyMode(){document.body.classList.toggle('sunum',showMode);try{localStorage.setItem('jamSunum',showMode?'1':'0');}catch(e){}render();}
+
+/* ---- görsel yerleri: .webp .jpg .png .gif sırayla denenir; hiçbiri yoksa işaretli yer ---- */
+const EXT=['webp','jpg','png','gif'];
 document.querySelectorAll('img[data-slot]').forEach(img=>{
-  const [name,file]=img.dataset.slot.split('|');
-  const show=()=>{const s=document.createElement('div');s.className='slot';
-    s.innerHTML=`<big>${name}</big>BURAYA GÖRSEL GELECEK<small>${file}</small>`;img.replaceWith(s);};
-  if(img.complete&&!img.naturalWidth)show();else img.addEventListener('error',show);
+  const [name,base]=img.dataset.slot.split('|');let i=0;
+  const miss=()=>{const s=document.createElement('div');s.className='slot missing';
+    s.innerHTML=`<big>${name}</big>BURAYA GÖRSEL GELECEK<small>${base}.jpg / .png / .gif / .webp</small>`;
+    img.replaceWith(s);s.closest('.coop')?.classList.add('missing');s.closest('.endcards figure')?.classList.add('missing-card');};
+  img.addEventListener('error',()=>{i++;if(i<EXT.length)img.src=`${base}.${EXT[i]}`;else miss();});
+  img.src=`${base}.${EXT[0]}`;
 });
 
-/* video yerleri: dosya konunca tam ekran, sesli oynar */
+/* ---- video yerleri: dosya konunca tam ekran, sesli oynar ---- */
 const videos=new Map();
 document.querySelectorAll('.slot[data-video]').forEach(s=>{
   const v={src:s.dataset.video,ok:false};videos.set(s,v);
-  const draw=()=>{s.classList.toggle('ready',v.ok);
+  const draw=()=>{s.classList.toggle('ready',v.ok);s.classList.toggle('missing',!v.ok);
     s.innerHTML=v.ok?`<big>▶ ${s.dataset.name}</big>HAZIR · TAM EKRAN OYNAR<small>V: TEKRAR OYNAT</small>`
                     :`<big>${s.dataset.name}</big>BURAYA VİDEO GELECEK<small>${v.src} · dosya konunca sesli oynar</small>`;};
   draw();
@@ -520,18 +572,31 @@ document.querySelectorAll('.slot[data-video]').forEach(s=>{
   probe.addEventListener('error',()=>{v.ok=false;draw();});
   probe.src=v.src;
 });
-function slotHere(){const l=leaves[cur];if(!l||cur===0)return null;
+function slotAt(k){const l=leaves[k];if(!l||k===0)return null;
   const s=l.querySelector('.front .slot[data-video]');return s&&videos.get(s);}
-function playHere(){const v=slotHere();if(!v||!v.ok)return false;
+function playHere(){const v=slotAt(cur);if(!v||!v.ok)return false;
   tv.src=v.src;tv.currentTime=0;tv.muted=false;tv.play().catch(()=>{});theater.classList.add('on');return true;}
 function stopVideo(){if(!theater.classList.contains('on'))return false;
   tv.pause();theater.classList.remove('on');return true;}
 tv.addEventListener('ended',stopVideo);
 
-/* süre: sayfanın planlanan konuşma süresi ve geçen zaman */
-function tick(){if(t0===null){clock.textContent='';return;}
-  const s=Math.floor((Date.now()-t0)/1000);clock.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / 5:30`;
-  clock.classList.toggle('late',s>300);}
+/* ---- sesler: dosya varsa çalar (Serhat'ın sesleri buraya) ---- */
+function sfx(src,vol){const a=new Audio(src);a.volume=vol??1;a.addEventListener('error',()=>{a.bad=true;});return a;}
+const SND={flip:sfx('media/ses_sayfa.mp3',.7),open:sfx('media/ses_kapak.mp3')};
+leaves.forEach(l=>{if(l.dataset.sound)l._snd=sfx(l.dataset.sound);});
+function play(a){if(!a||a.bad)return;try{a.currentTime=0;a.play().catch(()=>{});}catch(e){}}
+
+/* ---- açılım bilgisi ---- */
+function spreadEls(k){return [leaves[k-1]?.querySelector('.back'),leaves[k]?.querySelector('.front')].filter(Boolean);}
+function title(k){if(k<=0)return 'KAPAK';if(k>=N)return 'ARKA KAPAK';
+  const h=spreadEls(k).map(e=>e.querySelector('h2'))[0];return h?h.innerText.replace(/\s+/g,' '):`Açılım ${k}`;}
+function skip(k){if(!showMode||k<=0||k>=N||!leaves[k].hasAttribute('data-skip'))return false;
+  return spreadEls(k).some(e=>e.querySelector('.slot.missing,.empty'));}
+
+/* ---- süre ---- */
+function fmt(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function elapsed(){return t0===null?0:Math.floor((Date.now()-t0)/1000);}
+function tick(){clock.textContent=t0===null?'':`${fmt(elapsed())} / 5:30`;clock.classList.toggle('late',elapsed()>300);post();}
 setInterval(tick,500);
 
 function stack(){leaves.forEach((l,i)=>{l.style.zIndex=i<cur?i+1:N-i;});}
@@ -539,25 +604,46 @@ function render(){
   book.classList.toggle('closed-front',cur===0);
   book.classList.toggle('closed-back',cur===N);
   const sec=cur>0&&cur<N?+leaves[cur].dataset.sec:0;
-  counter.textContent=cur===0?'KAPAK':cur===N?'ARKA KAPAK':`${cur} / ${N-1}`+(sec?` · ≈${sec} sn`:' · video');
+  counter.textContent=(showMode?'SUNUM · ':'HAZIRLIK · ')+(cur===0?'KAPAK':cur===N?'ARKA KAPAK':`${cur} / ${N-1}`+(sec?` · ≈${sec} sn`:' · video'));
+  post();
 }
 function go(d){
-  if(stopVideo())return;            // açık video varsa önce onu kapat
-  if(busy)return;const n=cur+d;if(n<0||n>N)return;
+  if(stopVideo())return;                       // açık video varsa önce onu kapat
+  if(busy)return;
+  let n=cur+d;while(n>0&&n<N&&skip(n))n+=d;     // sunum modunda eksik açılımları atla
+  if(n<0||n>N)return;
   if(t0===null&&d>0)t0=Date.now();
-  busy=true;const leaf=leaves[d>0?cur:n];
-  leaf.style.zIndex=100;leaf.classList.toggle('flipped',d>0);
-  cur=n;render();
-  if(d>0)playHere();                // tuşun içinde başlat: tarayıcı sesi kesmesin
-  setTimeout(()=>{stack();busy=false;},1150);
+  busy=true;
+  const steps=Math.abs(n-cur),from=cur;
+  for(let i=0;i<steps;i++){const leaf=leaves[d>0?from+i:from-1-i];
+    setTimeout(()=>{leaf.style.zIndex=100+i;leaf.classList.toggle('flipped',d>0);},i*140);}
+  if(from===0&&d>0)play(SND.open);else play(SND.flip);
+  cur=n;tPage=Date.now();render();
+  if(d>0){playHere();if(cur<N)play(leaves[cur]._snd);}   // tuşun içinde başlat: tarayıcı sesi kesmesin
+  setTimeout(()=>{stack();busy=false;},1150+(steps-1)*140);
   if(cur>0)hint.classList.add('hide');
 }
-stack();render();
+
+/* ---- sunucu notları penceresi (N) ---- */
+let notes=null;
+function post(){if(!notes||notes.closed)return;
+  const k=Math.min(cur,N-1);let nx=cur+1;while(nx>0&&nx<N&&skip(nx))nx++;
+  notes.postMessage({jam:1,cur,N,mode:showMode,title:title(cur),next:title(nx),note:cur<N?leaves[k].dataset.note||'':'',
+    sec:cur>0&&cur<N?+leaves[cur].dataset.sec:0,elapsed:elapsed(),page:Math.floor((Date.now()-tPage)/1000)},'*');}
+function openNotes(){notes=window.open('notlar.html','jamNotlar','width=900,height=620');
+  if(!notes)say('NOT PENCERESİ AÇILAMADI (AÇILIR PENCERE ENGELİ)');else setTimeout(post,600);}
+addEventListener('message',e=>{const m=e.data;if(!m||!m.jamCmd)return;
+  if(m.jamCmd==='next')go(1);else if(m.jamCmd==='prev')go(-1);else if(m.jamCmd==='video'){if(!stopVideo())playHere();}else if(m.jamCmd==='hello')post();});
+
+stack();applyMode();
 
 addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
   else if(e.key==='v'||e.key==='V'){if(!stopVideo())playHere();}
+  else if(e.key==='n'||e.key==='N'){openNotes();}
+  else if(e.key==='p'||e.key==='P'){showMode=!showMode;applyMode();say(showMode?'SUNUM MODU: EKSİKLER GİZLİ':'HAZIRLIK MODU: EKSİKLER GÖRÜNÜR');}
+  else if(e.key==='r'||e.key==='R'){t0=null;tick();say('SÜRE SIFIRLANDI');}
   else if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{});}
   else if(e.key==='Home'){stopVideo();(function back(){if(cur>0){go(-1);setTimeout(back,1200);}})();}
 });

@@ -1631,3 +1631,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `production/jam-sunum/index.html`: spread 9's right page now uses the plain page with two stacked red frames (thin inner cream line), each picture at its own aspect ratio with no black bars: "ÖNCE · İLK KONSEPT ÇİZİMİ" and "SONRA · OYUNDAN KAYIT" (`kamara.gif`). Left-page text "Solda/sağda" → "Üstte/altta". Removed the unused split-window CSS use.
 - Checked in the `jam-sunum` preview (spread 9 and the spreads after it). Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; not pushed
+
+### 2026-11-29 08:58 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: co-op, UI/UX, portraits, presenter tools
+- **Asked (user):** leave a UI/UX page (main menu UI comes later); show co-op moments where the two players see each other; apply the suggested improvements; small pinned personal portraits next to the names on the team page.
+- `production/jam-sunum/index.html` (14 spreads): new UI/UX spread (empty, marked; image places `ui_ana_menu`, `ui_oyun_ici`); co-op image places `coop_kabin`, `coop_tarif` (spread 3), polaroids `coop_oksijen`, `coop_torpido` (oxygen, torpedo); ending cards `son_battik`, `son_oksijen`. Mechanic spreads: one-line title, one sentence, one KONTROL line, GIF across the right page in a red frame, uncropped. Team rows with pinned portraits: Serhat = `ekip_2`, Sefa = `ekip_1`, Mahmut Berk = `ekip_3`, Turan = `ekip_4` (user's answer).
+- Presenter tools: P / `?sunum` presentation mode (missing pictures hidden, spreads with missing files skipped: intro, UI/UX, performance, chaos); N opens the new `production/jam-sunum/notlar.html` (note, clock, page-time bar, next page; its keys turn the deck); R resets the clock; per-spread `data-note`. Optional sounds `media/ses_sayfa.mp3`, `ses_kapak.mp3`, `ses_son.mp3`. Image places accept .webp/.jpg/.png/.gif.
+- `production/jam-sunum/PLAN.md`: current state, shot list for the team, to-do.
+- Checked in the `jam-sunum` preview: every spread forward; presentation mode visits 1,3–9,12,14 and skips back correctly; notes page gets title/note/next and its arrow keys turn the deck (tested as an iframe: the preview pane opens popups in the same tab, so the real popup window is not tested); no console errors besides 404s for files not yet added.
+- Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed

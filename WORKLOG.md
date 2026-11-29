@@ -1640,3 +1640,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checked in the `jam-sunum` preview: every spread forward; presentation mode visits 1,3–9,12,14 and skips back correctly; notes page gets title/note/next and its arrow keys turn the deck (tested as an iframe: the preview pane opens popups in the same tab, so the real popup window is not tested); no console errors besides 404s for files not yet added.
 - Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; not pushed
+
+### 2026-11-29 09:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: Serhat's portrait straightened
+- **Asked (user):** Serhat Can's head looks odd on the team page; make it look like the others.
+- New `production/jam-sunum/media/ekip_2_portre.webp` (1000×1000) made from `ekip_2.webp` (original kept): rotated 11.3° about the eye midpoint so the eyes are level, re-cropped so the face size and eye height match the other three portraits; the corners opened by the rotation are filled with a blurred copy of the picture's own background.
+- `production/jam-sunum/index.html`: Serhat's pin uses `ekip_2_portre.webp`; the four portrait `alt` texts had lost Turkish letters (Bakir) and were rewritten with the real names.
+- Checked in the `jam-sunum` preview (team spread). Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed

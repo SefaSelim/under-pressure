@@ -1850,3 +1850,17 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
 - Not tested: the endings and the card hand-off with two players; the handbook pages and the R-48 radio by hand after the merge.
 - Status: committed; pushed (new branch)
+
+
+### 2026-11-29 09:35 (UTC+3) — Codex — branch v0.28-merge — Kontrol kartındaki fare etiketleri
+- Changed: production/props/kontrol-semasi.png üzerindeki “SOL TIK” ve “SAĞ TIK” yazılarının yerleri kâğıt dokusuyla dolduruldu.
+- Why: Basılacak düğme fare çizimindeki taramadan okunuyor.
+- Checks: İki etiket alanı dışında kartın pikselleri korundu. Sahne, prefab, fizik, paket ve ProjectSettings değişikliği yok.
+- Status: uncommitted
+
+### 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Danger marker more transparent
+- **Asked (user):** the "!" blocks things behind it (picture: over the radio's display); make it more transparent.
+- `Assets/Scripts/UI/DangerMarkersHUD.cs`: + `farAlpha` 0.75 (was full opacity); `nearAlpha` 0.12 → 0.04; `fadeStart` 4.5 → 6 m; `fadeEnd` 1.2 → 1.5 m; `lookRadius` 0.3 → 0.4; dark halo alpha 0.42 → 0.25; glow 0.38/0.26 → 0.26/0.17.
+- Checks: compile 0 errors; Play Mode host: markers at 0.74–0.75 from mid-cabin. Not measured: the close-and-looked-at value (the test camera did not centre the radio).
+- `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
+- Status: committed; pushed

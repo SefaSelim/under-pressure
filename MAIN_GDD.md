@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 09:35 (UTC+3)
+**Son güncelleme:** 2026-11-29 09:38 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -192,7 +192,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 - Oksijen basıncı alarm düzeyinde: pompalarda, %75'te sarı, %90'da kırmızı.
 - Eğitimde yalnızca o derste kullanılacak yerler sarı işaretlenir (ders kendi arızasını zaten başlattığından çift işaret olmaz).
 
-Kırmızı işaretler hafifçe nabız gibi büyüyüp küçülür (renk tek ipucu olmasın diye). Parça ekranın dışındaysa işaret ekranın kenarında o yöne doğru durur; arkadaysa ters kenarda. Oyuncu işarete doğru bakarak yaklaştıkça işaret yumuşakça saydamlaşır: yaklaşık 4,5 m'den başlar, 1,2 m'de neredeyse görünmezdir (yaklaşık %12); ne kadar yakın ve ne kadar doğrudan bakılıyorsa o kadar saydam olur, başka yere bakınca yine belirginleşir; böylece işi kapatmaz (kullanıcı kararı 2026-11-29). Olay bitince işaret kaybolur. Her oyuncu kendi ekranında görür.
+Kırmızı işaretler hafifçe nabız gibi büyüyüp küçülür (renk tek ipucu olmasın diye). Parça ekranın dışındaysa işaret ekranın kenarında o yöne doğru durur; arkadaysa ters kenarda. Oyuncu işarete doğru bakarak yaklaştıkça işaret yumuşakça saydamlaşır: yaklaşık 6 m'den başlar, 1,5 m'de neredeyse görünmezdir (yaklaşık %4); uzaktayken ya da bakılmıyorken de tam değil, yaklaşık %75 saydamlıktadır, arkasındaki hale ve ışıma da hafiftir (kullanıcı kararı 2026-11-29: işaret arkasını kapatıyordu); ne kadar yakın ve ne kadar doğrudan bakılıyorsa o kadar saydam olur, başka yere bakınca yine belirginleşir; böylece işi kapatmaz (kullanıcı kararı 2026-11-29). Olay bitince işaret kaybolur. Her oyuncu kendi ekranında görür.
 
 ## Oksijen basınç istasyonu
 
@@ -630,3 +630,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:09 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: davet ve katılma ekranı ana menü teması yerine Sovyet saha terminali (PDA) görünümünde; iki sekme, oyuncu kartı (Steam profil resmiyle), arkadaş listesi profil resimleriyle.
 - 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: kıç kapıdaki iki düğme tek “EKİP” düğmesine indi; torpido ateş düğmesiyle aynı yapıda, yeşil kapaklı; ekip terminalini açar (davet / katıl sekmeleri).
 - 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.26-handbook-sunum (R-48 telsiz, 16 sayfalık el kitabı, jam sunumu) ve v0.27-endings (zafer finali “Güvenli sular”, kötü son “Sessizlik”) v0.28-merge dalına katıldı, iki taraftaki her şey korundu. Kullanıcının önceki kararı uygulandı: finallerin PROJECT SILENT kartı ~6 sn (ya da bir tuşla) sonra iki oyuncuyu ana menüye götürür; eski kırmızı BATTIK / OKSİJEN BİTTİ ekranları yerine filmler oynar.
+- 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: tehlike işareti daha saydam (uzakta %75, bakarak yaklaşınca 6 m → 1,5 m arasında %4'e iner; hale ve ışıma hafifledi).

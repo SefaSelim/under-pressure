@@ -24,12 +24,14 @@ namespace UnderPressure.UI
         [Tooltip("An American torpedo closer than this share of the sonar range turns the torpedo marker red.")]
         [Range(0f, 1f)] public float torpedoRedShare = 0.45f;
         [Tooltip("Looking toward the marker, it starts to fade at this distance (metres)...")]
-        public float fadeStart = 4.5f;
+        public float fadeStart = 6f;
         [Tooltip("...and is faintest at this distance (the player is at the part).")]
-        public float fadeEnd = 1.2f;
-        [Range(0f, 1f)] public float nearAlpha = 0.12f;
+        public float fadeEnd = 1.5f;
+        [Range(0f, 1f)] public float nearAlpha = 0.04f;
+        [Tooltip("Opacity when far away or not looked at (user, 2026-11-29: the mark hid what was behind it).")]
+        [Range(0f, 1f)] public float farAlpha = 0.75f;
         [Tooltip("How far from the middle of the view still counts as looking at it (share of the screen height).")]
-        [Range(0.05f, 0.6f)] public float lookRadius = 0.3f;
+        [Range(0.05f, 0.6f)] public float lookRadius = 0.4f;
 
         struct Want { public Vector3 pos; public bool red; }
 
@@ -142,7 +144,7 @@ namespace UnderPressure.UI
                 m.rt.anchorMin = m.rt.anchorMax = Vector2.zero;
                 m.rt.pivot = new Vector2(0.5f, 0.5f);
                 // dark halo (readable on bright walls), coloured glow, then the dotted mark
-                m.shade = Layer(go.transform, "Shade", glowTex, new Color(0f, 0f, 0f, 0.42f), 2.1f);
+                m.shade = Layer(go.transform, "Shade", glowTex, new Color(0f, 0f, 0f, 0.25f), 2.1f);
                 m.glow = Layer(go.transform, "Glow", glowTex, Color.white, 1.7f);
                 m.bang = Layer(go.transform, "Bang", bangTex, Color.white, 1f);
                 m.seed = pool.Count * 1.7f;
@@ -263,7 +265,7 @@ namespace UnderPressure.UI
                     float dist = Vector3.Distance(cam.transform.position, w.pos);
                     float near = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeStart, fadeEnd, dist));
                     float look = onScreen ? Mathf.SmoothStep(0f, 1f, 1f - Mathf.Clamp01((p - centre).magnitude / (canvas.y * lookRadius))) : 0f;
-                    float target = Mathf.Lerp(1f, nearAlpha, near * look);
+                    float target = Mathf.Lerp(farAlpha, nearAlpha, near * look);
 
                     bool fresh = used >= pool.Count || !pool[used].rt.gameObject.activeSelf;
                     Marker m = Get(used++);
@@ -278,7 +280,7 @@ namespace UnderPressure.UI
                     // the LED dots shimmer a little, like a phosphor matrix
                     float shimmer = 0.9f + 0.1f * Mathf.PerlinNoise(m.seed, Time.unscaledTime * 6f);
                     m.bang.color = new Color(c.r, c.g, c.b, shimmer);
-                    m.glow.color = new Color(c.r, c.g, c.b, w.red ? 0.38f * pulse : 0.26f);
+                    m.glow.color = new Color(c.r, c.g, c.b, w.red ? 0.26f * pulse : 0.17f);
                     m.group.alpha = m.alpha;
                 }
             }

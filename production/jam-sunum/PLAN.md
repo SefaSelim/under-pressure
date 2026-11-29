@@ -100,7 +100,10 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Görsel yerleri: uzantısız ad verilir; `.webp`, `.jpg`, `.png`, `.gif` hangisi varsa o açılır.
 - Çevrimdışı yedek: `production/jam-sunum/` klasörünün tamamı (videolarla birlikte) kopyalanıp `index.html`
   çift tıkla açılır.
-- Yayın: https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ — **sürüm 5 (2026-11-29 09:09), "linke sahip herkes" açık;** giriş yapmadan açıldığı denendi. Güncellemek için `index.html` aynı artifact'e yeniden yayınlanır; yeni medya dosyası `files` ile eklenir. Dosya başına 15 MB, bir yayında 64 MB sınırı. Link önizleme resmi `media/thumb.jpg`.
+- **Paylaşım (kullanıcı kararı 2026-11-29): Claude linki değil, düz bir HTML sitesi.** `python production/jam-sunum/paket_yap.py`
+  `~/Downloads/project-silent-sunum/` klasörünü ve `.zip`'ini üretir (yalnız kullanılan dosyalar; PNG gömülü bilgileri
+  temizlenir; Claude/AI izi yok). Klasör https://app.netlify.com/drop sayfasına sürüklenir (Netlify hesabıyla girilirse
+  link kalıcı olur). Claude artifact'i (https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ, sürüm 5) ayrıca duruyor.
 - Önizleme: `.claude/launch.json` › `jam-sunum` (port 8417).
 
 ## Ekibin çekeceği kareler (oyundan ekran görüntüsü, `media/` içine)

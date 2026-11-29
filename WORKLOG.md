@@ -1656,3 +1656,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Pushed `v0.26-handbook-sunum` (`f0e7ce6` before this entry; this entry's commit pushed after it).
 - `production/jam-sunum/PLAN.md`: publish state. Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; pushed
+
+### 2026-11-29 09:16 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: plain HTML package for a public link
+- **Asked (user):** not a claude.ai link; a plain HTML page anyone can open, without showing it was made with AI (yesterday's way).
+- Found: yesterday's session prepared `Downloads/project-silent-sunum.zip` for Netlify Drop.
+- New `production/jam-sunum/paket_yap.py`: builds `~/Downloads/project-silent-sunum/` and `.zip` with only `index.html`, `notlar.html` and the media the page uses (image places resolved to the file that exists, videos/sounds if present), drops the claude-only `artifact-thumbnail` tag, re-saves PNGs without embedded metadata (the Solark logo carried Canva XMP with the author's name). Ran it: 19 files, 12.0 MB zip, replacing yesterday's zip. Checked: no Claude/Anthropic/AI/artifact text in the HTML, no XMP in PNGs, every referenced file present.
+- `production/jam-sunum/PLAN.md`: sharing section. Not done: the upload itself (Netlify Drop needs the user's drag and sign-in).
+- Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed

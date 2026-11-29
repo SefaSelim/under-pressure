@@ -1,6 +1,6 @@
 # Enemies, boss, wildlife (`enemies`)
 
-Index of commit `928124eeb2` (2026-11-29).
+Index of commit `4eae2e9008` (2026-11-29).
 
 Skeletons (melee, ranged, crowd), ghost captain boss, pirate gunmen and gun crews, ship mob, wild animals. Server AI; health and counts go through PlayerScaling.
 

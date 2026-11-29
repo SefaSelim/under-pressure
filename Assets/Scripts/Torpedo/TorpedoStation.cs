@@ -343,6 +343,16 @@ namespace UnderPressure.Torpedo
                 ServerReleaseHolder();
         }
 
+        /// <summary>
+        /// Server: while true, American torpedoes hit without doing damage (the tutorial's torpedo lesson). Server-side
+        /// state only; every peer still sees and hears the hit.
+        /// </summary>
+        public bool TutorialNoDamage
+        {
+            get => battle != null && battle.NoHullDamage;
+            set { if (battle != null) battle.NoHullDamage = value; }
+        }
+
         /// <summary>Dev/test hook (server only): start the next wave now (bypasses the gap, still recorded).</summary>
         [Server]
         public void ServerForceWave()

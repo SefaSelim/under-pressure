@@ -14,7 +14,7 @@ namespace UnderPressure.Tutorial
     {
         /// <summary>RadioTuning: knobs and direction until the Morse signal comes; SonarCode: decode it with the chalk
         /// chart and type the word on the sonar keyboard.</summary>
-        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4 }
+        public enum Puzzle { SonarCode = 0, HelmWires = 1, FuseBox = 2, Oxygen = 3, RadioTuning = 4, Torpedo = 5, Helm = 6, ExitValves = 7 }
 
         [System.Serializable]
         public sealed class Spot
@@ -75,7 +75,8 @@ namespace UnderPressure.Tutorial
             [Tooltip("Objects the crew must use in this lesson; they get a softly blinking white outline. Scene object " +
                      "names, '*' matches any text (Keyboard_Key_*_Pivot).")]
             public string[] outlines = new string[0];
-            [Tooltip("Ids of the opening line and the three hints (each harsher and more explicit).")]
+            [Tooltip("Ids of the opening line and its hints (each harsher and more explicit; 0–3 of them: a lesson with " +
+                     "no hints only informs and moves on, user 2026-11-29).")]
             public string intro;
             public string[] hints = new string[3];
         }
@@ -100,6 +101,8 @@ namespace UnderPressure.Tutorial
         [Tooltip("Until the oxygen lesson the pressure is held at or below this; during it, at or below oxygenCap.")]
         public float oxygenHoldPressure = 25f;
         public float oxygenCap = 85f;
+        [Tooltip("Helm lesson: turning the wheel this far either way ends it, degrees (the boat stays still).")]
+        public float helmLessonWheel = 45f;
 
         public Step[] steps = new Step[0];
         public string openingLine = "TUT_00";

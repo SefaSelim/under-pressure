@@ -21,6 +21,7 @@ MonoBehaviour:
   oxygenStartPressure: 62
   oxygenHoldPressure: 25
   oxygenCap: 85
+  helmLessonWheel: 45
   steps:
   - puzzle: 4
     spots:
@@ -54,6 +55,33 @@ MonoBehaviour:
     - TUT_M1
     - TUT_M2
     - TUT_M3
+  - puzzle: 5
+    spots:
+    - target: Listening_Contact_CRT_Display_Layers
+      aimOffset: {x: 0, y: 0.03, z: 0.1}
+      lampOffset: {x: 1.1, y: 1.2, z: -0.3}
+    - target: Helm_Torpedo_Joystick
+      aimOffset: {x: 0, y: 0.02, z: -0.02}
+      lampOffset: {x: -0.2, y: 0.95, z: -1.4}
+    outlines:
+    - Torpedo_Joystick_Grip
+    - Torpedo_Fire_Button
+    intro: TOR_00
+    hints:
+    - TOR_01
+    - TOR_02
+    - TOR_03
+  - puzzle: 6
+    spots:
+    - target: Helm_Bakelite_Wheel_Rim
+      aimOffset: {x: 0, y: 0, z: 0}
+      lampOffset: {x: 0.1, y: 1, z: -1.5}
+    outlines:
+    - Helm_Bakelite_Wheel_Rim
+    - Helm_Wheel_*
+    intro: DUM_00
+    hints:
+    - DUM_01
   - puzzle: 1
     spots:
     - target: WireCabinetStation
@@ -95,6 +123,16 @@ MonoBehaviour:
     - TUT_O1
     - TUT_O2
     - TUT_O3
+  - puzzle: 7
+    spots:
+    - target: Aft_Hatch_Handwheel_Pivot
+      aimOffset: {x: 0, y: 0.05, z: 0}
+      lampOffset: {x: 0.3, y: 1, z: 1.5}
+    outlines:
+    - Aft_Hatch_Handwheel_Pivot
+    - Volume_Wheel_*
+    intro: EXT_00
+    hints: []
   openingLine: TUT_00
   endingLine: TUT_99
   lines:
@@ -190,6 +228,40 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 8e09f74331b17084c865ac28873da8b5, type: 3}
     subtitle: "Son kez. Biriniz bir pompaya, \xF6b\xFCr\xFC di\u011Ferine. \u0130kiniz bas\u0131l\u0131 tutun, s\u0131f\u0131ra inene kadar b\u0131rakmay\u0131n."
     pageTimes: []
+  - id: TOR_00
+    clip: {fileID: 8300000, guid: 9cc751dcbcd4812459e50c65da40a168, type: 3}
+    subtitle: "\u015Eimdi yolda\u015Flar, torpidoyu kullanmay\u0131 \xF6\u011Freneceksiniz. Solar sisteminde pe\u015Finizdekileri ve torpidolar\u0131 g\xF6receksiniz! Torpido sistemi ile ise ni\u015Fangah\u0131 ayarlayacaks\u0131n\u0131z. Kol ile hedefe do\u011Fru s\xFCr\xFCn ve patlat\u0131n!"
+    pageTimes:
+    - 7.0299997
+  - id: TOR_01
+    clip: {fileID: 8300000, guid: d825c3951c3b4b74cb4e16ff5fce02a5, type: 3}
+    subtitle: "Solar sistemindeki i\u015Faretgah\u0131 g\xF6rd\xFCn\xFCz m\xFC? Onu torpido kolu ile biriniz kontrol edecek. Di\u011Feriniz ise ni\u015Fangah\u0131 nereye koymas\u0131 gerekti\u011Fini ona s\xF6yleyecek. Sonra da patlat\u0131n onlar\u0131!"
+    pageTimes:
+    - 5.42
+  - id: TOR_02
+    clip: {fileID: 8300000, guid: f1efcb0adba974745873278dd3e7dc7e, type: 3}
+    subtitle: "Derhal biriniz torpido kolunun ba\u015F\u0131na ge\xE7sin. Di\u011Feri de sonar\u0131n ba\u015F\u0131na. Kolu hareket ettirdik\xE7e i\u015Faretgah kayar. Do\u011Fru yeri hedefleyip d\xFC\u011Fmeye bas\u0131n."
+    pageTimes:
+    - 8.13
+  - id: TOR_03
+    clip: {fileID: 8300000, guid: 27b2f70b3d2af5a4f93fbd3e700c3f46, type: 3}
+    subtitle: "Siz Sovyet e\u011Fitimi almad\u0131n\u0131z m\u0131? Ni\xE7in d\xFC\u015Fmana sald\u0131rm\u0131yorsunuz? Dediklerimi yap\u0131n. \u0130\u015Faretgah\u0131 d\xFC\u015Fman geminin \xFCst\xFCne koyun. Sonra da d\xFC\u011Fme ile patlat\u0131n onlar\u0131!"
+    pageTimes:
+    - 3.97
+  - id: DUM_00
+    clip: {fileID: 8300000, guid: 376d38d8d65aff3479dd94c6c0448560, type: 3}
+    subtitle: "Direksiyonu tutup sa\u011Fa ve sola \xE7evirebilirsin. Vatana d\xF6n\xFC\u015F yolu zorludur hele ki denizin dibinde. Kayal\u0131klara dikkat et."
+    pageTimes:
+    - 5.1099997
+  - id: DUM_01
+    clip: {fileID: 8300000, guid: 19302c74b7c39b54cb03f74c98e3392c, type: 3}
+    subtitle: "Hadi yolda\u015F acele et! Direksiyonu tut ve kayal\u0131klar\u0131n aras\u0131ndan vatan\u0131na d\xF6n!"
+    pageTimes: []
+  - id: EXT_00
+    clip: {fileID: 8300000, guid: 6fecbea39695cca49b496100b5772476, type: 3}
+    subtitle: "Yolda\u015F, bu kap\u0131daki vanalardan ses efektlerinizi kendinize g\xF6re ayarlayabilirsiniz. Ortadaki vanaya ise dikkat edin, oyundan \xE7\u0131k\u0131p da vatan\u0131n\u0131za d\xF6nmemeyi akl\u0131n\u0131zdan bile ge\xE7irmeyin!"
+    pageTimes:
+    - 4.72
   - id: TUT_99
     clip: {fileID: 8300000, guid: 37c04a2b0aaeab14383973a73039796b, type: 3}
     subtitle: "Haz\u0131rs\u0131n\u0131z. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullan\u0131yorlar. Buradan sonra yaln\u0131zs\u0131n\u0131z, yolda\u015Flar. Sizi evde bekl..."

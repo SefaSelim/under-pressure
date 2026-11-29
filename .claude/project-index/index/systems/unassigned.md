@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `928124eeb2` (2026-11-29).
+Index of commit `4eae2e9008` (2026-11-29).
 
 Add a pattern for these in systems.json.
 
-123 scripts, 9 networked, 26921 lines.
+123 scripts, 9 networked, 26993 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.9)
 (no summary comment; read the file header)
@@ -427,7 +427,7 @@ One clickable part of the fuse panel: the door, or one fuse (its trigger box sit
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### FuseCode — `Assets/Scripts/Power/Logic/FuseCode.cs` (92 l, ~860 tok, rank 37.1)
+### FuseCode — `Assets/Scripts/Power/Logic/FuseCode.cs` (92 l, ~860 tok, rank 37.0)
 Fuse letter, from the lamp colour: Green = Z, Blue = S, Orange = A, Purple = F. MAIN_GDD › Elektrik kesintisi.
 - types: FuseLetter (enum, byte), FuseCode (struct, IEquatable) · ns UnderPressure.Power.Logic
 - used by: FuseCodeTests, FuseControl, FusePuzzle, FusePuzzleTests, PowerFusePresenter, PowerFuseStation, TutorialDirector
@@ -462,7 +462,7 @@ Procedural sound of the ship's electricity and the fuse panel (MAIN_GDD › Sigo
 - worklog: WORKLOG.md:684 2026-11-28 10:34 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes (started on v0.10-oxygen- | WORKLOG.md:1488 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### PowerFuseConfig — `Assets/Scripts/Power/PowerFuseConfig.cs` (75 l, ~958 tok, rank 23.2)
+### PowerFuseConfig — `Assets/Scripts/Power/PowerFuseConfig.cs` (75 l, ~958 tok, rank 23.1)
 Every tunable value of the power-cut event and the fuse panel (MAIN_GDD › Sigorta kutusu, Zorunlu eventler). Asset: Assets/Settings/Gameplay/PowerFuseConfig.asset.
 - types: PowerFuseConfig (ScriptableObject) · ns UnderPressure.Power
 - used by: PowerAudio, PowerFusePresenter, PowerFuseStation, ShipPower · tools/tests: 1
@@ -541,7 +541,7 @@ The code words the American system sends. MAIN_GDD › Radyo ve sonar: the first
 - used by: RadioModule, WordRotationTests
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module
 - worklog: WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### RadioAudio — `Assets/Scripts/Radio/RadioAudio.cs` (347 l, ~3974 tok, rank 1.4)
 Procedural sound of the radio and sonar station (MAIN_GDD › Radyo ve sonar): the Morse tone, radio static and the clicks, beeps and buzzers of the controls. No audio files: everything is synthesised so it needs no assets.
@@ -560,7 +560,7 @@ Every tunable value of the radio and sonar module (MAIN_GDD › Radyo ve sonar).
 - used by: RadioAudio, RadioSonarPresenter, RadioSonarStation, StationInteractor · tools/tests: 1
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th
-- last commit: 2026-11-28
+- last commit: 2026-11-29
 
 ### RadioSonarPresenter — `Assets/Scripts/Radio/RadioSonarPresenter.cs` (917 l, ~10354 tok, rank 1.2)
 Everything the players see and hear of the radio and sonar module (MAIN_GDD › Radyo ve sonar): the three phosphor screens, the scrolling Morse strip, the knobs turning, the buttons and keys moving, the lock lamp, the sonar contact…
@@ -612,7 +612,7 @@ Local player's hands on the radio and sonar station (MAIN_GDD › Radyo ve sonar
 - worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm
 - last commit: 2026-11-29
 
-### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (166 l, ~1518 tok, rank 31.6)
+### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (166 l, ~1518 tok, rank 31.5)
 The three volume channels the cabin's small handwheels turn (MAIN_GDD: Ayarlar — ses çarkları).
 - types: AudioChannel (enum), AudioLevels, AudioRouter (MonoBehaviour) · ns UnderPressure.Settings
 - authority: local
@@ -698,8 +698,8 @@ The helm console's dials come alive (MAIN_GDD: Sürüş): each needle follows th
 - uses: SeaLifeUtil, SubmarineDrive
 - used by: OxygenAudio, TorpedoSound, TutorialRadio
 - placed: SampleScene x1 (SubmarineDrive)
-- docs: SYSTEM_MAP.md:7 2026-11-27 — Submarine art assembly | SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | SYSTEM_MAP.md:591 2026-11-29 — Crew handbook (code) | CURRENT_STATE.md:7 2026-11-27 — Modular submarine | CURRENT_STATE.md:541 2026-11-29 03:13 — Crew handbook opens and turns pages (branch v0.21-merge, uncommitted)
-- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1429 2026-11-29 03:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Icon candidate touched up by | WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o
+- docs: SYSTEM_MAP.md:7 2026-11-27 — Submarine art assembly | SYSTEM_MAP.md:591 2026-11-29 — Crew handbook (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:7 2026-11-27 — Modular submarine | CURRENT_STATE.md:541 2026-11-29 03:13 — Crew handbook opens and turns pages (branch v0.21-merge, uncommitted)
+- worklog: WORKLOG.md:1429 2026-11-29 03:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Icon candidate touched up by | WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-28
 
 ### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (161 l, ~1702 tok, rank 1.2)
@@ -797,12 +797,12 @@ Tuning for the submarine drive and the helm controls (MAIN_GDD: Sürüş — the
 - worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel; | WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp
 - last commit: 2026-11-29
 
-### TorpedoBattle — `Assets/Scripts/Torpedo/Logic/TorpedoBattle.cs` (487 l, ~5174 tok, rank 35.8)
+### TorpedoBattle — `Assets/Scripts/Torpedo/Logic/TorpedoBattle.cs` (499 l, ~5332 tok, rank 36.1)
 A 2D point or direction on the sea plane (x = east, y = north, i.e. world x / world z), metres.
 - types: Vec2 (struct), ContactKind (enum, byte), Contact, BattleEventKind (enum, byte), BattleEvent (struct), TorpedoSettings, TorpedoBattle, PendingSpawn (struct), +1 more · ns UnderPressure.Torpedo.Logic
 - used by: RopeSimTests, SonarScopePresenter, TorpedoBattleTests, TorpedoConfig, TorpedoPresenter, TorpedoStation
-- docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick)
-- worklog: WORKLOG.md:1307 2026-11-28 23:33 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Bigger fire button, slower Ameri | WORKLOG.md:1315 2026-11-28 23:47 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Our torpedo runs visibly from th | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
+- docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
+- worklog: WORKLOG.md:1315 2026-11-28 23:47 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Our torpedo runs visibly from th | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-29
 
 ### SonarScopePresenter — `Assets/Scripts/Torpedo/SonarScopePresenter.cs` (364 l, ~4602 tok, rank 1.1)
@@ -872,35 +872,35 @@ Procedural sounds of the counter-torpedo battle (MAIN_GDD › Karşı torpido), 
 - worklog: WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1315 2026-11-28 23:47 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Our torpedo runs visibly from th
 - last commit: 2026-11-29
 
-### TorpedoStation — `Assets/Scripts/Torpedo/TorpedoStation.cs` (399 l, ~4308 tok, rank 3.0)
+### TorpedoStation — `Assets/Scripts/Torpedo/TorpedoStation.cs` (409 l, ~4412 tok, rank 3.1)
 What a peer should show or play for one moment of the battle (sent with RpcFx).
 - types: TorpedoFx (enum, byte), TorpedoContactNet (struct), TorpedoStation (NetworkBehaviour) · ns UnderPressure.Torpedo
 - authority: server
 - net: Cmd CmdGrab, CmdStick, CmdFire, CmdRelease · Rpc RpcFx · SyncVar aim, hits, holder, reloadEndsAt, stick, sunk, sunkAt, waveActive · Sync* Contacts, contacts · [Server]x4
 - uses: BattleEvent, BattleEventKind, Contact, ContactKind, MandatoryEventDirector, PowerFuseStation, RadioModuleState, RadioSonarStation, TorpedoBattle, TorpedoConfig, TorpedoMath, TorpedoSettings +1
-- used by: CabinAmbience, MandatoryEventDevKeys, SonarScopePresenter, TorpedoFireButton, TorpedoJoystick, TorpedoJoystickControl, TorpedoPresenter · tools/tests: 1
+- used by: CabinAmbience, MandatoryEventDevKeys, SonarScopePresenter, TorpedoFireButton, TorpedoJoystick, TorpedoJoystickControl, TorpedoPresenter, TutorialDirector · tools/tests: 1
 - placed: SampleScene x1 (TorpedoStation)
-- docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick)
-- worklog: WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only  | WORKLOG.md:1322 2026-11-29 00:04 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Torpedo battle in the sonar's ow | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
+- docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
+- worklog: WORKLOG.md:1322 2026-11-29 00:04 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Torpedo battle in the sonar's ow | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-29
 
-### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (172 l, ~1975 tok, rank 103.8)
+### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (175 l, ~2050 tok, rank 104.0)
 Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each puzzle once, in order, in a darkened cabin with a spotlight on the puzzle;
 - types: TutorialConfig (ScriptableObject), Puzzle (enum), Spot, Line, Step, DarkLight · ns UnderPressure.Tutorial
 - used by: CaptureSteering, CharacterShadowLight, DetectionAlert, FishCruisers, FishSchool, IntroDirector, IntroScreens, JellyfishField, OxygenPressure, OxygenPressureTests, OxygenStation, PlayerFootsteps +7 · tools/tests: 4
-- docs: SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil | CURRENT_STATE.md:356 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
-- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel; | WORKLOG.md:1480 2026-11-29 03:23 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps were inaudible: step recording
+- docs: SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil | CURRENT_STATE.md:356 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
+- worklog: WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel; | WORKLOG.md:1480 2026-11-29 03:23 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps were inaudible: step recording | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-29
 
-### TutorialDirector — `Assets/Scripts/Tutorial/TutorialDirector.cs` (345 l, ~3686 tok, rank 1.2)
+### TutorialDirector — `Assets/Scripts/Tutorial/TutorialDirector.cs` (373 l, ~4142 tok, rank 1.2)
 The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side.
 - types: TutorialDirector (NetworkBehaviour), Phase (enum) · ns UnderPressure.Tutorial
 - net: Cmd CmdSkip · Rpc RpcSay, RpcEnd · SyncVar active, finished, hint, step · [Server]x1
-- uses: FuseCode, FuseLetter, MandatoryEventDirector, OxygenEventKind, OxygenStation, PowerEventKind, PowerFuseStation, Puzzle, RadioModuleState, RadioSonarStation, Step, SubmarineDrive +5
+- uses: FuseCode, FuseLetter, MandatoryEventDirector, OxygenEventKind, OxygenStation, PowerEventKind, PowerFuseStation, Puzzle, RadioModuleState, RadioSonarStation, Step, SubmarineDrive +6
 - used by: TutorialPresenter · tools/tests: 1
 - placed: SampleScene x1 (Tutorial)
-- docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:351 2026-11-28: Submarine held still during the tutorial
-- worklog: WORKLOG.md:921 2026-11-28 14:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Tutorial: radio tuning and Morse  | WORKLOG.md:959 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Submarine does not move during th | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
+- docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:351 2026-11-28: Submarine held still during the tutorial
+- worklog: WORKLOG.md:959 2026-11-28 19:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Submarine does not move during th | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-28
 
 ### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (442 l, ~4825 tok, rank 1.1)
@@ -949,7 +949,7 @@ Nothing happened: no fault, waiting for a reset, cable already plugged, socket t
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
 
-### WireSolution — `Assets/Scripts/Wire/Logic/WireSolution.cs` (126 l, ~1158 tok, rank 32.5)
+### WireSolution — `Assets/Scripts/Wire/Logic/WireSolution.cs` (126 l, ~1158 tok, rank 32.4)
 The four cables hanging in the helm wire cabinet.
 - types: WireCable (enum, byte), WireSocket (enum, byte), WireLed (enum, byte), WireSolution · ns UnderPressure.Wire.Logic
 - used by: TutorialDirector, WireCabinetPresenter, WireCabinetStation, WirePlugControl, WirePuzzle, WirePuzzleTests, WireSolutionTests
@@ -1067,10 +1067,11 @@ RadioTarget / RadioRanges. MAIN_GDD › Radyo ve sonar.
 - worklog: WORKLOG.md:445 2026-11-28 04:32 (UTC+3) — Turan (Claude Code, gameplay-programmer subagent) — branch v0.5-merge — EditMode te
 - last commit: 2026-11-28
 
-### TorpedoBattleTests — `Assets/Tests/EditMode/Torpedo/TorpedoBattleTests.cs` (334 l, ~3253 tok, rank 0.9)
+### TorpedoBattleTests — `Assets/Tests/EditMode/Torpedo/TorpedoBattleTests.cs` (353 l, ~3448 tok, rank 0.9)
 (no summary comment; read the file header)
 - types: TorpedoBattleTests · ns UnderPressure.Torpedo.Tests
 - uses: BattleEvent, BattleEventKind, Contact, ContactKind, TorpedoBattle, TorpedoMath, TorpedoSettings, Vec2
+- worklog: WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h
 - last commit: 2026-11-29
 
 ### RopeSimTests — `Assets/Tests/EditMode/Wire/RopeSimTests.cs` (411 l, ~4703 tok, rank 0.9)

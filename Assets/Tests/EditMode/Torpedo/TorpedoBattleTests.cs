@@ -314,6 +314,25 @@ namespace UnderPressure.Torpedo.Tests
         }
 
         [Test]
+        public void NoHullDamage_HitIsFeltButNotCounted()
+        {
+            // Tutorial torpedo lesson (user, 2026-11-29): the American torpedo still hits (event for shake and sound),
+            // but the hull takes no damage and the boat cannot sink.
+            TorpedoBattle b = New();
+            b.NoHullDamage = true;
+            b.BeginWave(Origin, 0f);
+            bool hitEvent = false;
+            for (float t = 0f; t < 50f; t += 0.02f)
+            {
+                b.Tick(0.02f, Origin, 0f, true);
+                if (Has(b, BattleEventKind.HullHit)) hitEvent = true;
+            }
+            Assert.IsTrue(hitEvent, "the hit is still raised for the effects");
+            Assert.AreEqual(0, b.Hits);
+            Assert.IsFalse(b.Sunk);
+        }
+
+        [Test]
         public void ScopeAndWorld_RoundTrip_BowUp()
         {
             Vec2 sub = new Vec2(10f, -5f);

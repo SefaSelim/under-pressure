@@ -69,6 +69,8 @@ namespace UnderPressure.Tutorial
         PowerFuseStation fuse;
         WireCabinetStation wire;
         OxygenStation oxygen;
+        UnderPressure.Torpedo.TorpedoStation torpedo;
+        bool torpedoWaveSeen;
 
         public int StepCount => config != null ? config.steps.Length : 0;
         public TutorialConfig.Step CurrentStep => config != null && step >= 0 && step < config.steps.Length ? config.steps[step] : null;
@@ -79,6 +81,7 @@ namespace UnderPressure.Tutorial
             fuse = FindAnyObjectByType<PowerFuseStation>();
             wire = FindAnyObjectByType<WireCabinetStation>();
             oxygen = FindAnyObjectByType<OxygenStation>();
+            torpedo = FindAnyObjectByType<UnderPressure.Torpedo.TorpedoStation>();
             if (config == null || !config.playTutorial || finished || PlayedThisLaunch)
             {
                 finished = true;
@@ -164,14 +167,15 @@ namespace UnderPressure.Tutorial
                         break;
                     }
                     bool timedOut = now - idleSince >= config.hintDelay;
-                    if ((timedOut || wrongMove) && hint < 3)
+                    int hintCount = CurrentStep.hints != null ? CurrentStep.hints.Length : 0;
+                    if ((timedOut || wrongMove) && hint < hintCount)
                     {
                         Debug.Log($"[Tutorial] {CurrentStep.puzzle}: hint {hint + 1} ({(wrongMove ? "wrong move" : "time")}).");
                         hint++;
                         wrongMove = false;
                         Say(CurrentStep.hints[hint - 1]);
                     }
-                    else if (hint >= 3)
+                    else if (hint >= hintCount)
                         wrongMove = false;
                     break;
 
@@ -219,8 +223,20 @@ namespace UnderPressure.Tutorial
             wrongMove = false;
             oxygenVented = false;
             TutorialConfig.Step s = config.steps[index];
+            // The helm lesson leaves the wheel turned; straighten it for the rest (the boat is held still meanwhile).
+            if (drive != null && drive.helmOwner == 0 && Mathf.Abs(drive.wheel) > 0.01f)
+                drive.wheel = 0f;
             switch (s.puzzle)
             {
+                case TutorialConfig.Puzzle.Torpedo:
+                    // One American submarine comes; its torpedoes hit without damage in the tutorial (user, 2026-11-29).
+                    torpedoWaveSeen = false;
+                    if (torpedo != null)
+                    {
+                        torpedo.TutorialNoDamage = true;
+                        torpedo.ServerForceWave();
+                    }
+                    break;
                 case TutorialConfig.Puzzle.HelmWires:
                     if (wire != null && !wire.FaultActive) wire.ServerForceFault();
                     break;
@@ -244,6 +260,16 @@ namespace UnderPressure.Tutorial
                 case TutorialConfig.Puzzle.HelmWires: return wire == null || !wire.FaultActive;
                 case TutorialConfig.Puzzle.FuseBox: return fuse == null || fuse.Powered;
                 case TutorialConfig.Puzzle.Oxygen: return oxygen == null || oxygenVented;
+                case TutorialConfig.Puzzle.Torpedo:
+                    // Done when the forced wave is over: the submarine destroyed and its torpedoes gone.
+                    if (torpedo == null) return true;
+                    if (torpedo.WaveActive) { torpedoWaveSeen = true; return false; }
+                    return torpedoWaveSeen;
+                case TutorialConfig.Puzzle.Helm:
+                    // Done when someone turns the wheel past the configured angle either way.
+                    return drive == null || Mathf.Abs(drive.wheel) >= config.helmLessonWheel;
+                case TutorialConfig.Puzzle.ExitValves:
+                    return true;   // information only: moves on when the line has been said
             }
             return true;
         }
@@ -283,6 +309,8 @@ namespace UnderPressure.Tutorial
 
         void ReleaseHolds()
         {
+            if (torpedo != null) torpedo.TutorialNoDamage = false;
+            if (drive != null && drive.helmOwner == 0) drive.wheel = 0f;
             MandatoryEventDirector.Held = false;
             MandatoryEventDirector.MarkBegun("tutorial");   // the first real event waits the usual gap
             if (wire != null) wire.shortCircuitSuppressed = false;

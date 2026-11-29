@@ -33,4 +33,11 @@ harsher and more explicit than the last (the third explains everything, fed up).
 | TUT_O1 | oxygen: hint 1 | Tek başınıza olmaz! İkiniz birden. |
 | TUT_O2 | oxygen: hint 2 | Bırakmayın! Basınç bitene kadar ikiniz de tutun. |
 | TUT_O3 | oxygen: hint 3 | Son kez. Biriniz bir pompaya, öbürü diğerine. İkiniz basılı tutun, sıfıra inene kadar bırakmayın. |
+| TOR_00 | torpedo: start | Şimdi yoldaşlar, torpidoyu kullanmayı öğreneceksiniz. Solar sisteminde peşinizdekileri ve torpidoları göreceksiniz! Torpido sistemi ile ise nişangahı ayarlayacaksınız. Kol ile hedefe doğru sürün ve patlatın! |
+| TOR_01 | torpedo: hint 1 | Solar sistemindeki işaretgahı gördünüz mü? Onu torpido kolu ile biriniz kontrol edecek. Diğeriniz ise nişangahı nereye koyması gerektiğini ona söyleyecek. Sonra da patlatın onları! |
+| TOR_02 | torpedo: hint 2 | Derhal biriniz torpido kolunun başına geçsin. Diğeri de sonarın başına. Kolu hareket ettirdikçe işaretgah kayar. Doğru yeri hedefleyip düğmeye basın. |
+| TOR_03 | torpedo: hint 3 | Siz Sovyet eğitimi almadınız mı? Niçin düşmana saldırmıyorsunuz? Dediklerimi yapın. İşaretgahı düşman geminin üstüne koyun. Sonra da düğme ile patlatın onları! |
+| DUM_00 | helm: start | Direksiyonu tutup sağa ve sola çevirebilirsin. Vatana dönüş yolu zorludur hele ki denizin dibinde. Kayalıklara dikkat et. |
+| DUM_01 | helm: hint | Hadi yoldaş acele et! Direksiyonu tut ve kayalıkların arasından vatanına dön! |
+| EXT_00 | exit and volume valves (info only) | Yoldaş, bu kapıdaki vanalardan ses efektlerinizi kendinize göre ayarlayabilirsiniz. Ortadaki vanaya ise dikkat edin, oyundan çıkıp da vatanınıza dönmemeyi aklınızdan bile geçirmeyin! |
 | TUT_99 | the end, the signal breaks up | Hazırsınız. Bir dakika... sinyal bozuluyor. Sinyal bozucu kullanıyorlar. Buradan sonra yalnızsınız, yoldaşlar. Sizi evde bekl... |

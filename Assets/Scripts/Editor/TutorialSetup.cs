@@ -65,6 +65,16 @@ namespace UnderPressure.EditorTools
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
                     Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
                     "Keyboard_Key_*_Pivot"),
+                // 3. Torpedo (the sonar is open now): the contact screen and the joystick module; one American submarine
+                //    comes (it fires, but cannot hurt the boat in the tutorial). Four lines: intro and three hints.
+                Outline(StepLines(TutorialConfig.Puzzle.Torpedo, "TOR_00", new[] { "TOR_01", "TOR_02", "TOR_03" },
+                    Spot("Listening_Contact_CRT_Display_Layers", new Vector3(0f, 0.03f, 0.1f), new Vector3(1.1f, 1.2f, -0.3f)),
+                    Spot("Helm_Torpedo_Joystick", new Vector3(0f, 0.02f, -0.02f), new Vector3(-0.2f, 0.95f, -1.4f))),
+                    "Torpedo_Joystick_Grip", "Torpedo_Fire_Button"),
+                // 4. Helm: the wheel (the boat stays still in the tutorial; turning the wheel past 45° ends it). Two lines.
+                Outline(StepLines(TutorialConfig.Puzzle.Helm, "DUM_00", new[] { "DUM_01" },
+                    Spot("Helm_Bakelite_Wheel_Rim", Vector3.zero, new Vector3(0.1f, 1.0f, -1.5f))),
+                    "Helm_Bakelite_Wheel_Rim", "Helm_Wheel_*"),
                 // 3. Helm wires: the cabinet under the helm, lit from behind and above (the console would shade a top light),
                 //    plus the paper card to the right of the cables (which sign goes in which socket).
                 Outline(Step(TutorialConfig.Puzzle.HelmWires, "TUT_W",
@@ -79,13 +89,17 @@ namespace UnderPressure.EditorTools
                 Outline(Step(TutorialConfig.Puzzle.Oxygen, "TUT_O",
                     Spot("OxygenPressureStation", new Vector3(0f, 0.4f, 0.3f), new Vector3(-1.4f, 1.4f, -0.2f))),
                     "Oxygen_Release_A_Pivot", "Oxygen_Release_B_Pivot"),
+                // 8. Exit and volume valves on the aft door: one line, information only (moves on when it ends).
+                Outline(StepLines(TutorialConfig.Puzzle.ExitValves, "EXT_00", new string[0],
+                    Spot("Aft_Hatch_Handwheel_Pivot", new Vector3(0f, 0.05f, 0f), new Vector3(0.3f, 1.0f, 1.5f))),
+                    "Aft_Hatch_Handwheel_Pivot", "Volume_Wheel_*"),
             };
             cfg.openingLine = "TUT_00";
             cfg.endingLine = "TUT_99";
 
             var lines = new List<TutorialConfig.Line>();
             string md = File.ReadAllText(LinesFile, Encoding.UTF8);
-            foreach (Match m in Regex.Matches(md, @"(?m)^\| (TUT_\w+) \| [^|]* \| (.+?) \|\s*$"))
+            foreach (Match m in Regex.Matches(md, @"(?m)^\| ((?:TUT|TOR|DUM|EXT)_\w+) \| [^|]* \| (.+?) \|\s*$"))
             {
                 string id = m.Groups[1].Value;
                 var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(VoiceDir + id + ".wav");
@@ -163,6 +177,10 @@ namespace UnderPressure.EditorTools
             }
             return times;
         }
+
+        /// <summary>A lesson with its own line ids: the opening and 0–3 hints (no hints: it only informs).</summary>
+        static TutorialConfig.Step StepLines(TutorialConfig.Puzzle p, string intro, string[] hints, params TutorialConfig.Spot[] spots) =>
+            new TutorialConfig.Step { puzzle = p, spots = spots, intro = intro, hints = hints };
 
         static TutorialConfig.Step Step(TutorialConfig.Puzzle p, string prefix, params TutorialConfig.Spot[] spots) =>
             new TutorialConfig.Step

@@ -572,3 +572,9 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 ## 2026-11-29 04:10 (UTC+3) — Three-letter Morse words
 
 The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
+
+## 2026-11-29 05:28 (UTC+3) — Tutorial: torpedo, helm, exit lessons
+
+- Lessons: Radio → Morse → Torpedo → Helm → Wires → Fuse → Oxygen → Exit/volume → ending.
+- Torpedo: one forced wave; American torpedoes hit without damage during the tutorial; ends when the wave is over (sub destroyed). Helm: ends at 45° wheel. Exit: info only.
+- New recordings have the same radio burst at start and end as the others and are levelled to −16 LUFS; subtitle pages are timed to their pauses.

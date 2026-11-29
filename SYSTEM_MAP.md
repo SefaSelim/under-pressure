@@ -627,3 +627,11 @@ Later the same night (levelling pass):
 | `Scripts/Audio/HullFeelAudio.cs` | recorded hull layers on rock hits, grinding (looping screech), torpedo hits and sinking; on the SubmarineDrive object |
 | `Scripts/Submarine/HullImpactFeel.cs` | + adds `HullFeelAudio`, forwards hits and scrape |
 | `Scripts/Torpedo/TorpedoPresenter.cs` | + HullHit / Sunk call `HullFeelAudio` |
+
+| Script (2026-11-29, tutorial lessons) | Change |
+|---|---|
+| `Scripts/Tutorial/TutorialConfig.cs` | Puzzle + Torpedo, Helm, ExitValves; `helmLessonWheel`; 0–3 hints |
+| `Scripts/Tutorial/TutorialDirector.cs` | starts/solves the three new lessons; hint count per step; clears torpedo protection, straightens the wheel |
+| `Scripts/Torpedo/Logic/TorpedoBattle.cs` | `NoHullDamage` |
+| `Scripts/Torpedo/TorpedoStation.cs` | `TutorialNoDamage` (server) |
+| `Audio/Tutorial/Voice/Source~/add_radio_ends.py` | radio burst at both ends of new recordings |

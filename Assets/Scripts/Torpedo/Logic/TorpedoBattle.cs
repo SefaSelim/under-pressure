@@ -138,6 +138,12 @@ namespace UnderPressure.Torpedo.Logic
         public bool TubeReady => ReloadLeft <= 0f;
         public int Hits { get; private set; }
         public bool Sunk { get; private set; }
+
+        /// <summary>
+        /// While true an American torpedo reaching the hull still makes a hit event (shake, sound) but does not count:
+        /// no damage, no sinking. Set during the start-of-game tutorial's torpedo lesson (user, 2026-11-29).
+        /// </summary>
+        public bool NoHullDamage { get; set; }
         public bool WaveActive { get; private set; }
         public int WaveNumber { get; private set; }
         /// <summary>True once the sonar has been live at least once (the first wave counts from then).</summary>
@@ -413,6 +419,12 @@ namespace UnderPressure.Torpedo.Logic
                 if (dist <= s.hitRadius)
                 {
                     contacts.RemoveAt(i);
+                    if (NoHullDamage)
+                    {
+                        // Tutorial (user, 2026-11-29): the hit is felt and heard, but the hull takes no damage.
+                        Add(BattleEventKind.HullHit, c.pos, Hits, c.id, c.kind);
+                        continue;
+                    }
                     Hits++;
                     Add(BattleEventKind.HullHit, c.pos, Hits, c.id, c.kind);
                     if (Hits >= s.hullMax)

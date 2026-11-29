@@ -64,7 +64,8 @@ namespace UnderPressure.Player
                 uint owner = drive.Owner(held.ControlId);
                 bool heldByOther = owner != 0 && owner != netId;
                 bool tooFar = cam == null || Vector3.Distance(cam.transform.position, held.GrabCenter) > s.releaseDistance;
-                if (blocked || !mouse.leftButton.isPressed || heldByOther || tooFar)
+                bool locked = held.ControlId == HelmControlId.Wheel && drive.HelmLocked;   // helm wiring just broke
+                if (blocked || !mouse.leftButton.isPressed || heldByOther || tooFar || locked)
                 {
                     Release(s);
                 }
@@ -90,7 +91,8 @@ namespace UnderPressure.Player
             }
 
             IHelmControl aimed = blocked ? null : Aimed(ray, s);
-            bool free = aimed != null && (drive.Owner(aimed.ControlId) == 0 || drive.Owner(aimed.ControlId) == netId);
+            bool free = aimed != null && (drive.Owner(aimed.ControlId) == 0 || drive.Owner(aimed.ControlId) == netId)
+                        && !(aimed.ControlId == HelmControlId.Wheel && drive.HelmLocked);   // broken helm wiring: locked
             if (hud != null)
             {
                 hud.SetHandIcon(aimed != null, free);

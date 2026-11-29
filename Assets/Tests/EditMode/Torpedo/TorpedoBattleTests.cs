@@ -192,6 +192,22 @@ namespace UnderPressure.Torpedo.Tests
         }
 
         [Test]
+        public void ThreatsWhileSonarClosed_KeepComingOnceArmed()
+        {
+            // User, 2026-11-29: with the sonar locked or dark the Americans can still attack (unseen).
+            TorpedoBattle b = New();
+            b.ThreatsWhileSonarClosed = true;
+            Run(b, 100f, live: false);
+            Assert.IsFalse(b.Armed, "still nothing before the sonar was ever open");
+            Run(b, 31f);
+            b.BeginWave(Origin, 0f);
+            Vec2 before = b.Contacts[0].pos;
+            Run(b, 50f, live: false);
+            Assert.Greater((b.Contacts[0].pos - before).Length, 1f, "the submarine moves with the sonar closed");
+            Assert.AreEqual(1, b.Hits, "and its torpedo still reaches us");
+        }
+
+        [Test]
         public void FirstWaveWaitsThirtySecondsOfOpenSonar()
         {
             TorpedoBattle b = New();

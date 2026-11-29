@@ -44,6 +44,8 @@ FONT = {
     "9": ".###. #...# #...# .#### ....# ...#. .##..", "%": "##..# ##.#. ...#. ..#.. .#... .#.## #..##",
     "-": "..... ..... ..... ##### ..... ..... .....", ".": "..... ..... ..... ..... ..... .##.. .##..",
     " ": "..... ..... ..... ..... ..... ..... .....",
+    "2": ".###. #...# ....# ...#. ..#.. .#... #####", "3": "####. ....# ....# .###. ....# ....# ####.",
+    "6": "..##. .#... #.... ####. #...# #...# .###.",
 }
 
 
@@ -254,10 +256,12 @@ def digit(d, x, y, ch, on, off):
         d.rectangle((x + x0, y + y0, x + x1, y + y1), fill=on if name in SEGMENTS[ch] else off)
 
 
-def screen(state):
+def screen(state, load_override=None):
     ready, loading = state == "ready", state == "loading"
     ramp = GREEN if ready else AMBER if loading else RED
     load = 1.0 if ready else 0.45 if loading else 0.0
+    if load_override is not None:
+        load = load_override
     left = 9 if ready else 8 if loading else 0
     img = background()
     d = ImageDraw.Draw(img)
@@ -367,4 +371,18 @@ def main():
     print("WROTE", sorted(p.name for p in OUT.glob("T_TorpedoScreen*.png")))
 
 
-main()
+def frames():
+    """LOADING frames 0..20 (0 %, 5 % ... 100 %): the screen shows the one for the tube's load, so the bar and the
+    torpedo fill from empty after each shot (user, 2026-11-29)."""
+    out = OUT / "TorpedoLoad"
+    out.mkdir(exist_ok=True)
+    for i in range(21):
+        crt(screen("loading", i / 20)).save(out / ("T_TorpedoScreen_Loading_%02d.png" % i))
+    print("WROTE 21 loading frames in", out)
+
+
+import sys
+if "frames" in sys.argv:
+    frames()
+else:
+    main()

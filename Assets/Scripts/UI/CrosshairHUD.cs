@@ -73,6 +73,8 @@ namespace UnderPressure.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 1f;
 
+            DangerMarkersHUD.Create(transform);   // "!" over the part that needs the crew (drawn under everything else)
+
             var ch = new GameObject("Crosshair", typeof(RectTransform));
             ch.transform.SetParent(transform, false);
             crosshair = ch.AddComponent<RawImage>();

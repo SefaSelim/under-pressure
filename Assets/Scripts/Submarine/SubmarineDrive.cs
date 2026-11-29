@@ -129,6 +129,21 @@ namespace UnderPressure.SubmarineSystems
         public float SimHeading => simHeading;
         public float SimDepth => simDepth;
 
+        UnderPressure.Wire.WireCabinetStation helmWires;
+
+        /// <summary>
+        /// The helm wiring is broken (MAIN_GDD: Dümen elektriği): the wheel is locked where it stands — it cannot be
+        /// grabbed or turned and the autopilot does not run — until the cables are plugged back correctly.
+        /// </summary>
+        public bool HelmLocked
+        {
+            get
+            {
+                if (helmWires == null) helmWires = FindAnyObjectByType<UnderPressure.Wire.WireCabinetStation>();
+                return helmWires != null && helmWires.FaultActive;
+            }
+        }
+
         readonly HelmAutopilot autopilot = new HelmAutopilot();
         bool autopilotCancelled;   // a player took the wheel during this event
         bool autopilotCentring;    // the event ended: bring the wheel back to the middle
@@ -143,7 +158,10 @@ namespace UnderPressure.SubmarineSystems
         /// </summary>
         void ServerAutopilot(float dt)
         {
-            bool eventOn = settings.autopilotDuringEvents && UnderPressure.Events.MandatoryEventDirector.AnyRunning
+            // A helm wiring fault locks the wheel: nobody steers, not even the autopilot (user, 2026-11-29).
+            if (HelmLocked && helmOwner != 0)
+                helmOwner = 0;   // whoever held it loses it
+            bool eventOn = !HelmLocked && settings.autopilotDuringEvents && UnderPressure.Events.MandatoryEventDirector.AnyRunning
                            && !surfacing && !engineHeld;
             if (!eventOn)
             {
@@ -684,6 +702,8 @@ namespace UnderPressure.SubmarineSystems
             NetworkIdentity player = SenderPlayer(sender);
             if (player == null || settings == null || (byte)id >= ControlCount || Owner(id) != 0)
                 return;
+            if (id == HelmControlId.Wheel && HelmLocked)
+                return;   // the helm wiring is broken: the wheel is locked until the cables are fixed
             IHelmControl c = ControlFor(id);
             if (c != null && c.Ready && Vector3.Distance(player.transform.position, c.GrabCenter) > settings.releaseDistance + 1f)
                 return;   // too far from it
@@ -713,6 +733,8 @@ namespace UnderPressure.SubmarineSystems
         void ApplyControl(HelmControlId id, float value)
         {
             if (settings == null || float.IsNaN(value) || float.IsInfinity(value))
+                return;
+            if (id == HelmControlId.Wheel && HelmLocked)
                 return;
             switch (id)
             {

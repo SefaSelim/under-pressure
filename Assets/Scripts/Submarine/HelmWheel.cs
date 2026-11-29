@@ -43,8 +43,8 @@ namespace UnderPressure.SubmarineSystems
         public float gripRimRadius = 0.234f;
 
         [Tooltip("Name shown above the crosshair while it is on the wheel.")]
-        public string label = "DİREKSİYON";
-        public string Label => label;
+        public string label = "DÜMEN";
+        public string Label => drive != null && drive.HelmLocked ? label + "  ·  KİLİTLİ" : label;
 
         public string[] partNames =
         {

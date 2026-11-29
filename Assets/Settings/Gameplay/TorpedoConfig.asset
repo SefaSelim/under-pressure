@@ -44,6 +44,7 @@ MonoBehaviour:
   reachMeters: 1.6
   serverRangeMeters: 2.6
   pixelsForFullTilt: 260
+  metersForFullTilt: 0.12
   stickMaxAngle: 20
   stickFollowRate: 22
   buttonTravel: 0.0025
@@ -61,6 +62,28 @@ MonoBehaviour:
   screenReady: {fileID: 2800000, guid: 116bc1efb82b44844b2cd4200f873480, type: 3}
   screenLoading: {fileID: 2800000, guid: 331bfb2bdad6b6845a6e07f699bdb122, type: 3}
   screenEmpty: {fileID: 2800000, guid: 358bbf027e62a4244a85595aa7339fea, type: 3}
+  screenLoadingFrames:
+  - {fileID: 2800000, guid: fa24ad8c8d1dadd43b3419a3f8fed567, type: 3}
+  - {fileID: 2800000, guid: a6ea0af804990d3498ebbf8626f67e00, type: 3}
+  - {fileID: 2800000, guid: 643586d02619f174da7689761cffdb28, type: 3}
+  - {fileID: 2800000, guid: a57e2cb0ef1ba3643a10d2bca1c7633b, type: 3}
+  - {fileID: 2800000, guid: 2330724cd9325de47bce6d5c2f4d8719, type: 3}
+  - {fileID: 2800000, guid: 1f52f8ccc5c82954b9c0eec26fb25b74, type: 3}
+  - {fileID: 2800000, guid: dbfe56a0dc23be846b4a899489b733ac, type: 3}
+  - {fileID: 2800000, guid: 4824d251dc7cea14a901655e55c57d51, type: 3}
+  - {fileID: 2800000, guid: 8d66204afd6edee4abc021aa14e6dc23, type: 3}
+  - {fileID: 2800000, guid: acf3abf060d1e6d42b4dfc64cb3a5f5c, type: 3}
+  - {fileID: 2800000, guid: 830994a7fd088b944ad8c877961c0844, type: 3}
+  - {fileID: 2800000, guid: c9196df8459669d499d7e813a9d47a76, type: 3}
+  - {fileID: 2800000, guid: ed5411526c4e72d4893f305881c3f64c, type: 3}
+  - {fileID: 2800000, guid: 72fe9eecdf44dc94caccf7ba63f48885, type: 3}
+  - {fileID: 2800000, guid: 4d79f63182680f544ba11a11b46f25bd, type: 3}
+  - {fileID: 2800000, guid: 824d48fcb44155e48b18f18197d2e636, type: 3}
+  - {fileID: 2800000, guid: 64a7abe314a09e746918f71bbf0c7ad4, type: 3}
+  - {fileID: 2800000, guid: 7db0f6cedc31a1942854894b29ffff41, type: 3}
+  - {fileID: 2800000, guid: 9d78e413472c5684ca5227d378cf16f0, type: 3}
+  - {fileID: 2800000, guid: 0ef3c0130a3bfd64d904a5dc6a21b267, type: 3}
+  - {fileID: 2800000, guid: eaddbcb092342624db788297a42cf6cd, type: 3}
   screenEmission: 1.6
   audioMinDistance: 1.5
   audioMaxDistance: 18

@@ -99,10 +99,7 @@ namespace UnderPressure.Handbook
 
         void Update()
         {
-            Keyboard kb = Keyboard.current;
-            // StationInteractor drops the hover whenever gameplay input is blocked, so aiming implies input is live.
-            if (kb != null && Aimed && kb.eKey.wasPressedThisFrame)
-                Toggle();
+            // Opened and closed with the left mouse button (user, 2026-11-29: was E): StationInteractor calls Click().
 
             bool moved = false;
             float target = wantOpen ? 1f : 0f;
@@ -240,6 +237,6 @@ namespace UnderPressure.Handbook
         public string Label => wantOpen || config == null ? null : config.bookLabel;
         public string Hint => null;
         public void SetHovered(bool on) => hovered = on;
-        public void Click() { }
+        public void Click() => Toggle();
     }
 }

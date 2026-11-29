@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 05:55 (UTC+3)
+**Son güncelleme:** 2026-11-29 06:52 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -21,13 +21,13 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Kontrol kılavuzu (mürettebat el kitabı) kılavuz masasının rafında kapalı duran kalın, zeytin yeşili bez ciltli bir kitaptır. Kapağında “CREW HANDBOOK / SUBMARINE OPERATIONS MANUAL” başlığı, soluk bir bayrağın önünde dalgaları yaran bir denizaltı resmi, demir köşelikler ve altta kırmızı “RESTRICTED · CREW USE ONLY” şeridi vardır; sırtında da başlık yazar. Kapak sırttan menteşelidir.
 
-🟡 **Kitabı kullanma (kullanıcı kararı):** oyuncu nişangâhı kitaba getirip **E**’ye basar; kapak açılır, sol sayfa gelir ve iki sayfa yan yana serilir. Sayfaların sağında ve solunda, kitaptan taşmayan, sayfayı kapatmayan **soluk kırmızı sayfa değiştirme okları** vardır; fareyle (nişangâh oktayken sol tık) basılınca sayfa değişir. Yaprak yumuşak biçimde, kâğıt gibi katlanarak karşıya geçer.
+🟡 **Kitabı kullanma (kullanıcı kararı):** oyuncu nişangâhı kitaba getirip **sol tık**lar (kullanıcı kararı 2026-11-29: önceden E idi); kapak açılır, sol sayfa gelir ve iki sayfa yan yana serilir. Sayfaların sağında ve solunda, kitaptan taşmayan, sayfayı kapatmayan **soluk kırmızı sayfa değiştirme okları** vardır; fareyle (nişangâh oktayken sol tık) basılınca sayfa değişir. Yaprak yumuşak biçimde, kâğıt gibi katlanarak karşıya geçer.
 
 🟡 **Kitabın içeriği (kullanıcı kararı):** sayfalarda yazı, resim ve dönen kısa animasyonlar (GIF) olur; sistemleri ve bulmacaları bunlarla anlatır. Animasyonlar çizim değil, **oyunun içinden alınmış gerçek görüntülerdir**. İlk sayfa **DİREKSİYON**: gerçek direksiyonun sağa ve sola sonuna kadar çevrilip dönüşü (kırmızı ok, “SAĞA” / “SOLA”) ve beş kısa madde. Diğer beş sayfa şimdilik boştur. Kullanıcı niyeti: bu yöntem uygun bulunursa bütün mekanikler ve bulmaca çözümleri kitaptan anlatılacak.
 
 ❓ AÇIK — Eğitimin karanlığında ve elektrik kesintisinde sayfalar zor okunuyor; karanlıkta okunmalı mı?
 
-❓ AÇIK — Kitabı bir oyuncu açınca diğeri de açık ve aynı sayfada görür mü? (Şimdilik her oyuncu yalnız kendi ekranında açar.) Uygulamada yapılan ve kullanıcı onayı bekleyen seçimler: nişangâh kitaptayken “EL KİTABI” yazısı; en fazla 2,2 m; E ile kapatma; kitabın kaldığı sayfayı hatırlaması; ilk açılımda sol okun, son açılımda sağ okun gizlenmesi; okun nişangâh üstündeyken canlanması; çevirmenin yaklaşık 0,75 sn sürmesi; okurken yürüyebilme ve sağ tıkla yakınlaştırma.
+❓ AÇIK — Kitabı bir oyuncu açınca diğeri de açık ve aynı sayfada görür mü? (Şimdilik her oyuncu yalnız kendi ekranında açar.) Uygulamada yapılan ve kullanıcı onayı bekleyen seçimler: nişangâh kitaptayken “EL KİTABI” yazısı; en fazla 2,2 m; sol tıkla kapatma; kitabın kaldığı sayfayı hatırlaması; ilk açılımda sol okun, son açılımda sağ okun gizlenmesi; okun nişangâh üstündeyken canlanması; çevirmenin yaklaşık 0,75 sn sürmesi; okurken yürüyebilme ve sağ tıkla yakınlaştırma.
 
 ## Radyo ve sonar
 
@@ -37,7 +37,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 ✅ Sol düğme frekansın tam sayı kısmını (0–100), sağ düğme noktadan sonraki kısmını (0–200) ayarlar. Radyo ekranının üst satırı ayarlanan frekansı ve basılı yönü sayıyla gösterir; değer tam tutmalıdır. Oyuncu düğmeye nişangâhla bakıp fare tekerleğiyle 1’er adım (Shift ile 10’ar) ya da sol tık basılı sürükleyerek çevirir; her adımda düğme tıkırdar. Yön tuşları basılınca tok ve belirgin bir klik sesi çıkarır.
 
-✅ Frekans tutup doğru yön tuşuna (K, D, G, B) basılınca kilit lambası yanar ve radyo ekranında mors sinyali sağdan sola akar; aynı anda sesi de duyulur. Kısa ve uzun çizgiler okuma çizgisinden geçerken ton çalar. Harflerin arasında belirgin boşluk, kelime sonunda daha uzun bir boşluk ve ayraç vardır; kelime durmadan tekrarlanır. Bir birim 0,12 saniyedir: nokta 1, çizgi 3, harf içi boşluk 1, harf arası 12, kelime sonu 24 birim (harf arası kolay takip edilsin diye ilk denemedeki 4 birimin üç katı). Frekans doğru ama yön yanlışsa lamba yavaş yanıp söner ve ekranda “TAŞIYICI · YÖN SEÇ” yazar. Sinyal yokken ekranda ve hoparlörde parazit vardır.
+✅ Frekans tutup doğru yön tuşuna (K, D, G, B) basılınca kilit lambası yanar ve radyo ekranında mors sinyali sağdan sola akar; aynı anda sesi de duyulur. Kısa ve uzun çizgiler okuma çizgisinden geçerken ton çalar. Harflerin arasında belirgin boşluk, kelime sonunda daha uzun bir boşluk ve ayraç vardır; kelime durmadan tekrarlanır. Bir birim 0,12 saniyedir: nokta 1, çizgi 3, harf içi boşluk 1, harf arası 12, kelime sonu 36 birim (harf arası kolay takip edilsin diye ilk denemedeki 4 birimin üç katı; kelime arası kullanıcı kararıyla 2026-11-29'da 24'ten 1,5 katına çıktı). Frekans doğru ama yön yanlışsa lamba yavaş yanıp söner ve ekranda “TAŞIYICI · YÖN SEÇ” yazar. Sinyal yokken ekranda ve hoparlörde parazit vardır.
 
 🟡 İki oyuncu sinyali aynı anda görür ve duyar; düğmeleri, tuşları ve yazılan kodu ikisi de görür. (İki oyunculu deneme henüz yapılmadı.)
 
@@ -69,7 +69,7 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 **Torpido yalnızca Amerikan denizaltısından çıkar** (kullanıcı kararı 2026-11-28): dalgalarda yalnızca denizaltılar gelir; ekrandaki her Amerikan torpidosunu ekrandaki bir denizaltı atmıştır. Nişangâhla hem denizaltı hem torpido vurulabilir; vurulan denizaltı bir daha atamaz, attığı torpido ise yolda kalır.
 
-🟡 Tehditler **zorunlu event dalgaları** olarak gelir (kullanıcı kararı): bir dalga başladıktan sonra 1 dakika başka zorunlu event başlamaz (bkz. Zorunlu eventler); eğitim bitene kadar dalga gelmez. Dalgalar **yalnızca sonar açıkken** (şifre çözülmüş ve elektrik var) başlar ve ilerler; sonar kilitlenince ya da elektrik kesilince tehditler olduğu yerde donar (kullanıcı kararı). Tüp dolumu bu sırada sürer.
+🟡 Tehditler **zorunlu event dalgaları** olarak gelir (kullanıcı kararı): bir dalga başladıktan sonra 1 dakika başka zorunlu event başlamaz (bkz. Zorunlu eventler); eğitim bitene kadar dalga gelmez. Sonar oyunda bir kez açıldıktan sonra dalgalar **sonar kilitliyken ya da elektrik kesikken de** başlar ve ilerler: Amerikalılar kör olduğumuz anda da torpido atar (kullanıcı kararı 2026-11-29; önceden tehditler sonar kapanınca olduğu yerde donuyordu). Sonar hiç açılmamışken (oyunun başı) dalga gelmez. Tüp dolumu bu sırada sürer.
 
 ⛔ Arkadan gelen torpidodan manevrayla kaçma kuralı kalktı (2026-11-29): savaş sonar ekranına göre işlediği için denizaltının dönmesi ya da hızı torpidoyu ıskalatmaz; torpidolar yalnızca bizim torpidomuzla durdurulur.
 
@@ -92,9 +92,9 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 - **LOADING** (kehribar şerit): tüpteki kesik çizgili boş torpido, yüzde ilerledikçe burundan kuyruğa dolar; rafın en üstteki torpidosu ve oklar kehribar yanar.
 - **NO TORPEDO** (kırmızı şerit, uyarı taraması): tüp ve raf boş, %0, 00.
 
-🟡 Oyunda ekran atıştan sonra 4 sn LOADING (kehribar, yanıp sönerek), sonra READY gösterir; batınca NO TORPEDO. Resimler sabit çizimlerdir: yüzde, dolum çubuğu ve sayı (09 / 08) değişmez.
+🟡 Oyunda ekran atıştan sonra 4 sn LOADING (kehribar, yanıp sönerek), sonra READY gösterir; batınca NO TORPEDO. LOADING sırasında tüpteki torpido resmi, dolum çubuğu ve yüzde **sıfırdan başlayıp gerçek dolumla birlikte dolar** (%5 adımlarla); dolunca dümende kısa bir metal kilit sesi ve küçük iki notalı bir bip çalar (kullanıcı kararı 2026-11-29). Torpido sayısı (09 / 08) ve RACK sabit çizimdir.
 
-❓ AÇIK — Torpido sınırsız olduğuna göre ekrandaki "TORPEDOES … LEFT" sayısı ve RACK ne göstermeli (kaldırılsın mı, sabit mi kalsın); LOADING'deki yüzde ve çubuk gerçek dolumu göstermeli mi.
+❓ AÇIK — Torpido sınırsız olduğuna göre ekrandaki "TORPEDOES … LEFT" sayısı ve RACK ne göstermeli (kaldırılsın mı, sabit mi kalsın). (LOADING'deki yüzde ve çubuk artık gerçek dolumu gösterir: kullanıcı kararı 2026-11-29.)
 
 ## Eğitim telsizi
 
@@ -147,6 +147,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 - Telsiz masasının üstünde “THE SILENT SERVICE” afişi, San Diego'ya “SUE” iğnesi takılmış Amerika haritası, 12 Mayıs'ı (Anneler Günü) daire içine alınmış 1985 takvimi ve “CALL MOM SUNDAY” kartı.
 - Mürettebat talimatı masasının yanındaki bölme duvarında “QUIET! MEN SLEEPING” tabelası, Cole ile Joe'nun yazıldığı mutfak nöbeti kara tahtası ve “IOU $5 JOE” notu.
 - Oksijen istasyonu ile ilk yardım kutusu arasında “NO SMOKING OXYGEN” tabelası ve “JOE QUITS (AGAIN)” kartonu.
+- İlk yardım kutusunun hemen solunda duvara iki bantla yapıştırılmış kâğıt bir harita: kanyonun sonar/lidar taraması (“KANYON TARAMASI”), eskimiş kâğıda koyu mürekkeple basılmış; kayalar taramalı ve eş yükselti çizgili, açık su açık renkte. Bütün yollar görünür, böylece oyuncu yan yolların da çıkışa vardığını görür; en kısa yol (başlangıçtan ortadan dümdüz kuzeye, çıkışa) kırmızı keçeli kalemle elle çizilmiştir, başlangıçta “BİZ”, çıkışta çarpı ve “ÇIKIŞ” yazar, yanında el yazısıyla not vardır (kullanıcı kararı 2026-11-29).
 
 🟡 **Torpido alarmı:** bir Amerikan torpidosu yoldayken geminin köşelerindeki kırmızı lambalar yanıp söner (bkz. Karşı torpido).
 🟡 Lambalar ve yanıp sönme hareketi hazırdır. Beş lamba: bölme duvarının ön yüzünde iki üst köşe, ön camın üstü, kıç kapının yanı ve bölme duvarının kıç yüzünde sancak köşe. Hepsi birlikte saniyede bir yanıp söner.
@@ -174,6 +175,18 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 ## Zorunlu eventler
 
 🟡 Oyuncuları zorla bir işe çağıran eventler **zorunlu event**tir: şimdilik elektrik kesintisi, Amerikan sonarının şifre değişimi ve torpido dalgaları; bundan sonra eklenen bu tür eventler de bu kurala uyar. Bir zorunlu event başladıktan sonra **en az 1 dakika** başka bir zorunlu event başlayamaz. Zamanı gelen event bekler ve 1 dakika dolunca başlar (ör. şifre değiştikten 20 sn sonra elektriğin kesilme zamanı gelirse kesinti 40 sn daha bekler). Ayrıca bir zorunlu event **sürdüğü sürece** (elektrik kesik, dümen kabloları arızalı, torpido dalgası bitmemiş) başka bir zorunlu event başlamaz; mürettebat onu çözünce kısa bir sakin süre geçer (her seferinde 15–35 saniye arasında rastgele) ve bekleyen event ancak ondan sonra başlar (kullanıcı kararı: eventler üst üste çok denk geliyordu). Her eventin kendi zamanlayıcısı ve rastgele aralığı aynı kalır; yalnızca zamanı gelen event biraz ileri kayabilir. Böylece iki event üst üste binmez. İstisna: dümen kablo dolabındaki kısa devre elektriği beklemeden hemen keser (oyuncunun hatasının sonucudur, zamanlanmış bir event değildir); bu kesinti de başlamış sayılır ve sonraki zorunlu eventler ondan sonra en az 1 dakika bekler. **Oksijen basıncı bu kuralın dışındadır:** sürekli dolar ve alarmı bekletilmez.
+
+## Tehlike işaretleri
+
+🟡 Tehlikeli bir olay sürerken ekranda, ilgilenilmesi gereken parçanın üstünde küçük, yuvarlak bir **ünlem (!)** işareti durur (kullanıcı kararı 2026-11-29; denge uygulamada seçildi):
+- Torpido saldırısı: torpido joystiğinin üstünde; Amerikan torpidoları uzaktayken **sarı**, biri yakına (ekran menzilinin %45'inden içeri) girince **kırmızı**.
+- Dümen kablo arızası: kablo dolabında, kırmızı (dümen kilitli).
+- Elektrik kesintisi: sigorta kutusunda, kırmızı.
+- Sonar kilitli (şifre değişimi ya da oyunun başı): telsizde, sarı; torpido saldırısı sürerken kırmızı (kör savaşıyoruz).
+- Oksijen basıncı alarm düzeyinde: pompalarda, %75'te sarı, %90'da kırmızı.
+- Eğitimde yalnızca o derste kullanılacak yerler sarı işaretlenir (ders kendi arızasını zaten başlattığından çift işaret olmaz).
+
+Kırmızı işaretler hafifçe nabız gibi büyüyüp küçülür (renk tek ipucu olmasın diye). Parça ekranın dışındaysa işaret ekranın kenarında o yöne doğru durur; arkadaysa ters kenarda. Oyuncu parçanın başında çalışırken (yakın ve ekranın ortasında) işaret soluklaşır, işi kapatmaz. Olay bitince işaret kaybolur. Her oyuncu kendi ekranında görür.
 
 ## Oksijen basınç istasyonu
 
@@ -218,7 +231,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Kural (kablo hissi): oyuncu nişangâhı fişe getirip sol tuşu basılı tutar ve fişi sürükler; kamera kilitlenmez, oyuncu serbest nişangâhla çalışır. Fiş, yuvaların ağzı hizasında nişangâhı izler; bir yuvanın ağzına yakın bırakılırsa o yuvaya takılır, uzakta bırakılırsa kablo dolabın tabanına düşer. Takılı bir fiş yine basılı tutularak çıkarılıp taşınır. Kablo fizik tabanlı davranır: çekildikçe yerden kalkıp uzar, sarkar ve sallanır; kablolar birbirinin içinden geçmez, üstünden ya da altından dolanır. Bir fişi aynı anda tek oyuncu tutar; iki oyuncu aynı anda farklı fişlerle çalışabilir. Dolap direksiyonun altında olduğu için oyuncu ileride eğilerek çalışacaktır (eğilme henüz oyunda yok).
 
-🟡 Kural (Among Us kablo görevi gibi): durum lambası yeşilken dümen elektriği ve direksiyon aksamı çalışır. Lamba kırmızı yanarsa oyuncu dolaba gider, yanan LED’e bakar ve dört kabloyu nota göre simgeli yuvalara takar. Dört durumun her birinin tek ve sabit bir çözümü vardır. Kablo renkleri LED renklerinden farklıdır; not, çözümü renkli simgelerle gösterir. Simgeler askerî temalıdır (kullanıcı kararı): eski üçgenin yerine künye, karenin yerine madalya, yıldız yine yıldız, beşgenin yerine asker botu. Kullanıcının verdiği kırmızı durum örneği: beyaz kablo → künye (eski üçgen), siyah kablo → bot (eski beşgen); yıldız ve madalya (eski kare) kabloları (örnekte kırmızı ve yeşil denmişti) LED renkleriyle karışmasın diye başka renktedir.
+🟡 Kural (Among Us kablo görevi gibi): durum lambası yeşilken dümen elektriği ve direksiyon aksamı çalışır. Lamba kırmızı yanarsa **direksiyon kilitlenir** (kullanıcı kararı 2026-11-29): kablolar düzelene kadar kimse tutamaz ve çeviremez, tutan oyuncunun eli bırakılır, direksiyon olduğu açıda kalır; olaylardaki gizli otomatik pilot da bu sırada çalışmaz. Oyuncu dolaba gider, yanan LED’e bakar ve dört kabloyu nota göre simgeli yuvalara takar. Dört durumun her birinin tek ve sabit bir çözümü vardır. Kablo renkleri LED renklerinden farklıdır; not, çözümü renkli simgelerle gösterir. Simgeler askerî temalıdır (kullanıcı kararı): eski üçgenin yerine künye, karenin yerine madalya, yıldız yine yıldız, beşgenin yerine asker botu. Kullanıcının verdiği kırmızı durum örneği: beyaz kablo → künye (eski üçgen), siyah kablo → bot (eski beşgen); yıldız ve madalya (eski kare) kabloları (örnekte kırmızı ve yeşil denmişti) LED renkleriyle karışmasın diye başka renktedir.
 
 🟡 Kural (arıza zamanı, kullanıcı kararı): dümen elektriği arızası bir **zorunlu event**tir. İlk arıza oyun başladıktan yaklaşık 2 dakika sonra (2 dk ± 15 sn), sonrakiler arıza tamir edildikten yaklaşık 6 dakika sonra (6 dk ± 30 sn) çıkar; böylece elektrik kesintisi ve sonar şifre değişimiyle üst üste binmez (zorunlu event aralığı yine geçerlidir). Elektrik kesikken arıza başlamaz, elektrik gelince başlar. Arıza başlayınca durum lambası kırmızı yanar, takılı fişler yuvalardan fırlar ve dört LED’den biri tamamen rastgele yanar.
 
@@ -346,7 +359,7 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 Direksiyonun tam ortasında, göbeğin üstünde küçük bir merkez işareti vardır (koyu halka içinde fildişi nokta); direksiyonla birlikte döner ve ortayı belli eder. Jantın üstünde, aralarında 120° olan üç boğumlu lastik tutamaç vardır (kullanıcı kararı): direksiyon düzken en üstteki (saat 12) koyu kırmızı, diğer ikisi (saat 4 ve 8) koyu hardal sarısıdır; renkler soluk, göze batmaz. Tutamaçlar direksiyonla birlikte döner, böylece kırmızı tutamaçtan direksiyonun ne kadar kırık olduğu ve ne zaman düz olduğu bir bakışta okunur.
 
-🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâh sarıya döner ve üstünde yeşil “DİREKSİYON” yazısı büyüyerek çıkar; nişangâh direksiyonda (bakarken ya da tutarken) 2 saniyeden uzun kalırsa yazı küçülerek kaybolur, nişangâh sarı kalır; başka yere bakıp geri gelince yazı yeniden çıkar (kullanıcı kararı; hız ve yükseklik kollarının yazıları da aynı). Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında Yarım hızda denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla ve hızla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa nişangâh soluk sarı görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
+🟡 Direksiyon fiziksel bir kontroldür; oturma ya da dümene geçme yoktur. Oyuncu nişangâhı direksiyonun herhangi bir yerine (jant, kollar, göbek; en fazla 2,2 m uzaktan) getirince nişangâh sarıya döner ve üstünde yeşil “DÜMEN” yazısı büyüyerek çıkar (kullanıcı kararı 2026-11-29: önceden DİREKSİYON; kablo arızasında “DÜMEN · KİLİTLİ”); nişangâh direksiyonda (bakarken ya da tutarken) 2 saniyeden uzun kalırsa yazı küçülerek kaybolur, nişangâh sarı kalır; başka yere bakıp geri gelince yazı yeniden çıkar (kullanıcı kararı; hız ve yükseklik kollarının yazıları da aynı). Sol tuşa basılı tutunca o nokta tutulur: nişangâh ortada sabit kalır, bakış fareyle her zamanki gibi döner ve direksiyon, tutulan nokta nişangâhın gösterdiği yere doğru bakacak şekilde döner (saat yönü = sağa, tersi = sola). Tuş bırakılınca direksiyon kaldığı açıda durur; kendiliğinden ortalanmaz. Direksiyon en fazla 135° döner; tam kırıldığında Yarım hızda denizaltı saniyede 10° döner (dönüş hızı direksiyon açısıyla ve hızla orantılıdır). Direksiyonu bir anda yalnızca bir oyuncu tutar; başkası tutuyorsa nişangâh soluk sarı görünür ve tutulamaz. Tutan oyuncu uzaklaşırsa veya oyundan çıkarsa direksiyon bırakılır.
 
 🟡 Direksiyonu tutarken de oyuncu kendi elini, kolunu ya da gövdesini hiç görmez; yalnızca direksiyonun döndüğünü görür. Diğer oyuncu direksiyonun aynı açıyla döndüğünü görür.
 
@@ -548,3 +561,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 04:29 (UTC+3) — Selim (Codex) — Kullanıcı isteği: güvenli sulara varışta oynayacak kazanış sinematiği açılış introsunun görsel anlatımını sürdürür.
 - 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: eğitime üç yeni ders: torpido (sonar açılınca; Amerikan denizaltısı ateş eder ama eğitimde hasar vermez, vurulunca biter), dümen (direksiyon 45°+ çevrilince biter), kıç kapıdaki çıkış ve ses vanaları (yalnızca bilgi); sıra telsiz → mors → torpido → dümen → kablolar → sigorta → oksijen → çıkış; yeni replikler ekibin kaydı, başlarına ve sonlarına diğerleri gibi telsiz cızırtısı eklendi; altyazılar kullanıcının metinleri.
 - 2026-11-29 05:55 (UTC+3) — SefaSelim (Claude Code) — Eğitimin başındaki parça parça kaydedilmiş repliklerde (açılış, telsiz ayarı, mors, kablo) altyazı artık tam olarak her kayıt parçasının başladığı anda değişiyor.
+- 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararları: mors kelime arası 24 → 36 birim; direksiyonun yazısı DÜMEN; el kitabı E yerine sol tıkla açılır/kapanır; torpido ekranında LOADING çubuğu, yüzde ve torpido resmi sıfırdan gerçek dolumla dolar, dolunca kısa ses; dümen kablo arızasında direksiyon kilitlenir ve otomatik pilot çalışmaz; sonar kilitliyken ve elektrik kesikken de Amerikalılar torpido atar (sonar bir kez açıldıktan sonra); tehlike işaretleri (!): torpido (uzak sarı, yakın kırmızı), kablo dolabı, sigorta, telsiz, oksijen, eğitimde ders yerleri; ilk yardım kutusunun soluna en kısa yolu çizili kâğıt kanyon taraması haritası; mors tablosunun yeni yerine göre spot ayarlandı.

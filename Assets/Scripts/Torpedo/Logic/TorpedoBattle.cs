@@ -144,6 +144,12 @@ namespace UnderPressure.Torpedo.Logic
         /// no damage, no sinking. Set during the start-of-game tutorial's torpedo lesson (user, 2026-11-29).
         /// </summary>
         public bool NoHullDamage { get; set; }
+
+        /// <summary>
+        /// Once armed, the American submarines and torpedoes keep moving, firing and starting waves while the sonar is
+        /// closed (locked by a code change or dark in a power cut), unseen (user, 2026-11-29). Off: they freeze.
+        /// </summary>
+        public bool ThreatsWhileSonarClosed { get; set; }
         public bool WaveActive { get; private set; }
         public int WaveNumber { get; private set; }
         /// <summary>True once the sonar has been live at least once (the first wave counts from then).</summary>
@@ -256,10 +262,13 @@ namespace UnderPressure.Torpedo.Logic
                 return;
 
             TickOwnTorpedoes(dt);
-            if (!sonarLive)
-                return;   // the threats are frozen while the sonar is closed (user decision 2026-11-28)
+            if (sonarLive)
+                Armed = true;   // the American side only starts once the sonar has been opened the first time
+            // Old rule (2026-11-28): the threats froze while the sonar was closed. New (user, 2026-11-29): once armed
+            // they keep coming even when the sonar is locked or dark (ThreatsWhileSonarClosed, set by the game).
+            if (!sonarLive && !(ThreatsWhileSonarClosed && Armed))
+                return;
 
-            Armed = true;
             if (WaveActive)
             {
                 waveClock += dt;

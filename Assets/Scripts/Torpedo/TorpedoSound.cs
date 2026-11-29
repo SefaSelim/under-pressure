@@ -13,14 +13,14 @@ namespace UnderPressure.Torpedo
     [DisallowMultipleComponent]
     public sealed class TorpedoSound : MonoBehaviour
     {
-        public enum Cue { Launch, DryClick, Button, Blip, BlipHot, EnemyLaunch, WaveAlert, HomingPing, DistantBoom, KillChirp, HullHit, Sink }
+        public enum Cue { Launch, DryClick, Button, Blip, BlipHot, EnemyLaunch, WaveAlert, HomingPing, DistantBoom, KillChirp, HullHit, Sink, Loaded }
 
         int sr;
         AudioSource scopeSrc, helmSrc, flat;
         AudioSource[] boomSrc;   // own sources for blasts: they change pitch with distance
         int nextBoom;
         AudioClip boomNear;
-        AudioClip launch, dry, buttonClick, blip, blipHot, enemyLaunch, alert, homing, boom, chirp, hullHit, sink;
+        AudioClip launch, dry, buttonClick, blip, blipHot, enemyLaunch, alert, homing, boom, chirp, hullHit, sink, loaded;
         bool ready;
         System.Random rng = new System.Random(17);
 
@@ -57,6 +57,7 @@ namespace UnderPressure.Torpedo
             chirp = MakeChirp();
             hullHit = MakeHullHit();
             sink = MakeSink();
+            loaded = MakeLoaded();
             ready = true;
         }
 
@@ -76,7 +77,7 @@ namespace UnderPressure.Torpedo
 
         void OnDestroy()
         {
-            foreach (AudioClip c in new[] { launch, dry, buttonClick, blip, blipHot, enemyLaunch, alert, homing, boom, boomNear, chirp, hullHit, sink })
+            foreach (AudioClip c in new[] { launch, dry, buttonClick, blip, blipHot, enemyLaunch, alert, homing, boom, boomNear, chirp, hullHit, sink, loaded })
                 if (c != null) Destroy(c);
         }
 
@@ -99,6 +100,7 @@ namespace UnderPressure.Torpedo
                 case Cue.KillChirp: One(scopeSrc, chirp, 0.7f * volume, 1f); break;
                 case Cue.HullHit: One(flat, hullHit, 1f * volume, pitch); break;
                 case Cue.Sink: One(flat, sink, 1f * volume, 1f); break;
+                case Cue.Loaded: One(helmSrc, loaded, 0.55f * volume, 1f); break;
             }
         }
 
@@ -292,6 +294,31 @@ namespace UnderPressure.Torpedo
                 d[i] = Mathf.Sin(ph) * env;
             }
             return Clip("TorpChirp", d);
+        }
+
+        AudioClip MakeLoaded()
+        {
+            // the tube is loaded again (user, 2026-11-29): a short metal latch clack, then a small rising two-note beep
+            var d = new float[(int)(sr * 0.42f)];
+            float lp = 0f, a = Lp(1800f), ph = 0f;
+            for (int i = 0; i < d.Length; i++)
+            {
+                float t = (float)i / sr;
+                lp += a * (Noise() - lp);
+                float clack = t < 0.05f ? lp * Mathf.Exp(-t * 90f) * 1.4f : 0f;
+                float beep = 0f;
+                if (t > 0.12f && t < 0.38f)
+                {
+                    float bt = t - 0.12f;
+                    float f = bt < 0.1f ? 1320f : 1760f;
+                    float local = bt < 0.1f ? bt : bt - 0.12f;
+                    ph += 2f * Mathf.PI * f / sr;
+                    float env = local < 0f ? 0f : Mathf.Min(1f, local / 0.004f) * Mathf.Exp(-local * 18f);
+                    beep = (Mathf.Sin(ph) + 0.25f * Mathf.Sin(ph * 2f)) * env * 0.5f;
+                }
+                d[i] = clack + beep;
+            }
+            return Clip("TorpLoaded", d);
         }
 
         AudioClip MakeHullHit()

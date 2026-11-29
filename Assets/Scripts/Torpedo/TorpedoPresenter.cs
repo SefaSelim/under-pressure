@@ -163,6 +163,8 @@ namespace UnderPressure.Torpedo
             }
         }
 
+        bool shownTubeReady, seenTube;
+
         void Update()
         {
             if (station == null)
@@ -185,6 +187,11 @@ namespace UnderPressure.Torpedo
                 }
 
             UpdateScreen(now, dt);
+            // the tube has just loaded again: a small clack and beep at the helm (not at start, not while sunk)
+            bool tubeReady = station.TubeReady && !station.Sunk;
+            if (tubeReady && !shownTubeReady && seenTube) audioFx.Play(TorpedoSound.Cue.Loaded);
+            shownTubeReady = tubeReady;
+            seenTube = true;
             UpdateAlarm();
             UpdateHoming(now);
             if (station.Sunk && sunkAt < 0f)
@@ -220,6 +227,12 @@ namespace UnderPressure.Torpedo
                 else
                 {
                     tex = cfg.screenLoading;
+                    Texture2D[] frames = cfg.screenLoadingFrames;
+                    if (frames != null && frames.Length > 0)
+                    {
+                        int f = Mathf.Clamp(Mathf.FloorToInt(station.LoadProgress * (frames.Length - 1)), 0, frames.Length - 1);
+                        if (frames[f] != null) tex = frames[f];
+                    }
                     k = 0.78f + 0.22f * (Mathf.Sin(now * Mathf.PI * 4f) > 0f ? 1f : 0f);   // amber blink while loading
                 }
             }

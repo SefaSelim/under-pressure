@@ -67,6 +67,17 @@ namespace UnderPressure.EditorTools
             if (cfg.scopeFont == null) cfg.scopeFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             if (cfg.screenReady == null) cfg.screenReady = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + "T_TorpedoScreen_Ready.png");
             if (cfg.screenLoading == null) cfg.screenLoading = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + "T_TorpedoScreen_Loading.png");
+            if (cfg.screenLoadingFrames == null || cfg.screenLoadingFrames.Length == 0)
+            {
+                // the LOADING pictures 0 %…100 % (make_torpedo_screen.py frames), so the screen fills after each shot
+                var frames = new System.Collections.Generic.List<Texture2D>();
+                for (int i = 0; i <= 20; i++)
+                {
+                    Texture2D f = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + $"TorpedoLoad/T_TorpedoScreen_Loading_{i:00}.png");
+                    if (f != null) frames.Add(f);
+                }
+                cfg.screenLoadingFrames = frames.ToArray();
+            }
             if (cfg.screenEmpty == null) cfg.screenEmpty = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + "T_TorpedoScreen_Empty.png");
             if (cfg.endFont == null)
             {

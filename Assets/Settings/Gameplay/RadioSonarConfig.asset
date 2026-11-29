@@ -37,7 +37,7 @@ MonoBehaviour:
     dashUnits: 3
     symbolGapUnits: 1
     letterGapUnits: 12
-    wordGapUnits: 24
+    wordGapUnits: 36
   morseLeadInSeconds: 1.2
   toneHz: 700
   toneVolume: 0.35

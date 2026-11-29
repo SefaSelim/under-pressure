@@ -57,6 +57,9 @@ namespace UnderPressure.Torpedo
         public Texture2D screenReady;
         public Texture2D screenLoading;
         public Texture2D screenEmpty;
+        [Tooltip("LOADING pictures from 0 % to 100 % (in order): after a shot the screen shows the one for the tube's load, " +
+                 "so the bar and the torpedo fill from empty (user, 2026-11-29). Empty: the single Loading picture.")]
+        public Texture2D[] screenLoadingFrames = new Texture2D[0];
         [Min(0f)] public float screenEmission = 1.6f;
 
         [Header("Sound")]

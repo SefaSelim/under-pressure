@@ -1,12 +1,12 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `3db4ebf4bf` (2026-11-29).
+Index of commit `1979cb753c` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
 Docs: SYSTEM_MAP.md#player-health-downed-and-cpr-2026-09-18-combat-phase-1 (anchor not found) · SYSTEM_MAP.md#player-character-and-weapon-hands-2026-09-22 (anchor not found)
 
-8 scripts, 1 networked, 1236 lines.
+8 scripts, 1 networked, 1238 lines.
 
 ### CharacterShadowLight — `Assets/Scripts/Player/CharacterShadowLight.cs` (165 l, ~1884 tok, rank 1.2)
 A character casts its shadow from one light only: the shadow-casting light that lights it most strongly right now (MAIN_GDD: Oyuncular ve bağlantı — karakter gölgesi).
@@ -36,14 +36,14 @@ The crouch as the other players see it (MAIN_GDD: Oyuncular ve bağlantı — Ct
 - worklog: WORKLOG.md:827 2026-11-28 11:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Coral, seaweed, searchlight beams; c
 - last commit: 2026-11-28
 
-### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (198 l, ~2072 tok, rank 1.1)
+### PlayerInteractor — `Assets/Scripts/Player/PlayerInteractor.cs` (200 l, ~2134 tok, rank 1.1)
 Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the wheel, the notched speed lever and the nose lever.
 - types: PlayerInteractor (NetworkBehaviour) · ns UnderPressure.Player
 - uses: CrosshairHUD, DetectionAlert, HelmControlId, IHelmControl, PlayerAvatar, PlayerMotor, SubmarineDrive, SubmarineDriveSettings
 - used by: - · tools/tests: 1
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | CURRENT_STATE.md:97 2026-11-28 — Helm wheel: left-click drag (replaces E + seat + hands) | CURRENT_STATE.md:124 2026-11-28 — Sway, banking, speed and nose levers, live helm gauges
-- worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
+- worklog: WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29
 
 ### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 4.0)
@@ -57,7 +57,7 @@ Turns the character's head and upper body toward where the player looks (yaw fro
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (214 l, ~2435 tok, rank 4.4)
+### PlayerMotor — `Assets/Scripts/Player/PlayerMotor.cs` (214 l, ~2435 tok, rank 4.3)
 First-person walking and looking for the local player: Move/Look from the project-wide Input System actions, a CharacterController with gravity, Sprint (Shift) to run, Ctrl held to crouch, right mouse button held to zoom;
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar crouching, pitch
@@ -77,7 +77,7 @@ The body pose of a player using the periscope (MAIN_GDD: Periskop — the other 
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 11.8)
+### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 11.7)
 Small, local-only camera kick (pitch / roll impulses on an under-damped spring) layered on top of the look direction. Purely visual: it never changes the player's look or what the crosshair aims at after it settles.
 - types: ViewKick · ns UnderPressure.Player
 - used by: OxygenPresenter, PlayerAvatar, PowerFusePresenter, TorpedoFireButton, TorpedoJoystickControl, TorpedoPresenter, WireCabinetPresenter

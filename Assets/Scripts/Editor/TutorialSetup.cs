@@ -63,7 +63,7 @@ namespace UnderPressure.EditorTools
                 Outline(Step(TutorialConfig.Puzzle.SonarCode, "TUT_M",
                     Spot("Radio_Pressed_Case", new Vector3(0.25f, 0f, -0.05f), new Vector3(1.1f, 1.3f, -0.4f)),
                     Spot("Screen_Sonar_Code", new Vector3(0.05f, -0.12f, -0.2f), new Vector3(1.1f, 1.3f, -0.3f)),
-                    Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart"), new Vector3(1.4f, 1.2f, -0.2f))),
+                    Spot("Morse_Chalk_Chart", CentreOffset("Morse_Chalk_Chart") + new Vector3(0f, 0.04f, -0.08f), new Vector3(1.4f, 1.2f, -0.2f))),   // a little toward the E/T column
                     "Keyboard_Key_*_Pivot"),
                 // 3. Torpedo (the sonar is open now): the contact screen and the joystick module; one American submarine
                 //    comes (it fires, but cannot hurt the boat in the tutorial). Four lines: intro and three hints.

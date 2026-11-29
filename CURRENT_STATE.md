@@ -578,3 +578,13 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Lessons: Radio → Morse → Torpedo → Helm → Wires → Fuse → Oxygen → Exit/volume → ending.
 - Torpedo: one forced wave; American torpedoes hit without damage during the tutorial; ends when the wave is over (sub destroyed). Helm: ends at 45° wheel. Exit: info only.
 - New recordings have the same radio burst at start and end as the others and are levelled to −16 LUFS; subtitle pages are timed to their pauses.
+
+## 2026-11-29 06:52 (UTC+3) — Helm lock, threats with sonar down, danger markers, torpedo load bar, paper map
+
+- Helm wheel shows "DÜMEN"; locked (no grab, holder dropped, no autopilot) while the helm wires are faulted.
+- Once the sonar has opened once, American waves start and torpedoes keep coming while the sonar is locked or the power is out.
+- Torpedo screen LOADING fills from 0 % with the real load (21 pictures); a short clack + beep when ready.
+- "!" markers on the local HUD over the part that needs the crew (torpedo yellow/red by distance, wire cabinet, fuse box, radio, oxygen; tutorial lesson places); edge-clamped off screen.
+- Handbook opens and closes with left click. Morse word gap 36 units.
+- Paper lidar map with the shortest route on the wall left of the first aid kit.
+- Not tested: markers for a client peer, the loaded sound by ear.

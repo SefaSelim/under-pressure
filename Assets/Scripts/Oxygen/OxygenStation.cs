@@ -80,6 +80,10 @@ namespace UnderPressure.Oxygen
         public float VentDuration => ventDuration;
         public double VentStartTime => ventStartTime;
         public float Max => 100f;
+        public bool HasConfig => config != null;
+        /// <summary>Pressure % at which the gauge turns yellow / red (the danger marker uses the same levels).</summary>
+        public float AlarmYellow => config != null ? config.alarmYellow : 75f;
+        public float AlarmRed => config != null ? config.alarmRed : 90f;
 
         public uint HolderOf(int pump) => pump == PumpA ? holderA : pump == PumpB ? holderB : 0;
 

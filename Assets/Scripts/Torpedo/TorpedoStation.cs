@@ -145,6 +145,7 @@ namespace UnderPressure.Torpedo
             if (config == null)
                 Debug.LogError("[Torpedo] TorpedoStation has no TorpedoConfig.", this);
             battle = new TorpedoBattle(Settings, Environment.TickCount);
+            battle.ThreatsWhileSonarClosed = true;   // they can attack while the sonar is down (user, 2026-11-29)
             holder = 0;
             hits = 0;
             sunk = false;
@@ -175,7 +176,7 @@ namespace UnderPressure.Torpedo
             battle.Tick(Time.deltaTime, sub, heading, live);
             // A wave counts as running until its last enemy is gone (no other mandatory event starts meanwhile).
             MandatoryEventDirector.SetActive(MandatoryEventId, battle.WaveActive);
-            if (live && battle.WaveDue && MandatoryEventDirector.CanBegin(MandatoryEventId))
+            if (battle.WaveDue && MandatoryEventDirector.CanBegin(MandatoryEventId))   // also with the sonar down
             {
                 MandatoryEventDirector.MarkBegun(MandatoryEventId);
                 battle.BeginWave(sub, heading);

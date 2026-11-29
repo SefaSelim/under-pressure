@@ -635,3 +635,12 @@ Later the same night (levelling pass):
 | `Scripts/Torpedo/Logic/TorpedoBattle.cs` | `NoHullDamage` |
 | `Scripts/Torpedo/TorpedoStation.cs` | `TutorialNoDamage` (server) |
 | `Audio/Tutorial/Voice/Source~/add_radio_ends.py` | radio burst at both ends of new recordings |
+
+| Script (2026-11-29, markers and helm lock) | Change |
+|---|---|
+| `Scripts/UI/DangerMarkersHUD.cs` | new: local "!" markers over stations that need the crew (reads synced station state; created by `CrosshairHUD`) |
+| `Scripts/Submarine/SubmarineDrive.cs` | `HelmLocked` (wire fault): wheel not grabbable, holder dropped, autopilot off (server) |
+| `Scripts/Torpedo/Logic/TorpedoBattle.cs` | `ThreatsWhileSonarClosed`, `Armed` |
+| `Scripts/Torpedo/TorpedoPresenter.cs` / `TorpedoSound.cs` / `TorpedoConfig.cs` | loading frames by `LoadProgress`; `Cue.Loaded` |
+| `Scripts/Oxygen/OxygenStation.cs` | `AlarmYellow`, `AlarmRed`, `HasConfig` |
+| `Models/CabinDecor/LidarMap/Source~/make_lidar_map.py` | paper canyon map texture with the shortest route |

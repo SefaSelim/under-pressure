@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace UnderPressure.Multiplayer
 {
     /// <summary>
-    /// A small status line (Steam name, host/connected, players) and the F2 friend invite list.
+    /// The F2 friend invite list (fallback when the crew terminal cannot open); the old status line at the top is gone.
     /// </summary>
     /// <remarks>
     /// The in-game list (Solark's SteamInvitePanel idea) works even when the Steam overlay is not hooked into the
@@ -83,13 +83,7 @@ namespace UnderPressure.Multiplayer
 
         void OnGUI()
         {
-            small ??= new GUIStyle(GUI.skin.label) { fontSize = 13 };
-            string line = $"{SteamBootstrap.Status} · {NetState()}";
-            if (SteamBootstrap.Ready)
-                line += " · F2: arkadaş davet et";
-            if (!string.IsNullOrEmpty(SteamLobby.LastError))
-                line += " · " + SteamLobby.LastError;
-            GUI.Label(new Rect(10, 6, Screen.width - 20, 22), line, small);
+            // No status line at the top of the screen any more (user, 2026-11-29); the crew terminal shows the state.
 
             if (!listOpen)
                 return;

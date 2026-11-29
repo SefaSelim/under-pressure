@@ -1889,3 +1889,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; renders of the helm, the dials, the levers, the torpedo module and the wire cabinet (all English, readable, in place).
 - Not changed (not Russian words): the hull marking K-27 outside on the sail; "POST 01" kept (English word).
 - Status: committed; pushed
+
+### 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — No top status line; intro and tutorial skip by holding Space (bottom right, grey-white); user's canyon map
+- **Asked (user):** remove the F2 / join text at the top; the intro's Tab skip at the top right goes: hold Space at the bottom right, same logic, text centred, greyish white instead of green; replace the paper map with the given picture.
+- `InviteOverlay.cs`: the OnGUI status line (Steam · host · F2) removed (the F2 list fallback stays).
+- `IntroDirector.cs`: Space held fills the bar (was Tab); the instant skip on Space/Enter/Esc removed. `IntroScreens.cs`: hint and bar anchored to the bottom-right corner (centre 240 px from the right, bar 26 px up), centred, grey-white 0.80/0.82/0.84 (track 0.55/0.57/0.60). `IntroConfig.cs` + `IntroConfig.asset` › skipHintText "TAB BASILI TUT - GEÇ" → "SPACE BASILI TUT · GEÇ".
+- Tutorial too (same "hold Tab at the top right at the start" prompt): `TutorialPresenter.cs` Space held (was Tab), hint bottom right (−280, 34), centred over a centred 260 px bar, grey-white; `TutorialConfig.cs` + `TutorialConfig.asset` › skipHint "TAB BASILI TUT · EĞİTİMİ ATLA" → "SPACE BASILI TUT · EĞİTİMİ ATLA". Space has no other use in the cabin (no jump).
+- Map: `Assets/Models/CabinDecor/LidarMap/T_LidarMap.png` replaced with the user's drawing (`production/props/kanyon-taramasi.png`, 1024×1536, lossless; the pasted copy kept as `Source~/kanyon_taramasi_user.webp`); `make_lidar_map.py` now writes only `Source~/generated_preview.png`.
+- Checks: compile 0 errors; Play Mode captures: intro prompt bottom right, centred over its bar; tutorial prompt bottom right; no text at the top; render of the new map beside the first aid kit. Not tested: holding Space by hand (keyboard input not simulated).
+- Status: committed; pushed

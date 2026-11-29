@@ -1,6 +1,6 @@
 # Combat: weapons, melee, pistol, effects (`combat`)
 
-Index of commit `fe3b6b158d` (2026-11-29).
+Index of commit `e1ec50961f` (2026-11-29).
 
 Server-decided hits (ICombatTarget), melee swing poses and heavy-blow clock, pistol/shotgun shots and tracers, weapon settings and behaviours, hit stop, bullet marks, combat effects drawn on every peer by RPC.
 

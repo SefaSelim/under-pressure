@@ -13,7 +13,7 @@ namespace UnderPressure.Tutorial
     /// falls on the puzzle being taught (none during the opening), the radio speaks each line (with a
     /// Turkish subtitle at the bottom of the screen), and at the end the radio cuts out and the lights come back.
     /// The things the crew must use in the current lesson blink with a soft white outline (QuickOutline), and any
-    /// player can hold Tab to skip the tutorial for everyone.
+    /// player can hold Space to skip the tutorial for everyone.
     /// </summary>
     /// <remarks>
     /// Reads the director's SyncVars and events only; no gameplay. The fuse lesson's real power cut and repair also
@@ -324,7 +324,7 @@ namespace UnderPressure.Tutorial
             return System.Text.RegularExpressions.Regex.IsMatch(name, rx);
         }
 
-        // ------------------------------------------------------------------ skip (hold Tab)
+        // ------------------------------------------------------------------ skip (hold Space)
 
         TextMeshProUGUI skipText;
         Image skipFill;
@@ -336,7 +336,7 @@ namespace UnderPressure.Tutorial
             bool can = !director.finished && !ended && !skipSent;
             bool focused = Application.isFocused && !UnderPressure.Multiplayer.InviteOverlay.IsOpen;
             Keyboard kb = Keyboard.current;
-            bool held = can && focused && kb != null && kb.tabKey.isPressed;
+            bool held = can && focused && kb != null && kb.spaceKey.isPressed;   // was Tab (user, 2026-11-29)
             skipHeld = held ? skipHeld + Time.unscaledDeltaTime : Mathf.MoveTowards(skipHeld, 0f, Time.unscaledDeltaTime * 3f);
             float need = Mathf.Max(0.1f, config.skipHoldSeconds);
             if (held && skipHeld >= need)
@@ -368,8 +368,8 @@ namespace UnderPressure.Tutorial
             skipText = tgo.AddComponent<TextMeshProUGUI>();
             if (config.subtitleFont != null) skipText.font = config.subtitleFont;
             skipText.fontSize = 22f;
-            skipText.color = config.subtitleColor;
-            skipText.alignment = TextAlignmentOptions.TopRight;
+            skipText.color = SkipGrey;
+            skipText.alignment = TextAlignmentOptions.Center;
             skipText.textWrappingMode = TextWrappingModes.NoWrap;
             skipText.raycastTarget = false;
             skipText.outlineWidth = 0.18f;
@@ -377,9 +377,11 @@ namespace UnderPressure.Tutorial
             skipText.text = config.skipHint;
             skipText.alpha = 0f;
             var rt = skipText.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(-40f, -32f);
-            rt.sizeDelta = new Vector2(700f, 34f);
+            // bottom right, centred over its bar, greyish white (user, 2026-11-29: was Tab at the top right)
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(-280f, 34f);
+            rt.sizeDelta = new Vector2(480f, 30f);
 
             // Bar under the hint that fills while Tab is held: a dim track and a fill that grows from the left.
             // (A "Filled" Image does nothing without a sprite, so the fill's width is set instead.)
@@ -387,7 +389,8 @@ namespace UnderPressure.Tutorial
             skipFill = MakeBar(tgo.transform, "SkipFill", 0f);
         }
 
-        const float SkipBarWidth = 300f;
+        const float SkipBarWidth = 260f;
+        static readonly Color SkipGrey = new Color(0.80f, 0.82f, 0.84f, 1f);
         Image skipTrack;
 
         Image MakeBar(Transform parent, string name, float width)
@@ -396,11 +399,11 @@ namespace UnderPressure.Tutorial
             go.transform.SetParent(parent, false);
             var img = go.AddComponent<Image>();
             img.raycastTarget = false;
-            img.color = config.subtitleColor;
+            img.color = SkipGrey;
             var rt = img.rectTransform;
-            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);   // centred under the hint
             rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(-SkipBarWidth, -6f);
+            rt.anchoredPosition = new Vector2(-SkipBarWidth * 0.5f, -6f);
             rt.sizeDelta = new Vector2(width, 5f);
             return img;
         }

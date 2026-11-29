@@ -163,7 +163,7 @@ namespace UnderPressure.Tutorial
         [Header("Skip")]
         [Tooltip("Seconds the skip key (Tab) must be held to skip the tutorial for everyone.")]
         public float skipHoldSeconds = 2f;
-        public string skipHint = "TAB BASILI TUT  ·  EĞİTİMİ ATLA";
+        public string skipHint = "SPACE BASILI TUT  ·  EĞİTİMİ ATLA";
 
         public Color spotColor = new Color(1f, 0.92f, 0.78f);
         public float spotIntensity = 7f;

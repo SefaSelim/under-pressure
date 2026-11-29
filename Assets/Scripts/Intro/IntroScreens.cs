@@ -125,12 +125,18 @@ namespace UnderPressure.Intro
             subtitle.outlineColor = new Color32(0, 0, 0, 220);
             subtitle.alpha = 0f;
             fade = FullImage(canvasGo.transform, "Fade", Color.black);
-            // Top right: "hold Tab" with a bar under it that fills while Tab is held (user, 2026-11-29).
-            skipHint = Text(Child(canvasGo.transform), cfg.screenFont, cfg.skipHintText, new Rect(W - 560, H - 62, 520, 30), 26,
-                TextAlignmentOptions.Right, cfg.phosphorDim);
+            // Bottom right, under the subtitles: "hold Space" centred over a bar that fills while Space is held, in a
+            // greyish white (user, 2026-11-29: was Tab at the top right, in phosphor green).
+            var skipGrey = new Color(0.80f, 0.82f, 0.84f, 1f);
+            skipHint = Text(canvasGo.transform, cfg.screenFont, cfg.skipHintText, new Rect(0, 0, 360, 30), 24,
+                TextAlignmentOptions.Center, skipGrey);
             skipHint.alpha = 0f;
-            skipTrack = Raw(canvasGo.transform, "SkipTrack", new Rect(W - 300, H - 74, SkipBarWidth, 5), cfg.phosphorDim);
-            skipFill = Raw(canvasGo.transform, "SkipFill", new Rect(W - 300, H - 74, 0, 5), cfg.phosphor);
+            skipTrack = Raw(canvasGo.transform, "SkipTrack", new Rect(0, 0, SkipBarWidth, 4), new Color(0.55f, 0.57f, 0.6f, 1f));
+            skipFill = Raw(canvasGo.transform, "SkipFill", new Rect(0, 0, 0, 4), skipGrey);
+            // the corner, not the 1920-wide frame: text and bar share one centre on any screen shape
+            Corner(skipHint.rectTransform, new Vector2(0.5f, 0f), new Vector2(-240f, 34f));
+            Corner(skipTrack.rectTransform, new Vector2(0f, 0.5f), new Vector2(-240f - SkipBarWidth * 0.5f, 26f));
+            Corner(skipFill.rectTransform, new Vector2(0f, 0.5f), new Vector2(-240f - SkipBarWidth * 0.5f, 26f));
             SetSkipHint(0f);
 
             ShowOnly(null);
@@ -716,6 +722,13 @@ namespace UnderPressure.Intro
             rt.sizeDelta = new Vector2(d.magnitude + width * 0.5f, width);
             rt.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             return rt;
+        }
+
+        static void Corner(RectTransform rt, Vector2 pivot, Vector2 fromBottomRight)
+        {
+            rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+            rt.pivot = pivot;
+            rt.anchoredPosition = fromBottomRight;
         }
 
         static void Place(RectTransform rt, Rect r)

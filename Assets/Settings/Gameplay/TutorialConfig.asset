@@ -283,7 +283,7 @@ MonoBehaviour:
   blinkPeriod: 1.2
   blinkMin: 0.2
   skipHoldSeconds: 2
-  skipHint: "TAB BASILI TUT  \xB7  E\u011E\u0130T\u0130M\u0130 ATLA"
+  skipHint: "SPACE BASILI TUT  \xB7  E\u011E\u0130T\u0130M\u0130 ATLA"
   spotColor: {r: 1, g: 0.92, b: 0.78, a: 1}
   spotIntensity: 7
   spotAngle: 42

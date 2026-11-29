@@ -232,18 +232,16 @@ namespace UnderPressure.Intro
                 return;
             }
             var kb = Keyboard.current;
-            // Hold Tab: a bar fills at the top right and the intro is skipped when it is full (user, 2026-11-29).
-            // Space, Enter and Esc still skip at once.
-            bool tab = kb != null && kb.tabKey.isPressed && !timeline.Skipping;
+            // Hold Space: a bar fills at the bottom right and the intro is skipped when it is full (user, 2026-11-29: was
+            // Tab; no key skips at once any more).
+            bool tab = kb != null && kb.spaceKey.isPressed && !timeline.Skipping;
             float dtHold = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             skipHeld = tab ? skipHeld + dtHold : Mathf.MoveTowards(skipHeld, 0f, dtHold * 3f);
             float holdNeed = Mathf.Max(0.1f, config.skipHoldSeconds);
             screens.SetSkipProgress(skipHeld / holdNeed);
-            bool instant = kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame
-                                          || kb.numpadEnterKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame);
-            if ((instant || skipHeld >= holdNeed) && !timeline.Skipping)
+            if (skipHeld >= holdNeed && !timeline.Skipping)
             {
-                Debug.Log($"[Intro] skipped at {timeline.Time:F1} s ({(instant ? "key" : "Tab held")})");
+                Debug.Log($"[Intro] skipped at {timeline.Time:F1} s (Space held)");
                 timeline.Skip();
             }
 
@@ -256,7 +254,7 @@ namespace UnderPressure.Intro
             UpdateShot((ShotId)timeline.Shot, timeline.ShotTime, timeline.ShotLength(timeline.Shot));
             UpdateVoice();
 
-            // The hint shows from 1-2 s in; holding Tab earlier shows it at once.
+            // The hint shows from 1-2 s in; holding Space earlier shows it at once.
             screens.SetSkipHint(Mathf.Max(Mathf.InverseLerp(1f, 2f, timeline.Time), skipHeld > 0f ? 1f : 0f) * (1f - timeline.SkipProgress));
             if (timeline.Skipping)
             {

@@ -4,7 +4,8 @@ Hangs on the cabin wall left of the first aid kit. Every passage of the canyon i
 other ways also reach the exit), and the shortest route is drawn over it by hand in red marker.
 
 Input: canyon.json exported from Env_CanyonMap.asset (nodes, edges with centre lines and half widths, correctRoute).
-Output: ../T_LidarMap.png (albedo, 1024 x 1536).
+Output: generated_preview.png. The in-game T_LidarMap.png is now the user's own drawing (kanyon_taramasi_user.webp,
+2026-11-29); this script only makes a preview from the map data.
 
     python make_lidar_map.py <canyon.json>
 """
@@ -268,7 +269,7 @@ def main():
     yy, xx = np.mgrid[0:H, 0:W]
     ring = np.abs(np.hypot(xx - 830, yy - 1340) - 78)
     arr *= (1 - 0.10 * np.exp(-(ring / 4.0) ** 2))[..., None]
-    out = HERE.parent / "T_LidarMap.png"
+    out = HERE / "generated_preview.png"   # the in-game map is now the user's drawing (kanyon_taramasi_user.webp, 2026-11-29)
     Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(out)
     print("WROTE", out)
 

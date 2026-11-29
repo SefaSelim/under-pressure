@@ -436,6 +436,19 @@ namespace UnderPressure.SubmarineSystems
             return exit != null && simPosition.y > exit.pos.y - exit.radius + settings.surfaceTriggerPastRim;
         }
 
+        /// <summary>
+        /// Dev only (MandatoryEventDevKeys F4, host): puts the boat 1 m past the exit's surfacing point in the open ocean,
+        /// so it surfaces in ~11 s and the victory finale plays without sailing the whole canyon.
+        /// </summary>
+        public void ServerDevJumpToExit()
+        {
+            CanyonMapData.Node exit = canyonMap != null ? canyonMap.Station : null;
+            if (!Authoritative || exit == null || settings == null || surfacing)
+                return;
+            simPosition = new Vector2(exit.pos.x, exit.pos.y - exit.radius + settings.surfaceTriggerPastRim + 1f);
+            position = simPosition;
+        }
+
         void OnSurfacedChanged(bool _, bool now)
         {
             if (now)

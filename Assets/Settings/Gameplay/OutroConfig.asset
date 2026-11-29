@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 861095974c9d3344db3205f47d931566, type: 3}
+  m_Name: OutroConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Intro.OutroConfig
+  playOutro: 1
+  skipHoldSeconds: 1.2
+  skipHintText: "TAB BASILI TUT  -  GE\xC7"
+  skipFade: 0.45
+  editorStartShot: 0
+  waterlineSeconds: 5
+  strapSeconds: 5
+  comradesSeconds: 8
+  openSeaSeconds: 6
+  cardSeconds: 2
+  seaMaterial: {fileID: 2100000, guid: 714efdc998d5d834a8c73f435b09273e, type: 2}
+  skyMaterial: {fileID: 2100000, guid: f53d9752b98d73c49a23fc38c7b01df0, type: 2}
+  dropletMaterial: {fileID: 2100000, guid: 105c1800ec0685041b541b08a612b4f6, type: 2}
+  strapMaterial: {fileID: 2100000, guid: 81ae23a2065278f4c91cfbb518c4623f, type: 2}
+  buckleMaterial: {fileID: 2100000, guid: caa6762bb2aee8047a6f39a2663afaec, type: 2}
+  lensMaterial: {fileID: 2100000, guid: cccbd5cbbc5d6be43be0ddffb072c658, type: 2}
+  fogColor: {r: 0.5, g: 0.53, b: 0.55, a: 1}
+  seaReflectHorizon: {r: 0.34, g: 0.37, b: 0.39, a: 1}
+  fogStart: 60
+  fogEnd: 520
+  ambientSky: {r: 0.42, g: 0.45, b: 0.49, a: 1}
+  ambientEquator: {r: 0.38, g: 0.38, b: 0.38, a: 1}
+  ambientGround: {r: 0.12, g: 0.14, b: 0.14, a: 1}
+  sunColor: {r: 0.92, g: 0.8, b: 0.68, a: 1}
+  sunIntensity: 0.9
+  sunDirection: {x: -1, y: 0.1, z: 0.85}
+  seaLevel: 3.45
+  breachSeaLevel: 4.75
+  cruiseSpeed: 1
+  agentModel: {fileID: 919132149155446097, guid: 7f31652206448294089e160aa278b8cc, type: 3}
+  agentController: {fileID: 9100000, guid: 55891be09bd5aa34baab509a3acca4e1, type: 2}
+  agentScale: 0.9906598
+  helmSpot: {x: 0, y: 0, z: 3.35}
+  helmYaw: 0
+  sonarSpot: {x: -0.72, y: 0, z: 1}
+  sonarYaw: -90
+  titleFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  screenFont: {fileID: 11400000, guid: 0fd81c013876841469941f5e2e84a9a6, type: 2}
+  subtitleFont: {fileID: 11400000, guid: 1617f02d42749094fa4bcc970d435e25, type: 2}
+  titleColor: {r: 0.86, g: 0.88, b: 0.9, a: 1}
+  hintColor: {r: 0.32, g: 0.58, b: 0.36, a: 1}
+  hintFill: {r: 0.62, g: 0.93, b: 0.62, a: 1}
+  gameTitle: PROJECT SILENT
+  subtitleColor: {r: 0.95, g: 0.93, b: 0.86, a: 1}
+  subtitleSize: 38
+  volume: 0.8
+  voiceLines:
+  - id: VO_12
+    clip: {fileID: 0}
+    shot: 2
+    offset: 0.8
+    subtitle: "Sovyet sular\u0131ndas\u0131n\u0131z."
+  - id: VO_13
+    clip: {fileID: 0}
+    shot: 2
+    offset: 4
+    subtitle: "Ho\u015F geldiniz, yolda\u015Flar."
+  voiceVolume: 1
+  subtitles: 1
+  missingClipSeconds:
+  - 1.8
+  - 2.5
+  squelchLead: 0.25

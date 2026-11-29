@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a02ec82903274b4b94cb96528c760e6, type: 3}
+  m_Name: DefeatConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Intro.DefeatConfig
+  playDefeat: 1
+  handover: 1
+  editorStartShot: 0
+  lastMomentSeconds: 5
+  sinkingSeconds: 7
+  contactLostSeconds: 7
+  noAnswerSeconds: 7.5
+  cardSeconds: 2
+  sprayMaterial: {fileID: 0}
+  alarmColor: {r: 1, g: 0.12, b: 0.06, a: 1}
+  alarmIntensity: 6
+  sinkSpeed: 0.9
+  phosphor: {r: 0.62, g: 0.93, b: 0.62, a: 1}
+  phosphorDim: {r: 0.32, g: 0.58, b: 0.36, a: 1}
+  screenBackground: {r: 0.03, g: 0.08, b: 0.04, a: 1}
+  volume: 0.8
+  groanLow: {fileID: 8300000, guid: 4870a301e6b1d874883e2ccaaa3ea601, type: 3}
+  groanSwell: {fileID: 8300000, guid: ea91976710db7d442888f194ff924463, type: 3}
+  steelStrain: {fileID: 8300000, guid: 7d8fbb16771b2964bb791f67d5c709e1, type: 3}
+  rivetPop: {fileID: 8300000, guid: de9c56e74d2f3334db9f08eb3fa7bff8, type: 3}
+  distantBoom: {fileID: 8300000, guid: 13efd89cb64523b48881e656d024fb43, type: 3}
+  metalScreech: {fileID: 8300000, guid: bcaca4eeef79e604593a8d32e10de44b, type: 3}
+  steamHiss: {fileID: 8300000, guid: 47385aafe1a23b84089ae193a0821172, type: 3}
+  voiceLines:
+  - id: VO_14
+    clip: {fileID: 0}
+    shot: 3
+    offset: 0.8
+    subtitle: "Cevap verin, yolda\u015Flar."
+  - id: VO_15
+    clip: {fileID: 0}
+    shot: 3
+    offset: 3
+    subtitle: Beni duyuyor musunuz?
+  - id: VO_16
+    clip: {fileID: 0}
+    shot: 3
+    offset: 5.4
+    subtitle: Vatan bekliyor.
+  missingClipSeconds:
+  - 1.6
+  - 2.1
+  - 1.8
+  voiceVolume: 1

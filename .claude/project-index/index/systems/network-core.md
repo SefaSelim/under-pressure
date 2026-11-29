@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `6523573b4a` (2026-11-29).
+Index of commit `9f0d9bf25f` (2026-11-29).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -28,7 +28,7 @@ Starts Steam when the game starts, runs its callbacks every frame and shuts it d
 - worklog: WORKLOG.md:153 2026-11-28 02:37 (UTC+3) — Turan (Claude Code) — branch multiplayer-fps — Mirror + Steam (480) two-player base | WORKLOG.md:171 2026-11-28 03:20 (UTC+3) — SefaSelim (Claude Code) — branch v0.5-merge — Merge multiplayer-fps; versioned bran
 - last commit: 2026-11-28
 
-### SteamLobby — `Assets/Scripts/Multiplayer/SteamLobby.cs` (400 l, ~4229 tok, rank 5.4)
+### SteamLobby — `Assets/Scripts/Multiplayer/SteamLobby.cs` (400 l, ~4229 tok, rank 5.3)
 A room over Steam: the host opens a Steam lobby next to its Mirror host, a friend is invited to it, and accepting an invite (or "Join game" in the friends list) joins the lobby and connects to the host's Steam ID through FizzyStea…
 - types: SteamLobby (MonoBehaviour), Friend (struct), JoinableFriend (struct) · ns UnderPressure.Multiplayer
 - uses: GameFlow, SteamBootstrap, SteamSettings, UPNetworkManager

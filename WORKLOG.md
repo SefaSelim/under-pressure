@@ -1623,3 +1623,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `IntroConfig.asset` › playInEditor true → false → true (temporary, for the check; unchanged).
 - Font atlas churn left unstaged.
 - Status: committed; pushed
+
+### 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the torpedo fire button, green
+- **Asked (user):** make the two buttons one (both lead to the same terminal), a button like the torpedo fire button (picture), in another colour.
+- `CrewButtonsSetup.cs` rewritten: copies the pieces of the scene's `Torpedo_Fire_Button` (base, bezel, cap body + dome, paper plate, TMP label; not its TorpedoFireButton behaviour) into `Cabin_Settings › Crew_Button › Model` at the fire button's world scale (2×), turned so the cap points out of the door, label "PUSK" → "EKİP" and the plate moved 3 cm below the ring; adds `Crew_Button_Mount` (dark plate, UP_dark, 0.012 thick) and four `Crew_Button_Screw` (UP_iron); cap material new `M_CrewCap.mat` (copy of the fire button's, green 0.16/0.46/0.17, slight emission). Removed: scene `Crew_Buttons` (two-button plate) and its materials `M_CrewPlate, M_CrewBrass, M_CrewCapRed, M_CrewCapAmber, M_CrewBolt`.
+- `CrewButton.cs`: + `label` ("EKİP TERMİNALİ"); hover glow lights every cap child renderer.
+- Scene `SampleScene` › Cabin_Settings: − Crew_Buttons (14 objects), + Crew_Button at (0.290, 0.700, -4.172) (Model + 7 pieces, Mount, 4 screws). No physics colliders (primitive colliders removed; the aim trigger is made at runtime).
+- Checks: compile 0 errors; renders of the door and close-up; Play Mode host: one CrewButton, aim box 0.211×0.273×0.078 trigger, label "EKİP TERMİNALİ", pressing opens the terminal; console 0 errors/warnings.
+- `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
+- Status: committed; pushed

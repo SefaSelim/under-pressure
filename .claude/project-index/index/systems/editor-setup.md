@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `6523573b4a` (2026-11-29).
+Index of commit `9f0d9bf25f` (2026-11-29).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-24 scripts, 0 networked, 6486 lines.
+24 scripts, 0 networked, 6532 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.9)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -78,12 +78,12 @@ Menu Under Pressure/Setup/Cabin Sound (MAIN_GDD › Ses ve ortam): sets the impo
 - worklog: WORKLOG.md:1488 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1510 2026-11-29 03:47 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps +20 % | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### CrewButtonsSetup — `Assets/Scripts/Editor/CrewButtonsSetup.cs` (147 l, ~2013 tok, rank 0.9)
-Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): a small olive steel plate with two brass-ringed push buttons on the aft door's lower panel, under the volume wheels: the red one opens the "inv…
+### CrewButtonsSetup — `Assets/Scripts/Editor/CrewButtonsSetup.cs` (193 l, ~2660 tok, rank 0.9)
+Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): one push button on the aft door's lower panel, under the volume wheels, built from the torpedo fire button's own pieces (iron base, dark bezel,…
 - types: CrewButtonsSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Crew Buttons
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
+- worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
 ### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1810 tok, rank 5.8)

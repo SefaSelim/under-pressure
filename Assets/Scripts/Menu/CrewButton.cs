@@ -5,13 +5,15 @@ using UnityEngine;
 namespace UnderPressure.Menu
 {
     /// <summary>
-    /// One of the two brass push buttons on the aft door, under the volume wheels (MAIN_GDD › Oyuncular ve bağlantı,
-    /// user 2026-11-29): aim and left-click; the cap sinks with a clack and the crew panel opens (invite a friend / join a
-    /// friend's boat), in the main menu's look. The aim box sits on this object, as StationInteractor expects. Local only.
+    /// The crew push button on the aft door, under the volume wheels (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29:
+    /// one button, built like the torpedo fire button in another colour): aim and left-click; the cap sinks with a clack
+    /// and the crew terminal opens (invite a friend / join a friend's boat, two tabs). The aim box sits on this object, as StationInteractor expects. Local only.
     /// </summary>
     public sealed class CrewButton : MonoBehaviour, IAimTarget
     {
         public CrewPanel.Mode mode;
+        [Tooltip("Crosshair label; empty = by mode.")]
+        public string label = "EKİP TERMİNALİ";
         public MainMenuConfig config;
         [Tooltip("The coloured cap that sinks when pressed.")]
         public Transform cap;
@@ -21,7 +23,7 @@ namespace UnderPressure.Menu
         public AudioClip clickClip;
 
         Vector3 capRest;
-        Renderer capRenderer;
+        Renderer[] capRenderers = new Renderer[0];
         MaterialPropertyBlock block;
         Color capEmission;
         bool hovered;
@@ -37,9 +39,9 @@ namespace UnderPressure.Menu
             if (cap != null)
             {
                 capRest = cap.localPosition;
-                capRenderer = cap.GetComponent<Renderer>();
-                if (capRenderer != null && capRenderer.sharedMaterial != null && capRenderer.sharedMaterial.HasProperty("_EmissionColor"))
-                    capEmission = capRenderer.sharedMaterial.GetColor("_EmissionColor");
+                capRenderers = cap.GetComponentsInChildren<Renderer>();
+                if (capRenderers.Length > 0 && capRenderers[0].sharedMaterial != null && capRenderers[0].sharedMaterial.HasProperty("_EmissionColor"))
+                    capEmission = capRenderers[0].sharedMaterial.GetColor("_EmissionColor");
             }
             block = new MaterialPropertyBlock();
             AimTriggerBox.Fit(transform, GetComponentsInChildren<MeshFilter>(), 0.03f);
@@ -52,18 +54,20 @@ namespace UnderPressure.Menu
 
         public bool CanAim => !CrewPanel.IsOpen;
         public float Reach => reach;
-        public string Label => mode == CrewPanel.Mode.Invite ? "ARKADAŞ DAVET ET" : "OYUNA KATIL";
+        public string Label => !string.IsNullOrEmpty(label) ? label : mode == CrewPanel.Mode.Invite ? "ARKADAŞ DAVET ET" : "OYUNA KATIL";
         public string Hint => null;
 
         public void SetHovered(bool on)
         {
             if (hovered == on) return;
             hovered = on;
-            if (capRenderer == null) return;
-            // the cap's little lamp glows brighter under the crosshair
-            capRenderer.GetPropertyBlock(block);
-            block.SetColor("_EmissionColor", capEmission * (on ? 3f : 1f));
-            capRenderer.SetPropertyBlock(block);
+            // the cap glows brighter under the crosshair
+            foreach (Renderer r in capRenderers)
+            {
+                r.GetPropertyBlock(block);
+                block.SetColor("_EmissionColor", capEmission * (on ? 3.5f : 1f));
+                r.SetPropertyBlock(block);
+            }
         }
 
         public void Click()

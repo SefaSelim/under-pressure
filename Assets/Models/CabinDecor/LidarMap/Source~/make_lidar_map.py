@@ -240,7 +240,7 @@ def main():
         d.text((cx - 4, y), line, font=hand(34), fill=RED)
         y += 40
     y += 30
-    d.text((cx, y), "Щ-17 / 1986", font=mono(16), fill=ink_c)
+    d.text((cx, y), "SSN-417 / 1986", font=mono(16), fill=ink_c)
 
     # the route in red marker, arrows along it, start circle and exit cross
     rp = route_points(data, path)

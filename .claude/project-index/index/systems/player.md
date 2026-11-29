@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `eea70660cb` (2026-11-29).
+Index of commit `fe3b6b158d` (2026-11-29).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -77,7 +77,7 @@ The body pose of a player using the periscope (MAIN_GDD: Periskop — the other 
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 10.1)
+### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 10.0)
 Small, local-only camera kick (pitch / roll impulses on an under-damped spring) layered on top of the look direction. Purely visual: it never changes the player's look or what the crosshair aims at after it settles.
 - types: ViewKick · ns UnderPressure.Player
 - used by: OxygenPresenter, PlayerAvatar, PowerFusePresenter, TorpedoFireButton, TorpedoJoystickControl, TorpedoPresenter, WireCabinetPresenter

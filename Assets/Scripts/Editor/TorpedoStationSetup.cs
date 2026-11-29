@@ -155,7 +155,7 @@ namespace UnderPressure.EditorTools
             label.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);   // lies on the plate, read from the player's side
             var tmp = label.AddComponent<TextMeshPro>();
             tmp.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(LabelFontPath);
-            tmp.text = "PUSK";
+            tmp.text = "FIRE";   // English: the boat is American (user, 2026-11-29)
             tmp.fontSize = 0.12f;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;

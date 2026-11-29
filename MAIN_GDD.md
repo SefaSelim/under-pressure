@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 09:43 (UTC+3)
+**Son güncelleme:** 2026-11-29 09:55 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -85,11 +85,11 @@ Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK 
 
 🟡 Elektrik kesikken (kullanıcı kararı) dümendeki torpido ekranı tüp gibi söner, joystik tutulur ama ateşlemez; elektrik gelince ekran kekeleyerek ısınır.
 
-🟡 Model: dümen konsolunun eğik panelinde, en sağda, köşeleri kesik koyu bir metal modül plakasının sol yarısında (sağ yarısında kırmızı ateş düğmesi) kare flanşlı siyah bir joystik kutusu, körüklü lastik manşet ve kalın silindir bir tutamak vardır; tutamağın altında oyuncuya bakan küçük bir düğme, önünde **TORPEDA** etiketi bulunur. Çubuk tutanın eğimiyle eğilir (diğer oyuncu da görür), atışta hafifçe sarsılır; tutamaktaki küçük düğme süstür.
+🟡 Model: dümen konsolunun eğik panelinde, en sağda, köşeleri kesik koyu bir metal modül plakasının sol yarısında (sağ yarısında kırmızı ateş düğmesi) kare flanşlı siyah bir joystik kutusu, körüklü lastik manşet ve kalın silindir bir tutamak vardır; tutamağın altında oyuncuya bakan küçük bir düğme, önünde **TORPEDO** etiketi bulunur. Çubuk tutanın eğimiyle eğilir (diğer oyuncu da görür), atışta hafifçe sarsılır; tutamaktaki küçük düğme süstür.
 
-🟡 Ateş düğmesi (kullanıcı isteği): modül plakası genişletildi; joystik plakanın soluna, düğme sağına, plakanın ortasına göre simetrik ve aynı hizada yerleşti (kullanıcı kararı 2026-11-29). Düğme ilk halinin iki katı büyüklüktedir: geniş çelik bir taban, siyah çerçeve ve büyük (yaklaşık 8 cm) kırmızı mantar başlı bir düğme; önünde krem plakada **PUSK** yazar. Tüp doluyken düğme yavaşça kırmızı nabız gibi parlar (bakınca biraz daha), dolarken kor gibi sönük, elektrik yokken karanlıktır. Her basışta (ateş ya da boş klik) içeri girip yaylanır; diğer oyuncu da görür.
+🟡 Ateş düğmesi (kullanıcı isteği): modül plakası genişletildi; joystik plakanın soluna, düğme sağına, plakanın ortasına göre simetrik ve aynı hizada yerleşti (kullanıcı kararı 2026-11-29). Düğme ilk halinin iki katı büyüklüktedir: geniş çelik bir taban, siyah çerçeve ve büyük (yaklaşık 8 cm) kırmızı mantar başlı bir düğme; önünde krem plakada **FIRE** yazar. Tüp doluyken düğme yavaşça kırmızı nabız gibi parlar (bakınca biraz daha), dolarken kor gibi sönük, elektrik yokken karanlıktır. Her basışta (ateş ya da boş klik) içeri girip yaylanır; diğer oyuncu da görür.
 
-🟡 Torpido ekranı (kullanıcının çizimine göre): joystik modülünün üst kenarında, menteşeli ve siperlikli, hafif geriye yatık, 1980’lerin askerî monitörü gibi bir ekran durur: zeytin yeşili çelik kasa, alt kenarında yeşil–kehribar–kırmızı üç lamba, **EKRAN T-1** plakası ve iki bakalit düğme. Görüntü PS1 / 80’ler piksel tarzındadır (düşük çözünürlük, keskin pikseller, tarama çizgileri, sınırlı renk). Ayrı kutularda, üstten alta: **TORPEDA SYSTEM · SHCH-17** başlığı; durum şeridi; **LAUNCH TUBE** (fırlatma tüpünün kesiti ve içindeki torpido); **LOAD** 20 dilimli dolum çubuğu ve yüzde; sol altta büyük rakamlarla kalan torpido sayısı (**TORPEDOES … LEFT**); sağ altta **RACK** (3 yedek torpido) ve yukarı oklu kaldırıcı. Üç görünümü tasarlandı:
+🟡 Torpido ekranı (kullanıcının çizimine göre): joystik modülünün üst kenarında, menteşeli ve siperlikli, hafif geriye yatık, 1980’lerin askerî monitörü gibi bir ekran durur: zeytin yeşili çelik kasa, alt kenarında yeşil–kehribar–kırmızı üç lamba, **DISPLAY T-1** plakası ve iki bakalit düğme. Görüntü PS1 / 80’ler piksel tarzındadır (düşük çözünürlük, keskin pikseller, tarama çizgileri, sınırlı renk). Ayrı kutularda, üstten alta: **TORPEDO SYSTEM · SSN-417** başlığı; durum şeridi; **LAUNCH TUBE** (fırlatma tüpünün kesiti ve içindeki torpido); **LOAD** 20 dilimli dolum çubuğu ve yüzde; sol altta büyük rakamlarla kalan torpido sayısı (**TORPEDOES … LEFT**); sağ altta **RACK** (3 yedek torpido) ve yukarı oklu kaldırıcı. Üç görünümü tasarlandı:
 - **READY** (yeşil şerit): torpido tüpte, çubuk dolu, %100, 09.
 - **LOADING** (kehribar şerit): tüpteki kesik çizgili boş torpido, yüzde ilerledikçe burundan kuyruğa dolar; rafın en üstteki torpidosu ve oklar kehribar yanar.
 - **NO TORPEDO** (kırmızı şerit, uyarı taraması): tüp ve raf boş, %0, 00.
@@ -142,6 +142,8 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 🟡 Kıç bölmede, iskele duvarında iki katlı çelik asker ranzası durur: zeytin yeşili battaniyeler, beyaz yastıklar, merdiven, üst katta korkuluk, direğe asılı bir seyahat torbası ve altında iki numaralı asker sandığı.
 
 🟡 Sancak tarafında, oksijen istasyonunun yanında iki sıra halinde altı askerî dolap durur (61–66). Dolaplara bantla asılmış eskimiş bir Amerikan bayrağı, mıknatısla tutturulmuş kız arkadaş fotoğrafları, kartpostal, el yazısı bir not, kalp, “U.S. NAVY” çıkartması, flama, mıknatıslar ve asılı künyeler vardır. Fotoğraflar çizimdir; gerçek kişi değildir.
+
+🟡 **Yazılar İngilizcedir** (kullanıcı kararı 2026-11-29): denizaltı Amerikan olduğu için kendi panellerindeki yazılar İngilizcedir: torpido modülü TORPEDO / FIRE / DISPLAY T-1, torpido ekranı TORPEDO SYSTEM · SSN-417, göstergeler SPEED / HEADING / DEPTH / RUDDER, düğmeli pano RUDDER / RESET, konsol plakası POST 01 / SSN-417, kollar SPEED · HIZ ve TRIM · DERİNLİK, kablo dolabı RUDDER 27 V, kablo notu POST 01 / RUDDER, kâğıt harita SSN-417 / 1986, ekip terminali FIELD TERMINAL FT-17. Masadaki iki Sovyet telsizi (R-4 alıcı ve R-48) Sovyet cihazı olarak Rusça kalır. Oyuncuya yardım eden Türkçe kelimeler (kol kademeleri, ‘HIZ’, ‘DERİNLİK’) korunur.
 
 🟡 Dümen ile oksijen istasyonu arasındaki duvarda beyaz haçlı, pirinç “FIRST AID” plakalı yeşil bir ilk yardım kutusu asılıdır.
 
@@ -361,7 +363,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 
 🟡 Konsol yerleşimi (kullanıcı çizimi), soldan sağa: üç düğmeli pano, ikişerli iki sıra halinde dört küçük gösterge, ortada direksiyon, direksiyonun hemen sağında hız (SKOR) ve burun (DIFF) şalterleri, en sağda torpido joystiği. Altta ortada kapalı kablo dolabı, sağındaki kapakta bakım kartı vardır.
 
-🟡 Direksiyonun solundaki göstergeler canlıdır: ibreler sürekli hafifçe titrer, değer değişince gecikip yerine oturur. Üst sırada soldaki saat (üzerinde RUL yazar) hızı, sağdaki KURS pusula gibi yönü (tam tur = tam dönüş) gösterir; alt sırada METR derinliği, RUL direksiyon açısını gösterir. Hız arttıkça titreme biraz artar.
+🟡 Direksiyonun solundaki göstergeler canlıdır: ibreler sürekli hafifçe titrer, değer değişince gecikip yerine oturur. Üst sırada soldaki SPEED hızı, sağdaki HEADING pusula gibi yönü (tam tur = tam dönüş) gösterir; alt sırada DEPTH derinliği, RUDDER direksiyon açısını gösterir. Hız arttıkça titreme biraz artar.
 🟡 Göstergelerin titremesi sertleşti (kullanıcı kararı): ibreler daha geniş ve daha hızlı titrer.
 
 🟡 Direksiyonun tam ortasında, göbeğin üstünde küçük bir merkez işareti vardır (koyu halka içinde fildişi nokta); direksiyonla birlikte döner ve ortayı belli eder. Jantın üstünde, aralarında 120° olan üç boğumlu lastik tutamaç vardır (kullanıcı kararı): direksiyon düzken en üstteki (saat 12) koyu kırmızı, diğer ikisi (saat 4 ve 8) koyu hardal sarısıdır; renkler soluk, göze batmaz. Tutamaçlar direksiyonla birlikte döner, böylece kırmızı tutamaçtan direksiyonun ne kadar kırık olduğu ve ne zaman düz olduğu bir bakışta okunur.
@@ -633,3 +635,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). ❓ AÇIK
 - 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — Birleştirme: v0.26-handbook-sunum (R-48 telsiz, 16 sayfalık el kitabı, jam sunumu) ve v0.27-endings (zafer finali “Güvenli sular”, kötü son “Sessizlik”) v0.28-merge dalına katıldı, iki taraftaki her şey korundu. Kullanıcının önceki kararı uygulandı: finallerin PROJECT SILENT kartı ~6 sn (ya da bir tuşla) sonra iki oyuncuyu ana menüye götürür; eski kırmızı BATTIK / OKSİJEN BİTTİ ekranları yerine filmler oynar.
 - 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: tehlike işareti daha saydam (uzakta %75, bakarak yaklaşınca 6 m → 1,5 m arasında %4'e iner; hale ve ışıma hafifledi).
 - 2026-11-29 09:43 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors tablosunun yanına temel kontrolleri anlatan kâğıt KONTROLLER afişi (sol tık etkileşim, sağ tık yakınlaştırma, Ctrl çömelme, Shift koşma).
+- 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: Amerikan denizaltısının kendi yazıları İngilizce (PUSK→FIRE, TORPEDA→TORPEDO, EKRAN→DISPLAY, SHCH-17/Щ-17→SSN-417, RUL/KURS/METR→RUDDER/HEADING/DEPTH, hız saati SPEED, SKOR/DIFF→SPEED/TRIM, SBROS→RESET, ekip terminali İngilizce); iki Sovyet telsizi Rusça kalır.

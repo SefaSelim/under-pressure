@@ -196,8 +196,8 @@ def background():
     d.rectangle((2, 2, W - 3, H - 3), outline=(26, 62, 47))
 
     d.rectangle((6, 6, 313, 17), fill=LINE)                       # title bar
-    text(d, 10, 8, "TORPEDA SYSTEM", BLACK)
-    text(d, 309 - text_width("SHCH-17", 1), 8, "SHCH-17", BLACK)
+    text(d, 10, 8, "TORPEDO SYSTEM", BLACK)
+    text(d, 309 - text_width("SSN-417", 1), 8, "SSN-417", BLACK)
     for x in range(100, 250, 4):
         d.line((x, 9, x + 1, 9), fill=(30, 70, 52))
         d.line((x, 14, x + 1, 14), fill=(30, 70, 52))

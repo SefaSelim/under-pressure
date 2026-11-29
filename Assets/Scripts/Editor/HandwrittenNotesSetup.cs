@@ -37,7 +37,7 @@ namespace UnderPressure.EditorTools
                 "Yeşil<pos=58%>= Z\nMavi<pos=58%>= S\nTuruncu<pos=58%>= A\nMor<pos=58%>= F",
                 "Fuse_Door_Note", TextAlignmentOptions.Left, 0f),
             new Note("Sonar_Note_Hand", "DIAL -> FAN", "Sonar_Note_Paper", TextAlignmentOptions.Center, 0f),
-            new Note("Wire_Note_Header", "POST 01 / RUL", "Wire_Note_Paper", TextAlignmentOptions.Center, -1f),
+            new Note("Wire_Note_Header", "POST 01 / RUDDER", "Wire_Note_Paper", TextAlignmentOptions.Center, -1f),
             new Note("Wire_Note_Red_Letter", "K", "Wire_Note_Paper", TextAlignmentOptions.Center, 0f),
             new Note("Wire_Note_Green_Letter", "Y", "Wire_Note_Paper", TextAlignmentOptions.Center, 0f),
             new Note("Wire_Note_Blue_Letter", "M", "Wire_Note_Paper", TextAlignmentOptions.Center, 0f),

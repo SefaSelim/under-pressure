@@ -170,7 +170,7 @@ namespace UnderPressure.Menu
             return rt;
         }
 
-        /// <summary>A section bar: olive fill, lime frame, a title left and a value right (as "ХАРАКТЕРИСТИКИ … 5").</summary>
+        /// <summary>A section bar: olive fill, lime frame, a title left and a value right (as "STATS … 5").</summary>
         static (TextMeshProUGUI title, TextMeshProUGUI value) Header(Transform p, float x, float y, float w, string title)
         {
             RectTransform rt = MenuUI.Place(MenuUI.Node("Header", p), x, y, w, 34);
@@ -221,7 +221,7 @@ namespace UnderPressure.Menu
             bez.raycastTarget = false;
             foreach (var (sx, sy) in new[] { (22f, 22f), (DevW - 42f, 22f), (22f, DevH - 42f), (DevW - 42f, DevH - 42f) })
                 MenuUI.Place(MenuUI.Raw(device, Screw, Color.white).rectTransform, sx, sy, 20, 20);
-            TextMeshProUGUI brand = T(device, "ПОЛЕВОЙ ТЕРМИНАЛ  ПТ-17", 20, BezelEdge * 1.8f, TextAlignmentOptions.Center, true);
+            TextMeshProUGUI brand = T(device, "FIELD TERMINAL  FT-17", 20, BezelEdge * 1.8f, TextAlignmentOptions.Center, true);
             MenuUI.Place(brand.rectTransform, 400, DevH - 34, DevW - 800, 26);
 
             // the screen
@@ -321,7 +321,7 @@ namespace UnderPressure.Menu
             MenuUI.Place(name.rectTransform, 144, 18, 240, 36);
             TextMeshProUGUI rank = T(profileRoot, "Rütbe: Denizaltıcı", 24, TextDim);
             MenuUI.Place(rank.rectTransform, 144, 56, 240, 28);
-            TextMeshProUGUI cyr = T(profileRoot, "МАТРОС-ПОДВОДНИК", 18, TextDim, TextAlignmentOptions.Left, true);
+            TextMeshProUGUI cyr = T(profileRoot, "SUBMARINER", 18, TextDim, TextAlignmentOptions.Left, true);
             MenuUI.Place(cyr.rectTransform, 144, 88, 240, 24);
             Image rule = MenuUI.Box(profileRoot, Line);
             MenuUI.Place(rule.rectTransform, 16, 142, 368, 2);

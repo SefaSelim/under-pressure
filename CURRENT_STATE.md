@@ -551,3 +551,20 @@ The helm labels (DİREKSİYON, HIZ KOLU, YÜKSEKLİK KOLU) disappear after 2 s o
 - `Assets/Art/Branding/AppIcon.png` is the default app icon; `Splash.png` (studio logo, icon, PROJECT SILENT) is the only splash logo, 3 s, static, black background, Unity logo off.
 - Rebuild both pictures with `python production/icon-refs/make_splash.py` (sources `ikon_v1.png`, `solark_studio.png`).
 - Checked in a Windows build (Succeeded, 0 errors, 75 warnings, ~17 min): exe/window icon and the splash appear, no Unity logo. Not checked: the intro after the splash, two peers. The build was made with this machine's changed `.meta` ids, so it is not a release candidate.
+
+## 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
+- 30 recorded clips in `Assets/Audio/PS1` drive the cabin ambience, hull stress, footsteps and the oxygen station; all numbers in `Resources/Audio/UP_CabinSound` (`CabinSoundConfig`), rebuilt by *Under Pressure/Setup/Cabin Sound*.
+- Ambience (`CabinAmbience`, made by the local player, scene-scoped so a restart resets it): deep drone (2D) and water bed (3D at the forward glass) always on, ducked by Morse, the oxygen siren and before a big hull sound; a power cut dips them, leaves 1.5–2 s of silence and plays one long groan.
+- Hull stress: 18 sounds (drip off), each on its own interval with per-run caps for the rare big ones; calm first 45 s, denser after 240 s and while a mandatory event runs; only short sounds while the oxygen siren sounds. The server decides and sends each pick through `SubmarineDrive.RpcHullSound`, so both players hear the same sound at the same spot; the beds are local. While the tutorial holds the events no hull sound plays and the run clock (calm phase, caps, 240 s) does not count.
+- Footsteps (`PlayerFootsteps`, added by `PlayerAvatar`): one per 0.75 m (0.55 crouched), own 2D, the other player's 3D from their synced movement.
+- Oxygen: recorded grab / push / return / release hiss / strain / explosion layered with the synth; faint leak loops from 50 %, gauge ticks from 70 %. Without the config asset the old synth sounds play alone.
+- Tested on the host only (Play Mode, Unity CLI). Not tested: two players, late join, a build, listening by ear.
+
+## 2026-11-29 03:33 (UTC+3) — Pack levelled, fuse door creak
+- Every PS1 clip except the oxygen explosion is levelled at first use (`PackClips`: loudest-50 ms RMS target, peak ceiling) and the config volumes are now a mix against the game's own sounds (~-8 dB): steps walk ≈ -12 dB, big hull sounds -12…-17, ticks -22…-30, beds ≈ -25 dB. All pack clips are Decompress On Load (the beds too).
+- The fuse panel door plays a recorded hinge creak (open: dorsal hatch creak pitched up; close: strap creak) with the synth latch under it.
+- Not judged by ear; host only.
+
+## 2026-11-29 03:45 (UTC+3) — Recorded hull sounds on events
+- `HullFeelAudio` layers the pack's thud / strain / pipe knock / rivet pop on rock hits, a looping metal screech while grinding (with a hit on the first touch), thud + rivet + steam + swell on torpedo hits and boom + groan + screech on sinking, over the old synth sounds. Random hull sounds come about twice as often (`intervalScale` 0.55).
+- Not tested in a real collision or with two players; not judged by ear.

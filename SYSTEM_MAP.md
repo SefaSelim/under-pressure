@@ -601,3 +601,29 @@ Scene wiring: `Helm_Sonar_Screen` › `SonarCompass`; `Sonar_Screen_Frame/Sonar_
 | `Scripts/Radio/StationInteractor.cs` | crosshair ray now passes the `ManualStation` block box |
 
 Authority: none; each client opens and reads its own handbook (no network state).
+
+## 2026-11-29 — Recorded cabin sound (PS1 pack)
+
+| Script | What it does |
+|---|---|
+| `Scripts/Audio/CabinSoundConfig.cs` | ScriptableObject in `Resources/Audio/UP_CabinSound`: beds, hull table (`HullSound`), ducking, power-cut, footstep and oxygen clip settings |
+| `Scripts/Audio/CabinAmbience.cs` | beds + hull stress scheduler + power-cut groan; `HullSoundMessage` struct (sent by `SubmarineDrive.RpcHullSound`); paused while `MandatoryEventDirector.Held` (tutorial) |
+| `Scripts/Submarine/SubmarineDrive.cs` | + `RpcHullSound(HullSoundMessage)` ClientRpc → `CabinAmbience.OnHullSound` |
+| `Scripts/Audio/PlayerFootsteps.cs` | stride-based footsteps, own 2D / remote 3D |
+| `Scripts/Editor/CabinSoundSetup.cs` | menu *Under Pressure/Setup/Cabin Sound*: import settings, config asset, emitter points from the scene |
+| `Scripts/Oxygen/OxygenAudio.cs` | + recorded layers, leak loops, gauge ticks, `PlayLater`, `PumpPush` cue |
+| `Scripts/Oxygen/OxygenPresenter.cs` | + `InitRecorded`, valve stagger, pump push on vent start, `UpdatePressureSounds` |
+| `Scripts/Player/PlayerAvatar.cs` | + adds `PlayerFootsteps`; local player calls `CabinAmbience.Ensure()` |
+| `Scripts/Radio/RadioAudio.cs` | + `MorseActive` |
+
+**Authority:** the server (host) runs the hull scheduler and sends each pick as `SubmarineDrive.RpcHullSound` (ClientRpc on the scene's always-present submarine, so a peer whose ambience is not up just ignores it; a raw Mirror NetworkMessage was rejected because a client without a registered handler gets disconnected); clients only play what arrives (offline: plays directly). Beds, ducking and footsteps are local presentation from synced state (power, oxygen pressure, player movement and `crouching`).
+
+Later the same night (levelling pass):
+
+| Script | What it does |
+|---|---|
+| `Scripts/Audio/PackClips.cs` | levels a pack clip to a loudness target (loudest 50 ms RMS, peak ceiling), cached copy per clip |
+| `Scripts/Power/PowerAudio.cs` | + door cues layer the recorded creak from `CabinSoundConfig` over the synth latch; pool 4 → 6 |
+| `Scripts/Audio/HullFeelAudio.cs` | recorded hull layers on rock hits, grinding (looping screech), torpedo hits and sinking; on the SubmarineDrive object |
+| `Scripts/Submarine/HullImpactFeel.cs` | + adds `HullFeelAudio`, forwards hits and scrape |
+| `Scripts/Torpedo/TorpedoPresenter.cs` | + HullHit / Sunk call `HullFeelAudio` |

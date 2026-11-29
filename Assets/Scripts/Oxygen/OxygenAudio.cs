@@ -12,11 +12,16 @@ namespace UnderPressure.Oxygen
     /// the locked pump of a lone player, the valve cracking open and seating, and the burst with the ringing after it.</item>
     /// </list>
     /// </summary>
-    /// <remarks>Local presentation; <see cref="OxygenPresenter"/> drives it on every peer.</remarks>
+    /// <remarks>Local presentation; <see cref="OxygenPresenter"/> drives it on every peer. Where the cabin's recorded
+    /// pack (<see cref="Audio.CabinSoundConfig"/>, <c>Assets/Audio/PS1/Oxygen</c>) has a clip it is played instead of, or
+    /// layered over, the synthesised cue: pump grab/push/return, the valve release hiss, a recorded gas layer under the
+    /// vent loop, the cylinder strain (alternating with the synth groans), the burst's hit over the synth tail, the
+    /// faint leak of the swelling cylinders from 50 % and the gauge ticks from 70 %. Without the config the old synth
+    /// sounds play alone.</remarks>
     [DisallowMultipleComponent]
     public sealed class OxygenAudio : MonoBehaviour
     {
-        public enum Cue { PumpEngage, PumpLocked, PumpRelease, ValveOpen, ValveClose, Groan, Blast, Ringing }
+        public enum Cue { PumpEngage, PumpLocked, PumpRelease, ValveOpen, ValveClose, Groan, Blast, Ringing, PumpPush }
 
         OxygenConfig cfg;
         int sampleRate;
@@ -27,6 +32,14 @@ namespace UnderPressure.Oxygen
         AudioClip engage, locked, release, valveOpen, valveClose, blast, ringing;
         AudioClip[] groans;
         bool ready;
+
+        // Recorded layers (null without the cabin sound config).
+        Audio.CabinSoundConfig rec;
+        AudioSource ventA2, ventB2, leakA, leakB, gauge;
+        int groanTurn;
+        float gaugeNextAt, gaugeLastShown = -1f, gaugeVentFrom = -1f;
+        struct Pending { public float at; public Cue cue; public Vector3 pos; public float vol; }
+        readonly System.Collections.Generic.List<Pending> pending = new System.Collections.Generic.List<Pending>();
 
         public void Init(OxygenConfig config, Transform horn, Transform ventA, Transform ventB, Transform station)
         {
@@ -51,7 +64,7 @@ namespace UnderPressure.Oxygen
             }
             hissB.timeSamples = hiss.samples / 2; // the two valves never phase together
 
-            oneShots = new AudioSource[5];
+            oneShots = new AudioSource[8]; // recorded cues layer over the synth ones
             for (int i = 0; i < oneShots.Length; i++)
                 oneShots[i] = Source("O2_OneShot_" + i, station, min, max, false);
             var fg = new GameObject("O2_Flat");
@@ -68,8 +81,119 @@ namespace UnderPressure.Oxygen
             blast = MakeBlast();
             ringing = MakeRinging();
             groans = new[] { MakeGroan("O2Groan0", 1.3f, 62f), MakeGroan("O2Groan1", 1.0f, 81f), MakeGroan("O2Groan2", 1.6f, 54f) };
+
+            rec = Audio.CabinSoundConfig.Load();
+            if (rec != null && rec.oxyBottleHiss != null)
+            {
+                ventA2 = Source("O2_VentRecA", ventA != null ? ventA : station, min * 0.6f, max, true);
+                ventB2 = Source("O2_VentRecB", ventB != null ? ventB : station, min * 0.6f, max, true);
+                foreach (AudioSource s in new[] { ventA2, ventB2 })
+                {
+                    s.clip = rec.oxyBottleHiss;
+                    s.volume = 0f;
+                    s.Play();
+                }
+                ventB2.timeSamples = rec.oxyBottleHiss.samples / 2;
+            }
             ready = true;
         }
+
+        /// <summary>Places the recorded leak loops on the cylinders and the tick on the gauge (after <see cref="Init"/>).</summary>
+        public void InitRecorded(Vector3 bottleA, Vector3 bottleB, Transform gaugeAt)
+        {
+            if (!ready || rec == null)
+                return;
+            if (rec.oxyBottleHiss != null)
+            {
+                leakA = Source("O2_LeakA", transform, 0.8f, 6f, true);
+                leakB = Source("O2_LeakB", transform, 0.8f, 6f, true);
+                leakA.transform.position = bottleA;
+                leakB.transform.position = bottleB;
+                foreach (AudioSource s in new[] { leakA, leakB })
+                {
+                    s.clip = rec.oxyBottleHiss;
+                    s.volume = 0f;
+                    s.priority = 160;
+                    s.Play();
+                }
+                leakB.timeSamples = rec.oxyBottleHiss.samples / 2;
+            }
+            if (rec.oxyGaugeTick != null)
+            {
+                gauge = Source("O2_GaugeTick", gaugeAt != null ? gaugeAt : transform, 1f, 8f, false);
+                gauge.rolloffMode = AudioRolloffMode.Linear;
+            }
+        }
+
+        /// <summary>
+        /// Per frame: the faint leak of the cylinders (from 50 %, louder and higher as the pressure climbs, gone while
+        /// the valves blow) and the gauge's ticks (from 70 % while filling, faster toward 100 %; while venting one per
+        /// few percent lost). Also plays the delayed cues.
+        /// </summary>
+        public void UpdatePressureSounds(float shown, bool venting, bool burst, float dt)
+        {
+            if (!ready)
+                return;
+            FlushPending();
+            if (rec == null)
+                return;
+            if (leakA != null)
+            {
+                float goal = burst || venting || shown < 50f ? 0f
+                    : Mathf.Lerp(rec.oxyLeakMin, rec.oxyLeakMax, Mathf.InverseLerp(50f, 100f, shown));
+                float k = 1f - Mathf.Exp(-dt / (venting ? 0.15f : 0.5f));
+                float pitch = Mathf.Lerp(0.92f, 1.05f, Mathf.InverseLerp(50f, 100f, shown));
+                foreach (AudioSource s in new[] { leakA, leakB })
+                {
+                    s.volume += (goal - s.volume) * k;
+                    s.pitch = pitch;
+                }
+            }
+            if (gauge == null || burst)
+                return;
+            if (venting)
+            {
+                if (gaugeVentFrom < 0f) gaugeVentFrom = shown;
+                if (gaugeVentFrom - shown >= rec.oxyGaugeVentStep)
+                {
+                    gaugeVentFrom = shown;
+                    Tick();
+                }
+            }
+            else
+            {
+                gaugeVentFrom = -1f;
+                if (shown >= rec.oxyGaugeFrom && shown > gaugeLastShown && Time.time >= gaugeNextAt)
+                {
+                    float u = Mathf.InverseLerp(rec.oxyGaugeFrom, 100f, shown);
+                    gaugeNextAt = Time.time + Mathf.Lerp(rec.oxyGaugeInterval.x, rec.oxyGaugeInterval.y, u);
+                    Tick();
+                }
+            }
+            gaugeLastShown = shown;
+        }
+
+        void Tick()
+        {
+            gauge.pitch = Random.Range(0.92f, 1.08f);
+            gauge.PlayOneShot(L(rec.oxyGaugeTick), Random.Range(rec.oxyGaugeVolume.x, rec.oxyGaugeVolume.y));
+        }
+
+        void FlushPending()
+        {
+            for (int i = pending.Count - 1; i >= 0; i--)
+            {
+                if (Time.time < pending[i].at)
+                    continue;
+                Pending p = pending[i];
+                pending.RemoveAt(i);
+                Play(p.cue, p.pos, p.vol);
+            }
+        }
+
+        /// <summary>Plays <paramref name="cue"/> after <paramref name="delay"/> seconds (the second valve a beat later).</summary>
+        public void PlayLater(Cue cue, Vector3 at, float volume, float delay) =>
+            pending.Add(new Pending { at = Time.time + delay, cue = cue, pos = at, vol = volume });
 
         AudioSource Source(string name, Transform at, float min, float max, bool loop)
         {
@@ -109,17 +233,29 @@ namespace UnderPressure.Oxygen
             float pitch = Mathf.Lerp(0.72f, 1.12f, Mathf.Clamp01(pitch01));
             hissA.pitch = pitch;
             hissB.pitch = pitch * 1.03f;
+            if (ventA2 != null)
+            {
+                // The recorded gas under the synth loop: same envelope and falling pitch, a little body and grit.
+                float v2 = v * rec.oxyVentLayer;
+                ventA2.volume += (v2 - ventA2.volume) * k;
+                ventB2.volume += (v2 - ventB2.volume) * k;
+                ventA2.pitch = pitch * 0.96f;
+                ventB2.pitch = pitch;
+            }
         }
 
         public void Play(Cue cue, Vector3 at, float volume = 1f)
         {
             if (!ready)
                 return;
+            if (PlayRecorded(cue, at, ref volume))
+                return;
             AudioClip clip;
             float jitter = 0.05f;
             bool flatOut = false;
             switch (cue)
             {
+                case Cue.PumpPush: return; // recorded only
                 case Cue.PumpEngage: clip = engage; break;
                 case Cue.PumpLocked: clip = locked; jitter = 0.07f; break;
                 case Cue.PumpRelease: clip = release; jitter = 0.08f; break;
@@ -138,9 +274,7 @@ namespace UnderPressure.Oxygen
                 s = flat;
             else
             {
-                s = oneShots[next];
-                next = (next + 1) % oneShots.Length;
-                s.transform.position = at;
+                s = NextOneShot(at, 0f, 0f); // min/max set just below
                 // The burst is heard through the whole hull.
                 s.maxDistance = cue == Cue.Blast ? 80f : (cfg != null ? cfg.audioMaxDistance : 22f);
                 s.minDistance = cue == Cue.Blast ? 6f : (cfg != null ? cfg.audioMinDistance : 1.5f);
@@ -155,6 +289,94 @@ namespace UnderPressure.Oxygen
             if (!ready)
                 return;
             sirenSlow.volume = sirenFast.volume = hissA.volume = hissB.volume = 0f;
+            foreach (AudioSource s in new[] { ventA2, ventB2, leakA, leakB })
+                if (s != null) s.volume = 0f;
+            pending.Clear();
+        }
+
+        /// <summary>A recorded clip levelled with the rest of the pack (<see cref="Audio.PackClips"/>).</summary>
+        AudioClip L(AudioClip c) => Audio.PackClips.Loud(c, rec.oxyLoudnessDb);
+
+        AudioSource NextOneShot(Vector3 at, float min, float max)
+        {
+            // A source that is still sounding would move and re-pitch its clip: take a free one when there is one.
+            AudioSource s = oneShots[next];
+            for (int k = 0; k < oneShots.Length && s.isPlaying; k++)
+            {
+                next = (next + 1) % oneShots.Length;
+                s = oneShots[next];
+            }
+            next = (next + 1) % oneShots.Length;
+            s.transform.position = at;
+            s.minDistance = min;
+            s.maxDistance = max;
+            return s;
+        }
+
+        /// <summary>
+        /// The recorded version of a cue, when the pack has one. Returns true when it fully replaced the synth cue;
+        /// otherwise it may have layered a recording and scaled <paramref name="volume"/> for the synth that follows.
+        /// </summary>
+        bool PlayRecorded(Cue cue, Vector3 at, ref float volume)
+        {
+            if (rec == null)
+                return false;
+            float min = cfg != null ? cfg.audioMinDistance : 1.5f;
+            float max = cfg != null ? cfg.audioMaxDistance : 22f;
+            AudioSource s;
+            switch (cue)
+            {
+                case Cue.PumpEngage:
+                    if (rec.oxyPumpGrab == null) return false;
+                    s = NextOneShot(at, min, max);
+                    s.pitch = Random.Range(0.95f, 1.02f);
+                    s.PlayOneShot(L(rec.oxyPumpGrab), Mathf.Clamp01(volume * 1.4f));
+                    volume *= 0.45f; // the synth clack stays under it for weight
+                    return false;
+                case Cue.PumpPush:
+                    if (rec.oxyPumpPush == null) return true;
+                    s = NextOneShot(at, min, max);
+                    s.pitch = Random.Range(0.95f, 1.0f);
+                    s.PlayOneShot(L(rec.oxyPumpPush), Mathf.Clamp01(volume));
+                    return true;
+                case Cue.PumpLocked:
+                    if (rec.oxyPumpGrab == null) return false;
+                    s = NextOneShot(at, min, max);
+                    s.pitch = Random.Range(0.80f, 0.85f);
+                    s.PlayOneShot(L(rec.oxyPumpGrab), Mathf.Clamp01(volume * 1.2f));
+                    volume *= 0.6f;
+                    return false;
+                case Cue.PumpRelease:
+                    if (rec.oxyPumpReturn == null) return false;
+                    s = NextOneShot(at, min, max);
+                    s.pitch = Random.Range(0.94f, 1.06f);
+                    s.PlayOneShot(L(rec.oxyPumpReturn), Mathf.Clamp01(volume * 1.3f));
+                    return true;
+                case Cue.ValveOpen:
+                    if (rec.oxyReleaseHiss == null) return false;
+                    s = NextOneShot(at, min * 0.6f, max);
+                    s.pitch = Random.Range(0.97f, 1.03f);
+                    s.PlayOneShot(L(rec.oxyReleaseHiss), Mathf.Clamp01(volume));
+                    volume *= 0.35f; // keep the synth's metallic tick on the front
+                    return false;
+                case Cue.Groan:
+                    if (rec.oxyBottleStrain == null) return false;
+                    groanTurn++;
+                    if ((groanTurn & 1) == 0) return false; // every other one stays a synth groan
+                    s = NextOneShot(at, min, max);
+                    float u = Mathf.Clamp01(volume);
+                    s.pitch = Mathf.Lerp(0.94f, 1.06f, u) * Random.Range(0.97f, 1.03f);
+                    s.PlayOneShot(L(rec.oxyBottleStrain), Mathf.Clamp01(volume * (cfg != null ? cfg.creakVolume : 0.45f) * 1.2f));
+                    return true;
+                case Cue.Blast:
+                    if (rec.oxyExplosion == null) return false;
+                    flat.pitch = 1f;
+                    flat.priority = 0;
+                    flat.PlayOneShot(rec.oxyExplosion, cfg != null ? cfg.blastVolume : 1f); // as recorded: the loudest hit
+                    volume *= 0.8f; // the synth keeps the tear and the long rumble behind the recorded hit
+                    return false;
+            }
+            return false;
         }
 
         // ------------------------------------------------------------ synthesis

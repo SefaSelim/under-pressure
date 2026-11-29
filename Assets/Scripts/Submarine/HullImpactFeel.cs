@@ -58,7 +58,13 @@ namespace UnderPressure.SubmarineSystems
             source.spatialBlend = 0f;   // the whole hull rings: heard the same everywhere in the cabin
             source.loop = false;
             seed = Random.value * 100f;
+            // The recorded hull (thud, strain, rivet, grinding screech) on the same hits (PS1 pack).
+            recorded = GetComponent<Audio.HullFeelAudio>();
+            if (recorded == null)
+                recorded = gameObject.AddComponent<Audio.HullFeelAudio>();
         }
+
+        Audio.HullFeelAudio recorded;
 
         /// <summary>Plays one hit; <paramref name="strength"/> 0–1.</summary>
         public void Play(float strength)
@@ -72,6 +78,8 @@ namespace UnderPressure.SubmarineSystems
                 source.pitch = Mathf.Lerp(pitchRange.y, pitchRange.x, strength) * Random.Range(0.97f, 1.03f);
                 source.PlayOneShot(impactClip, volume * (0.45f + 0.55f * strength));
             }
+            if (recorded != null)
+                recorded.Impact(strength);
         }
 
         /// <summary>Shakes the hull without the rock-impact sound (a torpedo launch or hit brings its own sound);
@@ -79,7 +87,12 @@ namespace UnderPressure.SubmarineSystems
         public void AddTrauma(float amount) => trauma = Mathf.Clamp01(trauma + Mathf.Max(0f, amount));
 
         /// <summary>How hard the hull grinds along rock this frame, 0–1 (from the drive's synced value).</summary>
-        public void SetScrape(float value) => scrape = Mathf.Clamp01(value);
+        public void SetScrape(float value)
+        {
+            scrape = Mathf.Clamp01(value);
+            if (recorded != null)
+                recorded.Scrape(scrape);
+        }
 
         void Update()
         {

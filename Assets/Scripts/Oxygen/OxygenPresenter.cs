@@ -113,6 +113,8 @@ namespace UnderPressure.Oxygen
             BuildEffects();
             audioFx = gameObject.AddComponent<OxygenAudio>();
             audioFx.Init(Config, horn, vents[0], vents[1], transform);
+            audioFx.InitRecorded(bottles[0] != null ? bottles[0].bounds.center : Center,
+                                 bottles[1] != null ? bottles[1].bounds.center : Center, needle);
             OnSynced();
             shown = station.Pressure;
         }
@@ -487,7 +489,11 @@ namespace UnderPressure.Oxygen
                 case OxygenEventKind.VentStarted:
                     for (int s = 0; s < 2; s++)
                     {
-                        if (audioFx != null && vents[s] != null) audioFx.Play(OxygenAudio.Cue.ValveOpen, vents[s].position, 0.9f);
+                        // The second valve a beat after the first, both handles start their push down.
+                        if (audioFx != null && vents[s] != null)
+                            audioFx.PlayLater(OxygenAudio.Cue.ValveOpen, vents[s].position, 0.9f, s * 0.08f);
+                        if (audioFx != null && pumps[s] != null)
+                            audioFx.PlayLater(OxygenAudio.Cue.PumpPush, pumps[s].position, 0.8f, 0.05f + s * 0.03f);
                         if (steam[s] != null)
                         {
                             steam[s].Emit(24); // the first gush
@@ -579,6 +585,8 @@ namespace UnderPressure.Oxygen
             UpdatePumps(dt, cfg);
             UpdateSteam(dt);
             UpdateGroans(now);
+            if (audioFx != null)
+                audioFx.UpdatePressureSounds(shown, station.Venting, blastShown, dt);
             UpdateBlast(now);
         }
 

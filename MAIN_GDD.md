@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 04:10 (UTC+3)
+**Son güncelleme:** 2026-11-29 04:29 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -377,6 +377,10 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 
 🟡 **Tab** basılı tutulunca sağ üstte bir bar dolar ve dolunca intro atlanır (yaklaşık 1,2 sn; kullanıcı kararı); Space, Enter ya da Esc de introyu hemen atlar (kısa bir karartma ile). Sağ üstte “TAB BASILI TUT - GEÇ” yazar, altında bar vardır. Intro her açılışta bir kez oynar; oksijen patlamasından sonraki yeniden başlamada tekrar oynamaz. Intro bitene kadar oyun başlamaz: oksijen, zorunlu olaylar ve oyuncunun doğuşu introdan sonra başlar. Intro sırasında bir arkadaşın odasına katılan oyuncunun introsu, kabine girdiği anda kapanır. Ekran yazıları VT323, madalya ve oyun başlığı sade, geniş harf aralıklı beyaz harflerdir. Sesler kodla üretilir: derin gövde uğultusu, madalya çınlaması, terminal tıkırtıları, tüp vızıltısı, sonar ping'i, başlık vuruşu. Ses ve görüntü henüz oyuncularla denenmedi.
 
+## Kazanış sinematiği
+
+⬜ Denizaltı güvenli sularda yüzeye vardığında, açılış introsuyla aynı görsel anlatım dilinde bir kapanış oynar. İki Sovyet denizaltıcısının ele geçirdikleri Amerikan sonarını Sovyet sularına ulaştırmasıyla oyun biter (bkz. Kanyon ağı — Çıkış).
+
 ## Başlangıç eğitimi (telsizdeki ses)
 
 🟡 Intro bittikten ve iki oyuncu da kabine girdikten birkaç saniye sonra kabinin ışıkları elektrik kesilmiş gibi koyulaşır (kapkaranlık değil). Normal elektrik kesintisinde yanık kalan lambalar da eğitim boyunca söner: dümen kablo dolabının lambası ile dümendeki durum ışığı (yalnızca kablo dersinde yanar, çünkü lamba rengi bulmacanın kendisidir) ve sigorta panosunun küçük lambaları (yalnızca sigorta dersinde yanar); eğitim bitince eski hâllerine döner. Açılış konuşması sırasında hiçbir yere spot düşmez, kabin karanlıktır; spotlar ilk dersle başlar. Eğitim süresince denizaltı yerinde durur (hız kolu ayarlanabilir ama tekne ilerlemez, dönmez, derinlik değiştirmez); eğitim bitince hız kolunun gösterdiği hıza çıkarak yola koyulur. Sonar masasının üstündeki telsiz (şimdilik yer tutucu bir küp; sonra telsiz modeli gelecek) titreyerek konuşmaya başlar; ses boğuk ve hafif cızırtılı bir telsiz sesidir, ekranın altında Türkçe altyazısı görünür. Konuşan, mürettebatı yola çıkmadan önce sınayan merkezdeki yoldaştır ve iki oyuncuya birlikte hitap eder.
@@ -541,3 +545,4 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 - 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: adımlar çok kısıktı; paketin bütün sesleri aynı algılanan yüksekliğe getirilip oyunun kendi seslerine göre yeniden karıştırıldı (adımlar net, taban sesleri hissedilen zemin). Sigorta panosu kapağı açılırken ve kapanırken kayıtlı paslı menteşe gıcırtısı.
 - 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — Kullanıcı geri bildirimi: paketin gövde sesleri artık olaylara bağlı (kaya çarpması hafif/sert, sürtünürken metal çığlığı, torpido isabeti, batış); rastgele gövde sesleri yaklaşık iki kat sık.
 - 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — Kullanıcı kararı: mors kelimeleri üç harfe indi: DAL (ilk), YOL, BOT, SIS, KUM, BUZ (yalnız sonar klavyesindeki A–Z harfleri).
+- 2026-11-29 04:29 (UTC+3) — Selim (Codex) — Kullanıcı isteği: güvenli sulara varışta oynayacak kazanış sinematiği açılış introsunun görsel anlatımını sürdürür.

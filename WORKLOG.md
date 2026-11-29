@@ -1529,3 +1529,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: compile 0 errors; EditMode 264/264; Play Mode host: word DAL, forced system change → SIS; console 0 errors.
 - Scene, prefabs, ProjectSettings: none.
 - Status: committed; pushed
+
+### 2026-11-29 04:29 (UTC+3) — Selim (Codex) — branch v0.24-final-storyboard — Güvenli sular: kazanış sinematiği ön prodüksiyonu
+- Changed: `production/cinematics/zafer-finali/` içine dört ImageGen referans karesi (01_su_cizgisi, 02_amerikan_sonari, 03_iki_yoldas, 04_acik_deniz), 6 sayfalık `Guvenli_Sular_Cekim_Plani.pdf` ve `Uretim_Promptlari.txt` eklendi. Teslim kopyası `Builds/Project_Silent_Zafer_Final_Paketi.zip` yerelde, Git dışında.
+- Why: Kullanıcı, kazanışta açılışın dilini sürdürecek animasyonu yapacak ekibe olay örgüsü, gerçekçi örnek kareler ve prompt istedi. `MAIN_GDD.md` kazanış sinematiği hedefini kaydeder. Çekimlerin 26 saniyelik kurgusu ve iki Rusça replik ön prodüksiyon önerisidir.
+- Checks: Altı PDF sayfası render edilip incelendi, Rusça ve Türkçe metinlerin PDF’den çıkarılabildiği doğrulandı. Dört PNG 1672 × 941. ZIP açıldı, altı dosyanın SHA-256 özetleri kaynaklarla eşleşti.
+- Scene, Prefab, ProjectSettings, fizik ve oyun kodu değişikliği yok. Unity Editor’da elle yapılacak işlem yok.
+- Status: committed (Plan the Project Silent victory cinematic); ZIP uncommitted.

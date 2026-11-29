@@ -847,16 +847,16 @@ namespace UnderPressure.Menu
             Image hair = MenuUI.Box(card, MenuColors.Bone.A(0.18f));
             MenuUI.Place(hair.rectTransform, 40, y, 780, 1);
             y += 30;
-            TextMeshProUGUI tp = MenuUI.Text(card, config.boldFont, "ÜÇÜNCÜ TARAF", 30, MenuColors.Red, TextAlignmentOptions.TopLeft, 8);
+            // Special thanks (user, 2026-11-29: in place of the third-party list)
+            TextMeshProUGUI tp = MenuUI.Text(card, config.boldFont, "ÖZEL TEŞEKKÜRLER", 30, MenuColors.Red, TextAlignmentOptions.TopLeft, 8);
             MenuUI.Place(tp.rectTransform, 40, y, 600, 40);
             y += 48;
-            int half = (config.thirdParty.Length + 1) / 2;
-            for (int i = 0; i < config.thirdParty.Length; i++)
+            for (int i = 0; i < config.specialThanks.Length; i++)
             {
-                TextMeshProUGUI p = MenuUI.Text(card, config.monoFont, "· " + config.thirdParty[i], 22, MenuColors.BoneDim);
-                MenuUI.Place(p.rectTransform, i < half ? 40 : 440, y + 34 * (i % half), 400, 30);
+                TextMeshProUGUI p = MenuUI.Text(card, config.itemFont, config.specialThanks[i], 34, MenuColors.Bone, TextAlignmentOptions.TopLeft, 2);
+                MenuUI.Place(p.rectTransform, 40, y + 44 * i, 700, 42);
             }
-            y += 34 * half + 26;
+            y += 44 * config.specialThanks.Length + 26;
             TextMeshProUGUI fh = MenuUI.Text(card, config.boldFont, "YAZI TİPLERİ (SIL Open Font License 1.1)", 26, MenuColors.Bone, TextAlignmentOptions.TopLeft, 2);
             MenuUI.Place(fh.rectTransform, 40, y, 780, 34);
             y += 40;

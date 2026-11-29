@@ -44,15 +44,11 @@ MonoBehaviour:
   music: {fileID: 8300000, guid: e31dc7f53aec4cdcbcbe0b4ea245e26f, type: 3}
   team:
   - Sefa Selim Tura
-  - Turan
+  - "Turan Akgün"
   - Mahmut Berk Yaman
-  thirdParty:
-  - Mirror
-  - Steamworks.NET
-  - FizzySteamworks
-  - DOTween (Demigiant)
-  - QuickOutline
-  - TextMeshPro (Unity)
+  - "Serhat Can Bakır"
+  specialThanks:
+  - "Alperen Türk"
   fonts:
   - Black Ops One
   - Barlow Semi Condensed

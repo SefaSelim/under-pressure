@@ -46,8 +46,8 @@ namespace UnderPressure.Menu
         [Range(0f, 1f)] public float bedUnderMusic = 0.6f;
 
         [Header("Credits")]
-        public string[] team = { "Sefa Selim Tura", "Turan", "Mahmut Berk Yaman" };
-        public string[] thirdParty = { "Mirror", "Steamworks.NET", "FizzySteamworks", "DOTween (Demigiant)", "QuickOutline", "TextMeshPro (Unity)" };
+        public string[] team = { "Sefa Selim Tura", "Turan Akgün", "Mahmut Berk Yaman", "Serhat Can Bakır" };
+        public string[] specialThanks = { "Alperen Türk" };   // shown under ÖZEL TEŞEKKÜRLER (replaced the third-party list, user 2026-11-29)
         public string[] fonts = { "Black Ops One", "Barlow Semi Condensed", "PT Mono", "VT323", "Caveat Brush" };
     }
 

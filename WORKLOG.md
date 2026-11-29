@@ -2032,3 +2032,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `Assets/Scenes/SampleScene.unity` merged by git with no conflict (ours: MandatoryEventDirector calm 40–50; theirs: new `Render_WindowCulling` object with `WindowCulling`). `CURRENT_STATE.md` merged by git. Conflicts: `WORKLOG.md` (both sides' entries kept, in time order), project index (rebuilt with `build.py --full`).
 - Checks: no-data-loss script: every line either side added since 07266e8 is in the merge (0 lost; the only hits were 3 LFS wavs, whose pointers are checked out as the real files); recompile 0 errors; SampleScene opened: 5267 objects, 0 missing scripts, director calm 40–50, Render_WindowCulling present. Not tested: Play Mode, a build, two players.
 - Status: committed (merge)
+
+### 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, special thanks
+- **Asked (user):** in the credits write "Turan Akgün" for "Turan", add Serhat Can Bakır; remove the third-party section and put "Özel teşekkürler" there with Alperen Türk. Then push to a new branch.
+- `Assets/Scripts/Menu/MainMenuConfig.cs`: `team` default (Sefa Selim Tura, Turan → Turan Akgün, Mahmut Berk Yaman, + Serhat Can Bakır); `thirdParty` removed, + `specialThanks` { Alperen Türk }.
+- `Assets/Art/MainMenu/MainMenuConfig.asset` › `team` (same four names), `thirdParty` (6 entries) → `specialThanks` [Alperen Türk].
+- `Assets/Scripts/Menu/MainMenuController.cs`: credits "ÜÇÜNCÜ TARAF" heading and two-column list replaced by "ÖZEL TEŞEKKÜRLER" and the names (item font, 34 pt, 44 px rows). Layout: fonts line ends at ~708 px, closing note at 780 (fits with four team names).
+- Docs: `MAIN_GDD.md` (Ana menü › Emeği geçenler, Son güncelleme, history). Scenes, prefabs, ProjectSettings: none.
+- Left out of this commit (not mine): `SampleScene.unity` lost the `Helm_Wire_Glass_Cover` prefab instance (saved 11:30 in the Editor, someone's own edit?), and Editor font-atlas drift (7 TMP SDF assets).
+- Checks: recompile 0 errors; config reads the four names; item font (Barlow SemiBold Menu SDF) has every letter (ü, ı). Play Mode: credits screen opened, but the Editor stopped returning results before the texts were read: not seen on screen.
+- Status: committed; pushed (v0.31-credits)

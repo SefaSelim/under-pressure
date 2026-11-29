@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 11:19 (UTC+3)
+**Son güncelleme:** 2026-11-29 11:48 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -489,7 +489,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - OYNANIŞ: fare hassasiyeti (0,2–3×), Y eksenini ters çevir, görüş alanı (55–95°, varsayılan 62,6°), kamera sarsıntısı (%0–100), altyazı boyutu (küçük / normal / büyük / çok büyük; altında canlı örnek satır), tehlike işaretleri (açık/kapalı), hareketi azalt (menüdeki kayma, sarsıntı ve parçacıkları azaltır).
 - SIFIRLA yalnızca açık sekmeyi, onay sorusundan sonra varsayılana döndürür. Ayarlar bu bilgisayarda saklanır; her oyuncu kendininkini ayarlar.
 
-🟡 **EMEĞİ GEÇENLER:** gizli bir Sovyet dosyası (“ДЕЛО № 0417-С · ЛИЧНЫЙ СОСТАВ”) gibi bir kart: damga basılır; GELİŞTİRME EKİBİ: Sefa Selim Tura, Turan, Mahmut Berk Yaman (adlar introdaki gibi siyah bantla kapalı başlar, sırayla açılır; görev adı yazılmaz); ÜÇÜNCÜ TARAF: Mirror, Steamworks.NET, FizzySteamworks, DOTween, QuickOutline, TextMeshPro; yazı tipleri (SIL Open Font License 1.1); köşede el yazısıyla “Oynadığın için teşekkürler, yoldaş.”
+🟡 **EMEĞİ GEÇENLER:** gizli bir Sovyet dosyası (“ДЕЛО № 0417-С · ЛИЧНЫЙ СОСТАВ”) gibi bir kart: damga basılır; GELİŞTİRME EKİBİ: Sefa Selim Tura, Turan Akgün, Mahmut Berk Yaman, Serhat Can Bakır (adlar introdaki gibi siyah bantla kapalı başlar, sırayla açılır; görev adı yazılmaz); ÖZEL TEŞEKKÜRLER: Alperen Türk (kullanıcı kararı 2026-11-29; önceki ÜÇÜNCÜ TARAF listesi kaldırıldı); yazı tipleri (SIL Open Font License 1.1); köşede el yazısıyla “Oynadığın için teşekkürler, yoldaş.”
 
 🟡 **ÇIKIŞ:** “OYUNDAN ÇIKILSIN MI?” sorusu (varsayılan HAYIR); EVET'te ekran kararır ve oyun kapanır.
 
@@ -649,3 +649,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-11-29 11:05 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: ana menü ayarlarında sekmeler fareyle tıklanır; [Q]/[E] ve ipucu satırındaki Q, E, ESC GERİ de tıklanabilir (emeği geçenlerde ESC GERİ de).
 - 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: bir gemi sorunundan sonra 1 dakika yeni sorun çıkmaz; zorunlu event bitince sakin süre 15–35 sn → 60–75 sn; tespit yüksekliği cezasının modül bozulmaları da artık bu aralığı bekler (torpido dalgası zaten bekliyordu); eğitim hariç. Siren sesleri (oksijen, torpido dalga sireni, kırmızı uyarı bipi) %30 kısıldı.
 - 2026-11-29 11:19 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: event bitince gelen sakin süre 60–75 sn fazla geldi, ortalama 45 sn oldu (40–50 sn rastgele); başlangıçlar arası 1 dakika kuralı aynı.
+- 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: emeği geçenlerde “Turan” → “Turan Akgün”, ekibe Serhat Can Bakır eklendi; ÜÇÜNCÜ TARAF bölümü kaldırıldı, yerine ÖZEL TEŞEKKÜRLER: Alperen Türk.

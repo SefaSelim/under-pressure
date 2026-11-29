@@ -1631,4 +1631,158 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Scene `SampleScene` › Cabin_Settings: − Crew_Buttons (14 objects), + Crew_Button at (0.290, 0.700, -4.172) (Model + 7 pieces, Mount, 4 screws). No physics colliders (primitive colliders removed; the aim trigger is made at runtime).
 - Checks: compile 0 errors; renders of the door and close-up; Play Mode host: one CrewButton, aim box 0.211×0.273×0.078 trigger, label "EKİP TERMİNALİ", pressing opens the terminal; console 0 errors/warnings.
 - `IntroConfig.asset` › playInEditor true → false → true (temporary; unchanged).
+### 2026-11-29 04:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-merge_birleştirme_geçici — Jam presentation sample: interactive Soviet case file
+- **Asked (user):** an interactive HTML presentation for the jury instead of a PDF/PPTX: a red archive folder with the project and team name on the cover that opens; team photos, names and roles; mechanics shown with GIFs; a sample to show the team, using the steering GIF.
+- New: `production/jam-sunum/index.html` (one file, no libraries: 3D cover and page turns, arrows/space/click, F full screen); `production/jam-sunum/media/` (`direksiyon.gif` copied from `Assets/Models/CrewManual/Source~/gifs/`, the user's team portraits `ekip_1..4.webp` and `ekip_toplu.webp`, stand-in pictures `gecici_*.jpg` from the user's reference deck, marked GEÇİCİ on the page).
+- New: `.claude/launch.json` (`jam-sunum`: local `python -m http.server 8417` for the preview).
+- Team names and roles are placeholders (İSİM SOYİSİM / GÖREV); the oxygen, radio/sonar and canyon pictures wait for in-game recordings.
+- Checked in the browser pane through the local server: cover, opening, page turns, all 9 images load (GIF 512x320). Not checked: a projector, other browsers, publishing as a link.
+- Scenes, prefabs, ProjectSettings, game code: none. GDD: no change (presentation, not a mechanic).
+- Status: uncommitted
+
+### 2026-11-29 04:40 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-merge_birleştirme_geçici — Jam presentation published as a private link
+- **Asked (user):** make a shareable link of the sample.
+- Published as a private Claude artifact: https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (version 1; page plus the 9 files in `media/`). Publish copy made without the html/head/body tags in the session scratchpad; the repo file stays a full page.
+- `production/jam-sunum/index.html`: `color-scheme: dark`; F full screen ignores a refused request.
+- Checked: publish succeeded, the GIF read back from the link (3,686,140 bytes, same as the source). Not checked: the page opened by a teammate; sharing is set by the owner from the page's Share menu.
+- Status: uncommitted
+
+### 2026-11-29 04:50 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch mby-merge_birleştirme_geçici — Jam presentation as one self-contained HTML file
+- **Asked (user):** a simpler way than links and zips.
+- Built `Downloads/ProjectSilent_Sunum.html` (8 MB): `production/jam-sunum/index.html` with its 9 pictures embedded as data URIs (script in the session scratchpad; repo files unchanged). Also made `Downloads/project-silent-sunum.zip` earlier (folder version).
+- Checked through the local preview server: all 9 pictures decode (GIF 512x320). Not checked: double-click from disk, itch.io upload.
+- Status: outside the repo (Downloads)
+
+### 2026-11-29 04:53 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation: phone touch and portrait hint
+- **Asked (user):** it did not run on a phone.
+- `production/jam-sunum/index.html`: a sideways swipe (over 40 px) turns the page; on a phone held upright a full-screen "TELEFONU YAN ÇEVİR" screen covers the page. Rebuilt `Downloads/ProjectSilent_Sunum.html` (8 MB, 9 pictures).
+- Cause noted: phones open a local .html file from WhatsApp/Files poorly or not at all (iPhone shows a preview with no scripts), so on a phone the presentation needs a web link (itch.io).
+- Checked in the preview at 812x375 (cover fits) and 375x812 (hint shows). Not checked: a real phone.
+- Status: uncommitted
+
+### 2026-11-29 05:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation pages on the reference deck's background
+- **Asked (user):** keep the reference deck's background instead of plain paper pages.
+- New `production/jam-sunum/media/bg_sol.jpg`, `bg_sag.jpg`, `bg_sag_bos.jpg` (800x900 each), cut from the reference PPTX background (`Project Silent - Afis.pptx`, image1.png): left page = header bar, red corner, submarine and floor; right page = the red slanted panel with its black frame, scaled to sit inside the page; `bg_sag_bos` = right page without the panel.
+- `production/jam-sunum/index.html`: book 1280x820 → 1440x810 (16:9 spread like the reference); pages use those backgrounds; text on the left page, pictures and GIF in the red frame on the right with a caption on the red; team spread = 4 portraits on the left, group photo in the frame; old running heads and page numbers hidden (the header bar replaces them); smaller headline and text sizes.
+- Rebuilt `Downloads/ProjectSilent_Sunum.html` with the 3 backgrounds also embedded.
+- Checked in the preview at 800x450: cover, team, mission, rudder (GIF plays in the frame), oxygen, last spread; nothing overlaps the submarine. Not checked: a real phone.
+- Status: uncommitted
+
+### 2026-11-29 05:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation: submarine under water, presentation plan
+- **Asked (user):** the submarine on the left pages looked like a shark in the air; put it under water with the tower above, add a Soviet star. Stop editing after that; plan the page order.
+- `production/jam-sunum/media/bg_sol.jpg` regenerated: water line extended left along the dark band; hull drawn faint under the surface, conning tower above it with a red star; the old submarine removed.
+- New `production/jam-sunum/arkaplan_kes.py` (the script that cuts the 3 page backgrounds from the reference deck), `production/jam-sunum/media/konsept_ilk.webp` (early concept art the user sent, for the planned-vs-result page), `production/jam-sunum/PLAN.md` (page order and what still has to be recorded: intro video, control page, before/after, performance).
+- Rebuilt `Downloads/ProjectSilent_Sunum.html` (8.4 MB).
+- Checked in the preview at 800x450 (rudder spread). Note: the project has no intro `.mp4`; the intro is a real-time scene.
+- Status: uncommitted
+
+### 2026-11-29 05:45 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation: one text template for mechanic pages; clearer submarine
+- **Asked (user):** smoother, shorter, explanatory text with one fixed pattern; the submarine under water must still read as a submarine.
+- `production/jam-sunum/index.html`: mechanic pages (rudder, oxygen, radio-sonar) now follow one pattern: label, title, one-sentence intro, then three rows AMAÇ / KONTROL / RİSK (the KONTROL row answers the jam theme). Bullet lists removed. Radio-sonar text updated to the GDD: three-letter words, first word DAL (was "SOLARK").
+- `production/jam-sunum/media/bg_sol.jpg` (via `arkaplan_kes.py`): submerged hull drawn clean — grey body with a light outline, round bow, stern rudder, portholes, keel line; tower and red star above the surface.
+- Rebuilt `Downloads/ProjectSilent_Sunum.html`.
+- Checked in the preview at 800x450 (three mechanic spreads) and the background picture. Not checked: a real phone.
+- Status: uncommitted
+
+### 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio; crew handbook pages 2–16 with in-game animations
+- **Asked (user):** make the rest of the handbook pages with GIFs, explaining nearly everything (tutorial or not, from the exit door to the radio). Research the radio mechanic they wrote and add it; otherwise let the tutorial voice come from the radio with a speaker sound, a minimal grow/shrink and a speech wire in place of the 156 number; give it a GIF page.
+- Found: MAIN_GDD › Eğitim telsizi (user decisions 11-28 16:29 and 19:30: waveform in the red display, tremble, subtitles). Voice, tremble and subtitles were coded on the stand-in cube `Tutorial_Radio`; the waveform and the hookup to the R-48 model were not.
+- Code: `Tutorial/TutorialRadio.cs` (sources at the speaker, voice wire, swell, tremble horizontal only 0.0035 → 0.0012, `Cut` now stops the voice, rest restored on disable), `Tutorial/TutorialConfig.cs` (radioName default `TwoWayRadio`), `Editor/TutorialSetup.cs` (`SetupRadio` wires the R-48; stand-in cube code removed).
+- Scene `SampleScene` › `TwoWayRadio` › + `TutorialRadio` (speaker = TwoWayRadio_Speaker_Grille, body = _Case, screen = _Screen, digits = _Screen_Text, unlitSegments = UP_led_red, traceMaterial = UP_radio_led, pulse 0.018, shake 0.0012). Root `Tutorial_Radio` removed: **it was already deleted but unsaved in the open Editor when the task started** (the only unsaved difference, checked against a scene copy under `_Recovery` that was then deleted); saved with this change.
+- Assets: `Settings/Gameplay/TutorialConfig.asset` radioName `Tutorial_Radio` → `TwoWayRadio`; deleted `Settings/Gameplay/M_Tutorial_RadioStandIn.mat`; `Models/CrewManual/CrewHandbookConfig.asset` 6 → 16 pages; new `Textures/Pages/Page_07..16.png` and 15 `Gif_*.png`, `Page_02..06.png` repainted.
+- Handbook sources: new `Source~/CaptureHandbook.cs`, `Source~/make_handbook_gifs.py`, 15 GIFs in `Source~/gifs/`; `pages.json`, `pages_manifest.tsv`; `BuildCrewManual.cs` + `BuildPages`. Docs: MAIN_GDD, CURRENT_STATE, SYSTEM_MAP, TUTORIAL_LINES.md; project index rebuilt.
+- Rigidbody / collider / physics / ProjectSettings / packages: none. Play Mode churn in three font assets and `UP_o2_steam.mat` restored with git checkout.
+- Checks: compile 0 errors; EditMode 264/264; Play Mode host (scripted): voice sources at the grille, level up to 0.66 → scale 1.012, wire up to ±0.012, digits hidden, after skip scale 1.0000 / position rest / wire 0; 16 pages opened and turned through all 8 spreads; 0 console errors. NOT tested: real keys and mouse by a player, listening by ear, two players, late join, build, frame rate / memory. In the first Play session the tutorial logged "skipped" without a script calling it; the player's camera had moved from (-0.60, -3.78) to (-0.95, -0.74) in that session, so someone was most likely using the Game view (Tab held); later runs were normal. The `frekans` and `mors` shots were recorded again after a forced code change so the book does not show the first code word (DAL).
+- Status: uncommitted
+
+### 2026-11-29 08:27 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation: updated plan, hand-off prompt, logo and icon
+- **Asked (user):** answers about the presentation (live, one speaker, HTML link; team names and roles; intro/outro, performance and recordings left empty), a continuation prompt to paste into a new session, and the game's logo and icon for the slides.
+- Rewrote `production/jam-sunum/PLAN.md` (answers, team, logos, flow and timing, game facts from `origin/v0.25-main-menu`, current deck state, to-do). New `production/jam-sunum/DEVAM_PROMPTU.md` (the prompt).
+- New in `production/jam-sunum/media/`: `ekip_isimli_referans.webp` (the user's labelled team picture, reference only), copies `ikon.png`, `logo_acilis.png`, `logo_solark.png` (from `Assets/Art/Branding/` and `production/icon-refs/`).
+- Checked: `git fetch`; the victory cinematic on origin is a plan only (commit 9a3cc0a), no subscriber to `Surfaced`. `index.html` not changed. Scenes, prefabs, ProjectSettings, game code: none. GDD: no change.
+- Status: uncommitted
+
+### 2026-11-29 08:32 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — New branch for the handbook, radio and presentation work
+- **Asked (user):** open a new branch with everything, next after the last branch, named handbook+sunum; the continuation prompt works from and saves to that branch.
+- New branch `v0.26-handbook-sunum` from `v0.22-autopilot-wheel` (`4eae2e9`); `-` instead of `+` per AGENTS.md. `origin/v0.25-main-menu` not merged. No old branch tagged or deleted.
+- One commit holds the whole working tree: the talking R-48 radio, the 16-page handbook, the jam presentation and `.claude/launch.json`. It covers the earlier entries above marked `uncommitted` for this work (those entries are left as written).
+- Updated `production/jam-sunum/DEVAM_PROMPTU.md` and `PLAN.md` for the new branch; project index rebuilt.
+- Left untracked on purpose: `dev/` (four Git LFS hook files written into a literal `dev/null` folder).
+- Scenes, prefabs, ProjectSettings, packages: nothing new in this task. Tests not rerun (no code change since the 264/264 run above).
+- Status: committed; not pushed
+
+### 2026-11-29 08:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Pushed v0.26-handbook-sunum to GitHub
+- **Asked (user):** push it.
+- `git push -u origin v0.26-handbook-sunum` (`f99bedf`, `097e156`; 58 LFS objects, 52 MB), then this log line. No merge, tag or branch deletion. Files, scenes, prefabs, ProjectSettings: only this entry.
+- Status: committed; pushed
+
+### 2026-11-29 08:44 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation completed to the plan
+- **Asked (user):** finish `production/jam-sunum/index.html` per PLAN.md (5 min, one speaker, projector and sound): logo and icon, team names and roles, mechanics with GIFs, marked empty places for intro, outro, 30 s gameplay video and performance; videos play with sound once the files exist. Mid-task: GIF captions were cut off by the frame, needs its own design.
+- `production/jam-sunum/index.html`: 13 spreads in the plan's suggested order (cover with `ikon.png`; team with names/roles left to right and `logo_solark.png`; intro; what we made; oxygen, radio-sonar, counter-torpedo, helm wiring with GIFs; three endings + outro; concept ↔ game; performance (empty, marked); why fun + future (only GDD ⬜ items); chaos video; closing with `logo_acilis.png`). Facts checked against `origin/v0.25-main-menu:MAIN_GDD.md`; fixed the old oxygen text ("oyun baştan başlar" → OKSİJEN BİTTİ, back to main menu) and dropped "1984".
+- Video places `media/intro.mp4`, `outro.mp4`, `oynanis.mp4`: full-screen with sound, started inside the page-turn key; placeholder text when missing. Image place `media/iki_oyuncu.jpg` likewise. Elapsed-time clock and per-page talk time on screen.
+- GIFs shown uncropped in a film-strip frame (`.win.reel`), `kamara.gif` uncropped in the split view.
+- New in `media/`: `oksijen.gif`, `mors.gif`, `torpido.gif`, `kablo.gif`, `kamara.gif` (copies from `Assets/Models/CrewManual/Source~/gifs/`). `ekip_1..4.webp` not used: who is who was not answered.
+- `production/jam-sunum/PLAN.md`: current state and to-do rewritten.
+- Checked in the `jam-sunum` preview: all spreads forward to the back cover; a generated 3 s test clip as `media/intro.mp4` played full screen, unmuted, closed at the end (clip deleted afterwards); console only 404s for the missing video/image files. Not checked: projector, real videos, artifact (not republished).
+- Scenes, prefabs, ProjectSettings, game code: none. GDD: no change.
+- Status: committed; not pushed
+
+### 2026-11-29 08:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: concept ↔ game page in two red frames
+- **Asked (user):** the concept ↔ game page left black bars; use a double red-framed layout if needed.
+- `production/jam-sunum/index.html`: spread 9's right page now uses the plain page with two stacked red frames (thin inner cream line), each picture at its own aspect ratio with no black bars: "ÖNCE · İLK KONSEPT ÇİZİMİ" and "SONRA · OYUNDAN KAYIT" (`kamara.gif`). Left-page text "Solda/sağda" → "Üstte/altta". Removed the unused split-window CSS use.
+- Checked in the `jam-sunum` preview (spread 9 and the spreads after it). Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed
+
+### 2026-11-29 08:58 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: co-op, UI/UX, portraits, presenter tools
+- **Asked (user):** leave a UI/UX page (main menu UI comes later); show co-op moments where the two players see each other; apply the suggested improvements; small pinned personal portraits next to the names on the team page.
+- `production/jam-sunum/index.html` (14 spreads): new UI/UX spread (empty, marked; image places `ui_ana_menu`, `ui_oyun_ici`); co-op image places `coop_kabin`, `coop_tarif` (spread 3), polaroids `coop_oksijen`, `coop_torpido` (oxygen, torpedo); ending cards `son_battik`, `son_oksijen`. Mechanic spreads: one-line title, one sentence, one KONTROL line, GIF across the right page in a red frame, uncropped. Team rows with pinned portraits: Serhat = `ekip_2`, Sefa = `ekip_1`, Mahmut Berk = `ekip_3`, Turan = `ekip_4` (user's answer).
+- Presenter tools: P / `?sunum` presentation mode (missing pictures hidden, spreads with missing files skipped: intro, UI/UX, performance, chaos); N opens the new `production/jam-sunum/notlar.html` (note, clock, page-time bar, next page; its keys turn the deck); R resets the clock; per-spread `data-note`. Optional sounds `media/ses_sayfa.mp3`, `ses_kapak.mp3`, `ses_son.mp3`. Image places accept .webp/.jpg/.png/.gif.
+- `production/jam-sunum/PLAN.md`: current state, shot list for the team, to-do.
+- Checked in the `jam-sunum` preview: every spread forward; presentation mode visits 1,3–9,12,14 and skips back correctly; notes page gets title/note/next and its arrow keys turn the deck (tested as an iframe: the preview pane opens popups in the same tab, so the real popup window is not tested); no console errors besides 404s for files not yet added.
+- Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed
+
+### 2026-11-29 09:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: Serhat's portrait straightened
+- **Asked (user):** Serhat Can's head looks odd on the team page; make it look like the others.
+- New `production/jam-sunum/media/ekip_2_portre.webp` (1000×1000) made from `ekip_2.webp` (original kept): rotated 11.3° about the eye midpoint so the eyes are level, re-cropped so the face size and eye height match the other three portraits; the corners opened by the rotation are filled with a blurred copy of the picture's own background.
+- `production/jam-sunum/index.html`: Serhat's pin uses `ekip_2_portre.webp`; the four portrait `alt` texts had lost Turkish letters (Bakir) and were rewritten with the real names.
+- Checked in the `jam-sunum` preview (team spread). Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; not pushed
+
+### 2026-11-29 09:10 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation published; Serhat straightened in the group photo
+- **Asked (user):** do everything, commit and push, and give a shareable HTML link to send to friends; also straighten Serhat's head in the group photo, not only in his portrait.
+- New `production/jam-sunum/media/ekip_toplu_duz.webp` from `ekip_toplu.webp` (original kept): only Serhat's head is rotated 10.5° (75% of the measured 14° eye tilt) about the chin/beard point inside a soft-edged ellipse, so the neck, collar and the others stay untouched. `index.html` uses it on the team spread.
+- `index.html`: link-preview picture `<link rel="artifact-thumbnail" href="media/thumb.jpg">` (new `media/thumb.jpg`, 1200×630 from `logo_acilis.png`); key hint shortened and narrowed so it no longer runs under the page counter on narrow screens.
+- Published to https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (versions 2–5; the link was already set to "anyone with the link" by the owner). Checked signed-out in the browser pane: cover, team page with portraits and the straightened group photo, oxygen GIF and co-op slot load.
+- Pushed `v0.26-handbook-sunum` (`f0e7ce6` before this entry; this entry's commit pushed after it).
+- `production/jam-sunum/PLAN.md`: publish state. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed
+
+### 2026-11-29 09:16 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: plain HTML package for a public link
+- **Asked (user):** not a claude.ai link; a plain HTML page anyone can open, without showing it was made with AI (yesterday's way).
+- Found: yesterday's session prepared `Downloads/project-silent-sunum.zip` for Netlify Drop.
+- New `production/jam-sunum/paket_yap.py`: builds `~/Downloads/project-silent-sunum/` and `.zip` with only `index.html`, `notlar.html` and the media the page uses (image places resolved to the file that exists, videos/sounds if present), drops the claude-only `artifact-thumbnail` tag, re-saves PNGs without embedded metadata (the Solark logo carried Canva XMP with the author's name). Ran it: 19 files, 12.0 MB zip, replacing yesterday's zip. Checked: no Claude/Anthropic/AI/artifact text in the HTML, no XMP in PNGs, every referenced file present.
+- `production/jam-sunum/PLAN.md`: sharing section. Not done: the upload itself (Netlify Drop needs the user's drag and sign-in).
+- Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed
+
+### 2026-11-29 09:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Old claude.ai presentation link deleted
+- **Asked (user):** delete the old claude.ai link.
+- Deleted the artifact https://claude.ai/artifact/93wHXeUWeCyU6DrmnwsbCZ (link no longer works; not restorable). The deck stays in `production/jam-sunum/` and the plain HTML package in `~/Downloads/project-silent-sunum/`.
+- `production/jam-sunum/PLAN.md`: sharing line updated. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed
+
+### 2026-11-29 09:27 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation: no on-screen timer; single-file HTML
+- **Asked (user):** remove the clock in the lower left and the other helper text the audience does not need; give the deck as HTML without anyone signing in anywhere, like yesterday.
+- Found: yesterday's no-login link was the claude.ai artifact (deleted today at the user's request) plus the single file `Downloads/ProjectSilent_Sunum.html`. The GitHub repo is private, so no public link can be made from it.
+- `production/jam-sunum/index.html`: `#clock`, `#counter`, `#hint` hidden (timing and page number only in the N notes window); `openNotes` writes an embedded notes page into a blank window when `window.NOTES_HTML` exists (single-file build).
+- `production/jam-sunum/paket_yap.py`: also writes `~/Downloads/ProjectSilent_Sunum.html` (16.1 MB) with all media as data URIs and `notlar.html` embedded. Ran it; checked a temporary copy in the preview (14 images, 0 broken, notes page embedded, clock/counter/hint hidden), copy deleted. No Claude/AI text in the file.
+- `production/jam-sunum/PLAN.md`: single-file line. Scenes, prefabs, ProjectSettings, game code, GDD: none.
+- Status: committed; pushed
+
+### 2026-11-29 09:35 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.26-handbook-sunum — Jam presentation on a public GitHub Pages link
+- **Asked (user):** yes, set up a public link from their GitHub account (no Claude, no sign-in for viewers).
+- Created the public repo `mbyaman/project-silent` (description "Project Silent - Solark Studio"; issues/wiki/projects off) through the GitHub API with the user's stored git credential, pushed the package from `paket_yap.py` (index.html, notlar.html, 17 media files, `.nojekyll`) as one commit "Project Silent sunumu" by Mahmut Berk Yaman with the GitHub noreply e-mail and no AI attribution (user asked for no AI traces). Enabled GitHub Pages (main, root).
+- Live: https://mbyaman.github.io/project-silent/ — checked in the browser pane: 14 images, none broken; timer/counter hidden; pages turn.
+- `production/jam-sunum/PLAN.md`: link and update steps. Scenes, prefabs, ProjectSettings, game code, GDD: none.
 - Status: committed; pushed

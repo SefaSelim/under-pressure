@@ -26,65 +26,185 @@ MonoBehaviour:
       width: 0.7753906
       height: 0.484375
   - image: {fileID: 2800000, guid: 0d83b1a47301c7b4fa851ea97b2e317b, type: 3}
-    gifSheet: {fileID: 0}
-    columns: 1
-    rows: 1
-    frames: 1
-    framesPerSecond: 0
+    gifSheet: {fileID: 2800000, guid: a6f7d67fd315d224893632a7bfc0f328, type: 3}
+    columns: 10
+    rows: 4
+    frames: 36
+    framesPerSecond: 8.333
     gifRect:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
   - image: {fileID: 2800000, guid: 8de184985503db947bc86f25936bbf8a, type: 3}
-    gifSheet: {fileID: 0}
-    columns: 1
-    rows: 1
-    frames: 1
-    framesPerSecond: 0
+    gifSheet: {fileID: 2800000, guid: f77caa35f67d12349bb7f4dde1bf9b5b, type: 3}
+    columns: 10
+    rows: 4
+    frames: 36
+    framesPerSecond: 8.333
     gifRect:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
   - image: {fileID: 2800000, guid: 8ac3d13dec307e44ebaf9b5c4d2a07b7, type: 3}
-    gifSheet: {fileID: 0}
-    columns: 1
-    rows: 1
-    frames: 1
-    framesPerSecond: 0
+    gifSheet: {fileID: 2800000, guid: a4ac8ddf0caa32a4abaab459e3b15106, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5
     gifRect:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
   - image: {fileID: 2800000, guid: 96bb554110fba8c4f8d300d0c729ba27, type: 3}
-    gifSheet: {fileID: 0}
-    columns: 1
-    rows: 1
-    frames: 1
-    framesPerSecond: 0
+    gifSheet: {fileID: 2800000, guid: 4244d779addfe3743a2cd9be86d0ecd5, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 7.143
     gifRect:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
   - image: {fileID: 2800000, guid: 0d9ae610cf37ee44993c219ddc681bbe, type: 3}
-    gifSheet: {fileID: 0}
-    columns: 1
-    rows: 1
-    frames: 1
-    framesPerSecond: 0
+    gifSheet: {fileID: 2800000, guid: c3da553a293e41a49adb12a3f079ade4, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5.882
     gifRect:
       serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 88a29e83ccc0ac740babc00612d1be0b, type: 3}
+    gifSheet: {fileID: 2800000, guid: abf6fd63cb753ac4180d4297154cfbda, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5.263
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 8bc0e4238b40a0e4392cd9057f010ffe, type: 3}
+    gifSheet: {fileID: 2800000, guid: 0352bf36ac21a4441b8b046eb4b64665, type: 3}
+    columns: 10
+    rows: 4
+    frames: 36
+    framesPerSecond: 7.143
+    gifRect:
+      serializedVersion: 2
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 9fc65386244a5de4da4c0ae1e130c559, type: 3}
+    gifSheet: {fileID: 2800000, guid: 1ae40dee53f622d4e99dacd02335d482, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5.882
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 5b3856110c3d74d488e63f0e670a361d, type: 3}
+    gifSheet: {fileID: 2800000, guid: 3a51d810860fd0d499c05a1dbd042b52, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5.556
+    gifRect:
+      serializedVersion: 2
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 482bb3f4e37b1b34fa2ecabe7a45b93e, type: 3}
+    gifSheet: {fileID: 2800000, guid: d3d533518a597c04288d7b4a78e14c90, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 5.882
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 22ffe7ae90127e44fade724c85fe8b74, type: 3}
+    gifSheet: {fileID: 2800000, guid: 40e3a1c36ea1b1347bbed9df7b345403, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 6.667
+    gifRect:
+      serializedVersion: 2
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 5e303c10fe8123c4eb8c4a036084ea1a, type: 3}
+    gifSheet: {fileID: 2800000, guid: fc8dde4466b198c428c0bc34bb68e751, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 11.111
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: d4bd39b652bc6f94d8947815cafa6b38, type: 3}
+    gifSheet: {fileID: 2800000, guid: a3ed05c16bc17d14c9f9ae438ed9eeca, type: 3}
+    columns: 10
+    rows: 4
+    frames: 40
+    framesPerSecond: 7.143
+    gifRect:
+      serializedVersion: 2
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 030c61710d8a5d6459013549b9dc96b4, type: 3}
+    gifSheet: {fileID: 2800000, guid: 1350c734991f85c47b3fd92de0784476, type: 3}
+    columns: 10
+    rows: 4
+    frames: 36
+    framesPerSecond: 8.333
+    gifRect:
+      serializedVersion: 2
+      x: 0.14648438
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
+  - image: {fileID: 2800000, guid: 0765563441df52b49bcc4deb1d748192, type: 3}
+    gifSheet: {fileID: 2800000, guid: 73a39c8c63cfff24ca20511666d73d85, type: 3}
+    columns: 10
+    rows: 4
+    frames: 36
+    framesPerSecond: 10
+    gifRect:
+      serializedVersion: 2
+      x: 0.078125
+      y: 0.34472656
+      width: 0.7753906
+      height: 0.484375
   reach: 2.2
   bookLabel: "EL K\u0130TABI"
   previousLabel: "\xD6NCEK\u0130 SAYFA"

@@ -319,7 +319,7 @@ What is actually implemented today. Update it when an implementation is finished
 
 ## 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial)
 
-- Scene: root `Tutorial` (NetworkIdentity sceneId 3126672006, `TutorialDirector`, `TutorialPresenter`), root `Tutorial_Radio` (stand-in cube 0.26×0.17×0.13 on the sonar field table at (-1.25, 0.88, -3.02), no collider, `TutorialRadio`). Built by `Under Pressure/Setup/Tutorial` (`TutorialSetup.cs`); config `Assets/Settings/Gameplay/TutorialConfig.asset`.
+- Scene: root `Tutorial` (NetworkIdentity sceneId 3126672006, `TutorialDirector`, `TutorialPresenter`), the R-48 `TwoWayRadio` carries `TutorialRadio` (2026-11-29 radio section below; the stand-in cube `Tutorial_Radio` is gone). Built by `Under Pressure/Setup/Tutorial` (`TutorialSetup.cs`); config `Assets/Settings/Gameplay/TutorialConfig.asset`.
 - Flow (server, `TutorialDirector`): starts 3 s after 2 players are in (debug builds: 6 s with one); opening line, then lessons Sonar (solved = radio Unlocked), HelmWires (`ServerForceFault`, solved = no fault), FuseBox (`ServerForceOutage`, solved = powered), Oxygen (pressure set 62 %, solved = VentFinished); a hint after 20 s from the end of the last line or on a wrong move (radio CodeJudged false, WrongFuse, wire Wrong/ShortCircuit, oxygen VentStopped), at most 3; 2.5 s gap after a solve; ending line, then `RpcEnd`. SyncVars active/step/hint/finished; lines by `RpcSay`.
 - Safety: `MandatoryEventDirector.Held` (new) blocks the stations' own starts from server start until the end (then `MarkBegun("tutorial")`); `WireCabinetStation.shortCircuitSuppressed` (new) turns the second wrong cable into a plain mistake during the tutorial; oxygen held at or below 25 % before its lesson and 85 % in it.
 - Presentation (`TutorialPresenter`, every peer): ShipPower cut look while active (re-darkened after the fuse repair), a warm spot (7, 42°, 6 m) per lesson (`lampOffset`), on the radio in the opening; subtitles (PT Mono) at the bottom; at the end the radio cutoff crackle and `PlayRestore` after 1.6 s. `TutorialRadio`: voice through high-pass 420 Hz, low-pass 2.7 kHz, distortion 0.22, a static bed, a click before each line, trembles by the voice's loudness.
@@ -602,3 +602,12 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Full-power cabin lighting is 80 % of the scene values.
 - Two push buttons on the aft door (DAVET ET / OYUNA KATIL) open themed lists: invite online Steam friends; join a friend who is playing in a joinable room. F2 opens the invite list too.
 - Not tested with a real friend.
+## 2026-11-29 06:37 — Talking R-48 radio; handbook pages 2–16 (branch v0.22-autopilot-wheel, uncommitted)
+
+- The tutorial voice plays from the R-48 on the table (speaker grille). Its red display shows a running voice wire instead of 156.800 (flat when silent); the radio swells (pulse 0.018, observed up to about 1.2 %) from under the middle of its case and trembles up to 1.2 mm along the table while it talks, and returns to rest.
+- Fixed with it: skipping the tutorial now stops the voice line that was playing (`Cut` did not stop it before).
+- Stand-in cube `Tutorial_Radio` and its material removed. The open scene already had the cube deleted but unsaved when the task started; that deletion was saved with this change.
+- Handbook: 16 pages, all with an in-game animation (`CaptureHandbook.cs` → `make_handbook_gifs.py` → `paint_handbook_pages.py` → `BuildCrewManual.BuildPages`; steering keeps `CaptureSteering.cs`). Several shots are posed for the picture rather than played: levers, compass heading, contact-screen crosshair, oxygen pressure and pumps (dev partner), periscope yaw, handwheels, and the movement page (a moving camera).
+- About 31 MB of page textures in the repo; all pages load with the handbook config.
+- Checked: EditMode 264/264; Play Mode host with scripts: tutorial voice at the grille, wire and scale moving with it, rest after skip, all 8 spreads opened and turned, 0 console errors. NOT tested: a player's own E key and clicks, listening by ear, two players, late join, a build, frame rate / memory with the new pages, the pages in the dark tutorial cabin (open question).
+- Still not spoken by the radio: the compass line (team's recording).

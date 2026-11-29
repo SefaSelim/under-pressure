@@ -1,6 +1,6 @@
 # Tutorial radio lines (Turkish)
 
-The voice on the radio (the stand-in cube on the table) teaches the two players each puzzle once (radio tuning, Morse code, helm wires, fuse box, oxygen) at the start of the
+The voice on the radio (the R-48 on the table) teaches the two players each puzzle once (radio tuning, Morse code, helm wires, fuse box, oxygen) at the start of the
 game. Record each line as its own file with exactly these names, in this folder (WAV/OGG, mono): `TUT_00.wav` …
 Lines are spoken to **two** players. The game plays them through a radio effect (muffled, a little static), so record
 them clean. The current files are the team's own Russian recordings (2026-11-29, Ogg Opus originals in

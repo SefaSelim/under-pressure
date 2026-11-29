@@ -228,7 +228,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2302803}
   m_SourcePrefab: {fileID: 100100000, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
 --- !u!1 &32256408
 GameObject:
@@ -5528,115 +5531,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373508282}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &379038795
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 379038799}
-  - component: {fileID: 379038798}
-  - component: {fileID: 379038797}
-  - component: {fileID: 379038796}
-  m_Layer: 0
-  m_Name: Tutorial_Radio
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &379038796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379038795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62b3e1b9fd175f8418b9d66fed0dc9c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Tutorial.TutorialRadio
-  highPass: 420
-  lowPass: 2700
-  distortion: 0.22
-  shake: 0.0035
-  shakeRate: 38
-  spatial: 0.7
---- !u!23 &379038797
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379038795}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 9769416b0d3fab54a9b1cc63c5621843, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &379038798
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379038795}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &379038799
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379038795}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.601815, z: 0, w: 0.79863554}
-  m_LocalPosition: {x: -1.3734363, y: 0.87549055, z: -0.8152926}
-  m_LocalScale: {x: 0.26, y: 0.17, z: 0.13}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -20802,7 +20696,6 @@ SceneRoots:
   - {fileID: 1926451339}
   - {fileID: 237500699}
   - {fileID: 1827932681}
-  - {fileID: 379038799}
   - {fileID: 1486716760}
   - {fileID: 1280346457}
   - {fileID: 2302797}
@@ -20821,3 +20714,57 @@ SceneRoots:
   - {fileID: 3750374279529818414}
   - {fileID: 358563097}
   - {fileID: 322622264}
+--- !u!1 &2302798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+  m_PrefabInstance: {fileID: 2302797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2302799 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -726241000635823670, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+  m_PrefabInstance: {fileID: 2302797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2302800 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 653698817795822730, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+  m_PrefabInstance: {fileID: 2302797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2302801 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7820942566379810017, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+  m_PrefabInstance: {fileID: 2302797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2302802 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4433115291346063902, guid: 996777d88cb39004da99283cfa3918ce, type: 3}
+  m_PrefabInstance: {fileID: 2302797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2302803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2302798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62b3e1b9fd175f8418b9d66fed0dc9c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Tutorial.TutorialRadio
+  highPass: 420
+  lowPass: 2700
+  distortion: 0.22
+  spatial: 0.7
+  pulse: 0.018
+  shake: 0.0012
+  shakeRate: 38
+  speaker: {fileID: 2302802}
+  body: {fileID: 2302801}
+  screen: {fileID: 2302800}
+  digits: {fileID: 2302799}
+  unlitSegments: {fileID: 2100000, guid: 24d29621d7fd10b46aa4b0281487b1fd, type: 2}
+  traceMaterial: {fileID: 2100000, guid: 30a4b219a1f87af468a8943bc38b283b, type: 2}
+  traceSpan: {x: -0.072, y: 0.043}
+  traceHeight: 0.012
+  traceWidth: 0.0014
+  traceRate: 60

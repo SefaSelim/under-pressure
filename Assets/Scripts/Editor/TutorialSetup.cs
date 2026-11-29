@@ -3,7 +3,7 @@
 //    spotlight targets, the lines and subtitles read from Assets/Audio/Tutorial/Voice/TUTORIAL_LINES.md with the clips
 //    of the same names, the radio sound effects and the subtitle font;
 //  - scene root "Tutorial" (NetworkIdentity + TutorialDirector + TutorialPresenter);
-//  - scene root "Tutorial_Radio": a stand-in cube on the sonar field table (the real radio model replaces it later).
+//  - the R-48 on the table (scene root "TwoWayRadio"): TutorialRadio with its speaker, display and wire material.
 // Re-runnable: it updates what it made. Saves the scene.
 using System.Collections.Generic;
 using System.IO;
@@ -25,8 +25,7 @@ namespace UnderPressure.EditorTools
         const string SfxDir = "Assets/Audio/Tutorial/";
         const string LinesFile = VoiceDir + "TUTORIAL_LINES.md";
         const string SubtitleFontPath = "Assets/Fonts/PTMono/PT Mono SDF.asset";
-        const string RadioMaterialPath = "Assets/Settings/Gameplay/M_Tutorial_RadioStandIn.mat";
-        const string TableName = "Sonar_Field_Table_Worktop";
+        const string RadioTraceMaterialPath = "Assets/Models/TwoWayRadio/Materials/UP_radio_led.mat";
 
         [MenuItem("Under Pressure/Setup/Tutorial")]
         public static string RunAll()
@@ -265,48 +264,33 @@ namespace UnderPressure.EditorTools
             if (root.GetComponent<TutorialPresenter>() == null) root.AddComponent<TutorialPresenter>();
             EditorUtility.SetDirty(director);
 
-            GameObject radio = GameObject.Find(cfg.radioName);
-            if (radio == null)
-            {
-                radio = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                radio.name = cfg.radioName;
-                Object.DestroyImmediate(radio.GetComponent<Collider>());   // a prop: nothing should aim at or bump it
-                sb.AppendLine("scene: + " + cfg.radioName);
-            }
-            radio.transform.localScale = new Vector3(0.26f, 0.17f, 0.13f);
-            // On the sonar field table, at its aft end (away from the screens), resting on the top.
-            Renderer table = FindRenderer(TableName);
-            if (table != null)
-            {
-                Bounds b = table.bounds;
-                radio.transform.position = new Vector3(b.center.x + b.extents.x * 0.25f, b.max.y + 0.085f, b.min.z + 0.25f);
-                radio.transform.rotation = Quaternion.Euler(0f, 74f, 0f);
-                sb.AppendLine($"radio: on {TableName} at {radio.transform.position:F2}");
-            }
-            else
-            {
-                radio.transform.position = new Vector3(-1.4f, 0.85f, -3.1f);
-                sb.AppendLine("radio: table not found, placed at " + radio.transform.position);
-            }
-            var mat = AssetDatabase.LoadAssetAtPath<Material>(RadioMaterialPath);
-            if (mat == null)
-            {
-                mat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "M_Tutorial_RadioStandIn" };
-                mat.SetColor("_BaseColor", new Color(0.22f, 0.25f, 0.2f));
-                mat.SetFloat("_Smoothness", 0.25f);
-                AssetDatabase.CreateAsset(mat, RadioMaterialPath);
-            }
-            radio.GetComponent<Renderer>().sharedMaterial = mat;
-            if (radio.GetComponent<TutorialRadio>() == null) radio.AddComponent<TutorialRadio>();
+            sb.Append(SetupRadio(cfg));
             return sb.ToString();
         }
 
-        static Renderer FindRenderer(string name)
+        /// <summary>Puts TutorialRadio on the R-48 and points it at the model's speaker, case and display.</summary>
+        public static string SetupRadio(TutorialConfig cfg)
         {
-            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
-                if (r.name == name)
-                    return r;
-            return null;
+            GameObject radio = GameObject.Find(cfg.radioName);
+            if (radio == null)
+                return "radio: scene object not found: " + cfg.radioName + "\n";
+            Transform Part(string name) => radio.transform.Find("TwoWayRadio_" + name);
+            Renderer Mesh(string name) => Part(name) != null ? Part(name).GetComponent<Renderer>() : null;
+            var talker = radio.GetComponent<TutorialRadio>();
+            if (talker == null) talker = radio.AddComponent<TutorialRadio>();
+            talker.speaker = Part("Speaker_Grille");
+            talker.body = Mesh("Case");
+            talker.screen = Mesh("Screen");
+            talker.digits = Mesh("Screen_Text");
+            talker.unlitSegments = null;
+            if (talker.screen != null)
+                foreach (Material m in talker.screen.sharedMaterials)
+                    if (m != null && m.name == "UP_led_red") talker.unlitSegments = m;
+            talker.traceMaterial = AssetDatabase.LoadAssetAtPath<Material>(RadioTraceMaterialPath);
+            EditorUtility.SetDirty(talker);
+            bool complete = talker.speaker != null && talker.body != null && talker.screen != null &&
+                            talker.digits != null && talker.unlitSegments != null && talker.traceMaterial != null;
+            return "radio: " + cfg.radioName + (complete ? " wired\n" : " wired, but a part is missing\n");
         }
     }
 }

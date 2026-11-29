@@ -3,7 +3,8 @@
 // (Source~ builder, Textures, Materials, one prefab placed at the scene root).
 // Run (Editor open, scripts compiled): unity command script run --file "Assets/Models/CrewManual/Source~/BuildCrewManual.cs" --entry BuildCrewManual.Build
 // Pages come from Source~/pages.json through paint_handbook_pages.py (run that first); this writes them into
-// CrewHandbookConfig.asset (the config's tuning values are kept).
+// CrewHandbookConfig.asset (the config's tuning values are kept). When only the pages changed, run
+// --entry BuildCrewManual.BuildPages: it rewrites the page list and leaves the model, materials and prefab alone.
 //
 // Prefab Decor_CrewManual (origin = bottom centre of the book, local +X = spine → fore edge, +Z = top of the cover):
 //   Back_Board, Spine, Page_Block       fixed parts (Page_Block = the right-hand half of the pages)
@@ -131,6 +132,13 @@ public static class BuildCrewManual
         var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Dir}/Textures/{tex}.png");
         m.SetTexture("_BaseMap", t); m.SetTexture("_MainTex", t); m.SetColor("_BaseColor", Color.white); m.SetColor("_Color", Color.white);
         EditorUtility.SetDirty(m); return m;
+    }
+
+    public static string BuildPages()
+    {
+        var config = Config();
+        AssetDatabase.SaveAssets();
+        return config.pages.Length + " pages into " + AssetDatabase.GetAssetPath(config);
     }
 
     public static string Build()

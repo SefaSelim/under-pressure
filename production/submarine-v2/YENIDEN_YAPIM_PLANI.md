@@ -1,0 +1,178 @@
+# SubmarineV2 — jam görünümüne göre baştan yapım planı
+
+Yazıldı: 2026-12-07 21:18 (UTC+3) · mby (Claude Code) · dal `v0.33-mby_submarineRebuild`
+Önceki notlar: `KARARLAR_VE_PLAN_2026-12-08.md` (K1–K8). Bu dosya yalnız plan; bugün hiçbir model, sahne ya da prefab değişmedi.
+
+## 1. Yeni kararlar (2026-12-07 akşamı)
+
+| # | Karar |
+|---|---|
+| K9 | **Baş camı: seçenek A.** Burun, çelik kaburgalı ve cıvatalı, çok parçalı bir cam kubbe olur (`KARARLAR` §2). Tünelli oval pencere kalkar. |
+| K10 | **Jam istasyonları doğrudan taşınır.** Jam'de karşılığı olan her istasyon, benim kutu modelim yerine jam modeliyle gelir. |
+| K11 | **Her şey jam görünümüne göre baştan yapılır.** Denizaltı gövdesinden oda kabuklarına, istasyonlara, modüllere ve en küçük detaya kadar. Ölçü, doku ve modelleme dili jam kabininden (demo) alınır. Şimdiki SubV2 modelleri yalnız ölçü iskeleti olarak kalır: oda boyları, kapak yerleri, yürüme yolları ve istasyon ön alanları. |
+
+## 2. Temel ilke: jam kabini yeni geminin kaynağı
+
+Jam kabini Claude'un scriptleriyle yapılmıştı. Yeni gemi de aynı kaynaktan, aynı yöntemle yapılacak:
+
+- **Kaynak dosya:** `Assets/Models/Gemi/Source~/UnderPressure_Submarine.blend`. Önce bu dosya incelenir; içindeki istasyonlar, gövde parçaları, hortumlar, yazılar ve malzemeler yeni geminin parça kütüphanesi olur.
+- **Malzeme ve doku kütüphanesi:** jam'in 50 `UP_*` malzemesi (`Assets/Models/Gemi/Materials/`) ve 28 dokusu (`Assets/Models/Gemi/Textures/`) yeni geminin ortak kütüphanesi olur. Bunlar arasında `UP_sage`, `UP_hull`, `UP_iron`, `UP_steel`, `UP_brass`, `UP_bakelite`, `UP_rubber`, `UP_rust`, `UP_rustpaint`, `UP_cream`, `UP_olive`, `UP_redHull`, `UP_grime`, `UP_canvas`, `UP_paper`, `UP_oldpaper`, lambalar, LED'ler, camlar ve ekranlar var.
+  - Yeni FBX'ler Unity'de aynı `.mat` dosyalarını kullanır; kopya malzeme açılmaz.
+  - Jam'de olmayan yüzeyler (zemin ızgarası, yalıtım şiltesi, kauçuk paspas, akrilik kubbe vb.) aynı doku tarzında ve `UP_` adıyla eklenir.
+- **Emekliye ayrılanlar:** SubV2'nin bej `MAT_*` kütüphanesi ve `T_Labels_Atlas` düz etiketleri. Yazılar jam'deki gibi gerçek 3D yazı ve kâğıt malzemesiyle yapılır.
+- **Sınır yok:** malzeme sınırı kalktı (K1).
+- **Üçgen:** jam kabini tek odada yaklaşık 60 bin üçgendi. Öneri oda başına 60 bin; son karar senin (§9).
+
+## 3. Kalite kapısı (her parça için, "bitti" demeden önce)
+
+1. **Referans:** jam'deki karşılığı ya da gerçek bir fotoğraf.
+2. **Görünmesi gerekenler:**
+   - Çıplak kutu yok: her kenar pahlı ya da yuvarlatılmış.
+   - Silindirler en az 24 dilim.
+   - Hortum ve kablolar eğri.
+   - Cıvata, perçin, kelepçe ve valf gibi donanım var.
+   - Gerçek yazılar var.
+   - Parça başına doğru malzeme; en az 3 farklı yüzey, kir ve aşınma ile.
+3. **Altın kare:** jam kabininde her istasyon sabit bir kameradan çekilir (aynı ışık, aynı lens). Yeni parça aynı açıdan çekilir ve ikisi yan yana konur. Jam'den kaba görünüyorsa bitmemiştir.
+4. **Ölçüm kuralları sürer:**
+   - Havada parça olmaz.
+   - Yürüme yolu en az 1,4 m.
+   - İstasyon önünde en az 1,2 m boşluk.
+   - Collider'lar basit kutu.
+
+## 4. Aşamalar (sırayla)
+
+### Aşama 0: Envanter ve altın kareler
+- Jam `.blend` Blender'da açılır ve okunur:
+  - koleksiyonlar ve istasyon başına parça, üçgen, malzeme ve ölçü;
+  - modelleme yardımcıları (hortum eğrisi, perçin sırası, yazı);
+  - ışık düzeni.
+- Jam istasyonlarının ve kabin duvarının altın kareleri çekilir: `05_Ekran_Goruntuleri/altin_kareler/`.
+- Envanter tablosu bu klasöre yazılır: `JAM_ENVANTER.md`.
+- Yedek: `SubmarineV2_yedek_jam_oncesi.blend`.
+
+### Aşama 1: Ortak parça kütüphanesi
+Jam dilinde tekrar kullanılacak parçalar Blender'da bir kütüphane koleksiyonunda toplanır. Ya jam'den alınır ya da aynı yöntemle yapılır:
+- **Duvar:** sage boyalı duvar paneli, panel çizgisi, süpürgelik ve tavan bordürü.
+- **Gövde iskeleti:** yuvarlak kaburga çerçevesi (frame).
+- **Boru ve kablo:** boru demeti ve kelepçe, kablo tavası ve askısı.
+- **Kapak:** oval kapak çerçevesi ve kilit çarkı.
+- **Zemin:** zemin plakası ve ızgara.
+- **Küçük donanım:** perçin sırası, cıvata, valf çarkı, manometre, sıcak duvar lambası (kafesli), şalter kutusu, uyarı levhası, Rusça kâğıt ya da bant etiket (K4 metinleriyle).
+
+### Aşama 2: Gövde ve oda kabukları (pruvadan kıça)
+- Ölçüler aynı kalır: 6 oda, kapaklar, yollar (`IC_TASARIM_PLANI.md` ölçüleri). Yalnız görünüş baştan yapılır.
+- **Her oda kabuğu:**
+  - kaburgalar, sage paneller ve süpürgelik;
+  - tavan boru ve kablo demetleri;
+  - zemin plakaları;
+  - jam'deki gibi sıcak pratik lambalar.
+- **Dış gövde:**
+  - 64 dilim;
+  - koyu gri gövde ve `UP_redHull` su hattı altı;
+  - kaynak dikiş çizgileri ve küçük çıkıntılar (bağlantı halkaları, bacalar);
+  - kıç dümen ve pervane jam diliyle yeniden.
+
+### Aşama 3: Baş camı A (K9)
+- **Biçim:** burnun ön yarısı çelik kaburgalı bir kubbe olur.
+  - 6–8 cam panel: orta büyük panel ve yanlarda eğri paneller.
+  - Paneller arasında çelik kaburgalar, cıvatalı flanşlar.
+  - Kubbenin dış kenarında gövdeye oturan kalın çelik bir halka.
+- **Görüş:** dümenci camın yaklaşık 1 m arkasında oturur. Önü, iki yanı ve aşağıyı görür (dipteki kayalar ve balıklar).
+  - Kubbenin üst ve alt sınırı, oturan oyuncunun göz hizasından (yaklaşık 1,2 m) ölçülür.
+- **Cam:** demo sahnesindeki su altı penceresi shader'ı (`Glass_Env_UnderwaterWindow.shader`) kullanılır.
+  - İçerideki yansıma kısılır; Subnautica Cyclops'taki "süt gibi cam" şikâyetinden ders.
+  - Dış yüzde hafif çizik ve kir dokusu olur.
+- **Kaptan odası önü:** kubbe çevresi yeniden düzenlenir. Dümen konsolu kubbenin içine bakar; yanlarda alet panelleri durur.
+- **Kontrol:** iki kamera çekimi, dışarıdan sinematik ve dümenden; jam'deki su altı ortamı açık olur (Aşama 7'deki su önce kurulur).
+
+### Aşama 4: Jam istasyonlarını taşıma (K10)
+Jam modelleri prefab'larda zaten kapalı `Jam_*` kopyası olarak duruyor:
+
+| Jam modeli | Yeni oda | Yerine geçtiği benim modelim |
+|---|---|---|
+| `Jam_Station_Periscope` | 01 Kaptan | periskop |
+| `Jam_Station_Soviet_Listening` | 02 Radar | sonar / dinleme konsolu |
+| `Jam_Morse_Chalk_Chart` | 02 Radar | mors tahtası |
+| `Jam_Oxygen_Station` | 03 Yatakhane | oksijen istasyonu |
+| `Jam_Station_Fuse_Box` | 04 Elektrik | sigorta kutusu |
+| `Jam_Helm_Wire_Cabinet` | 04 Elektrik | kablo dolabı |
+| `Jam_Torpedo_Fire_Button` | 05 Torpido | ateş düğmesi |
+| `Jam_Helm_Torpedo_Joystick` | 05 Torpido | torpido kolu |
+| Ekip düğmeleri, ses çarkları, çıkış çarkı (jam kabininden) | 03 Yatakhane (menü odası, K3) | yok (yeni) |
+
+Her istasyon için:
+1. Jam kopyası açılır.
+2. Benim kutu modelim Blender'da silinir ve oda FBX'i yeniden verilir.
+3. Jam modeli duvara ya da zemine oturtulur: ölçü ve yön, ön alan 1,2 m.
+4. Parça isimleri korunur, böylece jam kodu parçaları hemen bulur. Kod bağlama (script, etkileşim) bu işin konusu değil; takımın işi.
+5. Yeni odanın duvar ve kablolarıyla birleştirilir: arkasından duvara giden hortum ve kablo, montaj braketi.
+6. Altın kare: jam'deki hâliyle yan yana çekilir.
+
+Not: jam modeli yeni odaya sığmazsa ölçeklenmez. Oda düzeni oynatılır ya da sorun sana sorulur.
+
+### Aşama 5: Jam'de olmayan istasyonlar (oda oda, pruvadan kıça)
+Her biri referans fotoğrafla başlar ve §3 kapısından geçer.
+- **01 Kaptan:**
+  - Dümen: direksiyon biçimli yoke, kolon üstünde (K2). Bir ya da iki koltuk senin kararın (§9).
+  - Harita masası, otopilot, derinlik ve rota göstergeleri.
+- **02 Radar:** radar ekranı konsolu, konuşma borusu ağızları.
+- **03 Yatakhane:**
+  - ranzalar, dolaplar, masa;
+  - menü düğme panosu (jam düğmeleri buraya, K3).
+- **04 Elektrik:** arıza panosu, bıçaklı şalterler, kablo makarası, ana dağıtım panosu.
+- **05 Torpido:** torpido tüpleri, kapakları, yükleme rafı ve vinç, mayın işaretleme.
+- **06 Motor-Akü:** dizel motor, akü sıraları, yakıt hattı, fanlar, kıç pompa.
+
+### Aşama 6: Dekor ve yazılar
+- İç tasarım 2. geçişindeki 61 öğe jam diliyle yeniden yapılır; yerleri `IC_TASARIM_PLANI.md`'den alınır.
+- Yazılar daha dolu (K4): seyir defteri sayfaları, emir kâğıtları, afişler, Rusça notlar. Hepsi gerçek 3D yazı ya da kâğıt dokusu olur.
+- K5 listesi "ileride" olarak `PROGRESS_TREE.md`'ye yazılır: yangın söndürücü, sızıntı kiti, gürültü kadranları, yanan savaş fenerleri.
+
+### Aşama 7: Su ve ortam (K7) ile son bakış
+- Test sahnesine SampleScene'deki su altı ortamı kurulur:
+  - `M_Env_UnderwaterSky`;
+  - `Env_UnderwaterWorld.prefab`;
+  - `Env_Underwater_Volume`;
+  - deniz karı;
+  - cam shader'ı.
+- Jam sahnesine dokunulmaz.
+- Bu adım teknik olarak Aşama 3'ten önce yapılır, çünkü kubbe suyla denenir.
+- Son bakış: her odadan 4 göz hizası görüntüsü, kubbeden sinematik çekim, kapsül yürüyüşü.
+
+## 5. İş sırası ve takvim tahmini
+
+1. Aşama 0 (envanter, altın kareler) ve Aşama 7'nin su kısmı (yarım gün).
+2. Aşama 1: kütüphane (1 gün).
+3. Aşama 4: jam istasyonları (yarım–1 gün). En hızlı görünür kazanç bu; ilk onayını burada alırım.
+4. Aşama 2: gövde ve kabuklar. Önce bir oda, Yatakhane (oksijen ve menü), sende onay; sonra öteki 5 oda (2–3 gün).
+5. Aşama 3: baş kubbesi (1 gün).
+6. Aşama 5: yeni istasyonlar, oda oda, her biri onaylı (4–6 gün).
+7. Aşama 6: dekor ve yazılar (2 gün).
+
+Her oda bitince WORKLOG, `PROGRESS_TREE.md` durumu ve ekran görüntüleri; her onaydan sonra commit.
+
+## 6. Dosyalar
+
+- **Blender (git dışı):** `C:\Users\Mbyaman\Documents\Blender\project silent\02_Blender_Kaynak\`
+  - Yeni script'ler: `scripts/jam_lib.py` (kütüphane), `scripts/bow_dome.py` (kubbe), mevcut `build_rooms.py` ve `dressing.py` yeniden yazılır.
+  - `bow.py` emekli.
+- **Unity:** `Assets/Models/SubmarineV2/` FBX'ler aynı adlarla yeniden verilir; malzemeler `Assets/Models/Gemi/Materials/` üzerinden paylaşılır.
+- **Prefab'lar:** `PF_SubV2_*` yerinde yeniden kurulur.
+- **Dokunulmayanlar:** jam modeli ve prefab'ı (`Assets/Models/Gemi/`) ile jam sahnesi. Yalnız okunur ve kopyalanır.
+
+## 7. Riskler
+
+- **Paylaşılan malzemeler:** jam `UP_*` malzemelerini paylaşmak, birinde yapılan değişikliğin jam sahnesini de değiştirmesi demek. Kural: paylaşılan `UP_*` malzemeler değiştirilmez. Farklı bir ton gerekirse `UP_` adıyla yeni malzeme açılır.
+- **Jam ölçüleri:** jam istasyonları tek kabine göre ölçülmüştü; yeni odalarda duvar eğrisine uymayabilirler. Çözüm: istasyon arkasına montaj çerçevesi konur; istasyonun kendisi değiştirilmez.
+- **Kod bağlama:** jam kodunun parça isimleri SubV2 prefab'larında çalışır mı denenmedi. Bu takımın işi; parça isimleri korunarak kolaylaştırılır.
+
+## 8. Değişmeyenler
+
+Oda boyları ve sırası, kapak ölçüleri, 4 oyuncu ölçüleri, 1985 ABD gemisi ve Sovyet mürettebat hikâyesi, PS1 havası (post efektler, ışık, palet).
+
+## 9. Başlamadan senden beklenen kararlar
+
+1. **Üçgen bütçesi:** oda başına 60 bin (jam kabini kadar) olsun mu?
+2. **Dümen:** bir koltuk mu, iki koltuk mu (dümenci ve derinlik dümencisi)?
+3. **Kubbe cam bölmesi:** 6 panel mi, 8 panel mi? Ben 8 öneriyorum: daha 1985 ve daha güçlü görünür. İstersen ilk denemede iki türü de çekerim.

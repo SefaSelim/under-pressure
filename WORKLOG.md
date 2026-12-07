@@ -2368,3 +2368,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - New `production/submarine-v2/KARARLAR_VE_PLAN_2026-12-08.md`: the user's decisions K1–K8 (material cap removed, helm like a real sub / wheel-like, crew buttons and volume wheels to the Yatakhane as the menu room, richer invented texts, later props list, new bow glass, water in the test scene, detail level must match the jam cabin), glass research (Johnson Sea Link acrylic sphere, Deep Diver ports, Subnautica Cyclops dome; options A/B/C), helm research (1980s US yoke), why the new models look boxy and the fix plan, what to bring over from SampleScene for water, tomorrow's order.
 - No model, scene, prefab, ProjectSettings or rule file changed. The `AGENTS.md` material cap is removed tomorrow (K1).
 - Status: committed
+
+## 2026-12-07 21:18 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — Rebuild plan: bow glass A, jam stations moved over, everything to the jam look (notes only)
+- **Asked (user):** "A seçeneği olsun. jamdeki istasyonları direkt olarak taşı yeni oyuna ve denizaltı modelinden tutup istasyon modüller ve detaylara kadar her şeyi demodaki görünüme texture'a ve modellere göre uyarlayarak baştan yapma planı çıkart."
+- Helpers: none called; a planning note written directly (user preference: ideas and plans from Claude directly).
+- New `production/submarine-v2/YENIDEN_YAPIM_PLANI.md`: decisions K9 (bow glass option A, framed multi-panel dome), K10 (jam stations replace my models: periscope, listening console, morse board, oxygen, fuse box, wire cabinet, torpedo button and joystick; crew buttons and volume wheels to the Yatakhane), K11 (hull, rooms, stations and details rebuilt from the jam cabin source `Assets/Models/Gemi/Source~/UnderPressure_Submarine.blend` and its shared `UP_*` materials and textures); quality gate with side-by-side "golden shots"; stages 0–7 with order, files, risks and the open questions (tris per room, helm seats, dome panels).
+- `KARARLAR_VE_PLAN_2026-12-08.md`: one line at the top pointing to the new plan.
+- No model, scene, prefab, ProjectSettings or rule file changed.
+- Status: committed

@@ -1,6 +1,7 @@
 # SubmarineV2 — kullanıcı kararları, araştırma ve yarının planı
 
 Yazıldı: 2026-12-07 19:30 (UTC+3) · mby (Claude Code) · dal `v0.33-mby_submarineRebuild`
+**Güncelleme 2026-12-07 21:18:** baş camı A seçildi, jam istasyonları doğrudan taşınacak ve her şey jam görünümüne göre baştan yapılacak (K9–K11). Güncel plan: `YENIDEN_YAPIM_PLANI.md`; §4 ve §7 onunla değişti.
 Bu dosya yalnız not ve plan. Bugün hiçbir model, sahne ya da kural değişmedi; iş 2026-12-08'de buradan devam eder.
 
 ## 1. Kullanıcı kararları (2026-12-07 akşamı)

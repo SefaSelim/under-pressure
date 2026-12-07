@@ -23,14 +23,14 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 
 | # | Oda | Oda modeli | İstasyonlar (sunumdaki numara) | Mekanik durumu |
 |---|---|---|---|---|
-| 1 | Kaptan | 🟩 1. geçiş | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
-| 2 | Radar | 🟩 1. geçiş | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
-| 3 | Yatakhane | 🟩 1. geçiş | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
-| 4 | Elektrik | 🟩 1. geçiş | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
-| 5 | Torpido | 🟩 1. geçiş | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
-| 6 | Motor · Akü | 🟩 1. geçiş | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
+| 1 | Kaptan | 🟩 2. geçiş (iç tasarım) | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
+| 2 | Radar | 🟩 2. geçiş (iç tasarım) | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
+| 3 | Yatakhane | 🟩 2. geçiş (iç tasarım) | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
+| 4 | Elektrik | 🟩 2. geçiş (iç tasarım) | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
+| 5 | Torpido | 🟩 2. geçiş (iç tasarım) | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
+| 6 | Motor · Akü | 🟩 2. geçiş (iç tasarım) | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
 
-Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon modelleri oda prefab'larında kapalı `Jam_*` kopya olarak duruyor; kodlarının bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
+Odaların 2. geçişi (iç tasarım, 2026-12-07): her odaya dekor eklendi (`production/submarine-v2/IC_TASARIM_PLANI.md`, 61 öğe; ekip eşyaları, Rusça notlu ABD kâğıtları, boru künyeleri), mekanik yok. Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon modelleri oda prefab'larında kapalı `Jam_*` kopya olarak duruyor; kodlarının bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — ⬜, odası beklenmez.
 

@@ -2376,3 +2376,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `KARARLAR_VE_PLAN_2026-12-08.md`: one line at the top pointing to the new plan.
 - No model, scene, prefab, ProjectSettings or rule file changed.
 - Status: committed
+
+## 2026-12-07 21:40 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — Rebuild plan timeline shortened (notes only)
+- **Asked (user):** the 2-week / 5–6-day estimate is far too long; the jam demo was made in 35 hours, designs in at most ~8 hours.
+- `production/submarine-v2/YENIDEN_YAPIM_PLANI.md` §5: timeline now ~8–10 hours of work (1–2 sessions), approvals as short looks between steps; order unchanged, except the jam stations come right after the inventory.
+- No model, scene, prefab, ProjectSettings or rule file changed.
+- Status: committed

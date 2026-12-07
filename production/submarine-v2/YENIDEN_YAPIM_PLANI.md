@@ -140,15 +140,16 @@ Her biri referans fotoğrafla başlar ve §3 kapısından geçer.
 - Bu adım teknik olarak Aşama 3'ten önce yapılır, çünkü kubbe suyla denenir.
 - Son bakış: her odadan 4 göz hizası görüntüsü, kubbeden sinematik çekim, kapsül yürüyüşü.
 
-## 5. İş sırası ve takvim tahmini
+## 5. İş sırası ve süre (kullanıcı düzeltmesi 2026-12-07 21:40: jam demosu 35 saatte, tasarımlar en fazla ~8 saatte yapıldı)
 
-1. Aşama 0 (envanter, altın kareler) ve Aşama 7'nin su kısmı (yarım gün).
-2. Aşama 1: kütüphane (1 gün).
-3. Aşama 4: jam istasyonları (yarım–1 gün). En hızlı görünür kazanç bu; ilk onayını burada alırım.
-4. Aşama 2: gövde ve kabuklar. Önce bir oda, Yatakhane (oksijen ve menü), sende onay; sonra öteki 5 oda (2–3 gün).
-5. Aşama 3: baş kubbesi (1 gün).
-6. Aşama 5: yeni istasyonlar, oda oda, her biri onaylı (4–6 gün).
-7. Aşama 6: dekor ve yazılar (2 gün).
+Hedef: hepsi yaklaşık **8–10 saatlik tek bir çalışma** (1–2 oturum). Onaylar araya kısa bakış olarak girer, iş beklemez.
+
+1. Aşama 0 ve su: envanter, altın kareler, su (~1 saat).
+2. Aşama 4: jam istasyonlarını taşıma (~1 saat). İlk görünür sonuç; kısa bakış.
+3. Aşama 1 ve 2: kütüphane, gövde ve 6 oda kabuğu (~2–3 saat). Jam parçaları ve malzemeleri yeniden kullanılır, sıfırdan çizilmez.
+4. Aşama 3: baş kubbesi (~1 saat).
+5. Aşama 5: jam'de olmayan istasyonlar (~2–3 saat).
+6. Aşama 6: dekor ve yazılar (~1 saat).
 
 Her oda bitince WORKLOG, `PROGRESS_TREE.md` durumu ve ekran görüntüleri; her onaydan sonra commit.
 

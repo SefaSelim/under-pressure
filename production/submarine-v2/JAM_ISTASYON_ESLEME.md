@@ -5,7 +5,30 @@ Tarih: 2026-12-07 · Yazan: mby (Claude Code) · Dal: `v0.33-mby_submarineRebuil
 Kullanıcı isteği: "Jam istasyonlarını da taşı." Bu not, taşımanın neden şu an doğrudan kopyalama ile yapılmadığını
 ve programcının neyi nereye bağlayacağını söyler.
 
-## Neden doğrudan kopyalanmadı
+## Ne taşındı (2026-12-07 08:17)
+
+Jam istasyonlarının **modelleri** yeni oda prefab'larına `Jam_<isim>` adıyla, **kapalı** (inactive) başvuru kopyası
+olarak kondu: yalnız görseller (script ve collider'lar çıkarıldı), parça isimleri ve pivotlar jam'deki gibi, yeni
+istasyonun yerine ve yönüne çevrilmiş. Açılırsa yeni modelle üst üste biner; şu an görünen yeni model.
+
+| Kopya | Oda prefab'ı | Yeni istasyon |
+|---|---|---|
+| `Jam_Station_Periscope` | `PF_SubV2_Room01_Kaptan` | `ST_Periscope` |
+| `Jam_Station_Soviet_Listening` | `PF_SubV2_Room02_Radar` | `ST06_Radar` |
+| `Jam_Morse_Chalk_Chart` | `PF_SubV2_Room02_Radar` | `PR02_MorseBoard` (kopyanın sınırı 7,2 m çıktı: içinde uzak bir parça var, bakılmalı) |
+| `Jam_Oxygen_Station` | `PF_SubV2_Room03_Yatakhane` | `ST08_Oxygen` |
+| `Jam_Station_Fuse_Box` | `PF_SubV2_Room04_Elektrik` | `ST11_FuseBox` |
+| `Jam_Helm_Wire_Cabinet` | `PF_SubV2_Room04_Elektrik` | `ST12_HelmWires` |
+| `Jam_Helm_Torpedo_Joystick` | `PF_SubV2_Room05_Torpido` | `ST14_Joystick` |
+| `Jam_Torpedo_Fire_Button` | `PF_SubV2_Room05_Torpido` | `ST13_Aim` |
+
+Yeniden üretmek: `02_Blender_Kaynak/scripts/unity/SubV2_JamStations.cs` (jam prefab'ı ve `SampleScene` yalnız okunur,
+kaydedilmez). `SubV2_Prefabs.cs` bu kopyalara dokunmaz.
+
+Programcı için seçim: ya jam kopyası açılıp yeni model parçası kapatılır (jam kodu isimleri hemen bulur), ya da yeni
+model kalır ve eksik pivotlar 2. geçişte jam adlarıyla modele eklenir (aşağıdaki tablo).
+
+## Kodun neden kopyalanmadığı
 
 - Jam istasyonları ayrı prefab değil. Her biri `SampleScene`'de bir ağ nesnesi (Mirror `NetworkBehaviour` +
   `NetworkIdentity`); görselleri jam denizaltısının FBX'inin (`UnderPressure_Submarine`) içindeki parçalar.

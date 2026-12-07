@@ -17,7 +17,7 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 | Odalar arası oval kapaklar (5 adet) | 🟩 1. geçiş | mby | 1,3 × 2,0 m, eşik 0,08 m, hep açık (kapak kanadı iskelede açık durur) |
 | Dış gövde (sinematik, menü, dış kamera) | 🟩 1. geçiş | mby | ön cam, kule, pervane, dümenler, SSN-417 |
 | Konuşma boruları ağı (tüm odalar) | 🟩 1. geçiş | mby | kaptan odasında 5 ağızlı pano, her odada bir ağız; borular duvara girer (tavan hattı ayrıca yok) |
-| Ortak malzeme kütüphanesi (PS1) | 🟩 | mby | 25 malzeme (cam dahil), 512 px, etiket ve gövde 1024 px, nokta filtre; `Assets/Models/SubmarineV2/Materials/` |
+| Ortak malzeme kütüphanesi (PS1) | 🟩 | mby | 25 malzeme (kural ~24: kullanıcı kararı), 512 px; dış gövde 1024 px; etiket + dekor atlası 1024 × 2048 (kural 1024: kullanıcı kararı); nokta filtre; `Assets/Models/SubmarineV2/Materials/` |
 
 ## 1–6. Odalar (baştan kıça, tasarım sırası da bu)
 
@@ -30,7 +30,7 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 | 5 | Torpido | 🟩 1. geçiş | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
 | 6 | Motor · Akü | 🟩 1. geçiş | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
 
-Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyonlarının yeni odalara bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
+Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon modelleri oda prefab'larında kapalı `Jam_*` kopya olarak duruyor; kodlarının bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — ⬜, odası beklenmez.
 

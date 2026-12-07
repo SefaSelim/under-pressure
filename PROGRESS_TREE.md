@@ -30,7 +30,7 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 | 5 | Torpido | 🟩 1. geçiş | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
 | 6 | Motor · Akü | 🟩 1. geçiş | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
 
-Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon prefab'larının yeni odalara taşınması ⬜.
+Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyonlarının yeni odalara bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — ⬜, odası beklenmez.
 

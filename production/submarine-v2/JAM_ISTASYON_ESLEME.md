@@ -1,0 +1,41 @@
+# Jam istasyonları → yeni denizaltı (SubmarineV2) eşleme notu
+
+Tarih: 2026-12-07 · Yazan: mby (Claude Code) · Dal: `v0.33-mby_submarineRebuild`
+
+Kullanıcı isteği: "Jam istasyonlarını da taşı." Bu not, taşımanın neden şu an doğrudan kopyalama ile yapılmadığını
+ve programcının neyi nereye bağlayacağını söyler.
+
+## Neden doğrudan kopyalanmadı
+
+- Jam istasyonları ayrı prefab değil. Her biri `SampleScene`'de bir ağ nesnesi (Mirror `NetworkBehaviour` +
+  `NetworkIdentity`); görselleri jam denizaltısının FBX'inin (`UnderPressure_Submarine`) içindeki parçalar.
+- Kod bu parçaları **isimle** bulur (aşağıdaki tablo) ve `GameFlow`, `MandatoryEventDirector`, `PowerFuseStation`
+  gibi sahne nesnelerine bağlıdır. Test sahnesine kopyalansa ağ yöneticisi ve oyun akışı olmadan çalışmaz, referanslar kırılır.
+- Jam sahnesi ve jam kodu bu dalda değiştirilmedi (`git status` temiz).
+
+## Eşleme
+
+Yeni odalarda her istasyonun bir kökü var (`ST..` boş nesne, ön yüzü oyuncuya bakar). Kurulum araçları
+(`Assets/Scripts/Editor/*Setup.cs`) şu an jam kökünü arıyor; yeni köke yönlendirilmeleri ve aşağıdaki pivot
+isimlerinin yeni modelde bulunması gerekiyor.
+
+| Jam istasyonu (kod) | Jam kökü / aranan parçalar | Yeni oda · yeni kök | Yeni modelde olan | Eksik (2. geçişte modele eklenecek) |
+|---|---|---|---|---|
+| Dümen (`SubmarineDrive`, `HelmWheel`) | `Helm_Bakelite_Wheel_Rim`, hız/burun kolları | 1 Kaptan · `ST01_Helm` | yoke, `SpeedLever`, `BowLever`, pusula, kadranlar | jam çark yerine yoke kararı kullanıcıda; pivotlar (`*_Pivot`) |
+| Periskop (`PeriscopeStation`) | `Station_Periscope` | 1 Kaptan · `ST_Periscope` | tüp, kafa, göz merceği, iki tutamak | dönme pivotu |
+| Radyo + sonar (`RadioSonarStation`, `RadioStationParts`) | `Station_Soviet_Listening`; `Radio_Knob_Left/Right_Pivot`, `Radio_Dir_North/East/South/West_Pivot`, `Keyboard_Key_*`, `Keyboard_Key_Enter/Backspace_Pivot`, `Screen_Radio_Display`, `Screen_Sonar_Code`, `Screen_Sonar_Input`, `Radio_Lock_Lamp_Lens` | 2 Radar · `ST06_Radar` (frekans + Mors) ve `ST07_Sonar` | iki frekans düğmesi, 4 yön tuşu, klavye (atlas), ekran, lambalar | ayrı tuş nesneleri ve pivotları, üç ayrı ekran yüzeyi, kilit lambası |
+| Mors tebeşir tahtası | `Morse_Chalk_Chart`, `Chalk_Group_*` | 2 Radar · `PR02_MorseBoard` | çerçeve, kara tahta, tebeşirlik | tebeşir yazısı (doku) |
+| Oksijen (`OxygenStation`) | `Oxygen_Station`, `Oxygen_Release_A/B_Pivot` | 3 Yatakhane · `ST08_Oxygen` | 2 tüp, 2 pompa kolu (`PumpArm±1`, `PumpGrip±1`), kadran, lambalar | pompa pivotları `Oxygen_Release_A/B_Pivot` adıyla |
+| Sigorta kutusu (`PowerFuseStation`) | `Station_Fuse_Box`, `Fuse_Door_Pivot`, 5 lamba | 4 Elektrik · `ST11_FuseBox` | kutu, açık kapak (`Lid`), şalter atlası, lamba şeridi | kapak pivotu, 5 ayrı sigorta nesnesi |
+| Dümen kabloları (`WireCabinetStation`) | `Helm_Wire_Cabinet`, 4 LED, soketler, kablolar | 4 Elektrik · `ST12_HelmWires` | kutu, 4 soket, 4 renkli kablo, lambalar | soket/kablo uçları için pivot ve isimler |
+| Karşı torpido (`TorpedoStation`, `TorpedoJoystick`) | `Helm_Torpedo_Joystick`, `Torpedo_Joystick_Base/Grip`, `Torpedo_Fire_Button` (`Fire_Button_Cap/Fire_Button_Cap_Body`) | 5 Torpido · `ST14_Joystick` (joystick) ve `ST13_Aim` (ateş düğmesi) | joystick tabanı, çubuk, kırmızı topuz; ateş düğmesi + bilezik | jam isimleriyle pivotlar |
+| Ekip düğmeleri, ses ayar çarkları, çıkış çarkı | `Crew_Button*`, `Volume_Wheel_*`, `Exit_Handwheel`, `Aft_Hatch_Handwheel_Pivot` | henüz yeri yok | — | kullanıcı kararı: yeni gemide nerede duracakları |
+
+Yeni sistemler (jam'de yok, mekaniği ⬜): 2 harita masası, 3 arıza panosu, 4 otopilot, 5 konuşma boruları, 7 mayın
+işaretleme, 9 fanlar, 13 yeni torpido yükleme, 15 yakıt hattı, 16 akü, 17 dizel. Modelleri yerinde (1. geçiş).
+
+## Sıradaki adım önerisi
+
+1. Programcı (oda sahibi) yeni odanın prefab'ını açar, jam `*Setup.cs` aracını yeni köke yönlendirir.
+2. Eksik sütunundaki pivotlar ve isimler o oda için `PROGRESS_TREE.md` › *3D İSTEKLERİ*'ne yazılır; tasarımcı modelde
+   pivotu jam adıyla verir, böylece kod değişmeden bağlanır.

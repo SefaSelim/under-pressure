@@ -2315,3 +2315,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `Assets/Models/SubmarineV2/Materials/*.mat`: Unity filled `_MainTex` from `_BaseMap` on reimport (no visual change).
 - `CURRENT_STATE.md`: new SubmarineV2 section.
 - Status: committed
+
+## 2026-12-07 08:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — Jam stations → new rooms: mapping note instead of a copy
+- **Asked (user, earlier):** "Jam istasyonlarını da taşı."
+- Read-only inventory (project index + the `*Setup.cs` tools): the jam stations are scene network objects in `SampleScene` whose visuals are parts of the jam submarine FBX, found by name; copying them into the test scene without the network manager and game flow would only give broken references, and wiring them is gameplay code. Not copied.
+- New `production/submarine-v2/JAM_ISTASYON_ESLEME.md` (Turkish): each jam station, the part names its code looks for, its new room and station root, what the new model already has and which pivots the next model pass must add (named like the jam ones so the setup tools only need a new root).
+- `PROGRESS_TREE.md`: the line about moving jam stations points to the note.
+- No scene, prefab, script or ProjectSettings change; `SampleScene` and jam scripts untouched.
+- Status: committed

@@ -2362,3 +2362,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checked: Game view from outside and from the helm (`05_Ekran_Goruntuleri/2026-12-07_burun/`); hull open edges only at the tunnel back behind the glass and the tail end (as before).
 - Open for the user: the tunnel mouth is open to the sea (no outer glass or grille); the test scene has no water, so the window shows sky.
 - Status: committed
+
+## 2026-12-07 19:30 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — Decisions, bow glass research and tomorrow's plan (notes only)
+- **Asked (user):** research the bow glass (Subnautica submarines as reference; the tunnel window is bad for cinematics and driving), write down their decisions in an md file, answer their questions; no work today.
+- New `production/submarine-v2/KARARLAR_VE_PLAN_2026-12-08.md`: the user's decisions K1–K8 (material cap removed, helm like a real sub / wheel-like, crew buttons and volume wheels to the Yatakhane as the menu room, richer invented texts, later props list, new bow glass, water in the test scene, detail level must match the jam cabin), glass research (Johnson Sea Link acrylic sphere, Deep Diver ports, Subnautica Cyclops dome; options A/B/C), helm research (1980s US yoke), why the new models look boxy and the fix plan, what to bring over from SampleScene for water, tomorrow's order.
+- No model, scene, prefab, ProjectSettings or rule file changed. The `AGENTS.md` material cap is removed tomorrow (K1).
+- Status: committed

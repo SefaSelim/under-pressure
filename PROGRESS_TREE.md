@@ -13,22 +13,24 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 
 | Parça | Durum | Sahip | Not |
 |---|---|---|---|
-| Basınç gövdesi, zemin, tavan, kaburgalar | 🟫 | mby | tek kat, iç çap ~5 m, zemin ~4 m |
-| Odalar arası oval kapaklar (5 adet) | 🟫 | mby | 1,3 × 2,0 m, eşik ≤0,1 m, hep açık |
-| Dış gövde (sinematik, menü, dış kamera) | ⬜ | mby | ön cam, kule, pervane, dümenler |
-| Konuşma boruları ağı (tüm odalar) | ⬜ | mby | kaptan odasından her odaya ayrı boru |
-| Ortak malzeme kütüphanesi (PS1) | ⬜ | mby | ≤24 malzeme, 256–512 px |
+| Basınç gövdesi, zemin, tavan, kaburgalar | 🟩 1. geçiş | mby | tek kat, iç çap ~5 m, zemin ~4 m; borular, kablo kanalı, kafesli lambalar, EN tabela + RU etiket |
+| Odalar arası oval kapaklar (5 adet) | 🟩 1. geçiş | mby | 1,3 × 2,0 m, eşik 0,08 m, hep açık (kapak kanadı iskelede açık durur) |
+| Dış gövde (sinematik, menü, dış kamera) | 🟩 1. geçiş | mby | ön cam, kule, pervane, dümenler, SSN-417 |
+| Konuşma boruları ağı (tüm odalar) | 🟩 1. geçiş | mby | kaptan odasında 5 ağızlı pano, her odada bir ağız; borular duvara girer (tavan hattı ayrıca yok) |
+| Ortak malzeme kütüphanesi (PS1) | 🟩 | mby | 25 malzeme (cam dahil), 512 px, etiket ve gövde 1024 px, nokta filtre; `Assets/Models/SubmarineV2/Materials/` |
 
 ## 1–6. Odalar (baştan kıça, tasarım sırası da bu)
 
 | # | Oda | Oda modeli | İstasyonlar (sunumdaki numara) | Mekanik durumu |
 |---|---|---|---|---|
-| 1 | Kaptan | 🟫 | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
-| 2 | Radar | 🟫 | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
-| 3 | Yatakhane | 🟫 | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
-| 4 | Elektrik | 🟫 | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
-| 5 | Torpido | 🟫 | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
-| 6 | Motor · Akü | 🟫 | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
+| 1 | Kaptan | 🟩 1. geçiş | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
+| 2 | Radar | 🟩 1. geçiş | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
+| 3 | Yatakhane | 🟩 1. geçiş | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
+| 4 | Elektrik | 🟩 1. geçiş | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
+| 5 | Torpido | 🟩 1. geçiş | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
+| 6 | Motor · Akü | 🟩 1. geçiş | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
+
+Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon prefab'larının yeni odalara taşınması ⬜.
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — ⬜, odası beklenmez.
 

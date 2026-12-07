@@ -4,8 +4,30 @@
     {
       "name": "jam-sunum",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8417", "--bind", "127.0.0.1", "--directory", "production/jam-sunum"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8417",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "production/jam-sunum"
+      ],
       "port": 8417
+    },
+    {
+      "name": "steam-scope",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8418",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "production"
+      ],
+      "port": 8418
     }
   ]
 }

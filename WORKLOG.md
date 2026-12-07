@@ -2045,3 +2045,233 @@ Every change to this project goes here — from people and from AI tools. Git sh
 ### 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pictures and write-up
 - Added `Docs/Optimization/WINDOW_CULLING.md` (method, switch-off cases, multiplayer, numbers, in Turkish) and pictures: `window_culling_topdown.png` (A off / B on from the bunks at the same moment, C helm, D periscope; yellow lines = portal edges), `window_culling_cabin_same.png` (cabin view on / off), `top_a_off.png`, `top_b_bunks.png`, `top_c_helm.png`, `top_d_periscope.png`. Rendered in Play Mode by a temporary orthographic camera 150 m above the boat for one frame (fog off, no post-processing, a temporary light), all restored afterwards. Second Play Mode run: 0 console errors. No code, scene or settings change.
 - Status: committed
+## 2026-11-29 — Jam sunumu: yeni sayfalar ve oyundan kayıtlar (uncommitted)
+- Tool: Claude Code (Mahmut Berk Yaman). Helpers: `unity-editor-mcp` skill (Unity CLI drove the open Editor in Play Mode: captures only).
+- `production/jam-sunum/index.html`: 24 açılım. Stüdyo logosu iğneli; "Geliştirici Mürettebat"; intro metninden Rusça kaldırıldı; intro `media/intro.mp4` (1080p, 15 MB, kaynağı `mp4/intro.mp4` repoya eklenmez) ve önizleme karesi; video oynarken tiyatro tam ekrana alınır. Yeni: GÖRSEL DİL (PS1 · RETRO) + renk paleti (oyundaki dokuların ortalama RGB'si ↔ yaklaşık dönem tonları), ÇALINTI BİR TEKNE (dolap, ranza, telsiz duvarı), FREKANS, AMBİYANS/KIRMIZI ALARM, SİGORTA, DÜMEN, YOL BULMA, EL KİTABI, İKİ SON (eski üç son yerine), ANA MENÜ ve KABİN ARAYÜZÜ (UI/UX), PERFORMANS başlığı (boş, Sefa), eğlence listesi, GELİŞTİRMEYE MÜSAİTLİK (6 örnek), "Oyundan küçük bir kesit"; arka kapağa işlenmiş Solark logosu.
+- New media: coop_kabin/tarif/oksijen/torpido.jpg (finalin yedek denizaltıcı modelleriyle sahnelendi), ic_dolap/ranza/duvar.jpg, torpido_imha.webp, ambiyans_alarm/isabet.webp, son_iyi.webp, ui_ana_menu.webp, ui_ayarlar.jpg, ui_oyun_ici.jpg, ui_ekip.jpg (arkadaş adı bulanık), elkitabi_01/05/09.webp, logo_solark_alpha.png, handbook GIF kopyaları.
+- Capture tools (not in Assets): `production/jam-sunum/unity/SunumCapture.cs`, `make_clip.py`. Play Mode state only; no scene, prefab or ProjectSettings saved.
+- Not done: `son_kotu` (kötü son kaydı) still a placeholder; easter egg work dropped by the user.
+
+## 2026-11-29 — Jam sunumu: kötü son, denizaltı düzeltmesi (uncommitted)
+- Tool: Claude Code (Mahmut Berk Yaman). Unity CLI Play Mode capture only; Play Mode stopped afterwards; nothing saved.
+- `production/jam-sunum/media/son_kotu.webp` (kötü son "Sessizlik" filmi, 350 kare) eklendi ve İKİ SON sayfasına bağlandı.
+- `production/jam-sunum/index.html`: "tekne" geçen yerler "denizaltı" oldu (ÇALINTI DENİZALTI başlığı, sonlar, notlar, geliştirme listesi; "sürtünen gövde inler"). Var olan görseller artık doğrudan dosya yoluyla bağlı (uzantı tahmini yok); iç mekân sayfasında alt kare yukarı alındı. Easter egg işi kullanıcı isteğiyle iptal.
+
+## 2026-11-29 — Jam sunumu: kullanıcı geri bildirimi düzeltmeleri (sunum yayında)
+- `production/jam-sunum/index.html`: palet sayfası ve iç mekân kareleri alt banda taşmıyor; çerçeve etiketleri resmin üstüne alındı (GIF altyazılarını örtmüyor); "KONTROL İKİ KİŞİDE" metni kullanıcının cümlesiyle değişti; ŞİFREYİ ÇÖZ'e tebeşir mors tablosu (A–Z, Caveat Brush, `media/CaveatBrush.ttf`, OFL); SİGORTA'ya kapak notu (Yeşil = Z, Mavi = S, Turuncu = A, Mor = F); YOL BULMA "birçok rota, iç güdü"; el kitabı tek büyük sayfa.
+- `media/ambiyans_kesinti.webp` (yeni, Unity Play Mode kaydı: elektrik kesilir, doğru sigorta inince ışıklar geri gelir; eğitim atlandı); eski isabet klibi yerine.
+- Yayın: `mbyaman/project-silent` main'e commit c849196 (kullanıcının noreply adresiyle, AI imzası yok).
+
+## 2026-11-29 — Jam sunumu: görseller fareyle büyür (sunum yayında)
+- `production/jam-sunum/index.html`: sayfadaki görsel ve GIFlerin üstüne fare gelince (0,18 sn gecikmeyle) ekranın ~%90ına büyüyen bir katman açılır, fare çıkınca, tıklayınca ya da bir tuşa basınca kapanır; tıklama yine sayfa çevirir. Yayın: `mbyaman/project-silent` main.
+
+## 2026-11-29 — Jam sunumu: büyütme ve hizalama (sunum yayında)
+- `production/jam-sunum/index.html`: fareyle büyütme artık küçük GIFleri de ekrana sığan en büyük boya çıkarır (%94 genişlik / %90 yükseklik); çerçeve etiketleri tek satır; iki resimli sayfalar biraz aşağı ve daha dar (üst banda ve alt banda değmez); "TORPİDO VURULUR" etiketi. `media/ambiyans_kesinti.webp` üstteki Steam satırı kırpılarak yeniden üretildi. Yayın: `mbyaman/project-silent` main.
+
+## 2026-11-29 — Jam sunumu: mekanik kayıtları yüksek çözünürlükte (sunum yayında)
+- New: `production/jam-sunum/unity/CaptureHandbookHD.cs` (Source~/CaptureHandbook.cs kopyası, 1280x800, Temp/handbook_hd) ve `make_handbook_hd.py` (aynı altyazı/halka kaplaması, 960x600 WebP). Oyunun el kitabı GIFleri değişmedi.
+- Unity Play Mode (eğitim atlandı, hiçbir şey kaydedilmedi): 11 çekim yeniden kaydedildi. `media/hd_{oksijen,frekans,mors,torpido,sigorta,kablo,pusula,periskop,derinlik,telsiz,kamara}.webp` sunumda eski 384 px GIFlerin yerini aldı (direksiyon eski kalır).
+- Yayın: `mbyaman/project-silent` main.
+
+## 2026-11-29 — Jam sunumu: performans sayfası (sunum yayında)
+- `production/jam-sunum/index.html`: 19 / PERFORMANS açılımı dolduruldu: pencere culling (portal culling) anlatımı, 1851 dış nesne, arkadan bakınca %35–74 çizilmez, görüntü farkı yok; kaynak `~/Downloads/WINDOW_CULLING.md` (branch v0.30-window-culling). Kare süresi kazancı Editorda ölçülemediği için sayı verilmedi. Yeni: `media/perf_culling_kabin.jpg`, `media/perf_culling_ustten.jpg` (kullanıcının resimleri). Açılım artık sunum modunda atlanmaz.
+
+## 2026-11-29 — Jam sunumu: yeni sıra, bulmacalar iki sayfada, 1 dk oynanış videosu (uncommitted)
+- Tool: Claude Code (Mahmut Berk Yaman). Helpers: none fits (presentation HTML, no game system).
+- `production/jam-sunum/index.html`: 14 açılım (önce 22). Sıra: Ekip · Görsel dil · Çalıntı denizaltı · Kontrol iki kişide · İKİ KİŞİ NEYİ KONTROL EDİYORUZ? (basınç + frekans → Mors → şifre, üç kare) · DİĞER BULMACALAR (kör atış, kablo, sigorta, dümen, pusula, el kitabı; altı küçük kare) · 1 DAKİKA KABİNDE (`media/oynanis.mp4`) · İki son ("videoda biri, öbürü burada") · Ana menü · Kabin arayüzü (sağda oyun içi UI + çıkış çarkı) · EKİP TERMİNALİ (yeni: host, Steam davet/katıl, kopma, Mirror/Steamworks/FizzySteamworks) · CO-OP'TA PERFORMANS (culling + "süs ağdan geçmez", "kararlar host'ta") · Konuşmadan olmaz / Geliştirmeye müsaitlik · Teşekkürler. Kaldırılan açılımlar: intro videosu (açılış kaydı), ayrı mekanik sayfaları, kırmızı alarm/ambiyans, çizimden kabine, 30 sn kaos.
+- Video artık kendiliğinden başlamaz: videoya sol tık (ya da V) tiyatroyu tam ekran, duraklatılmış ve oynatıcı düğmeleriyle (oynat, ses, ileri sarma) açar; video açıkken boşluk/Enter oynat-duraklat, ←/→ 5 sn, ↑/↓ ses, M sessiz, Esc kapatır; tiyatro içi tıklama sayfa çevirmez.
+- Konuşma süresi toplamı 4:13 + video 1:00 = 5:13.
+- Not done: `media/oynanis.mp4` (ve isteğe bağlı `oynanis_poster.jpg`) henüz yok; sunum modunda o açılım dosya gelene kadar atlanır. Yayın (`mbyaman/project-silent`) güncellenmedi.
+- Yayın: `mbyaman/project-silent` main'e commit ad65639 (noreply adresi, AI imzası yok); https://mbyaman.github.io/project-silent/ yeni sırayla canlı. Video sayfası `oynanis.mp4` gelene kadar sunum modunda atlanır.
+
+## 2026-11-29 — Jam sunumu: oyunun hikâyesi sayfası (yayında)
+- `production/jam-sunum/index.html`: ekipten sonra yeni 02 / OYUNUN HİKÂYESİ açılımı ("BİZ KİMİZ?": iki Sovyet ajanı, Project Silent sonarını denizaltısıyla Norfolk'tan çaldı; AMAÇ Severomorsk / Sovyet suları, TEHDİT Amerikan donanması, ZORLUK huysuz cihaz ve arızalar), introyu izletmenin yerine 20 sn anlatım. Sonraki etiketler 03–15 oldu. Konuşma 4:33 + video 1:00 = 5:33.
+- New media: `media/intro_{dosya,harita,kabin,sonar}.webp` (`media/intro.mp4`'ten ffmpeg kareleri, üstteki "TAB BASILI TUT" şeridi kırpıldı, 960 px).
+- Yayın: `mbyaman/project-silent` main 7ed0dd6.
+
+## 2026-11-29 — Jam sunumu: oynanış videosu (yayında)
+- New: `production/jam-sunum/media/oynanis.mp4` (kaynak `Solark-Pirate/video.mp4`, 1:23, 1080p60, 180 MB → x264 CRF 22 + AAC 192k, 42 MB; kaynak repoya eklenmedi), `media/oynanis_poster.jpg` (36. saniye, sonar ekranı).
+- `production/jam-sunum/index.html`: video yeri adı "OYNANIŞ VİDEOSU"; video bir son göstermediği için İKİ SON sayfasındaki "videoda birini gördük" cümlesi ve notu nötr yapıldı. Süre: konuşma 4:33 + video 1:23 = 5:56.
+- Yayın: `mbyaman/project-silent` main 733bc0d.
+
+## 2026-12-01 02:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — itch.io page banner and background
+- **Asked (user):** banner and background images for the itch.io page (theme editor › Images).
+- New: `production/itch-page/make_itch_images.py` (Pillow; sources: `Assets/Art/MainMenu/T_MenuKeyArt.png`, Black Ops One and PT Mono from `Assets/Fonts`, menu colours), `banner.png` (1920×640: key art, PROJECT SILENT, the Cyrillic subtitle, red secret stamp), `background.jpg` (2560×1440: canyon walls from the same painting, no submarine, quiet centre), `onizleme.jpg` (1920×1080 local mock of the page with placeholder text), `AYARLAR.md` (upload fields, theme alignment/repeat/colours/fonts, sources of the sizes).
+- No Assets, scene, prefab or ProjectSettings change. MAIN_GDD unchanged (no mechanic or design decision).
+- Title follows the 2026-11-28 decision (Project Silent, not Under Pressure). The in-engine submarine exterior was not used (2026-11-29: unfinished).
+- Checked: local mock in headless Edge at 1920, 1366, 2560 and 500 px wide; text contrast on the column 13.4:1, links 8.3:1. Not checked: the real itch.io theme editor (upload and Save are the user's).
+- Status: uncommitted
+
+## 2026-12-01 03:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — itch.io page texts, cover and screenshots
+- **Asked (user):** write the whole itch.io "Edit game" page as well, the best version from top to bottom.
+- New: `production/itch-page/SAYFA.md` (every field, tags, AI disclosure with what is and is not backed by the repo, metadata tab), `metin/aciklama.html` and `metin/kurulum.html` (paste into the editor's source mode; English with a Turkish part), `cover.png` (1260×1000, from the menu key art), `yukle/` (five in-game screenshots and three GIFs copied from `production/jam-sunum/media/`).
+- Changed: `make_itch_images.py` (+ `cover()`), `AYARLAR.md` (file table), `onizleme.jpg` (now the full page mock with the new texts, replaces the 1920×1080 one).
+- Corrected against the game compared with the old page text: Turkish-only in-game text stated; periscope no longer sold as a mechanic; the exe path is `Builds/Project Silent.exe` (listed from the local `project-silent.zip`).
+- Helpers: `writer` agent (copy draft, edited); `release-manager` and `release-checklist` also cover itch page prep but are release-process helpers, not copywriting. No Assets, scene, prefab or ProjectSettings change; MAIN_GDD unchanged.
+- Checked: local page mock in headless Edge, HTML tags balanced. Not checked: itch.io editor itself (the user pastes and saves). Open: origin of the menu key art and icon (AI or not) and the licence of the `PS1_22k.rar` sound pack.
+- Status: uncommitted
+
+## 2026-12-01 — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — itch.io page texts switched to Turkish
+- **Asked (user):** the game is mostly Turkish, make the page Turkish.
+- `production/itch-page/metin/aciklama.html`, `kurulum.html`: rewritten in Turkish (replace the English drafts); `SAYFA.md`: short description and AI statement in Turkish.
+- Voice language kept as the project records it (Russian voices, Turkish subtitles; GDD, `TUTORIAL_LINES.md`); the user said the voice-over is Turkish, to be confirmed. `onizleme.jpg` still shows the English draft.
+- Status: uncommitted
+
+## 2026-12-01 16:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam development scope plan
+- **Asked (user):** plan a separate development-scope presentation for an investor team (bigger living map and operations, 4 players, a new room-based submarine, harmless fun systems, Soviet atmosphere); collect the lightest, most fun mechanics into the scope.
+- New: `production/steam-scope/PLAN.md` (investor requests, user decisions, nine chosen mechanics, deferred and rejected ideas, open questions, proposed deck outline).
+- `MAIN_GDD.md`: new section "Steam sürümü: geliştirme kapsamı (planlanan)", all ⬜, rejected ideas ⛔, open questions ❓; Son güncelleme and Değişiklik geçmişi updated. `PROJECT_CONTEXT.md`: one decision line.
+- No Assets, scene, prefab or ProjectSettings change. The deck itself is not written yet.
+- Status: uncommitted
+
+## 2026-12-01 17:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: comms, player counts, two operations
+- **Asked (user):** puzzles for 1, 2 and 4 players, oxygen stays two-person; two kinds of voice (echoing proximity, pipe line heard near the mouth); show two operations; deck like the jam deck with drawings for new things.
+- `production/steam-scope/PLAN.md`, `MAIN_GDD.md` (Steam scope section, Son güncelleme, Değişiklik geçmişi), `PROJECT_CONTEXT.md`: decisions recorded; answered open questions removed.
+- No Assets, scene, prefab or ProjectSettings change.
+- Status: uncommitted
+
+## 2026-12-01 17:17 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: interactive submarine cutaway with 3D room concepts
+- **Asked (user):** more 3D-ready designs and more rooms; a page where the whole submarine opens left to right with its rooms, and clicking a room name shows a detailed 3D concept of that room.
+- New: `production/steam-scope/denizalti.html` (side cutaway in the jam deck's paper style, plates lift away left to right, 7 compartments, speaking pipe with moving voice, hatches, 4 players; room info panel with goal, stations, team work, result), `production/steam-scope/oda3d.js` (three.js 0.160 from unpkg, low-poly PS1-style dioramas for all 7 rooms, orbit within limits, labelled hotspots, small animations: sonar sweep, fault lamp, hoist, fan, leak, power-cut cycle).
+- `.claude/launch.json`: + `steam-scope` preview server (python http.server 8418 on `production/`). `production/steam-scope/PLAN.md`: page section.
+- Room layout is a proposal (stern → bow: aft torpedo, electric motor, diesel, crew, control/captain, sonar/radio, bow torpedo); MAIN_GDD unchanged (no new decision). Helpers: none called; the room list comes from the scope decisions in this conversation.
+- Checked in the preview: cutaway opens, all 7 rooms render with no console errors. Not checked: offline use (three.js needs internet), phone screens.
+- Status: uncommitted
+
+## 2026-12-01 17:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope page: cleaner cutaway, bridge at the bow, before/after, richer 3D
+- **Asked (user):** remove the handwritten notes; richer, clearer 3D; choose the room order, with the helm facing the glass as in the game; a before/after view (jam game vs planned Steam game).
+- `production/steam-scope/denizalti.html` (rewritten): handwritten notes removed; rooms reordered with the bridge (helm facing the forward glass) at the bow; room tags show a role line and role dots; JAM / STEAM switch with a real jam screenshot (`../jam-sunum/media/coop_kabin.jpg`) and a before/after table; room panel with role-tagged team steps, a flow line, numbered station list, minimap, and a "ÖNCE · JAM" inset using jam screenshots (`hd_sigorta`, `hd_oksijen`, `hd_torpido`, `hd_frekans`, `coop_kabin`).
+- `production/steam-scope/oda3d.js` (rewritten): shadows, two-tone walls, ribs and stringers, colour-coded pipes, Cyrillic compartment signs, grating floor, more detailed stations for all 7 rooms, camera fly-to per station and reset.
+- `production/steam-scope/PLAN.md`: update section. No Assets, scene, prefab or ProjectSettings change; MAIN_GDD unchanged (room order and role colours are proposals).
+- Checked in the preview: overview, jam view and all 7 rooms render with no console errors; station focus moves the camera. Not checked: phone screens, offline (three.js from unpkg).
+- Status: uncommitted
+
+## 2026-12-01 17:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: room order and role colours approved
+- **Asked (user):** keep the room order and role colours.
+- `MAIN_GDD.md` (Steam scope section: 7 compartments, bridge at the bow with the helm facing the glass, role colours; Son güncelleme, Değişiklik geçmişi), `PROJECT_CONTEXT.md`, `production/steam-scope/PLAN.md`: recorded as user decisions.
+- No Assets, scene, prefab or ProjectSettings change.
+- Status: uncommitted
+
+## 2026-12-01 17:49 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam development-scope deck
+- **Asked (user):** prepare the whole presentation, minimum pages, explain the puzzles and the system.
+- New: `production/steam-scope/index.html` (9-slide deck in the jam deck's paper style: cover, before/after, operations, crew and comms, embedded interactive submarine, puzzle matrix, map/drive/atmosphere, 4-phase roadmap without dates, closing), `production/steam-scope/media/` (copied from `production/jam-sunum/media/`: coop_kabin, hd_sigorta/oksijen/torpido/frekans/mors/periskop/kablo/derinlik, ikon, logo_solark_alpha, CaveatBrush.ttf).
+- Changed: `production/steam-scope/denizalti.html` (media paths now `media/`; when embedded the JAM/STEAM switch hides and ←/→ go to the deck while no room is open; aft-torpedo flow no longer gives the helm to the captain; jam row "7 sistem (el kitabı dahil)"), `PLAN.md` (deck section).
+- Helpers: `game-designer` agent reviewed the puzzle matrix (counts 7 jam + 9 new, open helm role, room/role fixes); fixes applied. Jam facts checked against `CURRENT_STATE.md` (periscope works; no in-game voice).
+- No Assets, scene, prefab or ProjectSettings change; MAIN_GDD unchanged (no new decision; open questions shown as open).
+- Checked in the preview: all 9 slides, matrix fits, embedded submarine opens a room (12 stations, no clipping), no console errors. Not checked: projector/phone, offline (three.js from unpkg), publishing.
+- Status: uncommitted
+
+## 2026-12-01 17:57 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck: minimal text, old ship vs new ship
+- **Asked (user):** turn the map/drive/atmosphere page into "old ship / new ship" (blue new, red old, after their Paint sketch); keep every page to the minimum: what is new and how it works in one line; the team writes the details.
+- `production/steam-scope/index.html` (rewritten): all slides cut to one-line items; slide 6 is now "NE YENİ GELİYOR" (9 new mechanic cards with player counts, one line of jam carry-overs); slide 7 is "GEMİ BÜYÜYOR" (SVG: red jam submarine drawn inside the blue 7-compartment submarine at scale, 2 vs 4 crew, plus one line each for map, driving, atmosphere); open questions and "öneri" flags removed from the deck (still in `PLAN.md`).
+- No Assets, scene, prefab or ProjectSettings change; MAIN_GDD unchanged.
+- Checked in the preview: slides 2, 3, 4, 6, 7, 8 at fit scale, no console errors.
+- Status: uncommitted
+
+## 2026-12-01 21:32 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope deck published on GitHub Pages
+- **Asked (user):** publish the deck like the jam deck.
+- `mbyaman/project-silent` main 15a91aa (author Mahmut Berk YAMAN, same identity as the repo's earlier commits, no AI attribution): + `kapsam.html`, `denizalti.html`, `oda3d.js`, `media/kapsam/` (12 files); `versions.js` gains v4 "STEAM KAPSAMI" after v3. Existing decks (jam.html, index.html, revize.html) untouched.
+- Live: https://mbyaman.github.io/project-silent/kapsam.html — checked in the browser pane: slides render, no broken images, version bar shows v4, embedded submarine opens the bridge with 12 stations and the jam inset, no console errors.
+- `production/steam-scope/PLAN.md`: link and update steps. No Assets, scene, prefab or ProjectSettings change.
+- Status: pushed (Pages repo); this repo's files uncommitted
+
+
+## 2026-12-02 01:02 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: user's new mechanics and room list recorded
+- **Asked (user):** new mechanics list (pipe room selection, fire and flooding, engine fuel pipe road, radar–torpedo grid firing, radar signal and sonar mines, electrical room, bunk room fans, silence), new 6-room order, sinking rule, handbook as how-to-play only, Claude to set the silence numbers, puzzles to be rewritten per room.
+- `MAIN_GDD.md` › "Steam sürümü: geliştirme kapsamı": rewritten from "Yeni denizaltı" to the end of the section with the user's latest decisions and a numbered silence rule (noise meter 0–100, per-source values, 10 s over 60 in the orange zone → 3 depth charges); old 7-compartment order, control-room firing and the old team-job list removed; Son güncelleme and Değişiklik geçmişi updated.
+- `PROJECT_CONTEXT.md`: decision line. game-designer agent consulted for ideas (read-only).
+- No Assets, scene, prefab or ProjectSettings change. Deck not yet updated (waits for puzzle approval).
+- Status: uncommitted
+
+## 2026-12-02 01:11 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: puzzle layout and autopilot
+- **Asked (user):** no 7th room; 2 station puzzles in each of the 4 work rooms plus 2/3/4-player co-op puzzles; captain autopilot.
+- `MAIN_GDD.md` › Steam section: room list closed at 6, "Bulmaca düzeni" and "Otopilot" items, open question trimmed; Son güncelleme and history line. `PROJECT_CONTEXT.md`: decision line.
+- Puzzle list proposed in chat, awaiting approval. No Assets, scene, prefab or ProjectSettings change.
+- Status: uncommitted
+
+## 2026-12-02 01:18 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: oxygen item restored
+- `MAIN_GDD.md` › Steam section: restored the two-person oxygen venting item (dropped by mistake in the 01:02 rewrite); it is the 2-player co-op puzzle; its room added to the open question. Son güncelleme and history line.
+- No Assets, scene, prefab or ProjectSettings change. Status: uncommitted
+
+## 2026-12-02 01:21 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: battery colour-sequence puzzle
+- **Asked (user):** battery failure halves engine speed; fix by a growing colour sequence on the battery panel (Among Us style).
+- `MAIN_GDD.md` › Steam section: new "Akü (batarya) arızası" item; Son güncelleme and history line. No Assets, scene, prefab or ProjectSettings change. Status: uncommitted
+
+## 2026-12-02 01:32 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: joystick, fire/flood role, oxygen room
+- `MAIN_GDD.md` › Steam section: counter-torpedo item (mouse-guided aim on the radar map, 3 s hold fires), fire/flooding marked as basic penalty jobs not puzzles, oxygen + fans in the bunk room, open question now the 3/4-player co-op puzzles; Son güncelleme and history line. `PROJECT_CONTEXT.md`: decision line.
+- No Assets, scene, prefab or ProjectSettings change. Status: uncommitted
+
+## 2026-12-02 01:48 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: 3-player diesel overheating
+- `MAIN_GDD.md` › Steam section: "Dizel ısınması" item; open question now only the 4-player puzzle; Son güncelleme and history line. `PROJECT_CONTEXT.md`: decision line.
+- No Assets, scene, prefab or ProjectSettings change. Status: uncommitted
+
+## 2026-12-02 02:28 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck rebuilt on the new mechanics
+- **Asked (user):** rebuild the whole deck around the newly decided mechanics. Also recorded: no separate 4-player puzzle, silence is the 4-player team job (`MAIN_GDD.md` Steam section + history line, `PROJECT_CONTEXT.md`).
+- `production/steam-scope/index.html`: 13 slides — cover; jam→Steam table; operations; 6-room ship (blue) with the jam cabin (red) at the same scale; two kinds of voice with room-selecting pipes; captain's room (3D map, fault panel, autopilot); radar + torpedo grid firing and counter-torpedo; 2 stations per room; 2/3/4-player team jobs (oxygen, diesel overheating, silence); silence rule with noise values; fire, flooding and sinking; roadmap; closing. The old 9-mechanic slide and the embedded 7-compartment `denizalti.html` slide removed (that page and `oda3d.js` still show the old 7 compartments and are no longer linked).
+- Checked in the preview: slides 4, 7, 8, 10, 11 at fit scale, no console errors.
+- No Assets, scene, prefab or ProjectSettings change. Pages copy (kapsam.html) not yet updated.
+- Status: uncommitted
+
+## 2026-12-02 02:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck: 5 clean slides + new 3D submarine with clickable systems
+- **Asked (user, after team feedback "the mechanics are not understandable"):** fewer slides, professional look without decoration, a new 3D submarine for the 6-room layout where clicking a system explains its mechanic in detail, with small animations.
+- New `production/steam-scope/gemi3d.js` (three.js 0.160 from unpkg): one continuous cutaway hull, 6 rooms bow to stern (Kaptan, Radar, Yatakhane, Elektrik, Torpido, Motor-Akü) with bulkheads and hatches, conning tower, animated props (forward window, helm, 3D map table, fault panel, radar/wave/grid screens, bunks, oxygen tanks, fan, fuse box, cables, torpedo rack, crane, sled, engine block, three hand pumps, fuel-line and battery panels); hotspot badges, room labels, camera fly-to, overview fitted to the view width.
+- New `production/steam-scope/gemi.html`: left list of rooms and 19 systems, 3D view, right panel per system (who, summary, 2D canvas animation, numbered "Nasıl çalışır" steps, "Bedeli", linked systems). Texts follow MAIN_GDD's Steam section. Forwards arrow keys to the deck when embedded.
+- `production/steam-scope/index.html` rewritten: 5 slides (cover, Jam→Steam table + two operations, embedded 3D submarine, roadmap, closing), dark flat style, no paper texture or stamps. Previous 13-slide version kept only in the scratchpad.
+- Checked in the preview at 1600×900: all slides, room and system focus, all 19 animations run without errors, no console errors.
+- `denizalti.html` and `oda3d.js` (old 7 compartments) no longer used. No Assets, scene, prefab or ProjectSettings change. Pages copy not updated yet.
+- Status: uncommitted
+
+## 2026-12-02 02:46 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck v5 published on GitHub Pages
+- **Asked (user):** publish the new deck.
+- `mbyaman/project-silent` main: 824752a replaces `kapsam.html` (v4 in the version bar) with the 5-slide deck and adds `gemi.html` + `gemi3d.js`; 60e02ca fixes an empty 3D scene when the deck is opened straight on slide 3 (view had zero size on first resize; now guarded and watched with a ResizeObserver). Same fix in `production/steam-scope/gemi3d.js`. Old `denizalti.html`, `oda3d.js` left in the Pages repo, unlinked.
+- Live check at https://mbyaman.github.io/project-silent/kapsam.html#3 (1600×900): 19 hotspots, torpedo-firing panel and animation open, no console errors.
+- Status: pushed (Pages repo); this repo's files uncommitted
+
+## 2026-12-02 03:11 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck: jam systems as they are, operations slide, better 3D and animations
+- **Asked (user):** fans off → oxygen fills 25% faster; fuse box, helm cables and radar frequency are the jam systems, not new ones; an operations slide with animations (Kaçış = jam level; Av = slip between US ships in silence, carrier on radar, fire, flee to open sea); propose Operation 3 before writing it; clearer, higher-quality animations and submarine.
+- `MAIN_GDD.md` › Steam section: fan/oxygen rule, jam systems unchanged in the electrical and radar rooms, Av flow, Op 3 awaits approval; Son güncelleme + history line. `PROJECT_CONTEXT.md`: decision line.
+- `production/steam-scope/gemi.html`: radar, fuse box, helm cable, oxygen and fan texts rewritten after the jam rules (98.176 KUZEY, K/D/G/B, lock lamp, chalk Morse table; colour lamps + note Z/S/A/F → Z3; LED + four cables to künye/madalya/yıldız/bot by the note); animations moved to new `gemi_anim.js` (480×270, step bar, captions for every phase, all 19 systems redrawn).
+- `production/steam-scope/gemi3d.js`: bow and stern cones, propeller and fins; wall kit per room (valves, gauges, cable tray); brass speaking-pipe main with a mouth per room; jam-like stations (radio with knobs, K/D/G/B, lock lamp, chalk table; fuse panel with lamps, 4×5 labelled switches, open dark lid and note; cable cabinet with LEDs, cables and symbol slots; two oxygen tanks with T pumps and a PRESSURE dial); the selected system's objects pulse amber.
+- `production/steam-scope/index.html`: new slide 3 "Operasyonlar" (tabs, phase list synced to the animation) with new `ops_anim.js` (Kaçış and Av); 6 slides.
+- Checked in the preview at 1600×900: all 19 system animations run without errors, operations slide (both tabs), no console errors. No Assets, scene, prefab or ProjectSettings change. Pages not updated.
+- Status: uncommitted
+
+## 2026-12-02 03:15 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam scope: Operation 3 "Buz Altı" + Pages publish
+- **Asked (user):** approve Op 3 "Buz Altı", add it, publish.
+- `MAIN_GDD.md` › Steam section: Buz Altı as the third operation; Son güncelleme + history line. `PROJECT_CONTEXT.md`: decision line.
+- `production/steam-scope/ops_anim.js`: Buz Altı animation (ice sheet with openings, oxygen bar, listening US submarine with silence, break through at the base). `index.html`: third tab enabled, texts mention the unlock order Kaçış → Av → Buz Altı.
+- `mbyaman/project-silent` main 4d9147f: `kapsam.html` (v4) updated, + `gemi_anim.js`, `ops_anim.js`; `gemi.html`, `gemi3d.js` updated. Live check at 1600×900: operations slide with all three tabs, 3D slide with 19 hotspots and the cable panel, no console errors.
+- No Assets, scene, prefab or ProjectSettings change.
+- Status: pushed (Pages repo); this repo's files uncommitted
+
+## 2026-12-02 12:45 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Separate Pages site with only v2 and v4 decks
+- **Asked (user):** a new, independent copy of the v2 (publisher) and v4 (Steam scope) decks on their GitHub, so the person it is sent to does not see v1 and v3.
+- New package built from `mbyaman/project-silent` main 4d9147f (scratchpad, committed locally as 6184239, remote `mbyaman/project-silent-steam`, pushed to main; Pages on (main / root), live at https://mbyaman.github.io/project-silent-steam/ and checked: all files 200, bar shows only the two decks, 3D submarine renders): `index.html` = v2 `index.html`, `steam.html` = v4 `kapsam.html`, + `gemi.html`, `gemi3d.js`, `gemi_anim.js`, `ops_anim.js`, `.nojekyll`, only the media the two decks load (59 MB, incl. `oynanis.mp4`).
+- `versions.js` replaced by new `sunum.js` (same bar, two entries: 1 · YAYINCI SUNUMU, 2 · STEAM KAPSAMI; no link to `jam.html` / `revize.html`). `editor.js` (✎ DÜZENLE, uploads to the old repo) left out.
+- Checked locally: every image and font loads, the bar moves between the two decks, the 3D submarine renders, no console errors.
+- No Assets, scene, prefab or ProjectSettings change. The old `mbyaman/project-silent` site is unchanged.
+- Status: uncommitted
+
+## 2026-12-02 13:02 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck roadmap: empty dates + working save
+- **Asked (user):** add dates to the roadmap slide but leave them empty for the team; an edit button where the team types the dates on the site, and a save that really works (last deck's did not: it only downloaded the page file for a manual GitHub upload); research which milestones a game roadmap has.
+- `mbyaman/project-silent-steam` main cb31c80 (live on Pages): `steam.html` slide 5 — a HEDEF date field on each of the four phases, and a new "ÇIKIŞA GİDEN YOL" row of 7 milestones with empty dates (Steam sayfası açılır, İlk fragman, Kapalı test, Herkese açık demo, Çıkış tarihi duyurusu, Steam çıkışı, İlk güncelleme). Next Fest left out (removed by an earlier user decision). Arrow keys no longer turn the slide while typing in a field.
+- New `tarihler.json` (all empty) and `tarihler.js`: ✎ DÜZENLE / KAYDET / VAZGEÇ bottom-left; KAYDET commits `tarihler.json` through the GitHub contents API with a token the user enters once (kept in that browser's localStorage); the page reads the dates from the API so a save shows at once.
+- Checked: locally (edit mode, token prompt, no slide flip) and live (page, 11 fields, API read 200). The save itself (PUT with a token) is not tested: needs the user's token.
+- No Assets, scene, prefab, ProjectSettings or GDD change (roadmap dates are not a mechanic).
+- Status: pushed (Pages repo); this repo's WORKLOG uncommitted
+
+## 2026-12-02 13:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.28-merge — Steam deck: release timeline on its own large slide
+- **Asked (user):** the milestone row is too small; make it a separate, larger page and add a Steam logo.
+- `mbyaman/project-silent-steam` main 507990f (live): `steam.html` — new slide 6 "05 · STEAM ÇIKIŞI / Çıkışa giden yol": the 7 milestones as a large numbered vertical timeline with a date field on each row; right panel with the Steam logo (simple-icons SVG loaded from jsDelivr as a CSS mask), the game icon and a large "ÇIKIŞ TARİHİ" field (same `cikis` value as the timeline row). Slide 5 back to the four phase cards at full height, HEDEF date larger. Deck now 7 slides.
+- `tarihler.js`: inputs sharing a key mirror each other while typing.
+- Checked locally (layout at 1600×900, mirroring, cancel) and live (7 slides, logo mask loads, 12 fields). Save with a token still untested.
+- No Assets, scene, prefab, ProjectSettings or GDD change.
+- Status: pushed (Pages repo); this repo's WORKLOG uncommitted
+
+## 2026-12-07 07:15 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.32-ps_afterJAM — After-jam base branch
+- **Asked (user):** one base branch with the latest game and nothing lost, old branches deleted, main kept as the latest state.
+- `v0.32-ps_afterJAM` = `origin/v0.31-credits` (already holds v0.28 and v0.29) + merge of `origin/v0.30-window-culling` (only `Docs/Optimization/` and WORKLOG; WORKLOG conflict solved by keeping both entries). Checked before: every other remote branch is contained in these two (0 unique commits each).
+- Brought over the user's local work from the GitHub Desktop stash on v0.28-merge: MAIN_GDD Steam scope section and history lines (both sides kept, Son güncelleme 2026-12-02 03:13 kept), PROJECT_CONTEXT, WORKLOG entries 2026-12-01…02, `production/steam-scope/` (Steam deck + 3D ship plan source, the roadmap up to 1.0), `production/itch-page/`, `production/jam-sunum/` text and capture scripts, `.claude/launch.json`.
+- `.gitignore`: `/mp4/`, `/Claude outputs/`, `/production/*.pdf`, `/production/jam-sunum/media/` stay on the presenter's machine (user decision).
+- No Assets, scene, prefab or ProjectSettings change.
+- Status: committed

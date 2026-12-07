@@ -139,3 +139,9 @@ production/kraken/tools/__pycache__/
 # Local scene backups and working screenshots (2026-11-24): kept on the machine, not in the repo
 /_SceneBackups/
 /production/levels/*/shots/
+
+# Presentation media kept on the presenter's machine, not in the repo (2026-12-07)
+/mp4/
+/Claude outputs/
+/production/*.pdf
+/production/jam-sunum/media/

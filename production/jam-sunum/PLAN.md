@@ -80,7 +80,15 @@ intro ~62 sn; outro bilinmiyor. İkisi 72 sn'yi geçerse mekanik bölümü kısa
 - Steam hâlâ Valve'ın test uygulaması (480) ile: "satışa hazır" denmez, fiyat/mağaza ima edilmez.
 - Performans için ölçülmüş sayı kayıtlı değil: sayı uydurulmaz.
 
-## Sunumun şu anki hâli (2026-11-29, ikinci tur)
+## Sunumun şu anki hâli (2026-11-29, üçüncü tur — kullanıcının yeni düzeni)
+
+- 14 açılım: 1 Ekip, 2 Görsel dil, 3 Çalıntı denizaltı, 4 Kontrol iki kişide, 5 İki kişi neyi kontrol ediyoruz? (basınç,
+  frekans → Mors → şifre), 6 Diğer bulmacalar (altı küçük kare), 7 1 dakikalık oynanış videosu (`media/oynanis.mp4`;
+  tıklayınca tam ekran açılır, oynat'a basınca başlar, ses ayarlanır, Esc kapatır), 8 İki son (videoda biri, öbürü
+  burada), 9 Ana menü, 10 Kabin arayüzü, 11 Ekip terminali / Steam co-op, 12 Co-op'ta performans, 13 Neden eğlenceli +
+  geliştirmeye müsaitlik, 14 Teşekkürler. Konuşma 4:13 + video 1:00 = 5:13. Intro açılımı ve 30 sn kaos kaldırıldı.
+
+## Önceki hâl (2026-11-29, ikinci tur)
 
 - `index.html`: 14 açılım + kapak ve arka kapak. Sıra: 1 Ekip (adlar, görevler, iğneli kişisel portreler; toplu foto),
   2 Intro videosu, 3 Kontrol iki kişide (co-op iki kare), 4–7 mekanikler (oksijen ve torpidoda co-op polaroidi),

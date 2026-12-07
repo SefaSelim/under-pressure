@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-11-29 11:48 (UTC+3)
+**Son güncelleme:** 2026-12-02 03:13 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -506,6 +506,61 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - Müzik: ana menü müziği, oyun boyunca çalan fon müziği, introdaki müzik (uğultu, madalya çınlaması, başlık vuruşu) ve zafer finalinin sesleri.
 - Konuşma: introdaki ve zafer finalindeki Rusça seslendirme ve eğitim telsizinin sesi.
 
+## Steam sürümü: geliştirme kapsamı (planlanan)
+
+⬜ Jam sürümünün üstüne Steam için genişletme planlanıyor (yatırımcı görüşmesi, kullanıcı kararları 2026-12-01). Ayrıntılı plan ve açık sorular: `production/steam-scope/PLAN.md`. Bu bölümdeki her şey henüz yapılmadı.
+
+⬜ **Oyuncu sayısı:** mürettebat 4 kişi olur.
+
+⬜ **Operasyonlar:** ana menüde operasyonlar bölümü olur. Her operasyonun haritası ve amacı farklıdır (ör. kaçmak, bir yükü teslim etmek, yakalanmadan hedefleri patlatmak); mürettebat ve istasyonlardaki işler aynı kalır. Her operasyonu kendi brifing sinematiği anlatır.
+
+⬜ **Yeni denizaltı (kullanıcı kararı 2026-12-02, eski 7 bölmeli dizilimin yerini alır):** önden arkaya 1 **Kaptan odası** (dümen ön cama bakar, 3D harita, her odaya doğrudan boru, arıza panosu), 2 **Radar odası** (radar ve sonar), 3 **Yatakhane** (ranzalar, el kitabı, havalandırma fanları; oyun burada başlar), 4 **Elektrik odası** (sigorta kutusu ve dümen kabloları; geminin kalbi), 5 **Torpido odası**, 6 **Motor ve batarya odası**. 7. oda yoktur.
+
+⬜ **Roller ve renkleri:** kaptan kırmızı, sonarcı turkuaz, torpidocu sarı, makinist yeşil.
+
+⬜ **Sesli iletişim, iki çeşit:** (1) **yakın ses**: uzaklıkla azalır, çelik bölmelerde yankılanır; (2) **konuşma boruları**: bütün odaları dolaşan, birbirine bağlı borular. Oyuncu boru ağzına geçince hangi odayla konuşacağını seçer, böylece sesler karışmaz. Kaptan odasında her odaya giden ayrı bir boru vardır, kaptan kısa emirleri hızlı verir. 80'lerin denizaltı haberleşmesini oynanabilir biçimde yansıtır.
+
+⬜ **Yangın ve su alma:** gemi torpidoyla vurulunca herhangi bir odada yangın çıkabilir ya da cıvatalar patlayıp su sızabilir. Sorunlu oda büyük bir ünlemle gösterilir, ekip önce orayı düzeltir. Su yavaş yavaş dolar, yangın yayılarak ilerler. **Herhangi bir oda tamamen suyla dolarsa ya da tamamen yanarsa gemi batar.** Kaptan odası hiçbir zaman su almaz ve yanmaz.
+
+⬜ **Motor durması (yakıt hattı / pipe road):** gemi hareket etmek için yakıt kullanır. Motor durunca üstünde uyarı çıkar, motor sesi kesilir, gemi durur. Düzeltmek için ekrana gelen bir mini oyunda borular çevrilir ve başlangıçtan dökülen yakıt motora ulaştırılır.
+
+⬜ **Akü (batarya) arızası:** akü bozulursa motor hızının %50'sini kaybeder (motor durursa gemi tamamen durur). Tamir için akü panelindeki renk sırası tekrarlanır: panel her adımda sırayı bir renk uzatarak gösterir (mavi; mavi-sarı; mavi-sarı-kırmızı; mavi-sarı-kırmızı-turuncu…), oyuncu aynı sırayla basar.
+
+⬜ **Torpido ve radar birlikte:** radar odası düşmanın yerini görür ama nişangâhı yoktur; torpido odasında A–D × 1–4 ızgaralı nişangâh vardır ama düşman görünmez. Radar kareyi söyler (ör. "B4"), torpidocu nişangâhı o kareye getirir. Torpidocu torpidoyu tavan vinciyle kızağa taşır, sürgüyü iter, kapağı kapatır, konumu girer ve **ateşler**. Hepsi fizikseldir.
+
+⬜ **Radar odası:** radar oyun için uydurulmuş, oynanışı kolaylaştıran ve bulmaca çözdüren bir sistemdir. Çalışması için önce jam sürümündeki radyo ve sonar şifresi çözülür (bkz. *Radyo ve sonar*: frekans ve yön ayarlanır, akan Mors kelimesi çözülüp girilir). Odada sonar da vardır: sonarcı yoldaki mayınları işaretler; yalnız işaretlenen mayınlar kaptan odasındaki 3D haritaya yansır ve sinyal açılıp kapandıkça haritanın dalgalarıyla birlikte denizde görünür.
+
+⬜ **Elektrik odası:** sigorta kutusu bütün sistemlere elektrik verir; giderse gemideki her şey durur. Dümen kabloları da buradadır. Sigorta kutusu ve dümen kabloları jam sürümündeki sistemlerin aynısıdır (bkz. *Sigorta kutusu*, *Dümen elektriği*); yalnızca elektrik odasına taşınır.
+
+⬜ **Yatakhane:** el kitabı oyunun nasıl oynandığını anlatan basit bir kılavuzdur (bulmaca çözümü taşımaz). Havalandırma fanları buradadır ve sessizlikte kapatılır.
+
+⬜ **Sessizlik kuralı** (kullanıcı kuralı; sayılar Claude önerisi, ayarlanabilir): yol üstünde bazı gemiler tam üstümüzden geçer. Geminin altındaki dinleme konisi 3D haritada **turuncu alan** olarak görünür. Gemideki her ses sayılır. Kaptan odasında ve her boru ağzında 0–100 bir gürültü göstergesi vardır.
+- Ses kaynakları: adım +4 (koşu +10), zıplama ya da düşen eşya +20, kapak kapatma +15, vinç / sürgü / kol +25, konuşma +3/sn, fısıltı +1/sn, borudan konuşma +4/sn, açık fan +5/sn, çalışan motor +10/sn.
+- Sessiz kalınan her saniye gösterge 8 düşer. 40'ta sarı uyarı ve boru ağızlarında tıkırtı başlar.
+- Turuncu alandayken gösterge 60'ın üstünde geçen süre toplanır; bir geçişte toplam **10 saniyeyi** aşarsa denizaltı fark edilir ve art arda 3 derinlik bombası atılır. Her bomba rastgele bir odada (kaptan odası hariç) yangın ya da su sızıntısı çıkarır.
+
+⬜ **Bulmaca düzeni (kullanıcı kararı):** kaptan neredeyse hiç kaptan odasından çıkmaz; arızanın hangi odada olduğunu söyler, yolu ve haritayı izler. Bulmacalar Radar, Elektrik, Torpido ve Motor-Batarya odalarındadır: her odada 2 istasyon bulmacası (toplam 8), ayrıca bu odalardan üçünde birer ortak bulmaca (2, 3 ve 4 kişilik). 4 kişilik olan kaptan odasına en yakın odadadır; kaptan çağrılınca hemen gelir. Tarz: jam'deki istasyon bulmacaları ve fiziksel ekip işi; sevilen bulmaca mekanikleri denizaltıya uyarlanır. Bulmaca listesi kullanıcı onayı bekliyor.
+
+⬜ **İki kişilik oksijen boşaltma kalır** (jam'deki oksijen basınç istasyonu) ve **Yatakhane**dedir; 2 kişilik ortak bulmaca odur. Yatakhanedeki fanları açıp kapamak ikinci küçük mekaniktir: fanlar kapalıyken oksijen basıncı %25 daha hızlı dolar (kullanıcı kararı), bu yüzden sessizlik bitince fanlar yeniden açılmalıdır.
+
+⬜ **Dizel ısınması (3 kişilik ortak bulmaca, Motor-Batarya):** motor çalıştıkça ısısı sürekli yükselir; blok kızarır, buhar tüsler, ibre sarıdan kırmızıya geçer. %100'de motor kilitlenir ve gemi durur. Soğutmak için bloğun üç yanında birer el pompası vardır; bir lamba ritimle yanar, üç oyuncu her yanışta aynı anda pompaya basar.
+
+⬜ **Karşı torpido (Torpido odasının ikinci istasyonu):** joystick sol tıkla tutulup kullanılmaz; sol tıkla joystick konumuna geçilir, fare hareketiyle radar haritasında nişangâh gezdirilir. Bize gelen torpidolar radarda kırmızı görünür; nişangâh bir torpidonun üstünde 3 saniye tutulursa güdümlü karşı torpido kendiliğinden ateşlenir. Bazı torpidolar hızlıdır, bu da bulmacayı zorlaştırır.
+
+⬜ **Yangın ve su alma bulmaca değildir:** kaptanın dümen kullanması gibi temel mekaniklerdir; herkesin yapabileceği küçük işlerdir ve ekibin hatalarının cezası olarak çıkar.
+
+⬜ **Otopilot:** kaptan, gemiyi doğru yöne kendisi götüren otopilotu açabilir. En fazla 15–20 saniye çalışır, sonra ısınır ve 30 saniye bekler. Böylece kaptan da arada başka işlere katılabilir.
+
+⬜ **İlk iki operasyon:** **Kaçış** jam sürümündeki ilk bölümdür. **Av** ikinci bölümdür ve Kaçış bitince açılır: denizaltı Amerikan gemilerinin arasından geçer (küçük gemilerin altından geçerken sessizlik çalışır), sonunda uçak gemisi radarda görünür, torpido ateşlenir ve ardından tam hızla açık denize kaçılır; düşman izimizi kaybedince bölüm biter. **Buz Altı** üçüncü operasyondur (kullanıcı onayı): denizaltı Arktik'te buzun altındaki bir Sovyet üssüne gizli bir yük götürür. Buzun altında yüzeye çıkılamaz; yalnız yoldaki birkaç buz açıklığında hava tazelenir. Oksijen ve fanlar öne çıkar (fanlar kapalıyken oksijen hızlı dolar), buzun arasında dinleyen bir Amerikan denizaltısına karşı sessizlik gerekir, buz çatlakları ve mayınlar sonar işaretlemesini önemli kılar. Bölüm üsse varıp buzu kırarak yüzeye çıkınca biter.
+
+⬜ **Zarar vermeyen eğlence:** oyuncu arkadaşını itip işi kendisi yapabilir.
+
+⬜ Sovyet atmosferi korunur ve geliştirilir.
+
+⛔ Boru santrali ve kör dümenci (dışarıyı görmeyen dümenci) fikirleri reddedildi.
+
+⬜ **4 kişilik ortak iş sessizliktir** (kullanıcı kararı): ayrı bir 4 kişilik bulmaca yoktur; sessizlikte herkes yerinde donar, fanlar kapanır, motor susar, kaptan turuncu alanı izleyip geçişi yönetir.
+
 ## Değişiklik geçmişi
 
 - 2026-11-27 — SefaSelim (Claude Code) — boş GDD iskeleti oluşturuldu.
@@ -650,3 +705,15 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: bir gemi sorunundan sonra 1 dakika yeni sorun çıkmaz; zorunlu event bitince sakin süre 15–35 sn → 60–75 sn; tespit yüksekliği cezasının modül bozulmaları da artık bu aralığı bekler (torpido dalgası zaten bekliyordu); eğitim hariç. Siren sesleri (oksijen, torpido dalga sireni, kırmızı uyarı bipi) %30 kısıldı.
 - 2026-11-29 11:19 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: event bitince gelen sakin süre 60–75 sn fazla geldi, ortalama 45 sn oldu (40–50 sn rastgele); başlangıçlar arası 1 dakika kuralı aynı.
 - 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: emeği geçenlerde “Turan” → “Turan Akgün”, ekibe Serhat Can Bakır eklendi; ÜÇÜNCÜ TARAF bölümü kaldırıldı, yerine ÖZEL TEŞEKKÜRLER: Alperen Türk.
+- 2026-12-01 16:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Yeni bölüm: Steam sürümü geliştirme kapsamı (4 oyuncu, operasyonlar, odalı denizaltı, konuşma boruları, kaptan panosu, torpido odası, seçilen ekip işleri, itme); hepsi ⬜ planlanan.
+- 2026-12-01 17:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: iki çeşit sesli sohbet (yankılı yakın ses, boru ağzına yaklaştıkça duyulan boru hattı); bulmacalar 1/2/4 kişilik karışık, iki kişilik oksijen kalır; ilk iki operasyon Kaçış ve Av.
+- 2026-12-01 17:42 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 7 bölmenin sırası (köprü başta, dümen ön cama bakar) ve 4 rolün renkleri kullanıcı onayıyla kesinleşti.
+- 2026-12-02 01:02 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı yeniden yazıldı (kullanıcının son kararları geçerli): 6 oda (Kaptan, Radar, Yatakhane, Elektrik, Torpido, Motor-Batarya), oda seçilen konuşma boruları, yangın ve su alma (bir oda tamamen dolarsa ya da yanarsa batma, kaptan odası muaf), yakıt hattı mini oyunu, radar–torpido ızgara ateşi (torpidocu ateşler), radar sinyali ve mayın işaretleme, el kitabı yalnız nasıl oynanır kılavuzu, sayılarıyla sessizlik kuralı; eski ekip işleri listesi kaldırıldı.
+- 2026-12-02 01:11 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 7. oda yok; bulmaca düzeni (4 odada 2'şer istasyon bulmacası, üç odada 2/3/4 kişilik ortak bulmaca, 4 kişilik kaptana en yakın odada); kaptan otopilotu (15–20 sn, sonra 30 sn soğuma).
+- 2026-12-02 01:18 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: önceki yeniden yazımda yanlışlıkla düşen "iki kişilik oksijen boşaltma kalır" maddesi geri kondu; 2 kişilik ortak bulmaca odur. Oksijenin odası açık soru.
+- 2026-12-02 01:21 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: akü arızası (motor %50 yavaşlar) ve akü panelinde uzayan renk sırası bulmacası eklendi (kullanıcı kararı).
+- 2026-12-02 01:32 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: karşı torpido joystick'i torpido odasına, fareyle radar haritasında güdümlü nişan (3 sn tutunca ateş, hızlı torpidolar); yangın ve su alma bulmaca değil herkesin yaptığı ceza işleri; oksijen ve fanlar yatakhanede. 3 ve 4 kişilik ortak bulmaca açık.
+- 2026-12-02 01:48 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 3 kişilik ortak bulmaca dizel ısınması (ritimle üç el pompası) kullanıcı onayıyla eklendi; 4 kişilik açık.
+- 2026-12-02 02:24 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: ayrı 4 kişilik bulmaca yok, 4 kişilik ortak iş sessizlik (kullanıcı kararı); açık soru kapandı.
+- 2026-12-02 03:01 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: fanlar kapalıyken oksijen %25 hızlı dolar; sigorta kutusu, dümen kabloları ve radarın frekans/Mors şifresi jam sistemlerinin aynısı; Av operasyonunun akışı (gemilerin arasından sessiz geçiş, uçak gemisine atış, açık denize kaçış).
+- 2026-12-02 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 3. operasyon Buz Altı kullanıcı onayıyla eklendi.

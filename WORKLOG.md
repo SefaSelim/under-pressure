@@ -2275,3 +2275,13 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `.gitignore`: `/mp4/`, `/Claude outputs/`, `/production/*.pdf`, `/production/jam-sunum/media/` stay on the presenter's machine (user decision).
 - No Assets, scene, prefab or ProjectSettings change.
 - Status: committed
+
+## 2026-12-07 07:26 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — After-jam rules, progress tree, branch cleanup
+- **Asked (user):** delete every old branch (nobody keeps them), main = latest state, new naming rule with the person's name and a version number, model-first production order, room by room, Blender sources outside git.
+- GitHub: `main` fast-forwarded b6a8481 → eb4015d (= `v0.32-ps_afterJAM`); 34 old remote branches deleted (all were contained in v0.32, 0 unique commits each). `v0.32-ps_afterJAM` was deleted by mistake in the same command (the list had leading spaces) and pushed back at once, same commit eb4015d — nothing lost. Local merged branches deleted too.
+- `AGENTS.md`: the *Branch names start with a version* and *Old branches become version tags* sections replaced by *Branches*, *Production order after the jam* (two gates, 3D requests, one owner per room), *New submarine art rules* (US-1985 look with Russian stickers, sizes for 4 players, PS1 budget measured on the jam cabin, Blender files outside git) and *Maps*.
+- `.claude/skills/version-tags/SKILL.md` rewritten for the new rules (no tags; safe delete list).
+- New `PROGRESS_TREE.md` (Turkish): ship, 6 rooms with the deck's 19 systems, maps, 3D requests list, list of things to buy.
+- `MAIN_GDD.md`: Steam section gets the new submarine's structure and look decisions and the maps/operations decision; Son güncelleme and history line.
+- No Assets, scene, prefab or ProjectSettings change.
+- Status: committed

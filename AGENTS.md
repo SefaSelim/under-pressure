@@ -76,45 +76,70 @@ there is project code.
 - Append only: add your entry at the bottom; never edit or delete other entries.
 - When investigating a regression, check `WORKLOG.md` and `git log` before changing code.
 
-## Branch names start with a version (everyone, every tool)
+## Branches (everyone, every tool) — rules from 2026-12-07
 
-Every new branch name begins with a version number, so the GitHub branch list shows the order branches were
-started in: **`vMAJOR.MINOR-short-name`**, for example `v0.5-merge`, `v0.6-route-lamps`.
+GitHub keeps only `main` (always the latest good state), `v0.32-ps_afterJAM` (the after-jam base) and the
+branches someone is working on. Nothing else stays on GitHub or on anyone's computer.
 
-- **The next number** is one MINOR above the highest version already used in a branch name or a tag. Look first:
-  `git fetch --prune origin && git branch -r && git tag -l "v*" --sort=-v:refname | head -3`.
-  `v0.9` is followed by `v0.10` (numbers, not decimals).
-- `short-name`: lowercase words joined by `-`, saying what the branch is for.
-- One branch, one number. Never reuse or renumber a pushed branch; a branch started from another one still gets
-  the next free number.
-- Branches made before this rule (2026-11-28) keep their names. Their versions, in push order:
-  `cabin-lighting` = v0.1, `multiplayer-fps` = v0.2, `underwater-environment` = v0.3, `mby-rebuild` = v0.4.
-  `v0.5-merge` is the first branch named this way.
-- When a finished branch later becomes a tag (next section), the tag is its version with `.0` added
-  (`v0.5-merge` → tag `v0.5.0`); fixes pushed later to the same line raise PATCH (`v0.5.1`).
+- **Name:** `vMAJOR.MINOR-person_workName`, for example `v0.39-turan_ritimMekanik`, `v0.33-mby_submarineRebuild`.
+  ASCII only, no spaces, no Turkish letters; one `_` between the person and the work; the work in camelCase.
+- **Person short names:** `mby` (Mahmut Berk Yaman), `sefa` (Sefa Selim Tura), `turan` (Turan Akgün),
+  `soner` (Soner Kutlu).
+- **Merges get a number too:** `vMAJOR.MINOR-merge_mbySubmarineRebuild+turanRitimMekanik` (the merged works, `+`
+  between them, no spaces).
+- **The next number** is one MINOR above the highest already used (`v0.9` → `v0.10`). Look first:
+  `git fetch --prune origin && git branch -r`. One branch, one number; never rename a pushed branch.
+- **No branch every minute:** one branch per piece of work; keep pushing to it until it is merged.
+- **After a merge** the merged branches are deleted on GitHub (`git push origin --delete BRANCH`) and everyone
+  removes their local copy (`git fetch --prune` and `git branch -D BRANCH`). No version tags are made.
+  `main` is moved forward to the merge result.
+- History: until 2026-12-07 the old branches (v0.1 … v0.31) were all merged into `v0.32-ps_afterJAM` and deleted.
 
-## Old branches become version tags (GitHub branch list)
+## Production order after the jam (everyone) — rules from 2026-12-07
 
-GitHub keeps only `main` (the default branch, which cannot be deleted) and the branch being worked on. When a new
-branch is started, every older branch on GitHub becomes a **version tag** and is deleted, so the branch list stays
-short. Nothing is lost: the tag holds every commit.
+The two Steam decks are the roadmap up to 1.0: https://mbyaman.github.io/project-silent-steam/ and
+`steam.html` (source: `production/steam-scope/`; the ship, its 6 rooms and 19 systems are in `gemi.html`, list
+`SYS`). The game follows their order and shape; small changes are fine, big ones go to the user first.
 
-- **Version:** the branch's own version from its name plus `.0` (`v0.5-merge` → `v0.5.0`); for the older
-  unnumbered branches use the versions listed in the section above. Look at the latest with
-  `git tag -l "v*" --sort=-v:refname | head -1`.
-- **The tag is annotated** with the branch name and a one-line summary of what it changed, so `git tag -n` reads as
-  a changelog.
-- It deletes branches on GitHub for the whole team, so ask the user first; leave out any branch someone is still
-  working on.
-- Run from Git Bash, once per old branch (`BRANCH`, `VERSION` and the summary filled in):
+1. **Order:** submarine (hull, rooms, doors) → each room → the parts of each room's mechanics → maps.
+2. **Two gates for every mechanic:**
+   - **Gate 1 — rough room (greybox):** a mechanic that lives in a room may be written only after that room's
+     rough model (final sizes) is in `Assets/Models/SubmarineV2/`. Capsules and cubes are fine for the parts.
+   - **Gate 2 — real model:** a mechanic is not "done" and does not go into the demo until its room and its parts
+     have their real 3D model.
+   - Systems with no room of their own (networking, 4 players, voice, noise meter, damage) do not wait.
+3. **3D request:** whoever writes a mechanic with stand-in parts adds a line under *3D İSTEKLERİ* in
+   `PROGRESS_TREE.md`: room, part, size, the points the player touches, moving parts, how many players use it,
+   a reference picture if any. The designer (mby) builds from that line.
+4. **Progress tree:** `PROGRESS_TREE.md` shows every piece and its state
+   (⬜ yok · 🟫 kaba · 🟨 3D bekliyor · 🟩 3D hazır · ✅ bitti) and who holds it.
+5. **One owner per room:** every room is its own prefab; one person works on a room prefab or a scene at a time
+   and writes their name next to it in `PROGRESS_TREE.md`.
 
-```bash
-git fetch --prune origin && git tag -a VERSION origin/BRANCH -m "VERSION (BRANCH): summary of its changes" && git push origin refs/tags/VERSION && git push origin --delete BRANCH
-```
+## New submarine art rules (mby + Claude) — rules from 2026-12-07
 
-- See them: `git tag -n --sort=v:refname`. Bring one back as a branch: `git checkout -b BRANCH VERSION`
-  (and `git push -u origin BRANCH` if it should be on GitHub again).
-- Local branches are not touched; delete one you no longer need with `git branch -D BRANCH`.
+- **Story look:** a US Navy boat of 1985 stolen by a Soviet crew. American English labels, lamps, dials and
+  screens; Russian paper or tape stickers the crew stuck on top (room and module names), half peeling.
+  Game first: realism serves the systems and the mood; keep the jam's PS1 mood (post effects, light, palette).
+- **Sizes for 4 players** (player capsule 1.75 m × 0.5 m): pressure hull about 5 m across inside, floor about 4 m wide, single deck, rooms about 6 m long,
+  hatches between rooms oval, at least 1.0 m wide × 1.9 m high, sill at most 0.1 m and always open; the walkway
+  at least 1.4 m wide everywhere; at least 1.2 m clear in front of every station; colliders are simple boxes.
+- **PS1 budget (measured on the jam cabin: 113k tris, 42 materials, 512 px textures):** at most 40k tris per
+  room; one shared material library for the whole ship (at most about 24 materials); textures 256–512 px,
+  1024 only for large surfaces; real textures, never flat colours only.
+- **Files:** `.blend` sources are not in git; they live in `C:\Users\Mbyaman\Documents\Blender\project silent\`
+  (mby's machine). Only exports go into Unity: `Assets/Models/SubmarineV2/` (FBX, metres, +Z forward on
+  import, pivot on the floor), textures in `Assets/Models/SubmarineV2/Textures/`.
+- **Assets:** CC0 first (ambientCG, Poly Haven, others), then textures made by us; anything paid goes on the
+  *SATIN ALINACAKLAR* list in `PROGRESS_TREE.md` for the user.
+
+## Maps
+
+- The jam map stays: it becomes the demo map and the test room. Each operation (Kaçış, Av, Buz Altı) gets its
+  own new map scene and opening cinematic; the main menu gets an operation select. Maps are the levels, puzzles
+  are the modules (Keep Talking model).
+- The new submarine is built in its own scene (`Assets/Scenes/SubmarineV2_Test.unity`); the jam scene is not
+  touched until the team merges them.
 
 ## Claude Code Game Studios toolkit (.claude/)
 

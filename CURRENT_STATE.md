@@ -654,3 +654,10 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 ## 2026-11-29: window (portal) culling
 - From inside the cabin, outside-world objects that cannot be seen through the bow glass are not drawn (MeshRenderers set to shadows-only, flora patches skipped); about 40–70 % of the 1851 outside renderers from the middle and back of the cabin. Switches itself off for the periscope, the intro and the ending films. Local only (each peer for its own camera).
 - Not tested: two peers at once, a build; frame-time gain not measured reliably (Editor).
+
+## 2026-12-07: new submarine (SubmarineV2), first 3D pass — test scene only
+- `Assets/Scenes/SubmarineV2_Test.unity` (not in the build, jam scene untouched): `SubmarineV2 › Rooms` holds `PF_SubV2_Hull` (hull model + box colliders: floor, ceiling, side walls, bow, stern, bulkheads around 1.3 × 2.08 m hatches), `PF_SubV2_Exterior`, and one prefab per room `PF_SubV2_Room01_Kaptan` … `Room06_Motor_Aku` (model + one box per station + one warm point light under each ceiling lamp). Prefabs in `Assets/Prefabs/SubmarineV2/`, models in `Assets/Models/SubmarineV2/` (25 shared URP Lit materials, point-filtered textures).
+- Look: global `PS1_Volume` uses the jam's `Settings/SampleSceneProfile.asset` (pixelation, bloom, vignette); jam fog; jam ambient at 0.55. The pixelation shows in the Game view (a single-camera capture skips it).
+- Measured on the colliders with the player capsule: every room reachable from the helm to the stern, narrowest walkway 1.50 m, every wall station has ≥1.48 m clear in front.
+- Stations are models only (no scripts). Moving parts (levers, wheels, pump arms, lids, knife switches, yoke, fan blades) are not static.
+- Not done: jam station scripts not on the new rooms; bow window shows the sky (no underwater environment in this scene); no Play Mode test with a player.

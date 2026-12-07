@@ -2304,3 +2304,14 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Not done yet: jam station prefabs not moved into the new rooms; no PS1 post-process volume in the test scene; bow window shows the sky.
 - `PROGRESS_TREE.md`: hull, hatches, exterior, voice tubes, material library and the 6 rooms → 🟩 1. geçiş.
 - Status: committed
+
+## 2026-12-07 08:00 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — SubmarineV2: one prefab per room, real walk check, jam look
+- **Asked (user):** keep building the new submarine on your own.
+- Correction to the 07:46 entry: its walkway figure (≥1.35 m) was measured on mesh bounds in Blender and stopped short of the helm; it is replaced by the Unity check below. The 08:20 entry above has a clock time later than this one: its time was wrong (it was written about 07:40).
+- Blender (outside git): Kaptan — periscope back on the centreline (clear of the ceiling pipes), turned so its user stands on the starboard side and the hatch in front stays free; chart locker 0.35 m aft. Motor-Akü — diesel 0.8 m forward, pumps follow it (aft pump has 1.4 m behind it), fuel panel 0.3 m forward, battery console 0.4 m forward, engine voice tube to the starboard wall. Re-exported `SM_SubV2_01_Kaptan.fbx`, `SM_SubV2_06_Motor_Aku.fbx`. Unity editor scripts kept in the archive `02_Blender_Kaynak/scripts/unity/` (`SubV2_Materials.cs`, `SubV2_Prefabs.cs`, `SubV2_WalkCheck.cs`).
+- New prefabs `Assets/Prefabs/SubmarineV2/PF_SubV2_Hull.prefab` (hull model + 21 BoxColliders), `PF_SubV2_Exterior.prefab`, `PF_SubV2_Room01_Kaptan` … `PF_SubV2_Room06_Motor_Aku.prefab` (room model; `Colliders` with one BoxCollider per station from its parts below 2 m — chairs and stools get none, each bunk level gets its own thin box; `Light_Lamp0..n` warm point lights, intensity 2.2, range 5.5, no shadows, one under each ceiling lamp). Static flags on everything except parts mechanics will move.
+- `SubmarineV2_Test.unity` › `SubmarineV2`: `Model` and `Colliders` (07:46) removed, replaced by `Rooms` (the 8 prefabs); `TestLight_Room1..6` and `TestLight_Dir` active true → false; new `PS1_Volume` (global Volume, profile `Settings/SampleSceneProfile.asset` referenced); Lighting: fog off → on (linear 12–85 m, jam colour), ambient Color → Trilight (jam colours × 0.55); `Main Camera` + UniversalAdditionalCameraData (post-processing on), moved for the shots.
+- Check (`SubV2_WalkCheck.cs`, player capsule r 0.25 h 1.75 on a 0.1 m grid over the real colliders): helm to stern all reachable; narrowest walkway 1.50 m; every hatch passable; every wall station ≥1.48 m clear in front. Shots of all six rooms in the Game view with the jam post effects: `05_Ekran_Goruntuleri/2026-12-07_unity/p_*.png`.
+- `Assets/Models/SubmarineV2/Materials/*.mat`: Unity filled `_MainTex` from `_BaseMap` on reimport (no visual change).
+- `CURRENT_STATE.md`: new SubmarineV2 section.
+- Status: committed

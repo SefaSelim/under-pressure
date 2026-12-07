@@ -2285,3 +2285,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `MAIN_GDD.md`: Steam section gets the new submarine's structure and look decisions and the maps/operations decision; Son güncelleme and history line.
 - No Assets, scene, prefab or ProjectSettings change.
 - Status: committed
+
+## 2026-12-07 08:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — New submarine rough model (Gate 1)
+- **Asked (user):** rebuild the submarine from zero in Blender for 4 players, room by room, following the Steam deck.
+- Blender (outside git, `C:\Users\Mbyaman\Documents\Blender\project silent\`): archive folders + `00_BENI_OKU.md`, 32 public-domain/CC reference photos with licences (`01_Referanslar/gercek_denizalti/_KAYNAKLAR.md`), design brief `06_Notlar/01_TASARIM_BRIEF.md`, scripts `02_Blender_Kaynak/scripts/sublib.py` + `build_blockout.py`, `SubmarineV2.blend`.
+- Sizes: pressure hull 2.5 m inner radius, floor 4.0 m wide at y=0, single deck; rooms bow→stern Kaptan 7 m, Radar 6, Yatakhane 6, Elektrik 5, Torpido 8, Motor-Akü 8 (41.5 m inside); oval hatches 1.3 × 2.0 m, sill 0.08 m; every station from the deck's 19 systems as a box at its place.
+- Unity: new `Assets/Models/SubmarineV2/Blockout/SM_SubmarineV2_Blockout.fbx` (bow +Z, starboard +X, deck at 0 — checked by measuring in the Editor); new scene `Assets/Scenes/SubmarineV2_Test.unity` › `SubmarineV2` › `Blockout` (FBX instance) + 6 point lights `TestLight_Room1..6`, `Main Camera`, `TestLight_Dir`. Jam scene not touched. Build list not changed.
+- `PROGRESS_TREE.md`: hull, hatches and 6 rooms → 🟫 kaba.
+- Status: committed

@@ -2323,3 +2323,11 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `PROGRESS_TREE.md`: the line about moving jam stations points to the note.
 - No scene, prefab, script or ProjectSettings change; `SampleScene` and jam scripts untouched.
 - Status: committed
+
+## 2026-12-07 08:07 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — SubmarineV2 story decor; glass and emission fixed
+- **Asked (user, earlier):** American 1985 look with Russian stickers the crew stuck on top; real textures, made by us where needed.
+- `make_textures.py` (archive): the labels atlas grows 1024 → 1024 × 2048; the new lower half holds our own drawings: faded US flag, a red-star paper sticker, an OCTOBER 1985 wall calendar (days crossed off, "домой?" in pen), two family polaroids, a "RIG FOR QUIET — THE SEA IS LISTENING" poster, and a "НЕ ТРОГАТЬ!" crew note. No new material (still 25).
+- Placed (`build_rooms.py` › `build_decor`), only on flat bulkhead faces away from the open hatch leaves: Kaptan aft bulkhead — flag with the red star taped on it, the quiet poster; Yatakhane — calendar on the forward bulkhead, the two photos on the aft bulkhead beside the bunks; Elektrik — the crew note on the port switchboard. Hull and all rooms rebuilt and re-exported (atlas UVs changed).
+- Unity: `T_Labels_Atlas.png` max size 1024 → 2048; all 8 `SM_SubV2_*.fbx` updated; `MAT_Glass` had lost its transparent keywords on reimport (showed opaque cyan) and `MAT_Screen_Green`, `MAT_Lamp_Warm`, `MAT_Lamp_Red` their `_EMISSION` keyword: the materials script now lets URP set keywords and blend (`BaseShaderGUI.SetMaterialKeywords`) and turns emission on as a local keyword; checked in the files. `T_Gauges_Atlas.png` redrawn (needle angles shifted, no layout change). Room prefabs rebuilt (`PF_SubV2_Room01/03/04`), test scene updated.
+- Checked: walk check unchanged (stern reached, narrowest 1.50 m, stations ≥1.48 m); Game view shots of the six rooms and the two decorated bulkheads in `05_Ekran_Goruntuleri/2026-12-07_unity/`.
+- Status: committed

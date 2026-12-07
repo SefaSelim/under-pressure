@@ -15,15 +15,15 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 |---|---|---|---|
 | Basınç gövdesi, zemin, tavan, kaburgalar | 🟩 1. geçiş | mby | tek kat, iç çap ~5 m, zemin ~4 m; borular, kablo kanalı, kafesli lambalar, EN tabela + RU etiket |
 | Odalar arası oval kapaklar (5 adet) | 🟩 1. geçiş | mby | 1,3 × 2,0 m, eşik 0,08 m, hep açık (kapak kanadı iskelede açık durur) |
-| Dış gövde (sinematik, menü, dış kamera) | 🟩 1. geçiş | mby | ön cam, kule, pervane, dümenler, SSN-417 |
+| Dış gövde (sinematik, menü, dış kamera) | 🟩 2. geçiş | mby | baş camı A: 8 panelli kaburgalı kubbe (2026-12-08), kule, pervane, dümenler, SSN-417 |
 | Konuşma boruları ağı (tüm odalar) | 🟩 1. geçiş | mby | kaptan odasında 5 ağızlı pano, her odada bir ağız; borular duvara girer (tavan hattı ayrıca yok) |
-| Ortak malzeme kütüphanesi (PS1) | 🟩 | mby | 25 malzeme (kural ~24: kullanıcı kararı), 512 px; dış gövde 1024 px; etiket + dekor atlası 1024 × 2048 (kural 1024: kullanıcı kararı); nokta filtre; `Assets/Models/SubmarineV2/Materials/` |
+| Ortak malzeme kütüphanesi (PS1) | 🟩 | mby | 2026-12-08: sınır kalktı, oda başına 80–100k üçgen; jam `UP_*` malzemeleri ortak kütüphane (değiştirilmez). Eski: 25 malzeme, 512 px; dış gövde 1024 px; etiket + dekor atlası 1024 × 2048 (kural 1024: kullanıcı kararı); nokta filtre; `Assets/Models/SubmarineV2/Materials/` |
 
 ## 1–6. Odalar (baştan kıça, tasarım sırası da bu)
 
 | # | Oda | Oda modeli | İstasyonlar (sunumdaki numara) | Mekanik durumu |
 |---|---|---|---|---|
-| 1 | Kaptan | 🟩 2. geçiş (iç tasarım) | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
+| 1 | Kaptan | 🟫 yeniden yapım: jam dümeni kubbede, jam periskop (2026-12-08); kabuk sırada | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
 | 2 | Radar | 🟩 2. geçiş (iç tasarım) | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
 | 3 | Yatakhane | 🟩 2. geçiş (iç tasarım) | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
 | 4 | Elektrik | 🟩 2. geçiş (iç tasarım) | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |

@@ -186,3 +186,7 @@ Oda boyları ve sırası, kapak ölçüleri, 4 oyuncu ölçüleri, 1985 ABD gemi
 - ✅ Jam malzemeleri (`UP_*`) yeni FBX'lerde jam'in kendi `.mat` dosyalarına bağlanıyor (kopya yok, jam malzemeleri değişmedi).
 - ⬜ Sırada: oda kabukları (Aşama 1–2: jam kaburga, panel, tavan boruları, zemin plakaları), jam'de olmayan istasyonlar, mors tebeşir yazıları kara tahtaya, ekip düğmeleri ve ses çarkları yatakhaneye, el kitabı istasyonu, Amerikan sonarı (jam `Station_US_Stolen_Sonar`).
 - Bilinen: cam dışarıdan hiç görünmüyor (demo penceresi yansımasız); kaptan, radar ve torpido odalarında halka kaburgalar zemin hizasında kaplamanın önüne çıkıyor (kabuk aşamasında jam kaburgasıyla değişecek); mors tebeşir grupları kapalı (yazılar dağınıktı).
+- Dikkat: `build_rooms.py` ya da `dressing.py` yeniden çalıştırılırsa silinen kutu istasyonlar geri gelir ve elle taşınan askı, ceket, havlu (`DEC_Y_HookRail*`, `DEC_Y_Jacket`, `DEC_Y_Towel`) eski yerine döner. Kabuk aşamasında bu script'ler yeniden yazılacak.
+- Demodan daha taşınacak sahne parçaları: `English_Labels`, `Radio_Dial_Right_Labels`, `Helm_Torpedo_Screen`, `TorpedoAlarmLamps`, `TwoWayRadio`, `Decor_*` (ranza, dolaplar, ilk yardım, duvar radyosu, el kitabı, kontrol afişi, lidar harita), `Cabin_Settings` (ekip düğmesi, ses çarkları, çıkış çarkı → yatakhane).
+- Seçtiklerim (kullanıcı bakacak): ateş düğmesi joystick ile aynı konsolda (iskele); kubbenin önü yürünmez (zemin dümen konsolunda biter); yatay kaburga z 1,9'da, ayakta göz hizasına yakın.
+- Altın kareler (jam ile yan yana) henüz çekilmedi.

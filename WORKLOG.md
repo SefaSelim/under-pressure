@@ -2394,3 +2394,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checked: shots `05_Ekran_Goruntuleri/2026-12-08_jam_yeniden/` (water, each station, dome from the helm, the room and outside). Dome model 35.8k tris (glass 22.1k).
 - Not done / known: room shells still my old beige hull; ring ribs show in front of the lining near the floor; glass invisible from outside; morse chalk texts off; crew buttons, volume wheels, manual and US sonar not moved yet; no Play Mode walk.
 - Status: committed
+
+## 2026-12-08 00:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.33-mby_submarineRebuild — Rebuild follow-up: stations from the demo scene, colliders, snow, docs
+- Same request as the entry above (review fixes).
+- `SubV2_JamPlace.cs`: station copies now come from SampleScene's demo submarine (its own on/off parts and moved pieces, e.g. the helm without the removed torpedo button/repair buttons, the fuse box and wire cabinet as in the demo), not from a fresh jam prefab; marker child `__scene`. Helm collider = the console body only (`COL_Jam_Station_Helm`, was the whole helm bounds reaching 0.95 m behind the wheel); new `COL_Jam_TorpConsole` in Room05.
+- Prefabs: `PF_SubV2_Room01…05` › `Jam_*` children re-made from the scene as above.
+- Scene `SubmarineV2_Test.unity` › `Outside_Water` position (0,0,0) → (0,0,17.46) (marine snow was inside the Kaptan room, now ahead of the dome).
+- Checks: Unity walk check — stern reached, narrowest walkway 1.50 m, wall stations ≥ 1.48 m clear, no tight hatch (helm alcove not measured); Blender touch check — no floating part among `JM_` (222), `SM_Dome` (7), `DEC_` (305), `PR` (86), `ST` (374). Shots re-taken: helm (demo console), wire cabinet with glass cover, periscope to the crown.
+- Docs: `CURRENT_STATE.md` new section; `PROGRESS_TREE.md` exterior, material library and Kaptan rows; `JAM_ISTASYON_ESLEME.md` update (copies active, boxes removed, fire button with the joystick); `YENIDEN_YAPIM_PLANI.md` §10 notes (re-running `build_rooms.py`/`dressing.py` brings the boxes back; demo scene pieces still to move; choices made; golden shots pending).
+- Status: committed

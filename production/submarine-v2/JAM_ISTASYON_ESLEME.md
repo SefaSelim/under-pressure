@@ -62,3 +62,13 @@ işaretleme, 9 fanlar, 13 yeni torpido yükleme, 15 yakıt hattı, 16 akü, 17 d
 1. Programcı (oda sahibi) yeni odanın prefab'ını açar, jam `*Setup.cs` aracını yeni köke yönlendirir.
 2. Eksik sütunundaki pivotlar ve isimler o oda için `PROGRESS_TREE.md` › *3D İSTEKLERİ*'ne yazılır; tasarımcı modelde
    pivotu jam adıyla verir, böylece kod değişmeden bağlanır.
+
+## Güncelleme 2026-12-08 (yeniden yapım, K10)
+
+Yukarıdaki "kapalı kopya" durumu geçersiz. Jam kopyaları artık **açık ve istasyonun kendisi**; benim kutu modellerim
+(`ST_Periscope`, `ST06_Radar`, `PR02_MorseBoard`, `ST08_Oxygen`, `ST11_FuseBox`, `ST12_HelmWires`, `ST13_Aim`,
+`ST14_Joystick`, `ST01_Helm`) silindi. Kopyalar SampleScene'deki demo denizaltısından alınır (demodaki açık/kapalı
+parçalarla), script ve collider'sız. Ateş düğmesi ayrı değil: joystick kopyasının içindeki düğme kullanılır (GDD:
+düğme joystiğin sağında); iskeledeki jam konsol kesitinde durur. Jam dümeni (direksiyon, SKOR/DIFF kolları, sonar
+minimap ekranı) Kaptan'da kubbenin içindedir. Mors tebeşir kopyası kapalı (yazılar dağınık; kara tahtaya yazılacak).
+Yeniden üretmek: `scripts/unity/SubV2_JamPlace.cs`.

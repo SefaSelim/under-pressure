@@ -172,8 +172,17 @@ Her oda bitince WORKLOG, `PROGRESS_TREE.md` durumu ve ekran görüntüleri; her 
 
 Oda boyları ve sırası, kapak ölçüleri, 4 oyuncu ölçüleri, 1985 ABD gemisi ve Sovyet mürettebat hikâyesi, PS1 havası (post efektler, ışık, palet).
 
-## 9. Başlamadan senden beklenen kararlar
+## 9. Kullanıcı cevapları (2026-12-07 23:33)
 
-1. **Üçgen bütçesi:** oda başına 60 bin (jam kabini kadar) olsun mu?
-2. **Dümen:** bir koltuk mu, iki koltuk mu (dümenci ve derinlik dümencisi)?
-3. **Kubbe cam bölmesi:** 6 panel mi, 8 panel mi? Ben 8 öneriyorum: daha 1985 ve daha güçlü görünür. İstersen ilk denemede iki türü de çekerim.
+1. **Üçgen:** oda başına 80–100 bin; detay iyice artar. PS1/retro görüntü grafiklerle (post efektler, ışık, palet) verilir.
+2. **Dümen:** tek koltuk. 4 oyuncudan biri dümende, üçü öteki 5 odaya bakar. İleride bulmaca sayısı artabilir (açık fikir).
+3. **Kubbe:** 8 panel. İş hemen başlar.
+
+## 10. İlerleme (2026-12-07 23:54)
+
+- ✅ Su: SampleScene'deki su altı dünyası, deniz karı, dış projektörler, gökyüzü ve kabin görünüm hacmi test sahnesinde.
+- ✅ Jam istasyonları yerinde ve görünür: periskop (tavana tüp ve flanş), dinleme konsolu, oksijen, sigorta kutusu, kablo dolabı + cam kapağı, torpido kolu + ateş düğmesi (jam dümen konsolundan 0,9 m'lik konsolda), jam dümeni (direksiyon, kadranlar, SKOR/DIFF kolları, sonar ekranı) kubbede. Arkalarında jam tarzı duvar kaplaması (|x| 2,0). Kutu modellerim silindi.
+- ✅ Baş kubbesi A: 8 panel, çelik kaburgalar, cıvata sıraları, taban çerçevesi, tavan başlığı, kubbe zemini; cam demo penceresinin malzemesi.
+- ✅ Jam malzemeleri (`UP_*`) yeni FBX'lerde jam'in kendi `.mat` dosyalarına bağlanıyor (kopya yok, jam malzemeleri değişmedi).
+- ⬜ Sırada: oda kabukları (Aşama 1–2: jam kaburga, panel, tavan boruları, zemin plakaları), jam'de olmayan istasyonlar, mors tebeşir yazıları kara tahtaya, ekip düğmeleri ve ses çarkları yatakhaneye, el kitabı istasyonu, Amerikan sonarı (jam `Station_US_Stolen_Sonar`).
+- Bilinen: cam dışarıdan hiç görünmüyor (demo penceresi yansımasız); kaptan, radar ve torpido odalarında halka kaburgalar zemin hizasında kaplamanın önüne çıkıyor (kabuk aşamasında jam kaburgasıyla değişecek); mors tebeşir grupları kapalı (yazılar dağınıktı).

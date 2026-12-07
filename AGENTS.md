@@ -124,9 +124,11 @@ The two Steam decks are the roadmap up to 1.0: https://mbyaman.github.io/project
 - **Sizes for 4 players** (player capsule 1.75 m × 0.5 m): pressure hull about 5 m across inside, floor about 4 m wide, single deck, rooms about 6 m long,
   hatches between rooms oval, at least 1.0 m wide × 1.9 m high, sill at most 0.1 m and always open; the walkway
   at least 1.4 m wide everywhere; at least 1.2 m clear in front of every station; colliders are simple boxes.
-- **PS1 budget (measured on the jam cabin: 113k tris, 42 materials, 512 px textures):** at most 40k tris per
-  room; one shared material library for the whole ship (at most about 24 materials); textures 256–512 px,
-  1024 only for large surfaces; real textures, never flat colours only.
+- **Budget (user decision 2026-12-07, replaces the 40k / ~24-material rule):** 80–100k tris per room, no material
+  cap; the detail level matches or passes the jam cabin (bevels, hoses, bolts, real 3D text). The PS1/retro look
+  comes from the graphics (post effects, light, palette), not from low-poly models. The jam cabin's `UP_*`
+  materials and textures (`Assets/Models/Gemi/`) are the shared library: never edit a shared `UP_*` material
+  (it would change the jam scene); add a new `UP_` material for a new surface. Real textures, never flat colours.
 - **Files:** `.blend` sources are not in git; they live in `C:\Users\Mbyaman\Documents\Blender\project silent\`
   (mby's machine). Only exports go into Unity: `Assets/Models/SubmarineV2/` (FBX, metres, +Z forward on
   import, pivot on the floor), textures in `Assets/Models/SubmarineV2/Textures/`.

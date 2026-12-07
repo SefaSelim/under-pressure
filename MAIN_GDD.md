@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-07 07:24 (UTC+3)
+**Son güncelleme:** 2026-12-07 23:33 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -518,6 +518,8 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 🟡 **Yeni denizaltının yapısı ve görünüşü (kullanıcı kararları 2026-12-07):** gemi sıfırdan, 4 oyuncuya göre yapılır. Tek kattır; odalar baştan kıça tek sırada dizilir, aralarındaki oval su geçirmez kapaklar hep açıktır ve eşiği ayak takılmayacak kadar alçaktır. Dışarıdan dar görünse de içi geniştir: dört kişi birbirine takılmadan koşar, her istasyonun önünde rahat duracak yer vardır. Periskop ve pusula kaptan odasındadır. Gemi 1985'te Amerika'dan çalınmış bir denizaltıdır: yazılar, lambalar, ekranlar Amerikan ve İngilizcedir; Sovyet mürettebat anlamadığı modüllerin üstüne Rusça kâğıt ve bant etiketler yapıştırmıştır, kenarları kalkmıştır (ör. torpido bölmesi). Oyun önce gelir: gerçeklik sistemlere ve atmosfere hizmet eder, jam'deki PS1 havası (efektler, ışık, renkler) korunur. İç ve dış gövde birlikte tasarlanır.
 
+🟡 **Baş camı ve dümen (kullanıcı kararları 2026-12-07 akşamı):** Burun, çelik kaburgalı ve cıvatalı **8 panelli bir cam kubbedir**; dümen camın hemen arkasındadır; dümenci önü, iki yanı ve aşağıyı görür. Dümen **tek kişiliktir** (tek kişilik dümen yeri; oturma yoktur, kontrol kuralları aynı kalır): dört oyuncudan biri dümendedir, diğer üçü öteki beş odaya aktif bakar. İleride iş yükü için bulmaca sayısının artırılması düşünülebilir (❓ AÇIK, karar verilmedi). Yeni gemi, jam kabininin görünüşüne göre baştan yapılır: jam'deki istasyonlar (periskop, dinleme konsolu, mors tahtası, oksijen, sigorta kutusu, dümen kablo dolabı, torpido kolu ve ateş düğmesi) yeni gemiye aynen taşınır; ekip düğmeleri ve ses çarkları yatakhaneye gelir.
+
 ⬜ **Haritalar ve operasyonlar (kullanıcı kararı 2026-12-07):** jam haritası demo haritası ve test odası olarak kalır, oyun testleriyle düzenlenir. Her operasyon kendi yeni haritasıyla gelir; ikinci operasyonla birlikte açılış sinematiği ve ana menüde operasyon seçimi eklenir. Haritalar bölüm, bulmacalar bomba modülü gibidir (Keep Talking mantığı).
 
 ⬜ **Roller ve renkleri:** kaptan kırmızı, sonarcı turkuaz, torpidocu sarı, makinist yeşil.
@@ -722,3 +724,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-02 03:01 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: fanlar kapalıyken oksijen %25 hızlı dolar; sigorta kutusu, dümen kabloları ve radarın frekans/Mors şifresi jam sistemlerinin aynısı; Av operasyonunun akışı (gemilerin arasından sessiz geçiş, uçak gemisine atış, açık denize kaçış).
 - 2026-12-02 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 3. operasyon Buz Altı kullanıcı onayıyla eklendi.
 - 2026-12-07 07:24 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: yeni denizaltı sıfırdan, 4 oyunculuk, tek kat, hep açık alçak eşikli oval kapaklar, periskop ve pusula kaptan odasında, 1985 Amerikan gemisi + kenarı kalkmış Rusça etiketler, iç ve dış birlikte; jam haritası demo ve test haritası, her operasyona yeni harita.
+- 2026-12-07 23:33 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: baş camı 8 panelli kaburgalı cam kubbe; dümen tek kişilik (3 oyuncu öteki 5 odaya bakar; bulmaca artırma fikri açık); jam istasyonları yeni gemiye aynen taşınır, ekip düğmeleri ve ses çarkları yatakhanede.

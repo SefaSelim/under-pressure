@@ -2042,3 +2042,6 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Left out of this commit (not mine): `SampleScene.unity` lost the `Helm_Wire_Glass_Cover` prefab instance (saved 11:30 in the Editor, someone's own edit?), and Editor font-atlas drift (7 TMP SDF assets).
 - Checks: recompile 0 errors; config reads the four names; item font (Barlow SemiBold Menu SDF) has every letter (ü, ı). Play Mode: credits screen opened, but the Editor stopped returning results before the texts were read: not seen on screen.
 - Status: committed; pushed (v0.31-credits)
+### 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pictures and write-up
+- Added `Docs/Optimization/WINDOW_CULLING.md` (method, switch-off cases, multiplayer, numbers, in Turkish) and pictures: `window_culling_topdown.png` (A off / B on from the bunks at the same moment, C helm, D periscope; yellow lines = portal edges), `window_culling_cabin_same.png` (cabin view on / off), `top_a_off.png`, `top_b_bunks.png`, `top_c_helm.png`, `top_d_periscope.png`. Rendered in Play Mode by a temporary orthographic camera 150 m above the boat for one frame (fog off, no post-processing, a temporary light), all restored afterwards. Second Play Mode run: 0 console errors. No code, scene or settings change.
+- Status: committed

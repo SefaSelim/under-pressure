@@ -257,6 +257,66 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_decor_blanket
+    second: {fileID: 2100000, guid: cc3375836f707464181a8727d60d287b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_blanket_grey
+    second: {fileID: 2100000, guid: 3be147bb694322c44be9ca4ec5905c41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_blanket_soviet
+    second: {fileID: 2100000, guid: 514999190874c494184b5a1ce6f16637, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_cards
+    second: {fileID: 2100000, guid: 28efb91821c41104780242d6c1f70167, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_duffel
+    second: {fileID: 2100000, guid: 9ef0ebeea6906f54f8134edc7d562a6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_linen
+    second: {fileID: 2100000, guid: ab4e6a6e0021b6048af060fa950122d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_paint_bunkbed
+    second: {fileID: 2100000, guid: 2f3c59f10b914184f8ab8c5bfa46abe0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_paint_firstaid
+    second: {fileID: 2100000, guid: ae234113ad88f7a4cba5c4175a3fe0f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_paint_lockers
+    second: {fileID: 2100000, guid: f1b020360f218b84ab451396b40f74f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_seabag
+    second: {fileID: 2100000, guid: b5534e99145b7f6408aa0bbe8db35181, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_telnyashka
+    second: {fileID: 2100000, guid: 5feec3e44e34a674ea491bc3477a7a62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_wall
+    second: {fileID: 2100000, guid: 15d6b696aa8ccf244982f6cb6037e798, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_dome_glass_out
     second: {fileID: 2100000, guid: a6ff46ccf79637446a31f2d7448fd428, type: 2}
   - first:
@@ -292,8 +352,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_lamp_alarm_glass
+    second: {fileID: 2100000, guid: ba2d5678ed1d765449885f1708310444, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_lamp_alarm_glow
+    second: {fileID: 2100000, guid: 422e488eeb25dea4aa0770eb7b2d9953, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_lamp_blue
     second: {fileID: 2100000, guid: cf626fceb0dd3b140a62132b1e56f74f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_lamp_flicker_glass
+    second: {fileID: 2100000, guid: 185b7ad24da1f65478e929969de01471, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_lamp_flicker_glow
+    second: {fileID: 2100000, guid: d4f7006f5f456c04cb5551a5a336a47b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

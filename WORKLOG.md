@@ -2424,3 +2424,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Archive scripts: new `scripts/unity/SubV2_TalkTube.cs`; `SubV2_Materials.cs` also takes `UP_*` from `Assets/Models/SubmarineV2/Materials`.
 - Scene `SubmarineV2_Test.unity`: a temporary copy was placed for pictures and the scene was reopened without saving (no change). No ProjectSettings change. Tubes are not placed in the rooms yet (they go on the new jam-style walls in the next step).
 - Status: committed
+
+## 2026-12-08 11:55 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Talk tube fixed: matte mustard paint, reference proportions
+- **Asked (user):** "Önce boruyu düzelt" (fix the tube before the shells).
+- Problem: on the jam `UP_brass` (metallic 0.62, smoothness 0.46) the pipe caught the cabin lamps and read as a glowing light tube; it was also thinner and the mouth smaller than in the reference.
+- `talk_tube.py`: pipe 0.09 → 0.12 m across (axis 0.095 m off the wall), elbow radius 0.11, mouth box 0.30 × 0.28 (front 0.28 × 0.26), screws and LED moved with it, bigger plate, clamp wall plates 0.21 m wide; olive top flange replaced by a chamfered mustard top cap; pipe UVs wrap around the pipe. New material `UP_tube_mustard` (matte painted mustard, rust blotches and drips, texture `UP_tube_mustard.png` made from UP_brass.png) for the pipe and cap. ~1.6k tris.
+- Unity: `SM_SubV2_TalkTube.fbx` re-exported; new `Assets/Models/SubmarineV2/Materials/UP_tube_mustard.mat` + `Textures/UP_tube_mustard.png` (copy of UP_olive, metallic 0.05, smoothness 0.26); `UP_tube_grille.mat` metallic/smoothness set the same; `PF_SubV2_TalkTube.prefab` rebuilt (`COL_Mouth` 0.32 × 0.30 × 0.11 at 1.38 m; `Plate_Number` moved to the new plate). `SubV2_TalkTube.cs` (archive) makes both new materials. Jam materials untouched; scene not saved (temporary copy for pictures only).
+- Status: committed

@@ -2619,3 +2619,18 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Blender archive (outside git): `scripts/new_stations.py` `build_all_stations()` now uses `build_torpedo_room2` and runs the second-pass steps after it.
 - No Unity asset, scene, prefab or ProjectSettings change in this entry.
 - Status: committed
+
+## 2026-12-08 13:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Phase A redo 7: red star turn fix, ss11 traced, record corrections
+- **Asked (user):** same Phase A redo; interpenetration fixes.
+- Helpers: `prop-gameplay-check` (re-ran the clash audit, ray tests on the decal), `project-docs-update` skills; no agent.
+- Blender archive `scripts/new_stations.py` `torpedo_red_star_on_tube()`: it added the tube's 16° turn on every run, so the 16:38 move left the star turned 48° and up to 7.5 cm off the barrel. Now it sets the facing absolutely (square to the barrel, face inboard) and sits on the barrel tangent (0.365 → 0.321 m off the axis): centre 2 mm, corners 22–31 mm off the curved barrel, clear of tube band 1. `SM_SubV2_05_Torpido.fbx` re-exported; `PF_SubV2_Room05_Torpido` rebuilt.
+- `SubV2_JamMove2.cs` (archive): tried lifting the Elektrik wire cabinet so its cover clears the plinth; the cover is the open floor lid lying in front (hinge edge 0.16 m under the plinth), the lift floated the cabinet 0.13 m: reverted, left for Phase B with a note in the script.
+- ss11 (user screenshot, two dark fabric panels next to an alarm lamp): the open linen-covered jam manual on the old Yatakhane manual desk (stbd z 3.2) beside the old `Jam_TorpedoAlarm_03`. The desk was removed in this pass (manual now on a bunk); no cloth piece hangs on any wall now (all `UP_canvas`/`UP_decor_linen` renderers listed).
+- Corrections to earlier entries of today (append only, the entries above stay):
+  - 16:38 entry: `move_radar_port_rack()` moved `PR02_RackPort` **clear of** the jam listening desk (they intersected); the radio does not sit in it. Fixed in CURRENT_STATE, PROGRESS_TREE, EKIP_YAPILACAKLAR, JAM_ISTASYON_ESLEME.
+  - Final wall-piece positions after the last pipeline run (Unity z; fire station / talk tube / light switch): Kaptan stbd 15.00 / stbd 16.00 / stbd 14.55; Radar port 8.30 / stbd 12.45 / stbd 9.00; Yatakhane port 4.10 / stbd 6.10 / stbd 5.70; Elektrik stbd −3.40 / stbd −2.75 / stbd −3.05; Torpido stbd −4.90 / stbd −7.00 / port −11.65; Motor stbd −14.45 / stbd −17.85 / port −14.50. These replace the positions in the 16:08 and 16:14 entries (each later placer re-runs and moves around the pieces placed before it). Written into CURRENT_STATE.
+  - `build_all_stations()` (16:39 entry) was only syntax-checked, not run end to end.
+- SYSTEM_MAP / project index: no script under `Assets/` added or changed (placement scripts live in the Blender archive): not needed.
+- Prefabs `PF_SubV2_Room01…06`, `PF_SubV2_Hull`, `PF_SubV2_Exterior` rebuilt by the pipeline, scene `SubmarineV2_Test.unity` re-saved. No ProjectSettings change.
+- Checked: walk check — stern reached, narrowest walkway 1.40 m, every wall station ≥ 1.2 m clear, dome closed off. Clash audit: only the accepted items of the 16:38 entry plus the wire cover; the star's remaining hit is box-against-box with the diagonal barrel (rays: nothing in front of the decal).
+- Status: committed

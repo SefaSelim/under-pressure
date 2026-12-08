@@ -24,7 +24,7 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 | # | Oda | Oda modeli | İstasyonlar (sunumdaki numara) | Mekanik durumu |
 |---|---|---|---|---|
 | 1 | Kaptan | 🟨 Faz A (2026-12-08): jam kabuğu, duvardan duvara dümen masası (kubbe kapalı), periskop, otopilot, 3D deniz tabanlı harita masası (mayınlar, denizaltı işareti), arıza panosu, ses ölçer, konuşma borusu, yangın istasyonu; B incelemesi bekliyor | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
-| 2 | Radar | 🟨 Faz A: jam dinleme konsolu (telsiz rafında), tebeşirle Mors tablosu, ABD sonarı, mayın sonarı, yangın istasyonu | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
+| 2 | Radar | 🟨 Faz A: jam dinleme konsolu (raf yanından alındı), tebeşirle Mors tablosu, ABD sonarı, mayın sonarı, yangın istasyonu | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
 | 3 | Yatakhane | 🟨 Faz A: jam oksijen, iki ranza (4 yatak), dolaplar, telsiz rafı, el kitabı ranzada, ses çarkları, iki fan + şalter, yangın istasyonu | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
 | 4 | Elektrik | 🟨 Faz A: jam sigorta kutusu, jam dümen kablo dolabı, yangın istasyonu | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
 | 5 | Torpido | 🟨 Faz A: jam joystick, raf + 2 torpido, kol kumandalı vinç, valfli kızak, sancakta eğik kovan, nişangâh, karşı torpido gözetleme ekranı, yangın istasyonu | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |

@@ -1,6 +1,6 @@
 # Ekip iş listesi: yeni denizaltı (SubmarineV2)
 
-Son güncelleme: 2026-12-08 10:52 (UTC+3) — mby (Claude Code)
+Son güncelleme: 2026-12-08 16:52 (UTC+3) — mby (Claude Code)
 
 Bu liste yazılımcılar içindir. Modelleri mby ve Claude yapar; kodu ekip yazar.
 
@@ -21,7 +21,7 @@ Parça adları korundu; aşağıdakiler yeni ya da yer değiştirdi:
 - **Harita masası:** `ST02_MapTable_Mine_00..06` (mayınlar), `ST02_MapTable_SubMarker` (denizaltı işareti), `ST02_MapTable` altında.
 - **Torpido:** `ST13_CraneControl_*_Lever_Pivot` (vinç kolları), `ST13_Tray_RamValve_Wheel_Pivot` (kızak itme valfi), `EXT13_Tube_Muzzle` (dışarıdaki kovan ağzı), `ST20_CounterScope_Screen` (karşı torpido gözetleme ekranı).
 - **Yatakhane:** `Jam_Decor_BunkBed_2` (ikinci ranza, 4 yatak), `ST_Y_RadioShelf` (telsiz rafı), `Jam_Operating_Manual` (el kitabı ranzada; el kitabı masası kalktı).
-- **Radar:** jam dinleme telsizi `PR02_RackPort` rafında; Mors tablosu tebeşirle karatahtada.
+- **Radar:** `PR02_RackPort` rafı jam dinleme masasının içine giriyordu; raf yana alındı (Blender 1.62, 13.10, −90°). Mors tablosu tebeşirle karatahtada (`JM_Rad_Chalkboard`).
 
 Durum: ⬜ başlanmadı · 🟫 yazılıyor · ✅ bitti. Bir işi alan adını yazar (bir iş, bir kişi).
 

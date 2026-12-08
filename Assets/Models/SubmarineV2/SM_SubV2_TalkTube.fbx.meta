@@ -7,6 +7,226 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_Bakelite
+    second: {fileID: 2100000, guid: 13707236ef170a6468ec83bf7920c556, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Brass
+    second: {fileID: 2100000, guid: e21c788d9a1a3614f9a5610b26923d45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Fabric_Olive
+    second: {fileID: 2100000, guid: a455b8299c8cc524196dbf6911723ca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Fabric_White
+    second: {fileID: 2100000, guid: 717474ea662f00c4dbf6e973d56b0431, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Floor_Grate
+    second: {fileID: 2100000, guid: e110137ca678d2744a47b5b87cf78a94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Floor_Lino
+    second: {fileID: 2100000, guid: 0ff3cfa58477b284f97e8d16d2ef10a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Floor_Plate
+    second: {fileID: 2100000, guid: decb5ede7d704eb49a704a42286cf19c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Gauges
+    second: {fileID: 2100000, guid: d60a0f3c3e71bd14aa86ede08c6ebfc9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Glass
+    second: {fileID: 2100000, guid: 859b6c9ebeb30ef4c910ce0032aef264, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Hull_Antifoul
+    second: {fileID: 2100000, guid: 9926dcdea3012f24196b40b791230220, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Hull_Exterior
+    second: {fileID: 2100000, guid: 5f49dae3964e0214485a94ccb7d95ed1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Labels
+    second: {fileID: 2100000, guid: a8538e3682c933e4fbf573fdcf0e3eb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Lamp_Red
+    second: {fileID: 2100000, guid: 7aa0256329a8b104bb4bec28adec3479, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Lamp_Warm
+    second: {fileID: 2100000, guid: ab0245c68001b1c4585506de88b5d253, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Cream
+    second: {fileID: 2100000, guid: 1f2c103911a653243998d80a7b0633b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Dark
+    second: {fileID: 2100000, guid: 07143223bff879a439d300c8ce227fbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Green
+    second: {fileID: 2100000, guid: 004d00bc49d5b4e43a9f62e0fcc27564, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Navy
+    second: {fileID: 2100000, guid: 7eb3df77c8702c84d943f66eb0417888, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Olive
+    second: {fileID: 2100000, guid: 87936f277691fc942bead78b39715bdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Red
+    second: {fileID: 2100000, guid: bb347874b81d34843a3624c0dd2f223d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Paint_Yellow
+    second: {fileID: 2100000, guid: 5053b787bf811d541a9e218522e6a81b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Screen_Green
+    second: {fileID: 2100000, guid: 48ef18399fcc6eb458dec585ef90d11c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Steel
+    second: {fileID: 2100000, guid: 72daf660ee48db146a01ad9bdb997894, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Wall_Sage
+    second: {fileID: 2100000, guid: 3e99b86c974b0be42a323e5ec2e828a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_Wood
+    second: {fileID: 2100000, guid: 62e867db9ff79b14cbc64b4770928ab5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_CoralCyan
+    second: {fileID: 2100000, guid: ac243e4ae6811e04c97215d49d62d89c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_CoralGreen
+    second: {fileID: 2100000, guid: f1a7d760d4cc43241a1b696aa0587178, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Fish
+    second: {fileID: 2100000, guid: 6290a8d2c57c01a40a3baddd9b0cc0d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_FishLarge
+    second: {fileID: 2100000, guid: a5a41ee7cb2a7d04290ec2723190474a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_GlowVine
+    second: {fileID: 2100000, guid: fcf6b15a4be34f7459bbb0e69d2f1b4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Jellyfish
+    second: {fileID: 2100000, guid: 69e9e2abc5dfada4e878d71c8dd32101, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Kelp
+    second: {fileID: 2100000, guid: 32bbe570edc5c1847bb177ead69d437a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_MarineSnow
+    second: {fileID: 2100000, guid: 639364515be13b4489ff0b5c025f20f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Plankton
+    second: {fileID: 2100000, guid: 62d0545a53384c24e85bc6a73bb1926e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Rock
+    second: {fileID: 2100000, guid: e0d12bcb0c4f7a04b94021ddbc74cd68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Seabed
+    second: {fileID: 2100000, guid: c444ab6e3aa371d47894639a6f313477, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Seagrass
+    second: {fileID: 2100000, guid: 59dbf2e8061482249aaa0b6f674f8990, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_SearchlightBeam
+    second: {fileID: 2100000, guid: 95a15bc577747db4f9ac5d8d05f705d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_Silt
+    second: {fileID: 2100000, guid: daf116e137e720f498cbf1caa66e2548, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_StationDark
+    second: {fileID: 2100000, guid: 1c625b7d9d7d4b740b97e53354e3d9cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_StationHull
+    second: {fileID: 2100000, guid: ee633c7b8557e49448c5e3b89ea5f678, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_StationLight
+    second: {fileID: 2100000, guid: fc0bba1975ed03f4f8a17c9bd4ddc680, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_UnderwaterSky
+    second: {fileID: 2100000, guid: 639ee68086531e540967ce0bcf18e848, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Env_UnderwaterWindow
+    second: {fileID: 2100000, guid: 5773a37e48f1d214fab5038e26ae6e54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_amber
     second: {fileID: 2100000, guid: 53db12765d1f8d348b9777103d06c1dc, type: 2}
   - first:

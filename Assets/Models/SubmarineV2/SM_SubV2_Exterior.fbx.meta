@@ -437,6 +437,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_tube_grille
+    second: {fileID: 2100000, guid: 865d2103529c30446b67dcefc2012ac9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_tube_mustard
+    second: {fileID: 2100000, guid: be2304168fcf9f54186930af34d960fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_white
     second: {fileID: 2100000, guid: 70d674c8b70aeb04b85ce18d07375d5b, type: 2}
   - first:

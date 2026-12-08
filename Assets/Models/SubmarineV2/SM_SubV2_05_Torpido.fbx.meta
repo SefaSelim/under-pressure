@@ -412,6 +412,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_map_canyon_en
+    second: {fileID: 2100000, guid: b2b30d1982b79114c8a496b8f09e3c45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_map_relief
     second: {fileID: 2100000, guid: 3f0ec39cf733e2241b0f7523d0be009f, type: 2}
   - first:
@@ -477,6 +482,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_poster_controls_en
+    second: {fileID: 2100000, guid: f0a0eb7a2f9c12d4facc8bf46b23bbf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_red
     second: {fileID: 2100000, guid: fbf9e9bd76a23214f824a2b462495898, type: 2}
   - first:
@@ -524,6 +534,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: UP_tape
     second: {fileID: 2100000, guid: be22a2175a15c7a4287b850cd00e6761, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_tape_ru_labels
+    second: {fileID: 2100000, guid: b1e17fd6d8723864893cf2681192cd65, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

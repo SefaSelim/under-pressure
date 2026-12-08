@@ -1,6 +1,6 @@
 # Ekip iş listesi: yeni denizaltı (SubmarineV2)
 
-Son güncelleme: 2026-12-08 16:52 (UTC+3) — mby (Claude Code)
+Son güncelleme: 2026-12-08 20:40 (UTC+3) — mby (Claude Code)
 
 Bu liste yazılımcılar içindir. Modelleri mby ve Claude yapar; kodu ekip yazar.
 
@@ -37,6 +37,7 @@ Durum: ⬜ başlanmadı · 🟫 yazılıyor · ✅ bitti. Bir işi alan adını 
 | 6 | **Yangın tüpü.** Taşınır, sıktıkça boşalır, istasyonuna takılınca yavaş dolar. Yangının kendisi istasyonlar bitince (aşağıda). | Yangın istasyonu modeli | ⬜ | |
 | 7 | **Ana menü:** operasyon seçimi, operasyon anlatımları; oyunun ranzada uyanarak başlaması. | Ranzalar (Yatakhane) | ⬜ | |
 | 8 | **Jam bulmacalarının kodunu yeni gemiye bağlamak:** dümen sürüşü ve sonar haritası, mors/radyo, sigorta kutusu, dümen kabloları, oksijen, periskop, karşı torpido joystick'i ve ateş düğmesi, eğitim, el kitabı, ekip düğmeleri, ses çarkları. Modeller jam'deki adlarla yeni gemide durur (`Jam_*`), kodları sökülmüştür. | — | ⬜ | |
+| 12 | **Gemideki ekranlarda kodla yazılan Türkçe yazılar** (kullanıcı kararı 2026-12-08: gemi içinde Türkçe yazı yok). Sabit etiketler İngilizceye çevrildi (2026-12-08 20:40); şunları kod yazıyor, kodda İngilizce olmalı: kol ekranları `HelmLeverReadout.cs:51` DAL/ÇIK/DÜZ → DIVE/RISE/LEVEL ve `SubmarineDriveSettings.notchNames` DUR/YAVAŞ/YARIM/TAM → STOP/SLOW/HALF/FULL (kol üstündeki yazılarla aynı); sonar ekranı yönleri `RadioDirection.cs` KUZEY/DOĞU/GÜNEY/BATI ve harfleri K/D/G/B → NORTH/EAST/SOUTH/WEST, N/E/S/W — o zaman telsiz yön tuşlarının (`Radio_Dir_*_Label`, model) ve kaptan sonar pusulasının (`Compass_Letter_*`, TMP) harfleri de N/E/S/W olur (mby/Claude değiştirir, kodla aynı anda); telsiz durum satırı `RadioSonarPresenter.cs:514/572/578` (YÖN … SİNYAL / BAĞLI / SİNYAL YOK); mors kelimeleri `RadioSonarConfig.cs:15` (DAL, YOL, BOT, SIS, KUM, BUZ — İngilizce kelimeleri kullanıcı seçer). Nişangâh/HUD yazıları (HIZ KOLU, SİL/GİR, ipuçları) arayüzdür, ayrı yerelleştirme işi. | Kullanıcının mors kelimeleri | ⬜ | |
 
 ## Sonra
 

@@ -2643,3 +2643,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - After: frame 19.6–21.3 ms (about 50 FPS, profiler recording); `FishSchool.Update` 0.47 ms. No scene, prefab or ProjectSettings change. Not tested: a player build; the jam scene (code path unchanged there).
 - Left (rendering, not urgent now): 14k draw calls / 9.3k shadow casters from ~4,900 separate part renderers and 8 shadowed spot lights; merging each room's still parts per material at export would cut it.
 - Status: committed
+
+## 2026-12-08 15:09 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — GDD: user answers (English labels, lamp hum, water and doors)
+- **Asked (user):** answers to the Phase A questions: 4 players = 4 bunks (the copied bunk is identical, bags too: to be varied); no Turkish text or letters inside the boat, everything English with Russian stickers on top (e.g. the Turkish "dur / yavaşla" words change too); lamps hum slightly and add a little noise, lights off = full silence in the room; water and fire get another warning, later; water fills only one room when its doors are closed; the water-pipe part is for the programmers.
+- `MAIN_GDD.md`: *Yazılar İngilizcedir* (old "Turkish helper words are kept" line struck, new decision), *Su alma* (doors closed → one room; door rule left ❓ since hatches are "always open" today), *Oda ışıkları* (lamp hum, lights off = silence; water/fire warning ❓ later), *Ses kaynakları* (lamp hum, number 🧪). Son güncelleme, Değişiklik geçmişi line.
+- Not done yet: bunk variety, English-only label pass (separate step).
+- Status: committed

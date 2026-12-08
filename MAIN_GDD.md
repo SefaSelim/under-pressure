@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-08 16:39 (UTC+3)
+**Son güncelleme:** 2026-12-08 18:09 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -143,7 +143,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Ranza, dolaplar ve ilk
 
 🟡 Sancak tarafında, oksijen istasyonunun yanında iki sıra halinde altı askerî dolap durur (61–66). Dolaplara bantla asılmış eskimiş bir Amerikan bayrağı, mıknatısla tutturulmuş kız arkadaş fotoğrafları, kartpostal, el yazısı bir not, kalp, “U.S. NAVY” çıkartması, flama, mıknatıslar ve asılı künyeler vardır. Fotoğraflar çizimdir; gerçek kişi değildir.
 
-🟡 **Yazılar İngilizcedir** (kullanıcı kararı 2026-11-29): denizaltı Amerikan olduğu için kendi panellerindeki yazılar İngilizcedir: torpido modülü TORPEDO / FIRE / DISPLAY T-1, torpido ekranı TORPEDO SYSTEM · SSN-417, göstergeler SPEED / HEADING / DEPTH / RUDDER, düğmeli pano RUDDER / RESET, konsol plakası POST 01 / SSN-417, kollar SPEED · HIZ ve TRIM · DERİNLİK, kablo dolabı RUDDER 27 V, kablo notu POST 01 / RUDDER, kâğıt harita SSN-417 / 1986, ekip terminali FIELD TERMINAL FT-17. Masadaki iki Sovyet telsizi (R-4 alıcı ve R-48) Sovyet cihazı olarak Rusça kalır. Oyuncuya yardım eden Türkçe kelimeler (kol kademeleri, ‘HIZ’, ‘DERİNLİK’) korunur.
+🟡 **Yazılar İngilizcedir** (kullanıcı kararı 2026-11-29): denizaltı Amerikan olduğu için kendi panellerindeki yazılar İngilizcedir: torpido modülü TORPEDO / FIRE / DISPLAY T-1, torpido ekranı TORPEDO SYSTEM · SSN-417, göstergeler SPEED / HEADING / DEPTH / RUDDER, düğmeli pano RUDDER / RESET, konsol plakası POST 01 / SSN-417, kollar SPEED · HIZ ve TRIM · DERİNLİK, kablo dolabı RUDDER 27 V, kablo notu POST 01 / RUDDER, kâğıt harita SSN-417 / 1986, ekip terminali FIELD TERMINAL FT-17. Masadaki iki Sovyet telsizi (R-4 alıcı ve R-48) Sovyet cihazı olarak Rusça kalır. ~~Oyuncuya yardım eden Türkçe kelimeler korunur.~~ **Yeni kullanıcı kararı (2026-12-08, yeni denizaltı):** geminin içinde Türkçe yazı ve Türkçe karakter kalmaz; bütün etiketler İngilizcedir (ör. HIZ, DERİNLİK, DUR, YAVAŞLA gibi kelimeler de İngilizceye çevrilir). Rus mürettebat anlamak için üstlerine Rusça kâğıt/bant etiketler yapıştırmıştır, yarısı kalkmış görünür.
 
 🟡 Dümen ile oksijen istasyonu arasındaki duvarda beyaz haçlı, pirinç “FIRST AID” plakalı yeşil bir ilk yardım kutusu asılıdır.
 
@@ -547,7 +547,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - Her yangın istasyonunun yanında bir **İngiliz anahtarı** asılıdır. Oyuncu anahtarla çatlağa bakıp **basılı tutarak** tamir eder (süre Claude önerisi: yaklaşık 4 saniye); çatlak kapanınca su gelmesi durur.
 - Su, crewout projesindeki su dolma mekaniğiyle aynı şekilde dolar (yazılımcılar oradan alır).
 - İçerideki su, geminin en arkasındaki duvarda duran **tahliye pompası**yla boşaltılır: oyuncu **E'yi basılı tutarak** pompayı çalıştırır; pompa 10 saniye boyunca giderek yavaşlayarak çalışır ve durur, bu sürede içerideki su azalır. Yeniden boşaltmak için tekrar çalıştırılır. *(Model 2026-12-08: kıç duvarın iskele yanında, çarklı tahliye pompası; akış ibresi ve RUN lambası.)*
-- ❓ AÇIK: su her odada ayrı mı tutulur, yoksa kapaklar hep açık olduğu için gemide tek ortak seviye mi olur (tek pompa kıçta)?
+- Kullanıcı kararı (2026-12-08): su yalnız **kapıları kapalıysa** tek odada dolar; kapılar açıksa öbür odalara da geçer. ❓ AÇIK: kapıların nasıl kapanacağı (şimdiki kural: geçiş kapakları hep açık) ve ortak seviyenin ayrıntısı; kullanıcı notu: "su boruları telsiz mantığında, o kısmı kod yazarken yazılımcılar düşünür".
 
 🟡 **Motor durması (yakıt hattı / pipe road):** gemi hareket etmek için yakıt kullanır. Motor durunca üstünde uyarı çıkar, motor sesi kesilir, gemi durur. Düzeltmek için ekrana gelen bir mini oyunda borular çevrilir ve başlangıçtan dökülen yakıt motora ulaştırılır. *(Model 2026-12-08: jam görünüşünde hazır, mekanik yazılmadı.)* Yakıt aktarma paneli motor odasının iskele baş duvarındadır: küçük ekran, doldurma çarkı, yakıt basınç ibresi.
 
@@ -564,12 +564,13 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - Her odada tavanda **bir ana lamba** yanar. Küçük ek lambalar yalnız yerel ışık gereken yerlerde vardır (dümen, torpido kovanı, kıç duvarı).
 - Her odanın dört köşesinde birer **alarm lambası** vardır (jam'deki duvar alarm lambasının aynısı, düz duvara oturur). Bize torpido gelirken hepsi **kırmızı** yanar; aynı lambalar odada **su** ya da **yangın** varken **sarı** yanar.
 - Dizel motorun üstündeki ısı göstergesi kutusunda, oksijen istasyonundaki siren-uyarı lambalarının aynısından iki tane vardır (her geçide bakan birer tane); motor uyarısında yanar.
-- ❓ AÇIK: ışığı kapalı odada ne olur (oynanışa etkisi var mı, yalnız görüntü mü)? Sarı lamba su ve yangını ayırt eder mi?
+- Kullanıcı kararı (2026-12-08): yanan lambalar hafif bir cızırtı çıkarır ve gürültüyü az da olsa artırır; odanın ışığını kapatmak o odada tam sessizlik sağlar (sayı gürültü tablosunda ayarlanır).
+- ❓ AÇIK: su ve yangın için alarm lambasının sarısı yerine ayrı bir uyarı düşünülecek (kullanıcı: sonra karar verilecek).
 
 🟡 **Yatakhane:** el kitabı oyunun nasıl oynandığını anlatan basit bir kılavuzdur (bulmaca çözümü taşımaz). Havalandırma fanları buradadır ve sessizlikte kapatılır. *(Model 2026-12-08: jam görünüşünde hazır, mekanik yazılmadı.)* Tavanda iki fan ve duvarda fan şalteri; jam'deki el kitabı, ranza, telsiz, ses çarkları yatakhanededir. İki adet iki katlı ranza vardır (4 yatak, 4 oyuncu), dolaplar ve telsizin durduğu duvar rafı; ayrı el kitabı masası kaldırıldı, el kitabı ranzanın üstünde durur. *(Model güncellemesi 2026-12-08.)*
 
 🟡 **Sessizlik kuralı** (kullanıcı kuralı; sayılar Claude önerisi, ayarlanabilir): yol üstünde bazı gemiler tam üstümüzden geçer. Geminin altındaki dinleme konisi 3D haritada **turuncu alan** olarak görünür. Gemideki her ses sayılır. Kaptan odasında ve her boru ağzında 0–100 bir gürültü göstergesi vardır. **Gürültü göstergesi ekranda bir arayüz olarak görünür; kaptan odasında ayrıca bir ses ölçer kadranı (analog ibreli) vardır, kaptan gürültüyü oradan anlık izler (kullanıcı kararı 2026-12-08).** Boru ağızlarında ayrıca gösterge olup olmayacağı ❓ AÇIK. *(Ses ölçer kadranı 2026-12-08'de dümen masasının üstüne modellendi; mekanik yazılmadı.)*
-- Ses kaynakları: adım +4 (koşu +10), zıplama ya da düşen eşya +20, kapak kapatma +15, vinç / sürgü / kol +25, konuşma +3/sn, fısıltı +1/sn, borudan konuşma +4/sn, açık fan +5/sn, çalışan motor +10/sn.
+- Ses kaynakları: adım +4 (koşu +10), zıplama ya da düşen eşya +20, kapak kapatma +15, vinç / sürgü / kol +25, konuşma +3/sn, fısıltı +1/sn, borudan konuşma +4/sn, açık fan +5/sn, çalışan motor +10/sn, yanan oda lambaları az bir cızırtı (sayı 🧪 ayarlanacak; ışığı kapalı oda bu sesi vermez).
 - Sessiz kalınan her saniye gösterge 8 düşer. 40'ta sarı uyarı ve boru ağızlarında tıkırtı başlar.
 - Turuncu alandayken gösterge 60'ın üstünde geçen süre toplanır; bir geçişte toplam **10 saniyeyi** aşarsa denizaltı fark edilir ve art arda 3 derinlik bombası atılır. Her bomba rastgele bir odada (kaptan odası hariç) yangın ya da su sızıntısı çıkarır.
 
@@ -761,3 +762,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-08 12:59 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Faz A modelleri: kaptan odasında oval dümen masası, dümen kablo dolabı masanın ortasında (kullanıcı kararı; elektrik odasındaki kopya kalktı, yerine jam dolapları); ses ölçer kadranı masanın üstünde; yeni istasyonlar jam görünüşünde modellendi (otopilot, arıza panosu, harita masası, mayın sonarı, fanlar, torpido rafı/vinç/kızak/tüp/nişangâh, yakıt paneli, akü paneli, dizel ve üç el pompası, kıçta tahliye pompası); her odada yangın istasyonu ve İngiliz anahtarı. Mekanikler değişmedi, kodları ekip yazar.
 - 2026-12-08 16:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararı: her odada ışık şalteri, bir ana lamba (ek lamba yalnız gereken yerde), köşelerde dört alarm lambası (torpidoda kırmızı, su/yangında sarı), dizelin üstünde oksijen istasyonundaki siren lambalarından iki tane.
 - 2026-12-08 16:39 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları (Faz A yeniden düzenleme): konuşma borusu krem ana borudan T ile ayrılır, ağız göz hizasında, numara plakası yok; dümen kablo dolabı elektrik odasına geri döndü, dümen masası duvardan duvara (kubbe kapalı); harita masasında kabartmalı 3D deniz tabanı, mayınlar ve denizaltı işareti; torpido akışı (raf → kol kumandalı vinç → valfli kızak → eğik kovan), karşı torpido gözetleme ekranı; yatakhanede iki ranza (4 yatak), telsiz rafı.
+- 2026-12-08 18:09 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: gemi içinde bütün yazılar İngilizce, Türkçe karakter yok, üstlerinde Rusça yapıştırma etiketler; lambalar hafif cızırtı ve az gürültü verir, ışığı kapatmak odada tam sessizlik; su tek odada ancak kapılar kapalıyken dolar; su/yangın uyarısı sonra.

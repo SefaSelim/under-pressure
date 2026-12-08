@@ -257,6 +257,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_dome_glass_out
+    second: {fileID: 2100000, guid: a6ff46ccf79637446a31f2d7448fd428, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_glass
     second: {fileID: 2100000, guid: 6ac6eb9ada10a29468aa7884ea8bcc33, type: 2}
   - first:

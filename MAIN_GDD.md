@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-08 12:59 (UTC+3)
+**Son güncelleme:** 2026-12-08 16:06 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -559,6 +559,13 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 🟡 **Elektrik odası:** sigorta kutusu bütün sistemlere elektrik verir; giderse gemideki her şey durur. Sigorta kutusu ve dümen kabloları jam sürümündeki sistemlerin aynısıdır (bkz. *Sigorta kutusu*, *Dümen elektriği*). Sigorta kutusu elektrik odasına taşınır; **dümen kablo dolabı ise kaptan odasındaki oval dümen masasının ortasında, dümencinin önündedir** (kullanıcı kararı 2026-12-08: sığarsa masada kalır; sığdı). Elektrik odasındaki boşalan duvarda jam'deki dolaplar durur.
 
+🟡 **Oda ışıkları ve alarm lambaları (kullanıcı kararı 2026-12-08; modeller yapıldı, mekanik yazılmadı):**
+- Her odada duvarda bir **ışık şalteri** vardır; şalter o odanın ışıklarını açıp kapar (kol aşağı/yukarı, yanında küçük amber lamba, "LIGHTS / СВЕТ" etiketi).
+- Her odada tavanda **bir ana lamba** yanar. Küçük ek lambalar yalnız yerel ışık gereken yerlerde vardır (dümen, torpido kovanı, kıç duvarı).
+- Her odanın dört köşesinde birer **alarm lambası** vardır (jam'deki duvar alarm lambasının aynısı, düz duvara oturur). Bize torpido gelirken hepsi **kırmızı** yanar; aynı lambalar odada **su** ya da **yangın** varken **sarı** yanar.
+- Dizel motorun üstündeki ısı göstergesi kutusunda, oksijen istasyonundaki siren-uyarı lambalarının aynısından iki tane vardır (her geçide bakan birer tane); motor uyarısında yanar.
+- ❓ AÇIK: ışığı kapalı odada ne olur (oynanışa etkisi var mı, yalnız görüntü mü)? Sarı lamba su ve yangını ayırt eder mi?
+
 🟡 **Yatakhane:** el kitabı oyunun nasıl oynandığını anlatan basit bir kılavuzdur (bulmaca çözümü taşımaz). Havalandırma fanları buradadır ve sessizlikte kapatılır. *(Model 2026-12-08: jam görünüşünde hazır, mekanik yazılmadı.)* Tavanda iki fan ve duvarda fan şalteri; jam'deki el kitabı masası, ranza, telsiz masası, ses çarkları yatakhanededir.
 
 🟡 **Sessizlik kuralı** (kullanıcı kuralı; sayılar Claude önerisi, ayarlanabilir): yol üstünde bazı gemiler tam üstümüzden geçer. Geminin altındaki dinleme konisi 3D haritada **turuncu alan** olarak görünür. Gemideki her ses sayılır. Kaptan odasında ve her boru ağzında 0–100 bir gürültü göstergesi vardır. **Gürültü göstergesi ekranda bir arayüz olarak görünür; kaptan odasında ayrıca bir ses ölçer kadranı (analog ibreli) vardır, kaptan gürültüyü oradan anlık izler (kullanıcı kararı 2026-12-08).** Boru ağızlarında ayrıca gösterge olup olmayacağı ❓ AÇIK. *(Ses ölçer kadranı 2026-12-08'de dümen masasının üstüne modellendi; mekanik yazılmadı.)*
@@ -752,3 +759,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-07 23:33 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: baş camı 8 panelli kaburgalı cam kubbe; dümen tek kişilik (3 oyuncu öteki 5 odaya bakar; bulmaca artırma fikri açık); jam istasyonları yeni gemiye aynen taşınır, ekip düğmeleri ve ses çarkları yatakhanede.
 - 2026-12-08 10:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: her odada bir konuşma borusu istasyonu (bakınca oda listesi, tekerlekle seçim, E basılı tut konuş, lamba; açık sorular listelendi); yangın istasyonlarda çıkar, her odada dolan yangın tüpü istasyonu; su alma: gövdede çatlak, İngiliz anahtarıyla basılı tutarak tamir, kıçta E basılı 10 sn yavaşlayan tahliye pompası; gürültü göstergesi ekranda + kaptan odasında ses ölçer kadranı; arıza zamanlaması en son; gemi önce baştan sona jam görünüşünde modellenip ekibe gönderilir, ekip iş listesi.
 - 2026-12-08 12:59 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Faz A modelleri: kaptan odasında oval dümen masası, dümen kablo dolabı masanın ortasında (kullanıcı kararı; elektrik odasındaki kopya kalktı, yerine jam dolapları); ses ölçer kadranı masanın üstünde; yeni istasyonlar jam görünüşünde modellendi (otopilot, arıza panosu, harita masası, mayın sonarı, fanlar, torpido rafı/vinç/kızak/tüp/nişangâh, yakıt paneli, akü paneli, dizel ve üç el pompası, kıçta tahliye pompası); her odada yangın istasyonu ve İngiliz anahtarı. Mekanikler değişmedi, kodları ekip yazar.
+- 2026-12-08 16:06 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararı: her odada ışık şalteri, bir ana lamba (ek lamba yalnız gereken yerde), köşelerde dört alarm lambası (torpidoda kırmızı, su/yangında sarı), dizelin üstünde oksijen istasyonundaki siren lambalarından iki tane.

@@ -22266,7 +22266,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7529084190740796415}
-  - {fileID: 3798585486947941412}
   - {fileID: 8974841571476288991}
   - {fileID: 7693476341727487456}
   - {fileID: 1552181687674230110}
@@ -22286,6 +22285,7 @@ Transform:
   - {fileID: 1430695391694485091}
   - {fileID: 4193417697560490087}
   - {fileID: 4784651905466201093}
+  - {fileID: 2753133106951310006}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5027787645870314360
@@ -37011,7 +37011,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8008256335211277202, guid: 2a02dbc87c3460f41910ddb0ab2b0bd7, type: 3}
   m_PrefabInstance: {fileID: 3262142405083619223}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &4399274527043213149
+--- !u!1001 &3426960560176685519
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -37029,7 +37029,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.22
+      value: 6.15
       objectReference: {fileID: 0}
     - target: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_LocalRotation.w
@@ -37059,12 +37059,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4512203339902429396, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-      propertyPath: m_text
-      value: 'BORU
-
-        03'
-      objectReference: {fileID: 0}
     - target: {fileID: 7564296525823124537, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_Name
       value: TalkTube
@@ -37074,10 +37068,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
---- !u!4 &3798585486947941412 stripped
+--- !u!4 &2753133106951310006 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-  m_PrefabInstance: {fileID: 4399274527043213149}
+  m_PrefabInstance: {fileID: 3426960560176685519}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5385384992849410638
 PrefabInstance:

@@ -11389,7 +11389,6 @@ Transform:
   - {fileID: 282140279280741218}
   - {fileID: 1891132799561123852}
   - {fileID: 3523017529698861160}
-  - {fileID: 8077764716070881166}
   - {fileID: 5922781197645059686}
   - {fileID: 9182249727999348738}
   - {fileID: 2739153317158567861}
@@ -11412,6 +11411,7 @@ Transform:
   - {fileID: 2341475110787464812}
   - {fileID: 6815360588653294567}
   - {fileID: 582282859577411251}
+  - {fileID: 7194077679089856482}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6975529215028445367
@@ -16668,7 +16668,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8008256335211277202, guid: 2a02dbc87c3460f41910ddb0ab2b0bd7, type: 3}
   m_PrefabInstance: {fileID: 7437595390089833761}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &8765106269754191095
+--- !u!1001 &7668620851840681115
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -16686,7 +16686,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 16.5
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_LocalRotation.w
@@ -16716,24 +16716,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4512203339902429396, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-      propertyPath: m_text
-      value: 'BORU
-
-        01'
-      objectReference: {fileID: 0}
-    - target: {fileID: 4512203339902429396, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-      propertyPath: m_fontSize
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 4512203339902429396, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4279374871
-      objectReference: {fileID: 0}
-    - target: {fileID: 4512203339902429396, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
-      objectReference: {fileID: 0}
     - target: {fileID: 7564296525823124537, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
       propertyPath: m_Name
       value: TalkTube
@@ -16743,8 +16725,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
---- !u!4 &8077764716070881166 stripped
+--- !u!4 &7194077679089856482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 700896333047376761, guid: d5c78ab7f85d75849813bc3fdf9b6d09, type: 3}
-  m_PrefabInstance: {fileID: 8765106269754191095}
+  m_PrefabInstance: {fileID: 7668620851840681115}
   m_PrefabAsset: {fileID: 0}

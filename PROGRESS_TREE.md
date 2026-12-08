@@ -32,6 +32,12 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 
 Odaların 2. geçişi (iç tasarım, 2026-12-07): her odaya dekor eklendi (`production/submarine-v2/IC_TASARIM_PLANI.md`, 61 öğe; ekip eşyaları, Rusça notlu ABD kâğıtları, boru künyeleri), mekanik yok. Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon modelleri oda prefab'larında kapalı `Jam_*` kopya olarak duruyor; kodlarının bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
+## Odası olmayan sistemler
+
+| Parça | Durum | Sahip | Not |
+|---|---|---|---|
+| 4 oyunculu ağ + ana menü lobisi (isim, ms, hazır, sohbet, davet), oyun içi katılım | 🟫 yazılıyor | turan | `v0.35-turan_dortOyuncuLobi`; `SubmarineV2_Test`'e yalnız ağ nesnesi ve yatakhanede 4 doğma noktası eklenir (sahne mby'de, haber verildi) |
+
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — mekanik ⬜, odası beklenmez; modeller (ses ölçer, yangın istasyonları, İngiliz anahtarı, tahliye pompası) 🟨 Faz A.
 
 Faz A (2026-12-08, `v0.34-mby_openToWork`): gemi baştan kıça jam görünüşünde; 🟨 = jam görünüşünde model var, gerçek oda incelemesi (Faz B, kaptandan başlayarak) ve kod bekliyor. Kodun arayacağı parça adları `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.

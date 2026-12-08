@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `b434170de5` (2026-11-29).
+Index of commit `51fd0c4eca` (2026-12-08).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-27 scripts, 0 networked, 7037 lines.
+29 scripts, 0 networked, 7279 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.8)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -16,7 +16,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 5.2)
+### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 5.0)
 (no summary comment; read the file header)
 - types: UnderwaterWindowBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater Window
@@ -24,7 +24,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:93 2026-11-28 00:46 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Forward glass without reflection, | WORKLOG.md:130 2026-11-28 01:55 (UTC+3) — SefaSelim (Claude Code) — branch underwater-environment — Darker water in the Game 
 - last commit: 2026-11-28
 
-### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 0.9)
+### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 0.8)
 Resolves the feature spots on the built passages (call after the map data is built).
 - types: UnderwaterWorldBuilder (partial), FeatureSpot (struct), PlacedFeature (struct) · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
@@ -86,19 +86,19 @@ Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 20
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
-### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 5.2)
+### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 5.0)
 Under Pressure/Setup/English Labels (user, 2026-11-29: the boat is American, so its own panels read English; the two Soviet radios on the desk keep their Russian).
 - types: EnglishLabelsSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/English Labels
 - worklog: WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
 - last commit: 2026-11-29
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 5.2)
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 22.8)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | SYSTEM_MAP.md:169 2026-11-28 — Fuse panel hookup (for the programmer) | CURRENT_STATE.md:233 2026-11-28 — Handwritten notes in Caveat Brush; darker wire cabinet colours
-- worklog: WORKLOG.md:1358 2026-11-29 00:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Crew handbook with an il | WORKLOG.md:1671 2026-11-29 05:25 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Jam presentation:  | WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
+- worklog: WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
 ### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (211 l, ~2617 tok, rank 0.8)
@@ -109,13 +109,26 @@ Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem
 - worklog: WORKLOG.md:862 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current charact | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
 - last commit: 2026-11-28
 
-### MainMenuSetup — `Assets/Scripts/Editor/MainMenuSetup.cs` (154 l, ~1991 tok, rank 0.8)
+### LobbyNetworkSetup — `Assets/Scripts/Editor/LobbyNetworkSetup.cs` (192 l, ~2367 tok, rank 1.0)
+Under Pressure/Setup/Lobby Network (MAIN_GDD › Steam sürümü › Lobi ve bağlantı): makes the network prefab (UPNetworkManager + KCP, 4 players, players made on request after the lobby), puts one copy in the main menu (where the lobb…
+- types: LobbyNetworkSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/Lobby Network
+- docs: SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+
+### MainMenuSetup — `Assets/Scripts/Editor/MainMenuSetup.cs` (166 l, ~2220 tok, rank 0.8)
 Under Pressure/Setup/Main Menu (MAIN_GDD › Ana menü): makes the menu's dynamic TMP fonts (Black Ops One, Barlow Semi Condensed SemiBold / Bold / Medium;
 - types: MainMenuSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Main Menu
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music
+- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-11-29
+
+### OperationProgressMenu — `Assets/Scripts/Editor/OperationProgressMenu.cs` (38 l, ~313 tok, rank 0.8)
+Dev commands for this computer's operation progress (PlayerPrefs) while operations cannot be won yet. In the lobby the host's locks update at once; a client's own save changes too but its lobby shows the host's.
+- types: OperationProgressMenu · ns UnderPressure.EditorTools
+- docs: SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 
 ### OutroSetup — `Assets/Scripts/Editor/OutroSetup.cs` (285 l, ~3526 tok, rank 0.8)
 Repeatable setup for the victory finale "Güvenli sular" (MAIN_GDD › Zafer finali): the sea, sky, spray, strap and buckle materials, the config asset with its links and radio lines, and the scene object Outro with OutroDirector.
@@ -194,8 +207,9 @@ Under Pressure/Setup/Window Culling: makes (or updates) the scene root Render_Wi
 - menu: Under Pressure/Setup/Window Culling
 - docs: SYSTEM_MAP.md:711 2026-11-29: window culling
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
+- last commit: 2026-11-29
 
-### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 5.2)
+### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 5.0)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.
 - types: WireCabinetIconsSetup, Icon (enum), Kind (enum), Op · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Military Icons

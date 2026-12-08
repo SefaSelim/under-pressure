@@ -14,7 +14,8 @@ namespace UnderPressure.EditorTools
     /// Under Pressure/Setup/Main Menu (MAIN_GDD › Ana menü): makes the menu's dynamic TMP fonts (Black Ops One, Barlow
     /// Semi Condensed SemiBold / Bold / Medium; PT Mono, VT323 and Caveat Brush already exist), the additive UI material,
     /// <c>MainMenuConfig.asset</c> (key art, fonts, ambient clips), the key art's import settings, and the
-    /// <c>MainMenu</c> scene (camera, the menu controller); puts it first in Build Settings, before the cabin.
+    /// <c>MainMenu</c> scene (camera, the menu controller); puts it first in Build Settings, before the new submarine (the jam cabin stays listed, disabled), and drops the
+    /// network prefab into it (the lobby runs on the menu).
     /// Safe to run again: existing assets are updated, not duplicated.
     /// </summary>
     public static class MainMenuSetup
@@ -22,7 +23,8 @@ namespace UnderPressure.EditorTools
         const string Dir = "Assets/Art/MainMenu/";
         const string FontDir = Dir + "Fonts/";
         const string ScenePath = "Assets/Scenes/MainMenu.unity";
-        const string GameScenePath = "Assets/Scenes/SampleScene.unity";
+        const string GameScenePath = LobbyNetworkSetup.GameScenePath;
+        const string JamScenePath = "Assets/Scenes/SampleScene.unity";
 
         [MenuItem("Under Pressure/Setup/Main Menu")]
         public static void Run()
@@ -137,6 +139,15 @@ namespace UnderPressure.EditorTools
             SceneManager.MoveGameObjectToScene(menuGo, scene);
             menuGo.AddComponent<MainMenuController>().config = cfg;
 
+            // the lobby runs on the menu: the network manager lives here (Under Pressure/Setup/Lobby Network makes the prefab)
+            var netPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(LobbyNetworkSetup.PrefabPath);
+            if (netPrefab != null)
+            {
+                var net = (GameObject)PrefabUtility.InstantiatePrefab(netPrefab, scene);
+                net.name = "Network";
+            }
+            else Debug.LogWarning("[Menu] no network prefab yet: run Under Pressure/Setup/Lobby Network");
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!opened && scene != active)
                 EditorSceneManager.CloseScene(scene, true);
@@ -144,9 +155,10 @@ namespace UnderPressure.EditorTools
 
         static void SetBuildScenes()
         {
+            // the game is the new submarine; the frozen jam cabin stays listed but disabled (user decision 2026-12-08)
             var list = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true), new EditorBuildSettingsScene(GameScenePath, true) };
             foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)
-                if (s.path != ScenePath && s.path != GameScenePath) list.Add(s);
+                if (s.path != ScenePath && s.path != GameScenePath) list.Add(s.path == JamScenePath ? new EditorBuildSettingsScene(JamScenePath, false) : s);
             EditorBuildSettings.scenes = list.ToArray();
         }
     }

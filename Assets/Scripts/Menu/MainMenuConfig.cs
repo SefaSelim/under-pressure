@@ -19,6 +19,10 @@ namespace UnderPressure.Menu
         public Vector2[] bubbleSources = { new Vector2(0.664f, 0.31f), new Vector2(0.62f, 0.30f), new Vector2(0.44f, 0.18f) };
         public Material additive;
 
+        [Header("Operation dossier (lobby)")]
+        [Tooltip("A real recon photo per operation (KAÇIŞ, AV, BUZ ALTI). Empty = a sepia crop of the key art.")]
+        public Texture2D[] operationPhotos = new Texture2D[3];
+
         [Header("Fonts")]
         public TMP_FontAsset titleFont;      // Black Ops One
         public TMP_FontAsset itemFont;       // Barlow Semi Condensed SemiBold

@@ -714,3 +714,27 @@ Authority: none; the radio presentation runs on every peer from the director's `
 |---|---|
 | `Assets/Scripts/Submarine/WindowCulling.cs` | Cabin-view portal culling: each frame, outside renderers (under `Env_UnderwaterWorld`) that no line from the eye through the bow glass reaches are set shadows-only (or off); ScatterField flora asks `SeaLifeUtil.OutsideWindow`. Off for the periscope, intro, endings. Local only, not networked. Scene root `Render_WindowCulling`. |
 | `Assets/Scripts/Editor/WindowCullingSetup.cs` | Menu *Under Pressure/Setup/Window Culling*: creates `Render_WindowCulling` in SampleScene (refuses in other scenes). |
+
+## 2026-12-08 — 4-player network and main-menu lobby
+
+| Script | What it does |
+|---|---|
+| `Scripts/Multiplayer/LobbyMessages.cs` | lobby, ready, countdown, chat and spawn-request network messages |
+| `Scripts/Multiplayer/UPNetworkManager.cs` | max 4; server roster, ready, ping, countdown, chat (sanitize + rate limit), spawn slots, late join; static lobby API for the UI; `-connect <ip>` |
+| `Scripts/Menu/LobbyPanel.cs` | the MÜRETTEBAT lobby page (roster rows, chat field on `Keyboard.onTextInput`, buttons, countdown); talks to the menu through `ILobbyHost` |
+| `Scripts/Menu/MainMenuController.cs` | + Lobby screen, dive at the countdown end, top-left back arrow on sub-pages |
+| `Scripts/Editor/LobbyNetworkSetup.cs` | *Under Pressure/Setup/Lobby Network*: builds `UPNetwork.prefab`, puts it in MainMenu and SubmarineV2_Test, places Yatakhane spawns, build list |
+
+Network note: the server owns the roster, ready flags, countdown, chat log and spawn slots; clients only send JoinLobby / SetReady / ChatSend / RequestSpawn and draw what `LobbyStateMessage` says. The session ends with the host (no host migration).
+
+## 2026-12-08 — Lobby operation picker
+
+| Script | What it does |
+|---|---|
+| `Scripts/Menu/Logic/OperationCatalog.cs` | operations in order (name, Cyrillic codename, briefing, scene) and the unlock rules on a finished count; tested |
+| `Scripts/Menu/OperationProgress.cs` | this computer's finished count in PlayerPrefs, `Changed` event |
+| `Scripts/Menu/LobbyOperationFolder.cs` | the lobby's operation dossier (large manila file: tabs, typed sheet from `OperationCatalog`, sepia recon photo or `MainMenuConfig.operationPhotos`, redactions, stamps, page-swap motion; look vs pick, host commits, replay dialog) |
+| `Scripts/Editor/OperationProgressMenu.cs` | dev menu to reset or set the finished count |
+
+Network note: the server owns the pick (`ServerSelectOperation`, host only, validated against the host's saved count) and sends it with `hostCompleted` in every `LobbyStateMessage`; `ServerOperationCompleted` sends `OperationCompletedMessage` to all and each client writes its own save.
+

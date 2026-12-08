@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-08 19:05 (UTC+3)
+**Son güncelleme:** 2026-12-08 21:38 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -457,7 +457,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 🟡 F2 tuşu ekip terminalinin davet sekmesini açar (kıç kapıdaki EKİP düğmesiyle aynı). Steam katmanı (Shift+Tab) açıksa oradan da davet edilebilir. Ekranın üstünde artık durum yazısı yoktur (kullanıcı kararı 2026-11-29); Steam adı ve bağlantı durumu terminalin oyuncu kartında görünür.
 
-🟡 Oyuncular birinci şahıs bakışla kabinde yürür: WASD ile yürür, fare ile bakar. Shift basılı tutulursa koşar (yürüme 2 m/s, koşma 4 m/s); koşarken aynı yürüme animasyonu iki kat hızlı oynar. Zıplama yoktur. Esc imleci serbest bırakır, tıklayınca bakış geri gelir. Host sonarın yanında başlar, arkadaşı kural kitabının yanında.
+🟡 Oyuncular birinci şahıs bakışla kabinde yürür: WASD ile yürür, fare ile bakar. Shift basılı tutulursa koşar (yürüme 2 m/s, koşma 4 m/s); koşarken aynı yürüme animasyonu iki kat hızlı oynar. Zıplama yoktur. Esc oyun içi ayarlar penceresini açar (bkz. Ayarlar); kapanınca bakış geri gelir. Host sonarın yanında başlar, arkadaşı kural kitabının yanında.
 
 🟡 Çömelme: Ctrl basılı tutulunca oyuncu çömelir (göz hizası ~0,7 m iner, yürüme 1 m/s'ye düşer, koşulamaz); bırakınca kalkar. Diğer oyuncu onu dizleri bükülmüş, ayakları yerde, gövdesi hafif öne eğik olarak çömelmiş görür.
 
@@ -484,7 +484,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 🟡 **OYNA:** mürettebat lobisini açar ve oyuncuyu odanın komutanı yapar (bkz. Steam sürümü › Lobi ve bağlantı). Komutan DALIŞ BAŞLAT'a basınca 3 saniyelik ПОГРУЖЕНИЕ geri sayımı biter ve aşağıdaki dalış oynar, bütün mürettebat yeni denizaltıya geçer. **Dalış (yaklaşık 1,2 sn):** öbür yazılar söner, OYNA'nın yıldızı döner ve harfleri dağılır; resim kulenin ışıklı pencerelerine doğru dalar, deniz karı dalış gibi yukarı akar, kabarcıklar artar, derin bir sonar sesi ve gövde iniltisi gelir, arka plan sesi boğularak söner; ekran kararır (en son pencere ışıkları kaybolur) ve kabin yüklenir; açılış introsu karanlıkta başlar. Intro, oyun menüden her başlatıldığında oynar (Tab basılı tutularak geçilir); başlangıç eğitimi açılışta bir kez kalır.
 
 🟡 **AYARLAR:** üç sekme: SES / GÖRÜNTÜ / OYNANIŞ (Q/E, LB/RB ya da fareyle sekmenin adına tıklayarak; üstteki [Q] [E] ve alttaki ipucu satırında Q, E ve ESC GERİ de tıklanır, fare üstündeyken parlar). Satırlarda kaydırıcı (%5 adım, tutunca hızlanır, kırmızı dolgu ve değer), ‹ değer › seçici (kolla da kullanılır) ve AÇIK/KAPALI anahtarı vardır; değişen değer küçük bir sıçrama ve tık sesi yapar, sınırda kırmızı yanıp “tok” ses çıkar.
-- SES: ana ses, efekt sesi, müzik sesi, konuşma sesi (kabindeki ses vanalarıyla aynı düzeyler).
+- SES: ana ses, efekt sesi, müzik sesi, konuşma sesi (kabindeki ses vanalarıyla aynı düzeyler); sesli sohbet satırları (bkz. Yakın ses).
 - GÖRÜNTÜ: pencere modu (tam ekran / özel tam ekran / pencere), çözünürlük, dikey senkron, kare sınırı (30–240 / sınırsız; dikey senkron açıkken kapalı), grafik kalitesi (düşük / yüksek), parlaklık (yanında kalibrasyon kareleri). Pencere modu ve çözünürlük UYGULA ile uygulanır ve 15 saniyelik “korunsun mu?” sorusu çıkar (varsayılan GERİ AL; süre bitince eski ayara döner); öbürleri anında uygulanır.
 - OYNANIŞ: fare hassasiyeti (0,2–3×), Y eksenini ters çevir, görüş alanı (55–95°, varsayılan 62,6°), kamera sarsıntısı (%0–100), altyazı boyutu (küçük / normal / büyük / çok büyük; altında canlı örnek satır), tehlike işaretleri (açık/kapalı), hareketi azalt (menüdeki kayma, sarsıntı ve parçacıkları azaltır).
 - SIFIRLA yalnızca açık sekmeyi, onay sorusundan sonra varsayılana döndürür. Ayarlar bu bilgisayarda saklanır; her oyuncu kendininkini ayarlar.
@@ -497,7 +497,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ## Ayarlar (ses çarkları ve çıkış)
 
-🟡 Oyun içinde menü (duraklatma menüsü) yoktur; ayarlar ana menüdeki AYARLAR ekranında ve kabindeki ses çarklarında yapılır (kullanıcı kararı 2026-11-29: ana menü eklendi).
+🟡 **Oyun içi ayarlar (kullanıcı kararı 2026-12-08; önceki "oyun içinde menü yoktur" kuralının yerini alır):** dalışta Esc, ana menüdeki AYARLAR'ın aynısını bir açılır pencerede açar (SES / GÖRÜNTÜ / OYNANIŞ; aynı satırlar, aynı kayıt). Oyun durmaz, ekip dalışa devam eder (pencerede "OYUN DURMAZ" yazar). Pencere mürekkep kâğıdı bir dosya kartıdır: görüntü kararır, kart hafif bir oturmayla iner, satırlar sırayla gelir; kapanırken kart kalkıp söner (hareketi azalt açıkken yalnız solar). Açıkken oyuncu yürümez, bakmaz, istasyon kullanmaz; fare serbesttir. Esc, OYUNA DÖN ya da kartın dışına tıklamak kapatır. Pencere modu ve çözünürlük yalnız ana menüden değişir. Bir istasyon kullanılırken ve bitiş filmlerinde Esc ayarları açmaz (oradaki işini yapar); bitiş başlayınca açık pencere kapanır. SES sekmesinde SIFIRLA sesli sohbeti de normale (%50) döndürür. Ses de kabindeki ses çarklarıyla ayarlanabilir.
 
 🟡 **Çıkış çarkı:** kıç bölmedeki basınç kapısının çarkı (K-04) kabinden ana menüye çıkıştır (kullanıcı kararı 2026-11-29; önceden oyunu kapatıyordu). Oyuncu nişangâhla çarka bakınca nişangâh sarıya döner ve üstünde “ÇIKIŞ” yazar. **Sol tuş** basılı tutulunca çark ağır ağır dönmeye başlar, gıcırtılı, cırcırlı bir metal dönme sesi çıkar ve nişangâhın hemen altında küçük sarı bir bar dolar (ne zaman çıkılacağı belli olsun diye); yaklaşık 2,5 saniye basılı tutunca bar dolar, çark bir tur ve biraz daha döner, tok bir kilit sesiyle durur ve oyuncu ana menüye döner (menüde “kıç kapaktan ayrıldın” yazar). Daha önce bırakılırsa çark geri döner ve bar boşalır (kullanıcı kararı: E değil sol tuş). Yalnız çarkı çeviren oyuncu çıkar (o ev sahibiyse arkadaşı da ana menüye döner). Oyunu kapatmak ana menüdeki ÇIKIŞ'tandır.
 
@@ -540,7 +540,20 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ⬜ **Roller ve renkleri:** kaptan kırmızı, sonarcı turkuaz, torpidocu sarı, makinist yeşil.
 
-⬜ **Sesli iletişim, iki çeşit:** (1) **yakın ses**: uzaklıkla azalır, çelik bölmelerde yankılanır; (2) **konuşma boruları** (aşağıda). 80'lerin denizaltı haberleşmesini oynanabilir biçimde yansıtır.
+🟡 **Sesli iletişim, iki çeşit:** (1) **yakın ses**: uzaklıkla azalır, çelik bölmelerde yankılanır; (2) **konuşma boruları** (aşağıda). 80'lerin denizaltı haberleşmesini oynanabilir biçimde yansıtır.
+
+🟡 **Yakın ses (kullanıcı kararları 2026-12-08; yazıldı, iki kişilik oyun testi bekliyor):** oyuncular oyun içinde mikrofonla konuşur; ses konuşanın ağzından çıkar.
+- **Mikrofonu açma, ayardan seçilir:** varsayılan **bas-konuş** (V basılı tutulur); diğer seçenek **açık mikrofon** (ses ayardaki eşiği geçince iletilir, sustuktan kısa bir süre sonra kapanır).
+- **Uzaklık:** 🧪 1,5 m'ye kadar tam ses; bir oda boyunca (≈6 m) açıkça, iki oda öteden (≈12 m) zayıf duyulur; 18 m'de hiç duyulmaz.
+- **Yankı:** ses kısa, sert, metalik bir bölme yankısıyla duyulur; konuşma anlaşılır kalır (yankı süs, çamur değil).
+- **Başka oda:** ayrıca boğulmaz; kapaklar hep açık olduğu için yalnız uzaklık sayılır. Odalar arası haberleşmenin asıl yolu konuşma borularıdır (aşağıda).
+- **Konuşan göstergesi:** ekranın sol altında konuşanların adı ve bir nokta görünür; oyuncunun kendi mikrofonu açıkken kendi adı da (turuncu) görünür.
+- **Ayarlar › SES:** SESLİ SOHBET (gelen sesler), MİKROFON SESİ (oyuncunun kendi sesinin öbürlerine ne kadar yüksek gittiği), MİKROFON MODU, AÇIK MİKROFON EŞİĞİ, MİKROFON seçimi ve bir mikrofon testi çubuğu (eşik çizgisiyle). Steam açıkken mikrofon cihazını Steam/sistem seçer (oyun seçemez); Steam kapalıyken listeden seçilir.
+- **Ses düzeyleri (kullanıcı kararı 2026-12-08):** sesli sohbetin bütün düzey kaydırıcılarında **%50 normaldir (×1)**; %100'de ses **3 kat**, %0'da kapalıdır. Kaydırıcının yanında çarpan da yazar (ör. "%75 ×2.0"). Mikrofonu kısık gelen biri kendi MİKROFON SESİ'ni açar; herkes de öbürlerini tek tek ayarlar.
+- **Lobide sesli sohbet (kullanıcı kararı 2026-12-08; önceki "lobide sesli sohbet yoktur" kuralının yerini alır):** lobide de konuşulur (aynı bas-konuş / açık mikrofon); ses uzaklıksız ve yankısız, düz duyulur, böylece dalıştan önce herkes birbirini duyup ayarlayabilir. Sohbete yazı yazarken V konuşturmaz. Konuşan oyuncunun adı kadroda yeşile döner ve yanında bir nokta yanıp söner.
+- **Oyuncu başına ses (kullanıcı kararı 2026-12-08):** lobi kadrosunda her öbür oyuncunun adının altında ince bir ses çizgisi vardır ("SES %50"); fareyle sürüklenir ya da satırın üstünde fare tekerleğiyle %5 adımla değişir; %0 o oyuncuyu susturur. Ayar bu bilgisayarda oyuncunun adına saklanır ve oyunda da geçerlidir. Normalden farklı düzeyler pirinç renginde yazar.
+- **DAVET ET (lobi, kullanıcı isteği 2026-12-08):** Steam arayüzü açılamasa da çalışır: kabindeki ekip terminalinin aynısı (çevrimiçi Steam arkadaşları, tıklayınca davet) lobinin üstünde açılır; Steam'in kendi davet penceresi de oradan açılabilir. Dalış sayımı başlayınca ya da lobi kapanınca terminal kapanır.
+- ❓ AÇIK: oyuncunun gerçek mikrofon sesi gürültü göstergesine sayılır mı? (Sessizlik kuralındaki "konuşma +3/sn, fısıltı +1/sn" buna bağlanabilir; karar verilmedi, ses seviyesi ölçülüyor ama hiçbir sayaca bağlı değil.)
 
 🟡 **Konuşma borusu istasyonu (kullanıcı kararı 2026-12-08; eski "kaptan odasında her odaya ayrı boru" kuralının yerini alır; model yapılıyor, mekanik yazılmadı):** her odada **bir** konuşma borusu vardır; hepsi aynı modeldir. Görünüşü: tavandaki krem ana borudan cıvatalı bir T ile ayrılıp duvar boyunca inen sekizgen kesitli hardal renkli boru, alttan dirsekle bağlanan, yatay ızgaralı telsiz-mikrofon gibi bir ağız; ağız göz hizasındadır (yaklaşık 1,60 m), üstünde küçük bir durum lambası. Numara plakası yoktur (kullanıcı kararı 2026-12-08). Kapak ve zincir yoktur; oyuncu bir şey açmaz. Borular çalışma yerlerinin önüne ve 1,4 m'lik geçide taşmaz.
 - Oyuncu boruya yaklaşıp nişangâhı üstüne getirir; küçük bir panel açılır ve konuşulabilecek odaların listesini gösterir.
@@ -783,3 +796,5 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-08 17:56 (UTC+3) — Turan Akgün (Claude Code) — Kullanıcı kararı: lobide operasyon seçimi (yalnız komutan; KAÇIŞ → AV → BUZ ALTI sırayla açılır, kilitli görünür; bitirileni tekrar oynarken uyarı; ilerleme komutana göre, bitiren herkesin kaydına işlenir; şimdilik hepsi test haritası).
 - 2026-12-08 18:09 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: gemi içinde bütün yazılar İngilizce, Türkçe karakter yok, üstlerinde Rusça yapıştırma etiketler; lambalar hafif cızırtı ve az gürültü verir, ışığı kapatmak odada tam sessizlik; su tek odada ancak kapılar kapalıyken dolar; su/yangın uyarısı sonra.
 - 2026-12-08 19:05 (UTC+3) — Turan Akgün (Claude Code) — Kullanıcı isteği: lobideki operasyon seçimi büyük, gerçek bir dosyaya döndü (klasör ve kâğıt, keşif fotoğrafı, hedef, görev, bilinen tehditler, komutan notu); kurallar aynı.
+- 2026-12-08 20:13 (UTC+3) — Turan Akgün (Claude Code) — Yakın ses yazıldı. Kullanıcı kararları: bas-konuş (V) ya da açık mikrofon (ayardan), uzaklıkla azalma (🧪 1,5 m / 18 m), çelik yankı, başka odada ek boğulma yok, konuşan göstergesi, ayarlarda mikrofon. Mikrofon sesinin gürültüye sayılması ❓ AÇIK kaldı.
+- 2026-12-08 21:38 (UTC+3) — Turan Akgün (Claude Code) — Kullanıcı kararları: sesli sohbet düzeylerinde %50 = normal, %100 = 3 kat; MİKROFON SESİ ayarı (kendi sesi); lobide oyuncu başına ses çizgisi; lobide uzaklıksız sesli sohbet; oyunda Esc ile açılan ayarlar penceresi (oyun durmaz; "oyun içinde menü yoktur" kuralı kalktı); lobideki DAVET ET Steam arayüzü olmadan ekip terminalini açar.

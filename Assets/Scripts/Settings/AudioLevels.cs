@@ -31,6 +31,7 @@ namespace UnderPressure.Settings
         static void ResetStatics()
         {
             mixer = null;
+            master = null;
             groups = null;
             levels = null;
             Changed = null;
@@ -100,6 +101,22 @@ namespace UnderPressure.Settings
 
         /// <summary>The SFX group (used by the router for every source nobody routed).</summary>
         public static AudioMixerGroup SfxGroup => Ensure() ? groups[(int)AudioChannel.Sfx] : null;
+
+        static AudioMixerGroup master;
+
+        /// <summary>The mixer's Master group: for sources that set their own level in code (voice chat).</summary>
+        public static AudioMixerGroup MasterGroup
+        {
+            get
+            {
+                if (master == null && Ensure())
+                {
+                    AudioMixerGroup[] found = mixer.FindMatchingGroups("Master");
+                    master = found != null && found.Length > 0 ? found[0] : null;
+                }
+                return master;
+            }
+        }
 
         public static void Save() => PlayerPrefs.Save();
     }

@@ -112,6 +112,7 @@ namespace UnderPressure.Menu
         static bool fallbacksDone;
 
         bool Calm => GameSettings.ReducedMotion;
+        Row volumeDrag;   // the row whose voice level the mouse is dragging
 
         LobbyOperationFolder folder;
         float noticeUntil = -1f, denyUntil = -1f;
@@ -225,6 +226,7 @@ namespace UnderPressure.Menu
 
             UPNetworkManager.LobbyUpdated += OnLobbyUpdated;
             UPNetworkManager.ChatReceived += OnChat;
+            UnderPressure.Voice.VoiceInput.PushToTalkBlocked = () => chatField.Typing;   // typing "v" in the chat is not talking
             SteamLobby.JoinStarted += EnterJoining;
             bucketAt = Now;
 
@@ -326,6 +328,7 @@ namespace UnderPressure.Menu
                 return true;
             }
             if (chatField.JustClosed) return true;   // the Enter / Esc that closed typing is not the menu's
+            if (VolumeMouse(mouse, mp)) return true;
             if (kb != null && kb.tKey.wasPressedThisFrame && CanType)
             {
                 host.LobbySelect(ChatIndex, false);
@@ -348,6 +351,30 @@ namespace UnderPressure.Menu
                 primaryButton.Press();
                 return true;
             }
+            return false;
+        }
+
+        // Each other member's voice level, by mouse only (the pad and keys keep the page's fixed stops).
+        bool VolumeMouse(Mouse mouse, Vector2 mp)
+        {
+            if (mouse == null || hidden || host.LobbyPad)
+            {
+                volumeDrag = null;
+                return false;
+            }
+            if (volumeDrag != null)
+            {
+                if (mouse.leftButton.isPressed && volumeDrag.HasVolume) { volumeDrag.VolumeDrag(mp); return true; }
+                volumeDrag = null;
+                return true;
+            }
+            if (mouse.leftButton.wasPressedThisFrame)
+                foreach (Row r in rows)
+                    if (r.VolumeHit(mp)) { volumeDrag = r; r.VolumeDrag(mp); return true; }
+            float wheel = mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(wheel) > 0.1f)
+                foreach (Row r in rows)
+                    if (r.RowHit(mp)) { r.VolumeStep(wheel > 0f ? 1 : -1); return true; }
             return false;
         }
 
@@ -441,6 +468,8 @@ namespace UnderPressure.Menu
         {
             if (closed) return;
             closed = true;
+            UnderPressure.Voice.VoiceInput.PushToTalkBlocked = null;
+            CrewPanel.CloseAny();   // the invite terminal belongs to this page
             UPNetworkManager.LobbyUpdated -= OnLobbyUpdated;
             UPNetworkManager.ChatReceived -= OnChat;
             SteamLobby.JoinStarted -= EnterJoining;
@@ -660,8 +689,11 @@ namespace UnderPressure.Menu
 
         void Invite()
         {
-            if (!SteamBootstrap.OverlayAvailable) { Error("! STEAM ARAYÜZÜ AÇILAMADI"); return; }
-            SteamLobby.OpenInviteOverlay();
+            // The jam's own invite terminal: lists online Steam friends and invites them directly, so it also works
+            // when the Steam overlay is not hooked into the game (started from the exe); it offers the overlay too.
+            if (CrewPanel.IsOpen) return;
+            CrewPanel.Config = cfg;
+            CrewPanel.Open(CrewPanel.Mode.Invite);
         }
 
         void PressPrimary()
@@ -839,6 +871,7 @@ namespace UnderPressure.Menu
         void ShowCountdown(bool instant)
         {
             countdownShown = true;
+            CrewPanel.CloseAny();   // no inviting during the dive count
             folder.SetCountdown(true);
             shownNumber = -1;
             startRequested = false;
@@ -1072,6 +1105,14 @@ namespace UnderPressure.Menu
             int pingMs, shownPing = int.MinValue;
             float pingAt = -99f;
             float caretUntil = -1f;
+            // voice: this player's level for that member (mouse: drag the line, or the wheel over the row) and a talk mark
+            readonly RectTransform volRt;
+            readonly Image volTrack, volFill, volHandle, talkMark;
+            readonly TextMeshProUGUI volText;
+            string volName;
+            int volStep = int.MinValue;
+            bool talking;
+            const float VolX = 210f, VolW = 200f;
 
             public Row(LobbyPanel p, Transform parent)
             {
@@ -1138,6 +1179,71 @@ namespace UnderPressure.Menu
                 hostText.ForceMeshUpdate();
                 hostRt.sizeDelta = new Vector2(hostText.preferredWidth + 12f, 30f);
                 MenuUI.Frame(hostRt, MenuColors.Brass.A(0.6f));
+
+                talkMark = MenuUI.Box(Rt, MenuColors.Phosphor);
+                MenuUI.Place(talkMark.rectTransform, 194, 32, 8, 8);
+                talkMark.enabled = false;
+                volRt = MenuUI.Place(MenuUI.Node("Volume", Rt), 0, 0, 1920, RowHeight);
+                volTrack = MenuUI.Box(volRt, MenuColors.BoneDim.A(0.35f));
+                MenuUI.Place(volTrack.rectTransform, VolX, 61, VolW, 3);
+                volFill = MenuUI.Box(volRt, MenuColors.Red.A(0.85f));
+                MenuUI.Place(volFill.rectTransform, VolX, 61, 0, 3);
+                volHandle = MenuUI.Box(volRt, MenuColors.Bone);
+                MenuUI.Place(volHandle.rectTransform, VolX, 56, 6, 13);
+                volHandle.rectTransform.pivot = new Vector2(0.5f, 1f);
+                volText = MenuUI.Text(volRt, cfg.monoFont, "", 18, MenuColors.BoneDim, TextAlignmentOptions.TopLeft);
+                MenuUI.Place(volText.rectTransform, VolX + VolW + 10f, 52, 120, 20);
+                volText.richText = false;
+                SetAlpha(volRt, 0f);
+            }
+
+            /// <summary>Has a volume line (another member, named).</summary>
+            public bool HasVolume => !Vacant && !Leaving && !local && !string.IsNullOrEmpty(volName);
+
+            /// <summary>The mouse is on this row's volume line (a generous band around it).</summary>
+            public bool VolumeHit(Vector2 mp)
+            {
+                if (!HasVolume || !RectTransformUtility.ScreenPointToLocalPointInRectangle(volTrack.rectTransform, mp, null, out Vector2 lp))
+                    return false;
+                return lp.x >= -10f && lp.x <= VolW + 60f && lp.y <= 10f && lp.y >= -16f;
+            }
+
+            /// <summary>The mouse is anywhere on this member's row.</summary>
+            public bool RowHit(Vector2 mp) =>
+                HasVolume && RectTransformUtility.ScreenPointToLocalPointInRectangle(backing.rectTransform, mp, null, out Vector2 lp)
+                && backing.rectTransform.rect.Contains(lp);
+
+            public void VolumeDrag(Vector2 mp)
+            {
+                if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(volTrack.rectTransform, mp, null, out Vector2 lp))
+                    return;
+                SetVolume(Mathf.Round(Mathf.Clamp01(lp.x / VolW) * 20f) / 20f);
+            }
+
+            public void VolumeStep(int dir) => SetVolume(Mathf.Clamp01(Mathf.Round(UnderPressure.Voice.VoiceChatSettings.PlayerVolume(volName) * 20f + dir) / 20f));
+
+            void SetVolume(float v)
+            {
+                UnderPressure.Voice.VoiceChatSettings.SetPlayerVolume(volName, v);
+                RefreshVolume(true);
+            }
+
+            // 50 % = normal (×1), 100 % = ×3; the readout says both
+            void RefreshVolume(bool feedback)
+            {
+                float v = UnderPressure.Voice.VoiceChatSettings.PlayerVolume(volName);
+                volFill.rectTransform.sizeDelta = new Vector2(VolW * v, 3f);
+                volHandle.rectTransform.anchoredPosition = new Vector2(VolX + VolW * v, volHandle.rectTransform.anchoredPosition.y);
+                volText.text = "SES %" + Mathf.RoundToInt(v * 100f) + (v <= 0.001f ? " KAPALI" : "");
+                volText.color = Mathf.Abs(v - 0.5f) < 0.001f ? MenuColors.BoneDim : MenuColors.Brass;
+                int step = Mathf.RoundToInt(v * 20f);
+                if (feedback && step != volStep)
+                {
+                    p.audio.Play(MenuAudio.Cue.Slider, 0.4f, 0f);
+                    volHandle.rectTransform.DOKill(true);
+                    volHandle.rectTransform.DOPunchScale(new Vector3(0.4f, 0.25f, 0f), 0.15f, 4, 0.5f).Link(Rt.gameObject);
+                }
+                volStep = step;
             }
 
             public void SetSlot(int i) => index.text = (i + 1).ToString("00");
@@ -1154,6 +1260,10 @@ namespace UnderPressure.Menu
                 backing.color = MenuColors.Bone.A(0f);
                 caretUntil = -1f;
                 caret.alpha = 0f;
+                volName = null;
+                SetAlpha(volRt, 0f);
+                talkMark.enabled = false;
+                talking = false;
                 isHost = false;
                 ready = false;
             }
@@ -1182,6 +1292,14 @@ namespace UnderPressure.Menu
                 you.enabled = local && named;
                 you.rectTransform.anchoredPosition = new Vector2(210f + w + 8f, you.rectTransform.anchoredPosition.y);
                 strike.rectTransform.sizeDelta = new Vector2(Mathf.Max(20f, w), 2f);
+
+                string vn = !local && named ? m.playerName : null;
+                if (vn != volName || wasVacant)
+                {
+                    volName = vn;
+                    SetAlpha(volRt, vn != null ? 1f : 0f);
+                    if (vn != null) RefreshVolume(false);
+                }
 
                 pingMs = m.pingMs;
                 if (wasVacant) { SetAlpha(pingRt, 1f); RefreshPing(true); }
@@ -1289,6 +1407,13 @@ namespace UnderPressure.Menu
                     if (left <= 0f) caretUntil = -1f;
                 }
                 if (now - pingAt >= 2f) RefreshPing(false);
+                bool talk = UnderPressure.Voice.VoiceChatRuntime.IsSpeaking(Id);
+                if (talk != talking)
+                {
+                    talking = talk;
+                    name.DOColor(talk ? MenuColors.Phosphor : MenuColors.Bone, 0.08f).Link(Rt.gameObject);
+                }
+                talkMark.enabled = talking && (int)(now / 0.18f) % 2 == 0;   // blinks while the voice comes in
             }
 
             // ping tiers: good < 80 ms (3 bars, phosphor), mid 80-149 (2, brass), bad ≥ 150 (1, red-hot); host "—"

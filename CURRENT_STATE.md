@@ -697,3 +697,15 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Loose low props (drums, rag bins, oil cans, kettle, lantern, crate) removed. Still no mechanic coded. Walk check: stern reached, narrowest walkway 1.40 m, every wall station ≥ 1.2 m clear, dome unreachable.
 - Wall pieces per room (lining side, Unity z): fire station / talk tube / light switch — Kaptan stbd 15.00 / stbd 16.00 / stbd 14.55; Radar port 8.30 / stbd 12.45 / stbd 9.00; Yatakhane port 4.10 / stbd 6.10 / stbd 5.70; Elektrik stbd −3.40 / stbd −2.75 / stbd −3.05; Torpido stbd −4.90 / stbd −7.00 / port −11.65; Motor stbd −14.45 / stbd −17.85 / port −14.50 (fire stations are no longer all on the starboard lining).
 - Known, left for Phase B: Elektrik, the jam wire cabinet's open floor cover (`Wire_Cover`) runs 0.16 m under the cabinet plinth at its hinge edge.
+
+## 2026-12-08: proximity voice chat (branch v0.36-turan_yakinSesliSohbet)
+- In the lobby and in the game players talk through their microphone (lobby: flat, no distance or echo; game: from the head). V held = push to talk (default); Ayarlar › SES › MİKROFON MODU can switch to open mic (sent while the voice is over AÇIK MİKROFON EŞİĞİ, 0.35 s release).
+- Steam running: Steam voice (Opus; the microphone is chosen by Steam/the system, the game cannot pick it). Steam off (`-nosteam`, local tests): Unity microphone (MİKROFON row) + 16 kHz IMA-ADPCM (~65 kbps).
+- The voice comes from the speaker's head: custom fade (🧪 full to 1.5 m, faint at ~12 m, silent at 18 m), 110 Hz high-pass, short steel reverb. No extra muffling between rooms (user decision). Level: SESLİ SOHBET slider (code multiplier on the Master group; mixer untouched).
+- Speaking marker bottom left (names from the lobby roster; own name in orange while the mic is open). Settings SES tab has a mic test bar with the threshold mark.
+- Noise meter hook: `VoiceInput.LocalVoiceLevel` / `IsTransmitting`; not wired to anything (❓ AÇIK).
+- Levels (2026-12-08 evening): every voice level slider is 50 % = ×1, 100 % = ×3 (SESLİ SOHBET incoming, MİKROFON SESİ outgoing — sent with the voice and applied by each listener). Lobby roster: per-player level line under each other member's name (mouse drag / wheel, saved by name, also used in the game), talk mark + green name while they speak.
+- In-game settings: Esc in the dive opens a settings window with the same rows as the main menu (window mode / resolution only in the main menu); the game does not pause; movement, look and stations are blocked while open. Needs the main menu to have run (a scene started alone in the Editor: Esc only frees the cursor).
+- Lobby DAVET ET opens the in-game invite terminal (Steam friend list, works without the Steam overlay).
+- Lobby protocol 3 (older builds are refused).
+- Compiles (dotnet build of Assembly-CSharp, 0 errors). NOT tested: two instances talking, real Steam voice on two PCs (which mic Steam uses is unknown), late join while someone talks.

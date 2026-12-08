@@ -43,7 +43,7 @@ namespace UnderPressure.Multiplayer
         public const int MaxPlayers = 4;
 
         /// <summary>Lobby message protocol; a client sending another value is refused. Raise it when a lobby message changes.</summary>
-        public const int LobbyProtocol = 2;   // 2: operation pick + host progress in the lobby state
+        public const int LobbyProtocol = 3;   // 2: operation pick + host progress in the lobby state; 3: voice carries the mic level, lobby voice
 
         public const int MaxNameLength = 24;
         public const int MaxChatLength = 120;
@@ -503,6 +503,9 @@ namespace UnderPressure.Multiplayer
             NetworkServer.ReplaceHandler<SetReadyMessage>(OnServerSetReady);
             NetworkServer.ReplaceHandler<ChatSendMessage>(OnServerChat);
             NetworkServer.ReplaceHandler<RequestSpawnMessage>(OnServerRequestSpawn);
+            Voice.VoiceRelay.RegisterServer();   // proximity voice chat (unreliable, checked and passed on)
+            // voice is taken from crew members only: in the lobby (no player object yet) and in the game
+            Voice.VoiceRelay.IsMember = conn => serverMembers.Exists(m => m.connectionId == conn.connectionId);
         }
 
         public override void OnStopServer()
@@ -517,6 +520,7 @@ namespace UnderPressure.Multiplayer
             diveLoadAt = -1f;
             syncLoadScene = null;
             Menu.OperationProgress.Changed -= OnHostProgressChanged;
+            Voice.VoiceRelay.UnregisterServer();
             base.OnStopServer();
         }
 
@@ -543,6 +547,7 @@ namespace UnderPressure.Multiplayer
             spawnSlots.Remove(conn.connectionId);   // the start position is free for the next one
             chatBuckets.Remove(conn.connectionId);
             readyBuckets.Remove(conn.connectionId);
+            Voice.VoiceRelay.ServerForget(conn.connectionId);
 
             base.OnServerDisconnect(conn);   // destroys this connection's player, if it had one
 
@@ -951,7 +956,10 @@ namespace UnderPressure.Multiplayer
         public static bool InRoom => NetworkClient.isConnected;
 
         /// <summary>True while a join is under way (Steam lobby join, or a client connecting) and not connected yet.</summary>
-        public static bool Connecting => SteamLobby.Joining || (NetworkClient.active && !NetworkClient.isConnected && !NetworkServer.active);
+        /// <summary>True when the game was started with <c>-connect &lt;ip&gt;</c> (the menu then opens the lobby in its joining state).</summary>
+        public static bool ConnectArgumentGiven => !string.IsNullOrEmpty(ArgumentValue(ConnectArgument));
+
+        public static bool Connecting =>SteamLobby.Joining || (NetworkClient.active && !NetworkClient.isConnected && !NetworkServer.active);
 
         /// <summary>Raised on clients when a new roster arrives (and when the room is left: the roster is then empty).</summary>
         public static event Action LobbyUpdated;
@@ -1030,11 +1038,15 @@ namespace UnderPressure.Multiplayer
             NetworkClient.ReplaceHandler<ChatLineMessage>(OnClientChatLine);
             NetworkClient.ReplaceHandler<SceneMessage>(OnClientSceneMessage, false);
             NetworkClient.ReplaceHandler<OperationCompletedMessage>(OnClientOperationCompleted);
+            Voice.VoiceRelay.RegisterClient();
+            Voice.VoiceChatRuntime.Begin();   // voice chat for the whole stay: flat in the lobby, by distance in the game
         }
 
         public override void OnStopClient()
         {
             base.OnStopClient();
+            Voice.VoiceRelay.UnregisterClient();
+            Voice.VoiceChatRuntime.End();
             syncLoadScene = null;
             ClearClientState();
             LobbyUpdated?.Invoke();

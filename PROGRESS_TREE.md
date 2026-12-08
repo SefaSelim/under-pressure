@@ -37,6 +37,7 @@ Odaların 2. geçişi (iç tasarım, 2026-12-07): her odaya dekor eklendi (`prod
 | Parça | Durum | Sahip | Not |
 |---|---|---|---|
 | 4 oyunculu ağ + ana menü lobisi (isim, ms, hazır, sohbet, davet), oyun içi katılım | 🟫 yazılıyor | turan | `v0.35-turan_dortOyuncuLobi`; `SubmarineV2_Test`'e yalnız ağ nesnesi ve yatakhanede 4 doğma noktası eklenir (sahne mby'de, haber verildi) |
+| Yakın sesli sohbet (bas-konuş V / açık mikrofon, uzaklık, çelik yankı, konuşan göstergesi, ayarlarda mikrofon) | 🟫 yazılıyor | turan | `v0.36-turan_yakinSesliSohbet`; derleniyor, iki kişilik test ve Steam testi bekliyor; sahne/prefab değişikliği yok |
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — mekanik ⬜, odası beklenmez; modeller (ses ölçer, yangın istasyonları, İngiliz anahtarı, tahliye pompası) 🟨 Faz A.
 

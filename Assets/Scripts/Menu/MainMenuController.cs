@@ -4,6 +4,7 @@ using DG.Tweening;
 using TMPro;
 using UnderPressure.Menu.Logic;
 using UnderPressure.Settings;
+using UnderPressure.Voice;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -67,8 +68,6 @@ namespace UnderPressure.Menu
         bool pending;
         static readonly FullScreenMode[] WindowModes = { FullScreenMode.FullScreenWindow, FullScreenMode.ExclusiveFullScreen, FullScreenMode.Windowed };
         static readonly string[] WindowNames = { "TAM EKRAN", "ÖZEL TAM EKRAN", "PENCERE" };
-        static readonly float[] SubtitleSizes = { 0.85f, 1f, 1.25f, 1.5f };
-        static readonly string[] SubtitleNames = { "KÜÇÜK", "NORMAL", "BÜYÜK", "ÇOK BÜYÜK" };
 
         // lobby (Docs/MainMenu/LOBBY_SPEC.md)
         LobbyPanel lobby;
@@ -89,6 +88,7 @@ namespace UnderPressure.Menu
                 return;
             }
             MenuUI.Cfg = config;
+            InGameSettings.Config = config;   // the in-game settings window (Esc) builds with the same look
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -100,7 +100,9 @@ namespace UnderPressure.Menu
 
             // Started by Steam from a friend's invite (or a join already under way): no boot, the lobby opens in its
             // joining state (LOBBY_SPEC §7); a game already running is joined from there with the dive.
+            // -connect: the network manager's Start may run after this one, so the join is not "connecting" yet here.
             bool invite = Multiplayer.UPNetworkManager.Connecting || GameFlow.PendingInviteLobby != 0 ||
+                          (Multiplayer.UPNetworkManager.ConnectArgumentGiven && !GameFlow.CameFromMenu) ||
                           (Multiplayer.SteamBootstrap.Ready && Multiplayer.SteamLobby.LaunchedFromInvite && !GameFlow.CameFromMenu);
             if (invite)
             {
@@ -894,11 +896,12 @@ namespace UnderPressure.Menu
                 case 1: BuildDisplayRows(); break;
                 default: BuildPlayRows(); break;
             }
+            float pitch = t == 0 ? SettingsRows.SoundPitch : SettingsRows.Pitch;
             for (int i = 0; i < rows.Count; i++)
             {
                 SettingRow r = rows[i];
                 r.Audio = audioFx;
-                MenuUI.Place(r.Root, 0, i * 68, 880, 60);
+                MenuUI.Place(r.Root, 0, i * pitch, 880, SettingsRows.RowHeight);
                 CanvasGroup g = r.Root.gameObject.AddComponent<CanvasGroup>();
                 g.alpha = 0f;
                 g.DOFade(1f, 0.15f).SetDelay(0.08f + 0.025f * i).Link(r.Root.gameObject);
@@ -912,17 +915,7 @@ namespace UnderPressure.Menu
             UpdateHint();
         }
 
-        static string Pct(float v) => "%" + SettingsMath.Percent(v);
-
-        void BuildSoundRows()
-        {
-            rows.Add(new SliderRow(rowsRoot, "ANA SES", 0f, 1f, () => GameSettings.MasterVolume, v => GameSettings.MasterVolume = v, Pct));
-            rows.Add(new SliderRow(rowsRoot, "EFEKT SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Sfx), v => AudioLevels.Set(AudioChannel.Sfx, v), Pct));
-            rows.Add(new SliderRow(rowsRoot, "MÜZİK SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Music), v => AudioLevels.Set(AudioChannel.Music, v), Pct));
-            rows.Add(new SliderRow(rowsRoot, "KONUŞMA SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Voice), v => AudioLevels.Set(AudioChannel.Voice, v), Pct));
-            TextMeshProUGUI note = MenuUI.Text(rowsRoot, config.crtFont, "> KABİNDEKİ SES VANALARI DA AYNI DÜZEYLERİ ÇEVİRİR.", 26, MenuColors.Phosphor.A(0.6f));
-            MenuUI.Place(note.rectTransform, 24, 4 * 68 + 20, 860, 30);
-        }
+        void BuildSoundRows() => SettingsRows.Sound(rowsRoot, rows, config);
 
         void BuildDisplayRows()
         {
@@ -930,63 +923,20 @@ namespace UnderPressure.Menu
                 () => Mathf.Max(0, Array.IndexOf(WindowModes, stagedMode)), i => { stagedMode = WindowModes[i]; MarkPending(); });
             var res = new StepperRow(rowsRoot, "ÇÖZÜNÜRLÜK", () => modes.Count, i => modes[i].ToString(),
                 () => stagedRes, i => { stagedRes = i; MarkPending(); });
-            var vsync = new ToggleRow(rowsRoot, "DİKEY SENKRON", () => GameSettings.VSync, v => { GameSettings.VSync = v; RefreshRows(); });
-            var cap = new StepperRow(rowsRoot, "KARE SINIRI", () => SettingsMath.FrameCaps.Length,
-                i => SettingsMath.FrameCaps[i] == 0 ? "SINIRSIZ" : SettingsMath.FrameCaps[i] + " FPS",
-                () => SettingsMath.FrameCapIndex(GameSettings.FrameCap), i => GameSettings.FrameCap = SettingsMath.FrameCaps[i])
-            { IsDisabled = () => GameSettings.VSync, DisabledText = "DİKEY SENKRON AÇIK" };
-            var quality = new StepperRow(rowsRoot, "GRAFİK KALİTESİ", () => QualitySettings.names.Length, QualityName,
-                () => GameSettings.Quality, i => GameSettings.Quality = i);
-            var bright = new SliderRow(rowsRoot, "PARLAKLIK", SettingsMath.MinBrightness, SettingsMath.MaxBrightness,
-                () => GameSettings.Brightness, v => GameSettings.Brightness = v, v => "%" + Mathf.RoundToInt((v + 1f) * 50f));
-            rows.AddRange(new SettingRow[] { win, res, vsync, cap, quality, bright });
-            // calibration strip: three swatches, the darkest should be barely visible
-            RectTransform strip = MenuUI.Place(MenuUI.Node("Calibration", rowsRoot), 24, 6 * 68 + 18, 860, 40);
-            string[] words = { "zor görünür", "görünür", "net" };
-            float[] greys = { 0.035f, 0.08f, 0.16f };
-            for (int i = 0; i < 3; i++)
-            {
-                Image sw = MenuUI.Box(strip, new Color(greys[i], greys[i], greys[i], 1f));
-                MenuUI.Place(sw.rectTransform, 420 + i * 150, 4, 34, 28);
-                TextMeshProUGUI w = MenuUI.Text(strip, config.crtFont, words[i], 24, MenuColors.Phosphor.A(0.6f));
-                MenuUI.Place(w.rectTransform, 462 + i * 150, 4, 110, 28);
-            }
-        }
-
-        static string QualityName(int i)
-        {
-            string n = QualitySettings.names[i];
-            if (n.IndexOf("mobile", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("low", StringComparison.OrdinalIgnoreCase) >= 0) return "DÜŞÜK";
-            if (n.IndexOf("pc", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("high", StringComparison.OrdinalIgnoreCase) >= 0) return "YÜKSEK";
-            return n.ToUpperInvariant();
+            rows.Add(win);
+            rows.Add(res);
+            SettingsRows.DisplayLive(rowsRoot, rows, RefreshRows);
+            SettingsRows.Calibration(rowsRoot, config, 6 * SettingsRows.Pitch + 18);
         }
 
         void BuildPlayRows()
         {
-            rows.Add(new SliderRow(rowsRoot, "FARE HASSASİYETİ", SettingsMath.MinSensitivity, SettingsMath.MaxSensitivity,
-                () => GameSettings.MouseSensitivity, v => GameSettings.MouseSensitivity = v, v => v.ToString("0.0") + "×", 28f));
-            rows.Add(new ToggleRow(rowsRoot, "Y EKSENİNİ TERS ÇEVİR", () => GameSettings.InvertY, v => GameSettings.InvertY = v));
-            rows.Add(new SliderRow(rowsRoot, "GÖRÜŞ ALANI", SettingsMath.MinFov, SettingsMath.MaxFov,
-                () => GameSettings.FieldOfView, v => GameSettings.FieldOfView = v, v => Mathf.RoundToInt(v) + "°", 40f));
-            rows.Add(new SliderRow(rowsRoot, "KAMERA SARSINTISI", 0f, 1f, () => GameSettings.CameraShake, v => GameSettings.CameraShake = v, Pct));
-            rows.Add(new StepperRow(rowsRoot, "ALTYAZI BOYUTU", () => SubtitleSizes.Length, i => SubtitleNames[i],
-                () => NearestSubtitle(), i => { GameSettings.SubtitleScale = SubtitleSizes[i]; UpdateSubtitlePreview(); }));
-            rows.Add(new ToggleRow(rowsRoot, "TEHLİKE İŞARETLERİ", () => GameSettings.DangerMarkers, v => GameSettings.DangerMarkers = v));
-            rows.Add(new ToggleRow(rowsRoot, "HAREKETİ AZALT", () => GameSettings.ReducedMotion, v => GameSettings.ReducedMotion = v));
+            SettingsRows.Play(rowsRoot, rows, UpdateSubtitlePreview);
             subtitlePreview = MenuUI.Text(rowsRoot, config.bodyFont, "Derinde ve sessiz kalın, yoldaşlar.", 30, MenuColors.Bone, TextAlignmentOptions.Center);
-            MenuUI.Place(subtitlePreview.rectTransform, 0, 7 * 68 + 14, 880, 60);
+            MenuUI.Place(subtitlePreview.rectTransform, 0, 7 * SettingsRows.Pitch + 14, 880, 60);
             subtitlePreview.outlineWidth = 0.18f;
             subtitlePreview.outlineColor = new Color32(0, 0, 0, 220);
             UpdateSubtitlePreview();
-        }
-
-        static int NearestSubtitle()
-        {
-            float s = GameSettings.SubtitleScale;
-            int best = 1;
-            for (int i = 0; i < SubtitleSizes.Length; i++)
-                if (Mathf.Abs(SubtitleSizes[i] - s) < Mathf.Abs(SubtitleSizes[best] - s)) best = i;
-            return best;
         }
 
         void UpdateSubtitlePreview()
@@ -1273,6 +1223,8 @@ namespace UnderPressure.Menu
                 SettingsBackForCountdown();
 
             UpdateBackArrow();
+            // The invite terminal (DAVET ET) is on top and takes all input until it closes.
+            if (CrewPanel.IsOpen) return;
 
             if (screen == ScreenId.Boot)
             {

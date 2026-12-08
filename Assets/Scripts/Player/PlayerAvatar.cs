@@ -95,6 +95,7 @@ namespace UnderPressure.Player
 
         public override void OnStopLocalPlayer()
         {
+            UnderPressure.Menu.InGameSettings.CloseAny();
             viewOverride = null;
             if (viewCamera != null && baseFov > 0f)
             {
@@ -141,6 +142,8 @@ namespace UnderPressure.Player
         {
             if (!isLocalPlayer || viewCamera == null || motor == null || motor.cameraPivot == null)
                 return;
+            if (baseFov > 0f)
+                baseFov = UnderPressure.Menu.GameSettings.FieldOfView;   // live: the in-game settings window (Esc) can change it
             float zoom = Mathf.SmoothStep(0f, 1f, motor.ZoomAmount);
             if (viewOverride != null)
             {

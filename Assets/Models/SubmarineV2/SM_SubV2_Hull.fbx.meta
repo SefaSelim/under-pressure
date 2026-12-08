@@ -332,6 +332,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_map_relief
+    second: {fileID: 2100000, guid: 3f0ec39cf733e2241b0f7523d0be009f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_note_white
     second: {fileID: 2100000, guid: 2a1c434446dcb9246b0bef6aa3b434d0, type: 2}
   - first:

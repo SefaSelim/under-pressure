@@ -72,3 +72,29 @@ parçalarla), script ve collider'sız. Ateş düğmesi ayrı değil: joystick ko
 düğme joystiğin sağında); iskeledeki jam konsol kesitinde durur. Jam dümeni (direksiyon, SKOR/DIFF kolları, sonar
 minimap ekranı) Kaptan'da kubbenin içindedir. Mors tebeşir kopyası kapalı (yazılar dağınık; kara tahtaya yazılacak).
 Yeniden üretmek: `scripts/unity/SubV2_JamPlace.cs`.
+
+## Yeni istasyonlar, jam tarzında (2026-12-08, Aşama A)
+
+Jam'de olmayan istasyonlar artık jam görünüşünde (yeşil-zeytin gövde, demir süpürgelik, çelik altıgen cıvatalar, fildişi
+kadranlar, kâğıt etiket ve yarısı kalkmış Rusça bant). Mekaniği MAIN_GDD'de yazılı; kod yok. Kökler oda FBX'inin içinde,
+ön yüz oyuncuya bakar. Hareketli her parça ayrı nesnedir, dönme/kayma noktası nesnenin merkezidir (`*_Pivot`).
+
+| Oda · kök | Ne | Hareketli / kodun arayacağı parçalar |
+|---|---|---|
+| Kaptan · `ST04_Autopilot` | otopilot (dümenciye bakar) | `ST04_Autopilot_Engage_Lever_Pivot` (kol), `ST04_Autopilot_Heat_Needle_Pivot` (ısı ibresi), `ST04_Autopilot_Lamp_Engaged_Lens`, `ST04_Autopilot_Lamp_Overheat_Lens` |
+| Kaptan · `ST18_NoiseMeter` | ses ölçer kadranı (dümen masasının üstünde) | `ST18_NoiseMeter_Dial_Needle_Pivot` (0 = sol uç, 260° tam) |
+| Kaptan · `ST03_FaultBoard` | arıza panosu (6 oda lambası) | `ST03_FaultBoard_Lamp0…5_Lens`, `ST03_FaultBoard_Ack0…5_Button` (basılınca +Y) |
+| Kaptan · `ST02_MapTable` | 3D harita masası | `ST02_MapTable_Relief` (deniz tabanı yüzeyi; mayın ve turuncu alan bunun üstüne çizilir) |
+| Radar · `ST07_Sonar` | mayın sonarı | `ST07_Sonar_Screen`, `ST07_Sonar_Trackball_Pivot`, `ST07_Sonar_Mark_Button`, `ST07_Sonar_Range_Knob_Pivot`, `ST07_Sonar_Gain_Knob_Pivot`, lambalar `ST07_Sonar_Lamp_PWR/PING/CONTACT_Lens` |
+| Yatakhane · `ST09_Fan` | iki tavan fanı | `ST09_Fan0_Rotor_Pivot`, `ST09_Fan1_Rotor_Pivot` (Z ekseninde döner) |
+| Yatakhane · `ST09_FanSwitch` | fan şalteri | `ST09_FanSwitch_Toggle_Lever_Pivot`, `ST09_FanSwitch_Lamp_Lens` |
+| Torpido · `ST13_TorpedoRack` | iki torpido rafta | `ST13_Torpedo_A`, `ST13_Torpedo_B` (taşınır) |
+| Torpido · `ST13_Crane` | tavan vinci (enine kiriş) | `ST13_Crane_Trolley` (X'te kayar), `ST13_Crane_Hook` (Z'de iner) |
+| Torpido · `ST13_Tray` | kızak ve sürgü | `ST13_Tray_Pusher` (−Y'ye, tüpe doğru itilir) |
+| Torpido · `ST13_TubeNest` | kıç torpido tüpü | `ST13_Tube_Door_Pivot` (açık duruyor, Z ekseninde kapanır) |
+| Torpido · `ST13_Aim` | nişangâh A–D × 1–4 ve ateş | `ST13_Aim_Cell_A1…D4` (16 lamba), `ST13_Aim_Letter_Knob_Pivot`, `ST13_Aim_Number_Knob_Pivot`, `ST13_Aim_FireGuard_Pivot`, `ST13_Aim_Fire_Lever_Pivot` |
+| Motor · `ST15_FuelLine` | yakıt hattı paneli | `ST15_FuelLine_Screen` (boru mini oyunu ekranı), `ST15_FuelLine_Valve_Pivot`, `ST15_FuelLine_Pressure_Needle_Pivot` |
+| Motor · `ST16_Battery` | akü paneli | `ST16_Battery_Btn_Blue/Yellow/Red/Orange_Button`, `ST16_Battery_Seq_*_Lens`, `ST16_Battery_Volts_Needle_Pivot` |
+| Her oda · `FireStation` (PF_SubV2_FireStation) | yangın istasyonu | `FireStation_Extinguisher` (taşınır), `FireStation_Wrench` (taşınır), `FireStation_Refill_Lamp_Lens`; `COL_Extinguisher`, `COL_Wrench` |
+
+Dizel bloğu, üç el pompası ve kıçtaki tahliye pompası motor adımında yapılır.

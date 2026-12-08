@@ -2412,3 +2412,15 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Branch `v0.34-mby_openToWork` created from `v0.33-mby_submarineRebuild` (ab21aff).
 - No model, scene, prefab or ProjectSettings change.
 - Status: uncommitted
+
+## 2026-12-08 11:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Phase A: inventory, talk tube model and prefab
+- **Asked (user):** start Phase A (whole ship in the jam look before the team push); talk tubes final first, from the user's reference picture and spec.
+- Helpers: `blender-director`, `hard-surface`, `materials`, `unity-export`, `unity-editor-mcp` skills; no agent (Blender/Editor work in the main session).
+- Note: the entry above (10:52) says "Status: uncommitted" but it went in with eb24a1a.
+- New `production/submarine-v2/TASIMA_SAYIMI.md`: inventory of the demo submarine (SampleScene roots + jam model collections): 31 groups, 9 moved, 20 to move, 2 style sources (cabin architecture, exterior hull). `EKIP_YAPILACAKLAR.md` item 1: spawn points and room bounds are the team's.
+- Blender (archive, outside git): new `scripts/talk_tube.py` (`build_talk_tube()`: octagonal mustard pipe UP_brass, 2 olive wall clamps with hex bolts, faceted 90° elbow, bakelite mouth shell, olive front plate with an inset painted grille, 4 screws, LED + bezel, blank number plate + rivets; ~1.6k tris); collection `COL_TalkTube` (preview copy at x 8 in `SubmarineV2.blend`, scene `PREVIEW_TT` for pictures). New texture `UP_tube_grille.png` (from UP_olive.png, slots painted) in `03_Dokular` and `Assets/Models/SubmarineV2/Textures/`.
+- Deviation from the user's spec (noted to the user): clamp bolts and mouth screws are small hex geometry, as on the jam stations; grille slots are texture only (as asked).
+- Unity: new `Assets/Models/SubmarineV2/SM_SubV2_TalkTube.fbx` (UP_* remapped to the jam materials, 0 unresolved), new material `Assets/Models/SubmarineV2/Materials/UP_tube_grille.mat` (copy of UP_olive with the grille texture; jam UP_olive untouched), new prefab `Assets/Prefabs/SubmarineV2/PF_SubV2_TalkTube.prefab`: `SM_SubV2_TalkTube` (LED renderer `TT_TalkTube_LED`), `Plate_Number` (TextMeshPro, PT Mono, "BORU 00", 3.5 mm off the plate: at 0.5 mm it vanished in depth), `COL_Mouth` box collider (0.29 × 0.27 × 0.11 on the mouthpiece). Frame: wall at z 0, front +Z, pivot on the floor; mouth centre 1.38 m, top 2.78 m.
+- Archive scripts: new `scripts/unity/SubV2_TalkTube.cs`; `SubV2_Materials.cs` also takes `UP_*` from `Assets/Models/SubmarineV2/Materials`.
+- Scene `SubmarineV2_Test.unity`: a temporary copy was placed for pictures and the scene was reopened without saving (no change). No ProjectSettings change. Tubes are not placed in the rooms yet (they go on the new jam-style walls in the next step).
+- Status: committed

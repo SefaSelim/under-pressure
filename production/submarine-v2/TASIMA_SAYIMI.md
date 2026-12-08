@@ -11,7 +11,7 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 
 | Jam parçası | Ne | Yeni yer | Durum |
 |---|---|---|---|
-| Station_Helm (+ Helm_Levers, Helm_Sonar_Screen) | Dümen | Kaptan (oval masaya taşınacak) | ✅ |
+| Station_Helm (+ Helm_Levers, Helm_Sonar_Screen) | Dümen | Kaptan, oval dümen masası | ✅ |
 | Station_Periscope | Periskop | Kaptan | ✅ |
 | Station_Soviet_Listening | Dinleme konsolu (radyo/sonar şifresi) | Radar | ✅ |
 | Station_US_Stolen_Sonar | Amerikan sonarı (masa, fan, sıcaklık kadranı) | Radar, sancak duvarı (jam prefabından; demo sahnesinde yok) | ✅ |
@@ -34,7 +34,7 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 | Cabin_Settings | Ses çarkları (efekt, müzik, ses) ve ekip düğmesi | Yatakhane, kıç bölmenin ön yüzü (kapının sancağı) | ✅ |
 | Decor_CrewManual | Açılan el kitabı | Yatakhane (el kitabı masasında) | ✅ |
 | Decor_BunkBed | Ranza | Yatakhane iskele (tek ranza, 2 yatak) | ✅ |
-| Decor_Lockers | Dolaplar | Yer yok: Yatakhane, Elektrik ve Torpido duvarları dolu; Motor'da geçit 1.00 m'ye düşüyor. Sona soruldu | ❓ |
+| Decor_Lockers | Dolaplar | Elektrik sancak (kablo dolabı dümen masasına geçince boşalan duvar) | ✅ |
 | Decor_WallBerth, Decor_WallOxygen | Duvar levhaları | Yatakhane | ✅ |
 | Decor_WallRadio | Duvar levhası | Radar | ✅ |
 | Decor_FirstAid | İlk yardım kutusu | Yatakhane sancak | ✅ |
@@ -44,4 +44,4 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 | FlickerLamp_01…03 | Titreyen lambalar | Elektrik, Torpido, Motor | ✅ |
 | English_Labels (11) | İngilizce etiketler | Kendi istasyonlarının yanında (dümen, torpido, kablo dolabı) | ✅ |
 
-Toplam: 31 grup; 28 ✅, 1 ❓ (dolaplar), 2 🎨. ⬜ sıfır (2026-12-08). Metinler (TextMeshPro) korunur; önceki kopyalarda kaybolan yazılar geri kondu.
+Toplam: 31 grup; 29 ✅, 2 🎨. ⬜ sıfır (2026-12-08). Metinler (TextMeshPro) korunur; önceki kopyalarda kaybolan yazılar geri kondu.

@@ -16,9 +16,9 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 | Station_Soviet_Listening | Dinleme konsolu (radyo/sonar şifresi) | Radar | ✅ |
 | Station_US_Stolen_Sonar | Amerikan sonarı (masa, fan, sıcaklık kadranı) | Radar, sancak duvarı (jam prefabından; demo sahnesinde yok) | ✅ |
 | Oxygen_Station | Oksijen basınç istasyonu | Yatakhane | ✅ |
-| Manual_and_Orders_Station | El kitabı masası, emir kartı, dolap | Yatakhane sancak | ✅ |
+| Manual_and_Orders_Station | El kitabı masası, emir kartı, dolap | Masa kaldırıldı (2026-12-08 ikinci geçiş): el kitabı `Jam_Operating_Manual` ranzanın üstünde | ✅ |
 | Station_Fuse_Box | Sigorta kutusu | Elektrik | ✅ |
-| Helm_Wire_Cabinet (+ Helm_Wire_Glass_Cover) | Dümen kablo dolabı | Kaptan, oval dümen masasının ortası (camlı kapağı, yer kapağı ve kural kâğıdıyla) | ✅ |
+| Helm_Wire_Cabinet (+ Helm_Wire_Glass_Cover) | Dümen kablo dolabı | Elektrik (2026-12-08 ikinci geçiş, kullanıcı kararı: kaptan masasından geri döndü; camlı kapağı, yer kapağı ve kural kâğıdıyla) | ✅ |
 | Interior_Architecture | Kabin kabuğu: halka kaburgalar, kaplama, döşeme, tavan boru hatları, floresanlar, lambalar, kıç kapağı, geçit, el telefonu, muayene kapakları | Bütün odaların kabuğu | 🎨 |
 | Exterior_Hull | Dış gövde: sac plakalar, kule, pervane, dalış dümenleri, projektörler, ızgaralar, yazılar | Dış gövde | 🎨 |
 
@@ -30,11 +30,11 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 | Helm_Torpedo_Screen | Torpido ekranı ve kasası | Torpido (joystick konsolu) | ✅ |
 | Radio_Dial_Right_Labels | Dinleme konsolunun sağ kadran yazıları | Radar | ✅ |
 | Morse_Chalk_Chart | Tebeşir mors tablosu | Radar (kara tahta; duvardan taşan bir tebeşir parçası gizli) | ✅ |
-| TwoWayRadio | Eğitim telsizi | Yatakhane sancak, kendi masasında | ✅ |
+| TwoWayRadio | Eğitim telsizi | Yatakhane sancak, duvar rafında (`ST_Y_RadioShelf`) | ✅ |
 | Cabin_Settings | Ses çarkları (efekt, müzik, ses) ve ekip düğmesi | Yatakhane, kıç bölmenin ön yüzü (kapının sancağı) | ✅ |
-| Decor_CrewManual | Açılan el kitabı | Yatakhane (el kitabı masasında) | ✅ |
-| Decor_BunkBed | Ranza | Yatakhane iskele (tek ranza, 2 yatak) | ✅ |
-| Decor_Lockers | Dolaplar | Elektrik sancak (kablo dolabı dümen masasına geçince boşalan duvar) | ✅ |
+| Decor_CrewManual | Açılan el kitabı | Yatakhane (ranzanın üstünde) | ✅ |
+| Decor_BunkBed | Ranza | Yatakhane iskele: iki ranza `Jam_Decor_BunkBed` + `Jam_Decor_BunkBed_2` (4 yatak, 4 oyuncu) | ✅ |
+| Decor_Lockers | Dolaplar | Yatakhane (2026-12-08 ikinci geçiş; Elektrik duvarı yine kablo dolabının) | ✅ |
 | Decor_WallBerth, Decor_WallOxygen | Duvar levhaları | Yatakhane | ✅ |
 | Decor_WallRadio | Duvar levhası | Radar | ✅ |
 | Decor_FirstAid | İlk yardım kutusu | Yatakhane sancak | ✅ |

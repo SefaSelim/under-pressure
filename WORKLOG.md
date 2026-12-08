@@ -2610,3 +2610,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Clash audit left as is (by design): tea glass in its holder, paper rolls in the basket, manuals on bunk bedding, torpedoes on rack pads, tube through the hull, pump lines into the crankcase, wall hooks/brackets into the lining (mounting). Left for Phase B: the jam wire cabinet's cover hinge dips 0.03 m into its plinth (Elektrik).
 - Checked: walk check — stern reached, narrowest walkway 1.40 m, every wall station ≥ 1.2 m clear, dome closed off. Shots `05_Ekran_Goruntuleri/a6_g_pen.png` (Radar rack), `a6_cap.png`, earlier `a6_*` map/chalk shots.
 - Status: committed
+
+## 2026-12-08 16:40 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Phase A redo 6: docs for the second pass
+- **Asked (user):** redo Phase A from start to end following the answers, then report ready for Phase B.
+- Helpers: `project-docs-update` skill; no agent.
+- `MAIN_GDD.md`: talk tube (tee off the cream main pipe, mouth at eye height, no number plate); torpedo flow (rack → lever crane → valve tray → angled starboard tube) and counter-torpedo scope; Elektrik (wire cabinet back in Elektrik, reverses the "in the helm desk" line; helm desk wall to wall); Yatakhane (two bunk beds = 4 berths, radio shelf, manual desk removed); Radar/map (3D sea-floor relief, mines, boat token, fixed model for now). Son güncelleme, Değişiklik geçmişi line. No ❓ question closed.
+- `CURRENT_STATE.md`: new section *SubmarineV2 Phase A second pass*. `PROGRESS_TREE.md`: room rows 1–6 and the Faz A note. `production/submarine-v2/TASIMA_SAYIMI.md`: manual desk removed, wire cabinet in Elektrik, radio shelf, two bunks, lockers in Yatakhane. `EKIP_YAPILACAKLAR.md` and `JAM_ISTASYON_ESLEME.md`: dated "changed since first push" list with the new part names.
+- Blender archive (outside git): `scripts/new_stations.py` `build_all_stations()` now uses `build_torpedo_room2` and runs the second-pass steps after it.
+- No Unity asset, scene, prefab or ProjectSettings change in this entry.
+- Status: committed

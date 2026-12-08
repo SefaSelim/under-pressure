@@ -5,6 +5,17 @@ Tarih: 2026-12-07 · Yazan: mby (Claude Code) · Dal: `v0.33-mby_submarineRebuil
 Kullanıcı isteği: "Jam istasyonlarını da taşı." Bu not, taşımanın neden şu an doğrudan kopyalama ile yapılmadığını
 ve programcının neyi nereye bağlayacağını söyler.
 
+## İlk gönderimden sonra değişenler (2026-12-08 ikinci geçiş, `v0.34-mby_openToWork`)
+
+Parça adları korundu; aşağıdakiler yeni ya da yer değiştirdi:
+- **Dümen kablo dolabı** (`Jam_Helm_Wire_Cabinet`) kaptan masasından **Elektrik odasına** geri döndü (kullanıcı kararı). Dümen masası duvardan duvara; cam kubbeye girilmez.
+- **Işık:** her odada `LightSwitch` (prefab `PF_SubV2_LightSwitch`, kol `LightSwitch_Lever_Pivot`, lamba `LightSwitch_Lamp`); tavanda bir ana lamba (`Light_Lamp*`), yerel küçük lambalar `Light_LampAux_*`; her odada dört alarm lambası `Jam_TorpedoAlarm_<rr>_AftPort/AftStbd/ForePort/ForeStbd` (kendi `Light`'larıyla); dizelde `Jam_DieselSiren_Stbd/Port`.
+- **Konuşma borusu:** `TT_TalkTube_Tee` ana borudan iner, ağız 1,60 m, `Plate_Number` yok; odalardaki yerleri değişti.
+- **Harita masası:** `ST02_MapTable_Mine_00..06` (mayınlar), `ST02_MapTable_SubMarker` (denizaltı işareti), `ST02_MapTable` altında.
+- **Torpido:** `ST13_CraneControl_*_Lever_Pivot` (vinç kolları), `ST13_Tray_RamValve_Wheel_Pivot` (kızak itme valfi), `EXT13_Tube_Muzzle` (dışarıdaki kovan ağzı), `ST20_CounterScope_Screen` (karşı torpido gözetleme ekranı).
+- **Yatakhane:** `Jam_Decor_BunkBed_2` (ikinci ranza, 4 yatak), `ST_Y_RadioShelf` (telsiz rafı), `Jam_Operating_Manual` (el kitabı ranzada; el kitabı masası kalktı).
+- **Radar:** jam dinleme telsizi `PR02_RackPort` rafında; Mors tablosu tebeşirle karatahtada.
+
 ## Ne taşındı (2026-12-07 08:17)
 
 Jam istasyonlarının **modelleri** yeni oda prefab'larına `Jam_<isim>` adıyla, **kapalı** (inactive) başvuru kopyası

@@ -12,11 +12,14 @@ namespace UnderPressure.Sea
         public Transform target;
         public string targetName = "UnderPressure_Submarine";
 
+        double _nextSearch;
+
         void LateUpdate()
         {
-            if (target == null && !string.IsNullOrEmpty(targetName))
+            if (target == null && !string.IsNullOrEmpty(targetName) && Time.realtimeSinceStartupAsDouble >= _nextSearch)
             {
                 target = SeaLifeUtil.FindRoot(targetName);
+                if (target == null) _nextSearch = Time.realtimeSinceStartupAsDouble + 1.0;   // missing target: retry once a second, not every frame
             }
             if (target == null) return;
             // Only write when it actually differs, so edit mode does not keep dirtying the scene.

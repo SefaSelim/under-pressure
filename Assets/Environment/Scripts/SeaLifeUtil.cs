@@ -12,12 +12,21 @@ namespace UnderPressure.Sea
         const float HullRadius = 5.0f;
 
         static Transform s_Hull;
+        static double s_NextHullSearch;
 
         // The submarine is found by name so the life does not need a reference into the submarine prefab.
+        // A failed search is retried at most once a second: every school, jellyfish field and cruiser group calls this
+        // each frame, and in a scene without the submarine (SubmarineV2_Test) a whole-scene search per call took ~50 ms.
         public static Transform FindHull(Transform assigned)
         {
             if (assigned != null) return assigned;
-            if (s_Hull == null) s_Hull = FindRoot("UnderPressure_Submarine");
+            if (s_Hull == null)
+            {
+                double now = Time.realtimeSinceStartupAsDouble;
+                if (now < s_NextHullSearch) return null;
+                s_Hull = FindRoot("UnderPressure_Submarine");
+                if (s_Hull == null) s_NextHullSearch = now + 1.0;
+            }
             return s_Hull;
         }
 

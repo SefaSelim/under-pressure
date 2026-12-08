@@ -2634,3 +2634,12 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Prefabs `PF_SubV2_Room01…06`, `PF_SubV2_Hull`, `PF_SubV2_Exterior` rebuilt by the pipeline, scene `SubmarineV2_Test.unity` re-saved. No ProjectSettings change.
 - Checked: walk check — stern reached, narrowest walkway 1.40 m, every wall station ≥ 1.2 m clear, dome closed off. Clash audit: only the accepted items of the 16:38 entry plus the wire cover; the star's remaining hit is box-against-box with the diagonal barrel (rays: nothing in front of the decal).
 - Status: committed
+
+## 2026-12-08 15:08 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — FPS fix: sea life searched the whole scene every frame
+- **Asked (user):** urgent: SubmarineV2_Test runs at 12.7 FPS in the Editor (Stats: 78.9 ms frame, CPU main thread 89 %), the programmers cannot play-test.
+- Helpers: `perf-profile`, `unity-editor-mcp` skills; no agent.
+- Measured (Editor Play Mode, Game view at the torpedo room, Unity profiler 60 frames): frame 84 ms; `FishSchool.Update` 36.0 ms, `JellyfishField.Update` 13.0 ms, `FishCruisers.Update` 9.9 ms, `FollowTarget.LateUpdate` 0.5 ms; rendering about 6 ms (SRPBatcher.Flush 2.6, shadows 2.3). Cause: `SeaLifeUtil.FindHull` looks for the scene root `UnderPressure_Submarine`; the new test scene has none (root is `SubmarineV2`), so each of the 90 fish schools, 33 jellyfish fields and 26 cruiser groups ran a whole-scene search (`GameObject.Find`) every frame, before its distance cull (86 of 90 schools are culled anyway). The jam scene has the root and was not affected.
+- Code: `Assets/Environment/Scripts/SeaLifeUtil.cs` `FindHull`: a failed search is retried at most once a second. `Assets/Environment/Scripts/FollowTarget.cs`: same retry limit for a missing target. No behaviour change where the submarine exists (jam scene).
+- After: frame 19.6–21.3 ms (about 50 FPS, profiler recording); `FishSchool.Update` 0.47 ms. No scene, prefab or ProjectSettings change. Not tested: a player build; the jam scene (code path unchanged there).
+- Left (rendering, not urgent now): 14k draw calls / 9.3k shadow casters from ~4,900 separate part renderers and 8 shadowed spot lights; merging each room's still parts per material at export would cut it.
+- Status: committed

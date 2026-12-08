@@ -38,6 +38,7 @@ namespace UnderPressure.Intro
         public void Begin(float sfxFade)
         {
             Any = true;
+            UnderPressure.Menu.InGameSettings.CloseAny();   // the ending takes the screen
             if (NetworkServer.active)
             {
                 UnderPressure.Events.MandatoryEventDirector.Held = true;

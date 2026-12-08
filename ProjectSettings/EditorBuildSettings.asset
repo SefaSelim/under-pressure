@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: c1d7ae0a9bb9e264e8e937b4d61baef8
   - enabled: 1
+    path: Assets/Scenes/SubmarineV2_Test.unity
+    guid: 5a3a8732d6d907d49a33e663ff52a3d2
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

@@ -206,7 +206,13 @@ namespace UnderPressure.Player
             Mouse mouse = Mouse.current;
             if (Cursor.lockState == CursorLockMode.Locked && kb != null && kb.escapeKey.wasPressedThisFrame && !stationLocked
                 && Time.frameCount != escapeConsumedFrame)
-                LockCursor(false);
+            {
+                // Esc in the dive opens the settings window (MAIN_GDD › Ayarlar), not during the ending films (Esc skips
+                // them there); without the menu's look it only frees the cursor
+                bool ending = UnderPressure.Intro.EndingRun.Any || UnderPressure.Intro.OutroDirector.Playing;
+                if (ending || !UnderPressure.Menu.InGameSettings.Open())
+                    LockCursor(false);
+            }
             else if (Cursor.lockState != CursorLockMode.Locked && mouse != null && mouse.leftButton.wasPressedThisFrame)
                 LockCursor(true);
         }

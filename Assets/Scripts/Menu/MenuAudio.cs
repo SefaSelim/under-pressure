@@ -12,7 +12,7 @@ namespace UnderPressure.Menu
     /// </summary>
     public sealed class MenuAudio : MonoBehaviour
     {
-        public enum Cue { Hover, Select, Back, Page, Tab, Slider, ToggleOn, ToggleOff, Stepper, Denied, Dialog, Countdown, Relay, Ping, Type, Stamp, PlaySelect, PlayPing }
+        public enum Cue { Hover, Select, Back, Page, Tab, Slider, ToggleOn, ToggleOff, Stepper, Denied, Dialog, Countdown, Relay, Ping, Type, Stamp, PlaySelect, PlayPing, Radio, Strike, Chat }
 
         MainMenuConfig cfg;
         AudioSource ui, bed, water, creak, music;
@@ -85,6 +85,10 @@ namespace UnderPressure.Menu
             clips[(int)Cue.Stamp] = Stamp();
             clips[(int)Cue.PlaySelect] = Clack("mPlay", 0.16f, 520f, 1.2f);
             clips[(int)Cue.PlayPing] = PingClip("mPlayPing", 820f, 4.5f, 0.9f);
+            // the lobby's cues (Docs/MainMenu/LOBBY_SPEC.md §8)
+            clips[(int)Cue.Radio] = Radio();
+            clips[(int)Cue.Strike] = Strike();
+            clips[(int)Cue.Chat] = Click("mChat", 2400f, 0.02f, 0.75f, 1.0f);
 
             if (!uiOnly && cfg.music != null)
             {
@@ -162,13 +166,14 @@ namespace UnderPressure.Menu
             if (cfg.groan != null) creak.PlayOneShot(cfg.groan, 0.6f);
         }
 
-        public void Play(Cue cue, float volume = 1f, float pitchVariance = 0.04f)
+        /// <summary>Plays a cue; <paramref name="pitch"/> shifts it (the lobby's last countdown tick is sharper).</summary>
+        public void Play(Cue cue, float volume = 1f, float pitchVariance = 0.04f, float pitch = 1f)
         {
             int i = (int)cue;
             if (clips == null || clips[i] == null) return;
             if (Time.unscaledTime - lastPlayed[i] < 0.04f && cue != Cue.Type) return;   // 40 ms per event
             lastPlayed[i] = Time.unscaledTime;
-            ui.pitch = 1f + (float)(rng.NextDouble() * 2 - 1) * pitchVariance;
+            ui.pitch = pitch * (1f + (float)(rng.NextDouble() * 2 - 1) * pitchVariance);
             ui.PlayOneShot(clips[i], Mathf.Clamp01(volume));
         }
 
@@ -315,6 +320,48 @@ namespace UnderPressure.Menu
                 d[i] = Mathf.Sin(2f * Mathf.PI * freq * t) * env + echo;
             }
             return Make(n, d);
+        }
+
+        AudioClip Radio()
+        {
+            // a radio squelch: a 4 ms open click, a band-passed noise burst (1.2-3.5 kHz) and a short 1 kHz tone tail
+            var d = new float[(int)(sr * 0.27f)];
+            float lpLow = 0f, lpHigh = 0f;
+            float aLow = 1f - Mathf.Exp(-2f * Mathf.PI * 1200f / sr), aHigh = 1f - Mathf.Exp(-2f * Mathf.PI * 3500f / sr);
+            for (int i = 0; i < d.Length; i++)
+            {
+                float t = (float)i / sr;
+                float nz = Noise();
+                lpLow += aLow * (nz - lpLow);
+                lpHigh += aHigh * (nz - lpHigh);
+                float band = lpHigh - lpLow;
+                float burst = t < 0.18f ? Mathf.Min(1f, t / 0.003f) * (1f - 0.35f * t / 0.18f) : Mathf.Exp(-(t - 0.18f) / 0.004f);
+                float click = t < 0.004f ? nz * (1f - t / 0.004f) * 0.8f : 0f;
+                float tail = t >= 0.18f && t < 0.24f ? Mathf.Sin(2f * Mathf.PI * 1000f * t) * 0.35f * (1f - (t - 0.18f) / 0.06f) : 0f;
+                d[i] = band * 2.2f * burst + click + tail;
+            }
+            return Make("mRadio", d);
+        }
+
+        AudioClip Strike()
+        {
+            // a marker scratch: high-passed noise whose cutoff sweeps down (above 3 kHz) with a rough ~40 Hz flutter
+            var d = new float[(int)(sr * 0.24f)];
+            float lp = 0f, phase = 0f;
+            for (int i = 0; i < d.Length; i++)
+            {
+                float t = (float)i / sr;
+                float cut = Mathf.Lerp(8000f, 3000f, Mathf.Clamp01(t / 0.2f));
+                float a = 1f - Mathf.Exp(-2f * Mathf.PI * cut / sr);
+                float nz = Noise();
+                lp += a * (nz - lp);
+                float hp = nz - lp;
+                phase += 2f * Mathf.PI * (40f + Noise() * 12f) / sr;
+                float flutter = 0.55f + 0.45f * Mathf.Sin(phase);
+                float env = Mathf.Min(1f, t / 0.006f) * (t < 0.2f ? 1f : Mathf.Exp(-(t - 0.2f) / 0.01f));
+                d[i] = hp * flutter * env;
+            }
+            return Make("mStrike", d);
         }
 
         AudioClip Stamp()

@@ -170,6 +170,12 @@ namespace UnderPressure.Menu
                     MasterVolume = 1f;
                     foreach (Settings.AudioChannel c in System.Enum.GetValues(typeof(Settings.AudioChannel)))
                         Settings.AudioLevels.Set(c, 1f);
+                    // voice chat: levels back to normal (50 % = ×1), push to talk, default threshold and mic
+                    Voice.VoiceChatSettings.Volume = 0.5f;
+                    Voice.VoiceChatSettings.MicVolume = 0.5f;
+                    Voice.VoiceChatSettings.Mode = Voice.MicMode.PushToTalk;
+                    Voice.VoiceChatSettings.Threshold = 0.18f;
+                    Voice.VoiceChatSettings.Device = string.Empty;
                     break;
                 case 1:
                     VSync = true;

@@ -13,9 +13,12 @@ namespace UnderPressure.Multiplayer
     /// through FizzySteamworks. Ported from Solark-Pirate.
     /// </summary>
     /// <remarks>
-    /// Under Pressure opens straight into the cabin with every player already hosting, so a join first closes this
-    /// peer's own host and lobby, then joins the friend's. If the join fails, <see cref="UPNetworkManager"/> hosts
-    /// again. The Steam lobby only carries who the host is (<c>host</c>), the game key and the version.
+    /// The room is the menu lobby (MAIN_GDD › Steam sürümü › Lobi ve bağlantı): the network manager lives in the menu
+    /// scene, so an invite accepted there just joins (closing this peer's own lobby first, if it opened one). An
+    /// invite accepted during a game goes back to the menu first and joins from there. A join that fails shows
+    /// <see cref="LastError"/> and leaves the player on the menu; only a scene started straight in the Editor (no menu)
+    /// hosts again (<see cref="UPNetworkManager.ScheduleRehost"/>). The Steam lobby only carries who the host is
+    /// (<c>host</c>), the game key and the version.
     /// </remarks>
     [DisallowMultipleComponent]
     public sealed class SteamLobby : MonoBehaviour
@@ -26,7 +29,10 @@ namespace UnderPressure.Multiplayer
         const string LaunchArgument = "+connect_lobby";
         const float JoinTimeout = 10f;
 
-        /// <summary>True when the game was started by Steam from an invite (it joins instead of hosting first).</summary>
+        /// <summary>
+        /// True when the game was started by Steam from an invite: <see cref="Start"/> joins it as soon as the menu's
+        /// network manager exists, so the menu should show the lobby (joining) instead of waiting for OYNA.
+        /// </summary>
         public static bool LaunchedFromInvite => Array.IndexOf(Environment.GetCommandLineArgs(), LaunchArgument) >= 0;
 
         /// <summary>The one on the Steam object, or null when Steam is off.</summary>
@@ -41,8 +47,14 @@ namespace UnderPressure.Multiplayer
         /// <summary>The last thing that went wrong, for the overlay; empty when nothing did.</summary>
         public static string LastError { get; private set; } = string.Empty;
 
-        /// <summary>Raised when the lobby is made, entered, left, or something went wrong.</summary>
+        /// <summary>Raised when the lobby is made, entered, left, a join starts, or something went wrong.</summary>
         public static event Action Changed;
+
+        /// <summary>
+        /// Raised on the menu when a join from an invite starts (the lobby panel can open in its "joining" state; it
+        /// fills once <see cref="Mirror.NetworkClient.isConnected"/> and <see cref="UPNetworkManager.Members"/> arrive).
+        /// </summary>
+        public static event Action JoinStarted;
 
         CSteamID lobby = CSteamID.Nil;
         bool hosting;
@@ -188,19 +200,30 @@ namespace UnderPressure.Multiplayer
             UPNetworkManager manager = UPNetworkManager.Instance;
             if (manager == null && Menu.GameFlow.InMenu)
             {
-                // Accepted on the main menu: load the cabin, which joins this lobby instead of hosting.
+                // Safety: the menu's network manager is not up yet; it joins this lobby when it starts.
                 Menu.GameFlow.PendingInviteLobby = id.m_SteamID;
-                Menu.GameFlow.StartGame(joining: true);
+                Debug.LogWarning("[Steam] invite accepted before the network manager started: it joins when it does");
                 return;
             }
             if (manager == null)
             {
-                Fail("NetworkManager yok");
+                Fail("NetworkManager yok", rehost: false);
+                return;
+            }
+            if (!Menu.GameFlow.InMenu)
+            {
+                // Accepted during a game: the friend's room starts in its lobby (or loads its game scene for us), so go
+                // back to the menu first; the menu's network manager joins this lobby when it starts.
+                Debug.Log($"[Steam] invite to {id} during a game: back to the menu, then joining");
+                Menu.GameFlow.PendingInviteLobby = id.m_SteamID;
+                Menu.GameFlow.ReturnToMenu(Menu.ReturnReason.Left);
                 return;
             }
 
             LastError = string.Empty;
-            // Every player hosts from the start; leave our own room before joining theirs.
+            Menu.GameFlow.PrepareSession(joining: true);
+            manager.ClearLeaveFlag();
+            // Leave our own lobby (if OYNA opened one) before joining theirs.
             joining = true;
             pendingJoin = id;
             joinDeadline = Time.unscaledTime + JoinTimeout;
@@ -208,6 +231,7 @@ namespace UnderPressure.Multiplayer
             manager.StopForJoin();
             SteamMatchmaking.JoinLobby(id);
             Debug.Log($"[Steam] joining lobby {id}");
+            JoinStarted?.Invoke();
             Changed?.Invoke();
         }
 
@@ -391,6 +415,7 @@ namespace UnderPressure.Multiplayer
             pendingJoin = CSteamID.Nil;
             LastError = message;
             Debug.LogWarning("[Steam] " + message);
+            // Only a scene started straight in the Editor hosts again; on the menu the error is shown and nothing else.
             if (rehost && UPNetworkManager.Instance != null)
                 UPNetworkManager.Instance.ScheduleRehost();
             Changed?.Invoke();

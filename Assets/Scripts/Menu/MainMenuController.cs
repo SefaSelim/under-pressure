@@ -4,6 +4,7 @@ using DG.Tweening;
 using TMPro;
 using UnderPressure.Menu.Logic;
 using UnderPressure.Settings;
+using UnderPressure.Voice;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -14,13 +15,15 @@ namespace UnderPressure.Menu
     /// The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ,
     /// the settings tabs, the credits dossier and the confirm dialogs, all built in code on a 1920×1080 frame and animated
     /// with DOTween (timings from the UX spec). One selection is shared by the mouse, the keyboard and a gamepad. OYNA
-    /// dives into the submarine's lit windows while the cabin loads, then the intro starts there.
+    /// opens the crew lobby (<see cref="LobbyPanel"/>; MAIN_GDD › Steam sürümü › Lobi ve bağlantı,
+    /// Docs/MainMenu/LOBBY_SPEC.md); when its countdown ends the menu dives into the submarine's lit windows while the
+    /// network loads the game scene for the whole crew. A Steam invite opens the lobby in its joining state.
     /// </summary>
-    public sealed class MainMenuController : MonoBehaviour
+    public sealed class MainMenuController : MonoBehaviour, ILobbyHost
     {
         public MainMenuConfig config;
 
-        enum ScreenId { Boot, Main, Settings, Credits, Leaving }
+        enum ScreenId { Boot, Main, Settings, Credits, Lobby, Leaving }
 
         RectTransform canvasRt, ui, mainRoot, subRoot;
         MenuBackdrop backdrop;
@@ -65,8 +68,17 @@ namespace UnderPressure.Menu
         bool pending;
         static readonly FullScreenMode[] WindowModes = { FullScreenMode.FullScreenWindow, FullScreenMode.ExclusiveFullScreen, FullScreenMode.Windowed };
         static readonly string[] WindowNames = { "TAM EKRAN", "ÖZEL TAM EKRAN", "PENCERE" };
-        static readonly float[] SubtitleSizes = { 0.85f, 1f, 1.25f, 1.5f };
-        static readonly string[] SubtitleNames = { "KÜÇÜK", "NORMAL", "BÜYÜK", "ÇOK BÜYÜK" };
+
+        // lobby (Docs/MainMenu/LOBBY_SPEC.md)
+        LobbyPanel lobby;
+        RectTransform lobbyRoot;   // kept apart from subRoot: Settings opens over it and comes back to it
+        bool settingsFromLobby;
+
+        // top-left back arrow on every sub-page (Settings, Credits, Lobby): the mouse's twin of Esc / B
+        RectTransform backArrow, backChevron;
+        Image backFill;
+        readonly List<Image> backFrame = new List<Image>();
+        bool backShown, backHover;
 
         void Start()
         {
@@ -76,6 +88,7 @@ namespace UnderPressure.Menu
                 return;
             }
             MenuUI.Cfg = config;
+            InGameSettings.Config = config;   // the in-game settings window (Esc) builds with the same look
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -83,13 +96,52 @@ namespace UnderPressure.Menu
             Build();
             AudioLevels.ApplyAll();
 
-            // Started by Steam from a friend's invite: straight into the cabin (it joins there).
-            if (Multiplayer.SteamBootstrap.Ready && Multiplayer.SteamLobby.LaunchedFromInvite && !GameFlow.CameFromMenu)
+            Multiplayer.SteamLobby.JoinStarted += OnJoinStarted;
+
+            // Started by Steam from a friend's invite (or a join already under way): no boot, the lobby opens in its
+            // joining state (LOBBY_SPEC §7); a game already running is joined from there with the dive.
+            // -connect: the network manager's Start may run after this one, so the join is not "connecting" yet here.
+            bool invite = Multiplayer.UPNetworkManager.Connecting || GameFlow.PendingInviteLobby != 0 ||
+                          (Multiplayer.UPNetworkManager.ConnectArgumentGiven && !GameFlow.CameFromMenu) ||
+                          (Multiplayer.SteamBootstrap.Ready && Multiplayer.SteamLobby.LaunchedFromInvite && !GameFlow.CameFromMenu);
+            if (invite)
             {
-                GameFlow.StartGame(joining: true);
+                GameFlow.TakeReturnReason();
+                SkipToMain();
+                OpenLobby(true);
                 return;
             }
             RunBoot();
+        }
+
+        void OnDestroy()
+        {
+            Multiplayer.SteamLobby.JoinStarted -= OnJoinStarted;
+            lobby?.Dispose();
+            lobby = null;
+        }
+
+        // A friend's invite accepted while on the menu: the lobby shows BAĞLANILIYOR… (the join runs in SteamLobby).
+        void OnJoinStarted()
+        {
+            if (lobby != null || screen == ScreenId.Leaving) return;   // an open lobby switches to its joining card itself
+            if (screen == ScreenId.Boot) SkipToMain();
+            OpenLobby(true);
+        }
+
+        // The boot's end state at once (the invite path skips the boot).
+        void SkipToMain()
+        {
+            boot?.Kill();
+            backdrop.CompleteBoot();
+            audioFx.StartBed(1f);
+            Letters(titleA, 999f, 0);
+            Letters(titleB, 999f, 0);
+            cyrTitle.maxVisibleCharacters = 99999;
+            footer.alpha = 1f;
+            hint.alpha = 1f;
+            screen = ScreenId.Main;
+            inputLocked = false;
         }
 
         // ------------------------------------------------------------------ build
@@ -128,6 +180,89 @@ namespace UnderPressure.Menu
             mainRoot = MenuUI.Node("Main", ui);
             MenuUI.Stretch(mainRoot);
             BuildMain();
+            BuildBackArrow();
+        }
+
+        // A small framed "‹ GERİ" button at the top left, in MenuButton's look (bone frame, red fill when hovered). It
+        // is not in the keyboard/gamepad selection: Esc / B already go back and the hint line says so.
+        void BuildBackArrow()
+        {
+            backArrow = MenuUI.Place(MenuUI.Node("BackArrow", ui), 24, 18, 150, 48);
+            backFill = MenuUI.Box(backArrow, MenuColors.Red.A(0f));
+            MenuUI.Stretch(backFill.rectTransform);
+            MenuUI.Frame(backArrow, MenuColors.Bone.A(0.3f));
+            foreach (Image f in backArrow.GetComponentsInChildren<Image>())
+                if (f != backFill) backFrame.Add(f);
+
+            // the chevron is two bars from one tip (no glyph needed from the fonts)
+            backChevron = MenuUI.Node("Chevron", backArrow);
+            backChevron.anchorMin = backChevron.anchorMax = new Vector2(0f, 0.5f);
+            backChevron.sizeDelta = Vector2.zero;
+            backChevron.anchoredPosition = new Vector2(24f, 0f);
+            foreach (float a in new[] { 42f, -42f })
+            {
+                RectTransform bar = MenuUI.Box(backChevron, MenuColors.Bone).rectTransform;
+                bar.anchorMin = bar.anchorMax = new Vector2(0.5f, 0.5f);
+                bar.pivot = new Vector2(0f, 0.5f);
+                bar.sizeDelta = new Vector2(15f, 3f);
+                bar.anchoredPosition = Vector2.zero;
+                bar.localEulerAngles = new Vector3(0f, 0f, a);
+            }
+
+            TextMeshProUGUI t = MenuUI.Text(backArrow, config.itemFont, "GERİ", 28, MenuColors.Bone, TextAlignmentOptions.Left, 3);
+            MenuUI.Stretch(t.rectTransform);
+            t.rectTransform.offsetMin = new Vector2(50f, 0f);
+            backArrow.pivot = new Vector2(0.5f, 0.5f);
+            backArrow.anchoredPosition += new Vector2(75f, -24f);
+            SetAlpha(backArrow, 0f);
+        }
+
+        bool BackArrowWanted()
+        {
+            if (dialog != null || backArrow == null) return false;
+            return screen switch
+            {
+                ScreenId.Settings or ScreenId.Credits => true,
+                ScreenId.Lobby => lobby != null && !lobby.ArrowHidden,
+                _ => false,
+            };
+        }
+
+        void UpdateBackArrow()
+        {
+            bool want = BackArrowWanted();
+            if (want == backShown) return;
+            backShown = want;
+            if (want) backArrow.SetAsLastSibling();
+            else SetBackHover(false);
+            Group(backArrow).DOKill();
+            Fade(backArrow, want ? 1f : 0f, want ? 0.22f : 0.12f);
+        }
+
+        void SetBackHover(bool on)
+        {
+            if (on == backHover) return;
+            backHover = on;
+            GameObject g = backArrow.gameObject;
+            backFill.DOKill();
+            backFill.DOFade(on ? 0.85f : 0f, 0.12f).SetEase(Ease.OutQuad).SetUpdate(true).Link(g);
+            foreach (Image f in backFrame) { f.DOKill(); f.DOColor(MenuColors.Bone.A(on ? 1f : 0.3f), 0.12f).SetUpdate(true).Link(g); }
+            if (!GameSettings.ReducedMotion)
+            {
+                backChevron.DOKill();
+                backChevron.DOAnchorPosX(on ? 18f : 24f, 0.14f).SetEase(Ease.OutCubic).SetUpdate(true).Link(g);
+            }
+            if (on) audioFx.Play(MenuAudio.Cue.Hover, 0.45f, 0.06f);
+        }
+
+        void PressBackArrow()
+        {
+            backArrow.DOKill();
+            backArrow.localScale = Vector3.one * 0.94f;
+            backArrow.DOScale(1f, 0.14f).SetEase(Ease.OutBack).SetUpdate(true).Link(backArrow.gameObject);
+            audioFx.Play(MenuAudio.Cue.Select, 0.7f, 0.03f);
+            if (screen == ScreenId.Lobby && lobby != null) lobby.BackFromArrow();   // straight to "leave?", no AYRIL step
+            else Back();
         }
 
         void MoveOverlaysOnTop()
@@ -293,11 +428,19 @@ namespace UnderPressure.Menu
                 ReturnReason.Victory => "> GÖREV TAMAMLANDI. YOLDAŞLAR VATANDA.",
                 _ => "",
             };
-            if (msg.Length == 0) return;
+            ShowToast(msg);
+        }
+
+        /// <summary>The Main toast line with any text (the lobby's failures: room not made, join failed).</summary>
+        void ShowToast(string msg)
+        {
+            if (string.IsNullOrEmpty(msg)) return;
+            DOTween.Kill(toast);
+            toast.DOKill();
             toast.text = msg;
             toast.maxVisibleCharacters = 0;
             int typed = 0;
-            DOTween.Sequence().SetUpdate(true).SetLink(toast.gameObject)
+            DOTween.Sequence().SetUpdate(true).SetLink(toast.gameObject).SetTarget(toast)
                 .Append(toast.DOFade(0.85f, 0.1f))
                 .Append(DOTween.To(() => typed, v => { if (v != typed) audioFx.Play(MenuAudio.Cue.Type, 0.25f, 0.05f); typed = v; toast.maxVisibleCharacters = v; },
                     msg.Length, msg.Length * 0.03f).SetEase(Ease.Linear))
@@ -316,33 +459,192 @@ namespace UnderPressure.Menu
             UpdateHint();
         }
 
+        // OYNA opens the crew lobby as its host (no scene load; LOBBY_SPEC: OYNA no longer dives).
         void OnPlay()
         {
             if (screen != ScreenId.Main) return;
+            if (!GameFlow.OpenLobbyAsHost())
+            {
+                audioFx.Play(MenuAudio.Cue.Denied, 0.4f);
+                string why = Multiplayer.SteamLobby.LastError;
+                ShowToast("! ODA KURULAMADI" + (string.IsNullOrEmpty(why) ? "" : ": " + why.ToUpper(new System.Globalization.CultureInfo("tr-TR"))));
+                return;
+            }
+            OpenLobby(false);
+        }
+
+        /// <summary>
+        /// The dive (UX §6, LOBBY_SPEC §7), now played when the lobby countdown ends (or a late joiner's game runs): the
+        /// card fades, the picture dives into the lit windows, the bed sinks. No scene is loaded here: the host's network
+        /// scene change (Mirror ServerChangeScene) loads the game scene for everyone and replaces the menu, also if it
+        /// arrives before the dive has ended.
+        /// </summary>
+        void PlayDive()
+        {
+            if (screen == ScreenId.Leaving) return;
+            if (dialog != null) CloseDialog();
+            if (screen == ScreenId.Settings && subRoot != null)
+            {
+                Destroy(subRoot.gameObject);
+                subRoot = null;
+                if (lobbyRoot != null) SetAlpha(lobbyRoot, 1f);
+            }
+            ClearSelection();
             screen = ScreenId.Leaving;
             inputLocked = true;
             audioFx.Play(MenuAudio.Cue.PlaySelect, 0.8f, 0f);
             float len = GameSettings.ReducedMotion ? 0.6f : 1.2f;
             GameObject go = gameObject;
-            for (int i = 0; i < items.Count; i++)
-                if (i != 0) Fade(items[i].Root, 0f, 0.25f).SetDelay(0.05f + 0.02f * i).Link(go);
-            titleA.DOFade(0f, 0.25f).SetDelay(0.05f).Link(go);
-            titleB.DOFade(0f, 0.25f).SetDelay(0.07f).Link(go);
-            cyrTitle.DOFade(0f, 0.25f).SetDelay(0.09f).Link(go);
-            stamp.GetComponentsInChildren<Graphic>().ToList().ForEach(g => g.DOFade(0f, 0.25f).SetDelay(0.1f).Link(go));
-            rule.GetComponent<Image>().DOFade(0f, 0.25f).Link(go);
-            footer.DOFade(0f, 0.25f).Link(go);
+            lobby?.PlayDive();
             hint.DOFade(0f, 0.25f).Link(go);
             toast.DOFade(0f, 0.2f).Link(go);
             panel.DOFade(0f, 0.6f).SetDelay(0.2f).Link(go);
-            items[0].PlayOut(0.4f);
             backdrop.Dive(len);
             audioFx.Dive(len * 0.92f);
             DOVirtual.DelayedCall(0.15f, () => audioFx.Play(MenuAudio.Cue.PlayPing, 0.8f, 0f)).Link(go);
-            // The cabin loads once the screen is black (the intro opens on black too). Not loaded in the background: the
-            // Editor crashed natively (GPU Resident Drawer job) when a preloaded cabin was activated over the menu (2026-11-29).
-            DOVirtual.DelayedCall(len, () => GameFlow.StartGame()).Link(go);
         }
+
+        // ------------------------------------------------------------------ lobby (LOBBY_SPEC)
+
+        /// <summary>Opens the lobby page: from Main with the sub-page transition, or over an open sub-page (an invite).</summary>
+        void OpenLobby(bool joining)
+        {
+            if (lobby != null) return;
+            if (dialog != null) CloseDialog();
+            if (screen == ScreenId.Main) LeaveMain();
+            else if (subRoot != null)
+            {
+                RectTransform old = subRoot;
+                subRoot = null;
+                Fade(old, 0f, 0.14f).Link(gameObject).OnComplete(() => Destroy(old.gameObject));
+                ClearSelection();
+            }
+            settingsFromLobby = false;
+            screen = ScreenId.Lobby;
+            inputLocked = false;
+            lobbyRoot = NewSubRoot("Lobby");
+            subRoot = null;
+            if (GameSettings.ReducedMotion)
+            {
+                DOTween.Kill(lobbyRoot);
+                lobbyRoot.anchoredPosition = Vector2.zero;
+            }
+            lobby = new LobbyPanel(lobbyRoot, config, audioFx, backdrop, this, joining, transform);
+            focus = lobby.Focusables;
+            sel = -1;
+            DOVirtual.DelayedCall(0.2f, () =>
+            {
+                if (screen == ScreenId.Lobby && lobby != null && dialog == null && sel < 0 && lobby.Focusables.Count > 0)
+                    Select(lobby.DefaultFocus, true);
+            }).Link(gameObject);
+            UpdateHint();
+        }
+
+        /// <summary>Leaves the lobby page for Main (AYRIL → EVET, a failed join, the room gone), with an optional toast.</summary>
+        void CloseLobbyToMain(string toastText)
+        {
+            if (screen == ScreenId.Leaving) return;
+            if (dialog != null) CloseDialog();
+            BackToMain();
+            if (!string.IsNullOrEmpty(toastText)) DOVirtual.DelayedCall(0.3f, () => ShowToast(toastText)).Link(gameObject);
+        }
+
+        void AskLeaveLobby()
+        {
+            bool isHost = Multiplayer.UPNetworkManager.IsHost;
+            OpenDialog("LOBİDEN AYRILINSIN MI?", isHost ? "Ekip ana menüye döner." : "", "HAYIR", CloseDialog, "EVET", () =>
+            {
+                CloseDialog();
+                if (lobby == null) return;
+                lobby.Dispose();
+                Multiplayer.UPNetworkManager.LeaveLobby();
+                CloseLobbyToMain(null);
+            });
+        }
+
+        // Settings opened from the lobby closes back to it (VAZGEÇ semantics) when the countdown starts (§6).
+        void SettingsBackForCountdown()
+        {
+            if (dialog != null) dialog.OnCancel?.Invoke();
+            if (screen != ScreenId.Settings) return;
+            if (dialog != null) CloseDialog();
+            RevertPending();
+            GameSettings.Save();
+            AudioLevels.Save();
+            BackToLobby();
+        }
+
+        void BackToLobby()
+        {
+            settingsFromLobby = false;
+            audioFx.Play(MenuAudio.Cue.Back, 0.6f, 0.03f);
+            ClearSelection();
+            GameObject go = gameObject;
+            if (subRoot != null)
+            {
+                RectTransform old = subRoot;
+                subRoot = null;
+                Fade(old, 0f, 0.14f).Link(go).OnComplete(() => Destroy(old.gameObject));
+            }
+            if (lobby == null || lobbyRoot == null) { BackToMain(); return; }
+            Fade(lobbyRoot, 1f, 0.2f).SetDelay(0.1f).Link(go);
+            lobby.SetHidden(false);
+            screen = ScreenId.Lobby;
+            focus = lobby.Focusables;
+            sel = -1;
+            Select(LobbyPanel.SettingsIndex, true);
+            UpdateHint();
+        }
+
+        // ILobbyHost: the lobby page's requests
+        int ILobbyHost.LobbySelected => screen == ScreenId.Lobby ? sel : -1;
+        bool ILobbyHost.LobbyPad => lastPad;
+
+        void ILobbyHost.LobbySelect(int index, bool instant)
+        {
+            if (screen == ScreenId.Lobby && lobby != null && dialog == null && focus == lobby.Focusables) Select(index, instant);
+        }
+
+        void ILobbyHost.LobbyFocusChanged(int index)
+        {
+            if (lobby == null || screen != ScreenId.Lobby || dialog != null) return;
+            ClearSelection();
+            focus = lobby.Focusables;
+            sel = -1;
+            if (index >= 0 && focus.Count > 0) Select(index, true);
+            UpdateHint();
+        }
+
+        void ILobbyHost.LobbyAskLeave() => AskLeaveLobby();
+
+        // a lobby question (the operation replay): two-line sub, wider buttons for TEKRAR OYNA (LOBBY_SPEC §13.7)
+        void ILobbyHost.LobbyConfirm(string title, string sub, string safe, Action onSafe, string other, Action onOther)
+        {
+            OpenDialog(title, sub, safe, () => { CloseDialog(); onSafe?.Invoke(); }, other, () => { CloseDialog(); onOther?.Invoke(); });
+            if (dialog == null) return;
+            dialog.Title.enableAutoSizing = true;
+            dialog.Title.fontSizeMin = 30f;
+            dialog.Title.fontSizeMax = 34f;
+            if (sub.Contains("\n"))
+            {
+                RectTransform st = dialog.Sub.rectTransform;
+                st.sizeDelta = new Vector2(600f, 68f);
+                st.anchoredPosition = new Vector2(st.anchoredPosition.x, -92f);
+                dialog.Sub.lineSpacing = -10f;
+            }
+            for (int i = 0; i < dialog.Buttons.Count && i < 2; i++)
+            {
+                RectTransform b = dialog.Buttons[i].Root;
+                b.sizeDelta = new Vector2(230f, b.sizeDelta.y);
+                b.anchoredPosition = new Vector2((i == 0 ? 80f : 330f) + 115f, b.anchoredPosition.y);
+            }
+        }
+
+        void ILobbyHost.LobbyOpenSettings() => OpenSettings();
+
+        void ILobbyHost.LobbyLeftRoom(string toastText) => CloseLobbyToMain(toastText);
+
+        void ILobbyHost.LobbyDive() => PlayDive();
 
         void AskQuit()
         {
@@ -402,6 +704,14 @@ namespace UnderPressure.Menu
                 subRoot = null;
                 Fade(old, 0f, 0.14f).Link(go).OnComplete(() => Destroy(old.gameObject));
             }
+            if (lobby != null) { lobby.Dispose(); lobby = null; }
+            if (lobbyRoot != null)
+            {
+                RectTransform old = lobbyRoot;
+                lobbyRoot = null;
+                Fade(old, 0f, 0.14f).Link(go).OnComplete(() => Destroy(old.gameObject));
+            }
+            settingsFromLobby = false;
             panel.rectTransform.DOSizeDelta(new Vector2(900, 0), 0.25f).SetEase(Ease.OutCubic).Link(go);
             panel.DOColor(MenuColors.Ink.A(0.55f), 0.25f).Link(go);
             backdrop.Push(1f, 0f, 0.5f);
@@ -435,8 +745,17 @@ namespace UnderPressure.Menu
 
         void OpenSettings()
         {
-            if (screen != ScreenId.Main) return;
-            LeaveMain();
+            if (screen == ScreenId.Main) LeaveMain();
+            else if (screen == ScreenId.Lobby && lobby != null && lobbyRoot != null)
+            {
+                // over the lobby: the card is the same size, only the content swaps; the lobby keeps running hidden
+                settingsFromLobby = true;
+                ClearSelection();
+                lobby.SetHidden(true);
+                Fade(lobbyRoot, 0f, 0.12f).Link(gameObject);
+                audioFx.Play(MenuAudio.Cue.Page, 0.6f, 0f);
+            }
+            else return;
             screen = ScreenId.Settings;
             RectTransform root = NewSubRoot("Settings");
             RectTransform card = MenuUI.Place(MenuUI.Node("Card", root), 80, 80, 960, 920);
@@ -577,11 +896,12 @@ namespace UnderPressure.Menu
                 case 1: BuildDisplayRows(); break;
                 default: BuildPlayRows(); break;
             }
+            float pitch = t == 0 ? SettingsRows.SoundPitch : SettingsRows.Pitch;
             for (int i = 0; i < rows.Count; i++)
             {
                 SettingRow r = rows[i];
                 r.Audio = audioFx;
-                MenuUI.Place(r.Root, 0, i * 68, 880, 60);
+                MenuUI.Place(r.Root, 0, i * pitch, 880, SettingsRows.RowHeight);
                 CanvasGroup g = r.Root.gameObject.AddComponent<CanvasGroup>();
                 g.alpha = 0f;
                 g.DOFade(1f, 0.15f).SetDelay(0.08f + 0.025f * i).Link(r.Root.gameObject);
@@ -595,17 +915,7 @@ namespace UnderPressure.Menu
             UpdateHint();
         }
 
-        static string Pct(float v) => "%" + SettingsMath.Percent(v);
-
-        void BuildSoundRows()
-        {
-            rows.Add(new SliderRow(rowsRoot, "ANA SES", 0f, 1f, () => GameSettings.MasterVolume, v => GameSettings.MasterVolume = v, Pct));
-            rows.Add(new SliderRow(rowsRoot, "EFEKT SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Sfx), v => AudioLevels.Set(AudioChannel.Sfx, v), Pct));
-            rows.Add(new SliderRow(rowsRoot, "MÜZİK SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Music), v => AudioLevels.Set(AudioChannel.Music, v), Pct));
-            rows.Add(new SliderRow(rowsRoot, "KONUŞMA SESİ", 0f, 1f, () => AudioLevels.Get(AudioChannel.Voice), v => AudioLevels.Set(AudioChannel.Voice, v), Pct));
-            TextMeshProUGUI note = MenuUI.Text(rowsRoot, config.crtFont, "> KABİNDEKİ SES VANALARI DA AYNI DÜZEYLERİ ÇEVİRİR.", 26, MenuColors.Phosphor.A(0.6f));
-            MenuUI.Place(note.rectTransform, 24, 4 * 68 + 20, 860, 30);
-        }
+        void BuildSoundRows() => SettingsRows.Sound(rowsRoot, rows, config);
 
         void BuildDisplayRows()
         {
@@ -613,63 +923,20 @@ namespace UnderPressure.Menu
                 () => Mathf.Max(0, Array.IndexOf(WindowModes, stagedMode)), i => { stagedMode = WindowModes[i]; MarkPending(); });
             var res = new StepperRow(rowsRoot, "ÇÖZÜNÜRLÜK", () => modes.Count, i => modes[i].ToString(),
                 () => stagedRes, i => { stagedRes = i; MarkPending(); });
-            var vsync = new ToggleRow(rowsRoot, "DİKEY SENKRON", () => GameSettings.VSync, v => { GameSettings.VSync = v; RefreshRows(); });
-            var cap = new StepperRow(rowsRoot, "KARE SINIRI", () => SettingsMath.FrameCaps.Length,
-                i => SettingsMath.FrameCaps[i] == 0 ? "SINIRSIZ" : SettingsMath.FrameCaps[i] + " FPS",
-                () => SettingsMath.FrameCapIndex(GameSettings.FrameCap), i => GameSettings.FrameCap = SettingsMath.FrameCaps[i])
-            { IsDisabled = () => GameSettings.VSync, DisabledText = "DİKEY SENKRON AÇIK" };
-            var quality = new StepperRow(rowsRoot, "GRAFİK KALİTESİ", () => QualitySettings.names.Length, QualityName,
-                () => GameSettings.Quality, i => GameSettings.Quality = i);
-            var bright = new SliderRow(rowsRoot, "PARLAKLIK", SettingsMath.MinBrightness, SettingsMath.MaxBrightness,
-                () => GameSettings.Brightness, v => GameSettings.Brightness = v, v => "%" + Mathf.RoundToInt((v + 1f) * 50f));
-            rows.AddRange(new SettingRow[] { win, res, vsync, cap, quality, bright });
-            // calibration strip: three swatches, the darkest should be barely visible
-            RectTransform strip = MenuUI.Place(MenuUI.Node("Calibration", rowsRoot), 24, 6 * 68 + 18, 860, 40);
-            string[] words = { "zor görünür", "görünür", "net" };
-            float[] greys = { 0.035f, 0.08f, 0.16f };
-            for (int i = 0; i < 3; i++)
-            {
-                Image sw = MenuUI.Box(strip, new Color(greys[i], greys[i], greys[i], 1f));
-                MenuUI.Place(sw.rectTransform, 420 + i * 150, 4, 34, 28);
-                TextMeshProUGUI w = MenuUI.Text(strip, config.crtFont, words[i], 24, MenuColors.Phosphor.A(0.6f));
-                MenuUI.Place(w.rectTransform, 462 + i * 150, 4, 110, 28);
-            }
-        }
-
-        static string QualityName(int i)
-        {
-            string n = QualitySettings.names[i];
-            if (n.IndexOf("mobile", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("low", StringComparison.OrdinalIgnoreCase) >= 0) return "DÜŞÜK";
-            if (n.IndexOf("pc", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("high", StringComparison.OrdinalIgnoreCase) >= 0) return "YÜKSEK";
-            return n.ToUpperInvariant();
+            rows.Add(win);
+            rows.Add(res);
+            SettingsRows.DisplayLive(rowsRoot, rows, RefreshRows);
+            SettingsRows.Calibration(rowsRoot, config, 6 * SettingsRows.Pitch + 18);
         }
 
         void BuildPlayRows()
         {
-            rows.Add(new SliderRow(rowsRoot, "FARE HASSASİYETİ", SettingsMath.MinSensitivity, SettingsMath.MaxSensitivity,
-                () => GameSettings.MouseSensitivity, v => GameSettings.MouseSensitivity = v, v => v.ToString("0.0") + "×", 28f));
-            rows.Add(new ToggleRow(rowsRoot, "Y EKSENİNİ TERS ÇEVİR", () => GameSettings.InvertY, v => GameSettings.InvertY = v));
-            rows.Add(new SliderRow(rowsRoot, "GÖRÜŞ ALANI", SettingsMath.MinFov, SettingsMath.MaxFov,
-                () => GameSettings.FieldOfView, v => GameSettings.FieldOfView = v, v => Mathf.RoundToInt(v) + "°", 40f));
-            rows.Add(new SliderRow(rowsRoot, "KAMERA SARSINTISI", 0f, 1f, () => GameSettings.CameraShake, v => GameSettings.CameraShake = v, Pct));
-            rows.Add(new StepperRow(rowsRoot, "ALTYAZI BOYUTU", () => SubtitleSizes.Length, i => SubtitleNames[i],
-                () => NearestSubtitle(), i => { GameSettings.SubtitleScale = SubtitleSizes[i]; UpdateSubtitlePreview(); }));
-            rows.Add(new ToggleRow(rowsRoot, "TEHLİKE İŞARETLERİ", () => GameSettings.DangerMarkers, v => GameSettings.DangerMarkers = v));
-            rows.Add(new ToggleRow(rowsRoot, "HAREKETİ AZALT", () => GameSettings.ReducedMotion, v => GameSettings.ReducedMotion = v));
+            SettingsRows.Play(rowsRoot, rows, UpdateSubtitlePreview);
             subtitlePreview = MenuUI.Text(rowsRoot, config.bodyFont, "Derinde ve sessiz kalın, yoldaşlar.", 30, MenuColors.Bone, TextAlignmentOptions.Center);
-            MenuUI.Place(subtitlePreview.rectTransform, 0, 7 * 68 + 14, 880, 60);
+            MenuUI.Place(subtitlePreview.rectTransform, 0, 7 * SettingsRows.Pitch + 14, 880, 60);
             subtitlePreview.outlineWidth = 0.18f;
             subtitlePreview.outlineColor = new Color32(0, 0, 0, 220);
             UpdateSubtitlePreview();
-        }
-
-        static int NearestSubtitle()
-        {
-            float s = GameSettings.SubtitleScale;
-            int best = 1;
-            for (int i = 0; i < SubtitleSizes.Length; i++)
-                if (Mathf.Abs(SubtitleSizes[i] - s) < Mathf.Abs(SubtitleSizes[best] - s)) best = i;
-            return best;
         }
 
         void UpdateSubtitlePreview()
@@ -783,7 +1050,7 @@ namespace UnderPressure.Menu
                     CloseDialog();
                     RevertPending();
                     GameSettings.Save();
-                    BackToMain();
+                    CloseSettingsPage();
                 }, "UYGULA", () =>
                 {
                     CloseDialog();
@@ -793,7 +1060,14 @@ namespace UnderPressure.Menu
             }
             GameSettings.Save();
             AudioLevels.Save();
-            BackToMain();
+            CloseSettingsPage();
+        }
+
+        // Settings goes back where it was opened from: the lobby or Main.
+        void CloseSettingsPage()
+        {
+            if (settingsFromLobby && lobby != null) BackToLobby();
+            else BackToMain();
         }
 
         // ------------------------------------------------------------------ credits (UX §2.3)
@@ -900,6 +1174,9 @@ namespace UnderPressure.Menu
                 case ScreenId.Main: focus = new List<MenuFocusable>(items); Select(3, true); break;
                 case ScreenId.Settings: focus = new List<MenuFocusable>(rows) { resetButton, revertButton, applyButton }; Select(0, true); break;
                 case ScreenId.Credits: break;
+                case ScreenId.Lobby:
+                    if (lobby != null) { focus = lobby.Focusables; Select(LobbyPanel.LeaveIndex, true); }
+                    break;
             }
         }
 
@@ -940,6 +1217,15 @@ namespace UnderPressure.Menu
             Mouse mouse = Mouse.current;
             Gamepad pad = Gamepad.current;
 
+            // the lobby runs every frame, also under Settings and dialogs (its events keep coming)
+            lobby?.Tick();
+            if (lobby != null && screen == ScreenId.Settings && settingsFromLobby && Multiplayer.UPNetworkManager.CountdownActive)
+                SettingsBackForCountdown();
+
+            UpdateBackArrow();
+            // The invite terminal (DAVET ET) is on top and takes all input until it closes.
+            if (CrewPanel.IsOpen) return;
+
             if (screen == ScreenId.Boot)
             {
                 bool any = (kb != null && kb.anyKey.wasPressedThisFrame) ||
@@ -958,6 +1244,22 @@ namespace UnderPressure.Menu
             lastMouse = mp;
             if (padUsed && !lastPad) { lastPad = true; Cursor.visible = false; backdrop.ParallaxEnabled = false; UpdateHint(); }
             if ((mouseMoved || (mouse != null && mouse.leftButton.wasPressedThisFrame)) && lastPad) { lastPad = false; Cursor.visible = true; backdrop.ParallaxEnabled = true; UpdateHint(); }
+
+            // the top-left back arrow (mouse only), before the lobby so a click on it is not taken as a page click
+            if (backShown && mouse != null && !lastPad)
+            {
+                bool over = RectTransformUtility.RectangleContainsScreenPoint(backArrow, mp, null);
+                SetBackHover(over);
+                if (over && mouse.leftButton.wasPressedThisFrame) { PressBackArrow(); return; }
+            }
+            else if (backHover) SetBackHover(false);
+
+            // lobby: while typing the chat field owns the keyboard; T and the pad's Y are the page's own keys
+            if (screen == ScreenId.Lobby && lobby != null)
+            {
+                UpdateHint();
+                if (dialog == null && lobby.HandleInput(kb, mouse, pad, mp)) return;
+            }
 
             // mouse: hover moves the shared selection, click presses, drag moves sliders
             if (mouse != null && !lastPad)
@@ -1032,6 +1334,14 @@ namespace UnderPressure.Menu
             else if (now < heldNext) return;
             else heldNext = now + (horizontal && now - heldSince > 0.4f ? 0.06f : 0.12f);
 
+            if (screen == ScreenId.Lobby && lobby != null && dialog == null)
+            {
+                // chat input ↔ button row, along the row without wrap; blocked buttons stay reachable (LOBBY_SPEC §4)
+                int j = lobby.NavTarget(sel, dir, horizontal);
+                if (j >= 0 && j < focus.Count) Select(j);
+                return;
+            }
+
             if (!horizontal) { Move(dir); return; }
             if (sel < 0 || sel >= focus.Count) return;
             MenuFocusable f = focus[sel];
@@ -1057,6 +1367,7 @@ namespace UnderPressure.Menu
                     break;
                 case ScreenId.Settings: LeaveSettings(); break;
                 case ScreenId.Credits: BackToMain(); break;
+                case ScreenId.Lobby: lobby?.Back(); break;
             }
         }
 
@@ -1068,9 +1379,10 @@ namespace UnderPressure.Menu
                 ScreenId.Settings => lastPad ? "←→ DEĞİŞTİR   LB/RB SEKME   B GERİ"
                     : "←→ DEĞİŞTİR   " + Link("prev", "Q") + "/" + Link("next", "E") + " SEKME   " + Link("back", "ESC GERİ"),
                 ScreenId.Credits => lastPad ? "B GERİ" : Link("back", "ESC GERİ"),
+                ScreenId.Lobby => lobby != null ? lobby.Hint(lastPad, Link) : "",
                 _ => lastPad ? "↑↓ SEÇ   A ONAYLA   B GERİ" : "↑↓ SEÇ   ENTER ONAYLA   ESC GERİ",
             };
-            hint.text = s;
+            if (hint.text != s) hint.text = s;
         }
 
         // ------------------------------------------------------------------ small helpers

@@ -18,7 +18,7 @@ namespace UnderPressure.Multiplayer
         const float RefreshSeconds = 2f;
 
         /// <summary>True while the invite list or the cabin's crew panel is open; the player takes no input then.</summary>
-        public static bool IsOpen => listOpen || Menu.CrewPanel.IsOpen;
+        public static bool IsOpen => listOpen || Menu.CrewPanel.IsOpen || Menu.InGameSettings.IsOpen;
         static bool listOpen;
 
         List<SteamLobby.Friend> friends = new List<SteamLobby.Friend>();

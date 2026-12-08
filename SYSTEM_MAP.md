@@ -714,3 +714,45 @@ Authority: none; the radio presentation runs on every peer from the director's `
 |---|---|
 | `Assets/Scripts/Submarine/WindowCulling.cs` | Cabin-view portal culling: each frame, outside renderers (under `Env_UnderwaterWorld`) that no line from the eye through the bow glass reaches are set shadows-only (or off); ScatterField flora asks `SeaLifeUtil.OutsideWindow`. Off for the periscope, intro, endings. Local only, not networked. Scene root `Render_WindowCulling`. |
 | `Assets/Scripts/Editor/WindowCullingSetup.cs` | Menu *Under Pressure/Setup/Window Culling*: creates `Render_WindowCulling` in SampleScene (refuses in other scenes). |
+
+## 2026-12-08 — 4-player network and main-menu lobby
+
+| Script | What it does |
+|---|---|
+| `Scripts/Multiplayer/LobbyMessages.cs` | lobby, ready, countdown, chat and spawn-request network messages |
+| `Scripts/Multiplayer/UPNetworkManager.cs` | max 4; server roster, ready, ping, countdown, chat (sanitize + rate limit), spawn slots, late join; static lobby API for the UI; `-connect <ip>` |
+| `Scripts/Menu/LobbyPanel.cs` | the MÜRETTEBAT lobby page (roster rows, chat field on `Keyboard.onTextInput`, buttons, countdown); talks to the menu through `ILobbyHost` |
+| `Scripts/Menu/MainMenuController.cs` | + Lobby screen, dive at the countdown end, top-left back arrow on sub-pages |
+| `Scripts/Editor/LobbyNetworkSetup.cs` | *Under Pressure/Setup/Lobby Network*: builds `UPNetwork.prefab`, puts it in MainMenu and SubmarineV2_Test, places Yatakhane spawns, build list |
+
+Network note: the server owns the roster, ready flags, countdown, chat log and spawn slots; clients only send JoinLobby / SetReady / ChatSend / RequestSpawn and draw what `LobbyStateMessage` says. The session ends with the host (no host migration).
+
+## 2026-12-08 — Lobby operation picker
+
+| Script | What it does |
+|---|---|
+| `Scripts/Menu/Logic/OperationCatalog.cs` | operations in order (name, Cyrillic codename, briefing, scene) and the unlock rules on a finished count; tested |
+| `Scripts/Menu/OperationProgress.cs` | this computer's finished count in PlayerPrefs, `Changed` event |
+| `Scripts/Menu/LobbyOperationFolder.cs` | the lobby's operation dossier (large manila file: tabs, typed sheet from `OperationCatalog`, sepia recon photo or `MainMenuConfig.operationPhotos`, redactions, stamps, page-swap motion; look vs pick, host commits, replay dialog) |
+| `Scripts/Editor/OperationProgressMenu.cs` | dev menu to reset or set the finished count |
+
+Network note: the server owns the pick (`ServerSelectOperation`, host only, validated against the host's saved count) and sends it with `hostCompleted` in every `LobbyStateMessage`; `ServerOperationCompleted` sends `OperationCompletedMessage` to all and each client writes its own save.
+
+## 2026-12-08 — Proximity voice chat
+
+| Script | What it does |
+|---|---|
+| `Scripts/Voice/VoiceMessages.cs` | `VoiceUpMessage` (client → server) and `VoiceDownMessage` (server → others), unreliable |
+| `Scripts/Voice/VoiceRelay.cs` | server check (lobby member via `IsMember`, gain ≤ 150, codec, size ≤ `NetworkMessages.MaxContentSize`, bytes/s bucket) and pass-on to every other ready player; client `Received` event; registered by `UPNetworkManager` |
+| `Scripts/Voice/VoiceInput.cs` | the microphone (one per launch): Steam voice or Unity mic + ADPCM; push to talk (V) / open mic gate; `Level`, `IsTransmitting`, `LocalVoiceLevel` (noise hook), `Chunk`; users: mic test (monitor) and the game sender |
+| `Scripts/Voice/VoiceCodec.cs` | IMA-ADPCM 16 kHz frames, `[ushort len][bytes]` chunk framing, level meter |
+| `Scripts/Voice/VoicePlayback.cs` | per remote player at the head: jitter/ring buffer, Steam decode or ADPCM + resample, constant-1 clip + `OnAudioFilterRead`, custom rolloff, high-pass, steel reverb |
+| `Scripts/Voice/VoiceChatRuntime.cs` | one per client connection (`Begin`/`End` from `UPNetworkManager`): sends gathered chunks every 40 ms with the mic level, routes incoming voice (flat `VoicePlayback.Flat` in the lobby, `VoicePlayback.For` head in the game) × per-player level, `IsSpeaking`, speaking marker HUD in the game |
+| `Scripts/Voice/VoiceChatConfig.cs` | tuning (`Resources/Audio/UP_VoiceChat.asset`, defaults when missing) |
+| `Scripts/Voice/VoiceChatSettings.cs` | player's mode, threshold, incoming / outgoing / per-player levels (0.5 = ×1, 1 = ×3, `ToGain`), fallback device (PlayerPrefs `up.voice.*`) |
+| `Scripts/Menu/SettingsRows.cs` | settings row builders shared by the main menu and the in-game window |
+| `Scripts/Menu/InGameSettings.cs` | Esc settings window in the game (opened by `PlayerMotor`, counted in `InviteOverlay.IsOpen`) |
+| `Scripts/Menu/MicTestMeter.cs` | settings mic test bar |
+| `Scripts/Settings/AudioLevels.cs` | + `MasterGroup` |
+
+Network note: voice is the only unreliable traffic; ~25 packets/s per speaker while talking (Steam ~2–4 KB/s, ADPCM ~8 KB/s, server cap 16 KB/s), nothing in silence. Proximity is done by the listener's 3D audio; the server sends to all.

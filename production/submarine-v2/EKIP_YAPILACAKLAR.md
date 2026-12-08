@@ -29,8 +29,8 @@ Durum: ⬜ başlanmadı · 🟫 yazılıyor · ✅ bitti. Bir işi alan adını 
 
 | # | İş | Ne lazım | Durum | Kim |
 |---|----|----------|-------|-----|
-| 1 | **4 oyunculu ağ ve lobi.** Oyun şu an en fazla 2 kişi bağlıyor (`UPNetworkManager`). 4 kişi, Yatakhane'de 4 doğma noktası. | Doğma noktalarını ve oda sınırlarını ekip koyar | ⬜ | |
-| 2 | **Yakın sesli sohbet.** Uzaklıkla azalır, çelik bölmede yankılanır. Projede henüz hiç sesli sohbet yok. | — | ⬜ | |
+| 1 | **4 oyunculu ağ ve lobi.** Oyun şu an en fazla 2 kişi bağlıyor (`UPNetworkManager`). 4 kişi, Yatakhane'de 4 doğma noktası. | Doğma noktalarını ve oda sınırlarını ekip koyar | 🟫 | turan |
+| 2 | **Yakın sesli sohbet.** Uzaklıkla azalır, çelik bölmede yankılanır. Projede henüz hiç sesli sohbet yok. | — | 🟫 | Turan |
 | 3 | **Konuşma boruları.** Kurallar GDD'de (*Konuşma borusu istasyonu*): bakınca oda listesi, tekerlekle seçim, E basılı tut konuş, lamba, karşı boruda çağrı. | Boru modeli (final, her odada bir tane) | ⬜ | |
 | 4 | **Gürültü göstergesi.** Ekranda arayüz + kaptan odasındaki ses ölçer kadranının ibresi. Ses kaynakları ve sayılar GDD'de (*Sessizlik kuralı*). | Kadran modeli (ibre ayrı parça) | ⬜ | |
 | 5 | **Su alma.** Gövdede çatlak + fışkıran su; İngiliz anahtarıyla basılı tutarak tamir; su crewout'taki gibi dolar; kıçta tahliye pompası (E basılı, 10 sn yavaşlayarak çalışır). | Pompa, anahtar, oda sınırları | ⬜ | |

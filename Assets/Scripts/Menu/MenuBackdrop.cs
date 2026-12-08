@@ -248,6 +248,17 @@ namespace UnderPressure.Menu
             fader.DOFade(1f, duration * 0.5f).SetDelay(duration * 0.46f).SetEase(Ease.InCubic).SetUpdate(true).SetLink(gameObject);
         }
 
+        /// <summary>
+        /// Brightens (or dims back) the warm glows: the sail windows, the lamp and the wide window halo share one boost.
+        /// The lobby countdown raises it to 1.15 ("the crew is waiting", Docs/MainMenu/LOBBY_SPEC.md §5); 0 s snaps.
+        /// </summary>
+        public void GlowTo(float boost, float duration)
+        {
+            DOTween.Kill(this);
+            if (duration <= 0f) { glowBoost = boost; return; }
+            DOTween.To(() => glowBoost, v => glowBoost = v, boost, duration).SetEase(Ease.OutQuad).SetTarget(this).SetUpdate(true).SetLink(gameObject);
+        }
+
         /// <summary>Fades to black (quit).</summary>
         public Tween FadeOut(float duration) => fader.DOFade(1f, duration).SetUpdate(true).SetLink(gameObject);
 

@@ -32,12 +32,12 @@
   <Project Path="UnderPressure.Oxygen.Tests.csproj" />
   <Project Path="UnderPressure.Wire.Tests.csproj" />
   <Project Path="UnderPressure.Oxygen.Logic.csproj" />
+  <Project Path="UnderPressure.Menu.Logic.csproj" />
   <Project Path="ScreenFx.Samples.csproj" />
   <Project Path="Mirror.CompilerSymbols.csproj" />
   <Project Path="UnderPressure.Handbook.Tests.csproj" />
   <Project Path="UnderPressure.Menu.Tests.csproj" />
   <Project Path="UnderPressure.Handbook.Logic.csproj" />
-  <Project Path="UnderPressure.Menu.Logic.csproj" />
   <Project Path="UnderPressure.Intro.Tests.csproj" />
   <Project Path="UnderPressure.Periscope.Tests.csproj" />
   <Project Path="UnderPressure.Torpedo.Logic.csproj" />

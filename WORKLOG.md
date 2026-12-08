@@ -2457,3 +2457,21 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Archive scripts: `SubV2_Prefabs.cs` (lights, ambient), new `SubV2_DomeGlassOut.cs`, `SubV2_TalkTubePlace.cs` (Motor spot).
 - Checked: shots `05_Ekran_Goruntuleri/bh_radar.png`, `bh_yat.png`, `sh_kap.png`, `sh_torp.png`, `dome_out.png`.
 - Status: committed
+
+## 2026-12-08 12:16 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Phase A: the 20 remaining demo-boat pieces moved as models
+- **Asked (user):** Phase A — every jam piece onto SubmarineV2 as models (the team ports the code); carry on without asking, questions at the end.
+- Helpers: `unity-editor-mcp` skill; no agent (Editor work in the main session).
+- Archive script (outside git): new `scripts/unity/SubV2_JamMove2.cs`. Reads SampleScene (closed without saving) and the jam prefab (temporary instance, destroyed); copies pieces as `Jam_<demo name>` with code and colliders stripped but TextMeshPro kept; anchored pieces keep their pose relative to the station they belong to; free pieces are pushed onto the lining (decor |x| 2.055, floor stations 1.99) and slid to the first spot that clashes with nothing in the room and no frame. Floor stations get a `COL_<name>` box collider.
+- Texts: the earlier copies had lost their TextMeshPro (all MonoBehaviours were stripped): put back on `Jam_Station_Helm` (+5), `Jam_Station_Fuse_Box` (+1), `Jam_Helm_Wire_Cabinet` (+5), `Jam_Helm_Torpedo_Joystick` (+1).
+- New children (all in room prefabs `Assets/Prefabs/SubmarineV2/`):
+  - `PF_SubV2_Room01_Kaptan`: `Jam_Decor_LidarMap`, `Jam_Decor_ControlsPoster` (port lining, z 19.4–20.2), `Jam_EN_Helm*` / `Jam_EN_Lever*` labels with the helm, `Jam_TorpedoAlarm_01`.
+  - `PF_SubV2_Room02_Radar`: `Jam_Station_US_Stolen_Sonar` (from the jam prefab; not in the demo scene) stbd z 11.23–11.97 + `COL_`; `Jam_Decor_WallRadio` port; `Jam_Radio_Dial_Right_Labels` and `Jam_Morse_Chalk_Chart` with the listening console (chalk pushed onto the lining; one piece off the wall, `Chalk_Group_3_Text (1)`, renderer disabled); `Jam_TorpedoAlarm_02`.
+  - `PF_SubV2_Room03_Yatakhane`: `Jam_Cabin_Settings` (volume wheels + crew button) on the aft bulkhead's fore face, starboard of the hatch (x 0.80–1.80, y 0.52–1.59), with 0.6 m kept clear in front; `Jam_Manual_and_Orders_Station` stbd z 2.12–4.29 + `Jam_Decor_CrewManual` on it; `Jam_Decor_BunkBed` port z 1.52–3.68; `Jam_Station_two-way-radio` stbd z 4.32–5.48 + `Jam_TwoWayRadio`; `Jam_Decor_WallBerth` (aft bulkhead, over the bunk), `Jam_Decor_WallOxygen` (port, over the oxygen station), `Jam_Decor_FirstAid` (stbd, over the radio table); `Jam_TorpedoAlarm_03`.
+  - `PF_SubV2_Room04_Elektrik`: `Jam_EN_Wire*` labels with the wire cabinet, `Jam_TorpedoAlarm_04`, `Jam_FlickerLamp_01` (under the port conduit).
+  - `PF_SubV2_Room05_Torpido`: `Jam_Helm_Torpedo_Screen` and `Jam_EN_Torpedo*` labels with the joystick, `Jam_TorpedoAlarm_05`, `Jam_FlickerLamp_02`.
+  - `PF_SubV2_Room06_Motor_Aku`: `Jam_TorpedoAlarm_06`, `Jam_FlickerLamp_03`.
+  - Alarm lamps: one per room at x ±1.15 under the crown (y 2.72–2.91); flicker lamps under the port conduit (x −1.69).
+- `SM_SubV2_03_Yatakhane.fbx` re-exported: stand-in bunks and locker (`ST10_BunksL/R`, `ST10_Locker`, 37 objects) and floating dressing (name card, berth lamp, chess, postcard, duffel, boot; 27 objects) removed; hook rail +0.06 m x onto the lining. Prefabs rebuilt by `SubV2_Prefabs.cs` (`PF_SubV2_Hull`, `PF_SubV2_Exterior`, `PF_SubV2_Room01…06` model instance, colliders, lights); `MAT_Lamp_Warm.mat` gained the `_EMISSION` keyword on reimport. Scene `SubmarineV2_Test.unity` re-saved by `SubV2_Prefabs.cs`. No ProjectSettings change. Jam scene, jam prefab and `UP_*` materials untouched.
+- Not placed: `Decor_Lockers` — no free wall in Yatakhane, Elektrik or Torpido; in Motor it cut the walkway to 1.00 m. Left for the user (end-of-phase question). Only one jam bunk (2 berths) fits in Yatakhane.
+- Checked: walk check — stern reached, narrowest walkway 1.50 m, no tight hatch, wall stations ≥ 1.48 m clear (the pump work area aft of the diesel measures 1.00 m, a separate known spot). Shots `05_Ekran_Goruntuleri/jam_yat_a.png`, `jam_yat_b.png`. `production/submarine-v2/TASIMA_SAYIMI.md`: 28 ✅, 1 ❓ (lockers), 2 🎨, 0 ⬜.
+- Status: committed

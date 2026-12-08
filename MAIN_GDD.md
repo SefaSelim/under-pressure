@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-07 23:33 (UTC+3)
+**Son güncelleme:** 2026-12-08 10:52 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -524,9 +524,30 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ⬜ **Roller ve renkleri:** kaptan kırmızı, sonarcı turkuaz, torpidocu sarı, makinist yeşil.
 
-⬜ **Sesli iletişim, iki çeşit:** (1) **yakın ses**: uzaklıkla azalır, çelik bölmelerde yankılanır; (2) **konuşma boruları**: bütün odaları dolaşan, birbirine bağlı borular. Oyuncu boru ağzına geçince hangi odayla konuşacağını seçer, böylece sesler karışmaz. Kaptan odasında her odaya giden ayrı bir boru vardır, kaptan kısa emirleri hızlı verir. 80'lerin denizaltı haberleşmesini oynanabilir biçimde yansıtır.
+⬜ **Sesli iletişim, iki çeşit:** (1) **yakın ses**: uzaklıkla azalır, çelik bölmelerde yankılanır; (2) **konuşma boruları** (aşağıda). 80'lerin denizaltı haberleşmesini oynanabilir biçimde yansıtır.
+
+🟡 **Konuşma borusu istasyonu (kullanıcı kararı 2026-12-08; eski "kaptan odasında her odaya ayrı boru" kuralının yerini alır; model yapılıyor, mekanik yazılmadı):** her odada **bir** konuşma borusu vardır; hepsi aynı modeldir. Görünüşü: duvara kelepçeli sekizgen kesitli hardal renkli dikey boru, alttan dirsekle bağlanan, yatay ızgaralı telsiz-mikrofon gibi bir ağız; ağzın üstünde küçük bir durum lambası, boru gövdesinde oda numaralı küçük plaka ("BORU 03"; numara odaya göre değişir). Kapak ve zincir yoktur; oyuncu bir şey açmaz.
+- Oyuncu boruya yaklaşıp nişangâhı üstüne getirir; küçük bir panel açılır ve konuşulabilecek odaların listesini gösterir.
+- Fare tekerleğiyle liste kaydırılır, seçili oda vurgulanır.
+- **E basılı tutulunca konuşulur** (bas-konuş); ses seçili odanın borusundan duyulur. E bırakılınca konuşma biter; nişangâh borudan ayrılınca panel kapanır.
+- Konuşurken konuşanın borusundaki lamba yanar; karşı odadaki boruda gelen çağrı lambası ve kısa bir ses olur.
+- Panel sade olur ve oyunun mevcut arayüz stiline uyar.
+- Örnek: torpido odasındaki oyuncu boruya bakar, tekerlekle "Kaptan Odası"nı seçer, E'yi basılı tutup konuşur; ses kaptan odasındaki borudan gelir.
+- ❓ AÇIK (ekip karar verecek, uydurulmaz): karşı odada sesi yalnız borunun yakınındakiler mi duyar, bütün oda mı? Ses yalnız borudan mı çıkar, odaya mı yayılır? İki kişi aynı anda aynı odaya konuşursa ne olur? Karşı odada kimse yoksa çağrı nasıl bildirilir? Seste hafif telsiz/boru süzgeci olacak mı? Oda listesi sabit mi, hasarlı boru bazı odaları kapatabilir mi?
 
 ⬜ **Yangın ve su alma:** gemi torpidoyla vurulunca herhangi bir odada yangın çıkabilir ya da cıvatalar patlayıp su sızabilir. Sorunlu oda büyük bir ünlemle gösterilir, ekip önce orayı düzeltir. Su yavaş yavaş dolar, yangın yayılarak ilerler. **Herhangi bir oda tamamen suyla dolarsa ya da tamamen yanarsa gemi batar.** Kaptan odası hiçbir zaman su almaz ve yanmaz.
+
+🟡 **Yangın söndürme (kullanıcı kararı 2026-12-08; istasyon modelleri yapılıyor, mekanik yazılmadı):** yangın **istasyonlarda** çıkar; bu yüzden yangın mekaniği istasyonlar bittikten sonra bağlanır. Her odada duvarda bir **yangın söndürme istasyonu** vardır ve üstünde bir yangın tüpü asılıdır.
+- Tüp elde taşınır, başka odaya da götürülebilir. Sıkıldıkça içi azalır; boşalınca sıkmaz.
+- Tüp istasyonuna geri takılınca yavaş yavaş dolar.
+- Yanan istasyon, yangın sönene kadar kullanılamaz.
+- Sayılar Claude önerisidir, zamanlama tablosunda ayarlanır: dolu tüp yaklaşık 8 saniye sıkar, boştan dolması yaklaşık 20 saniye sürer.
+
+🟡 **Su alma (kullanıcı kararı 2026-12-08; modeller yapılıyor, mekanik yazılmadı):** gemi hasar alınca bir odanın gövde duvarında **çatlak** açılır ve içeri basınçlı su fışkırır. Kaptan odası su almaz.
+- Her yangın istasyonunun yanında bir **İngiliz anahtarı** asılıdır. Oyuncu anahtarla çatlağa bakıp **basılı tutarak** tamir eder (süre Claude önerisi: yaklaşık 4 saniye); çatlak kapanınca su gelmesi durur.
+- Su, crewout projesindeki su dolma mekaniğiyle aynı şekilde dolar (yazılımcılar oradan alır).
+- İçerideki su, geminin en arkasındaki duvarda duran **tahliye pompası**yla boşaltılır: oyuncu **E'yi basılı tutarak** pompayı çalıştırır; pompa 10 saniye boyunca giderek yavaşlayarak çalışır ve durur, bu sürede içerideki su azalır. Yeniden boşaltmak için tekrar çalıştırılır.
+- ❓ AÇIK: su her odada ayrı mı tutulur, yoksa kapaklar hep açık olduğu için gemide tek ortak seviye mi olur (tek pompa kıçta)?
 
 ⬜ **Motor durması (yakıt hattı / pipe road):** gemi hareket etmek için yakıt kullanır. Motor durunca üstünde uyarı çıkar, motor sesi kesilir, gemi durur. Düzeltmek için ekrana gelen bir mini oyunda borular çevrilir ve başlangıçtan dökülen yakıt motora ulaştırılır.
 
@@ -540,7 +561,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ⬜ **Yatakhane:** el kitabı oyunun nasıl oynandığını anlatan basit bir kılavuzdur (bulmaca çözümü taşımaz). Havalandırma fanları buradadır ve sessizlikte kapatılır.
 
-⬜ **Sessizlik kuralı** (kullanıcı kuralı; sayılar Claude önerisi, ayarlanabilir): yol üstünde bazı gemiler tam üstümüzden geçer. Geminin altındaki dinleme konisi 3D haritada **turuncu alan** olarak görünür. Gemideki her ses sayılır. Kaptan odasında ve her boru ağzında 0–100 bir gürültü göstergesi vardır.
+⬜ **Sessizlik kuralı** (kullanıcı kuralı; sayılar Claude önerisi, ayarlanabilir): yol üstünde bazı gemiler tam üstümüzden geçer. Geminin altındaki dinleme konisi 3D haritada **turuncu alan** olarak görünür. Gemideki her ses sayılır. Kaptan odasında ve her boru ağzında 0–100 bir gürültü göstergesi vardır. **Gürültü göstergesi ekranda bir arayüz olarak görünür; kaptan odasında ayrıca bir ses ölçer kadranı (analog ibreli) vardır, kaptan gürültüyü oradan anlık izler (kullanıcı kararı 2026-12-08).** Boru ağızlarında ayrıca gösterge olup olmayacağı ❓ AÇIK.
 - Ses kaynakları: adım +4 (koşu +10), zıplama ya da düşen eşya +20, kapak kapatma +15, vinç / sürgü / kol +25, konuşma +3/sn, fısıltı +1/sn, borudan konuşma +4/sn, açık fan +5/sn, çalışan motor +10/sn.
 - Sessiz kalınan her saniye gösterge 8 düşer. 40'ta sarı uyarı ve boru ağızlarında tıkırtı başlar.
 - Turuncu alandayken gösterge 60'ın üstünde geçen süre toplanır; bir geçişte toplam **10 saniyeyi** aşarsa denizaltı fark edilir ve art arda 3 derinlik bombası atılır. Her bomba rastgele bir odada (kaptan odası hariç) yangın ya da su sızıntısı çıkarır.
@@ -558,6 +579,10 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 ⬜ **Otopilot:** kaptan, gemiyi doğru yöne kendisi götüren otopilotu açabilir. En fazla 15–20 saniye çalışır, sonra ısınır ve 30 saniye bekler. Böylece kaptan da arada başka işlere katılabilir.
 
 ⬜ **İlk iki operasyon:** **Kaçış** jam sürümündeki ilk bölümdür. **Av** ikinci bölümdür ve Kaçış bitince açılır: denizaltı Amerikan gemilerinin arasından geçer (küçük gemilerin altından geçerken sessizlik çalışır), sonunda uçak gemisi radarda görünür, torpido ateşlenir ve ardından tam hızla açık denize kaçılır; düşman izimizi kaybedince bölüm biter. **Buz Altı** üçüncü operasyondur (kullanıcı onayı): denizaltı Arktik'te buzun altındaki bir Sovyet üssüne gizli bir yük götürür. Buzun altında yüzeye çıkılamaz; yalnız yoldaki birkaç buz açıklığında hava tazelenir. Oksijen ve fanlar öne çıkar (fanlar kapalıyken oksijen hızlı dolar), buzun arasında dinleyen bir Amerikan denizaltısına karşı sessizlik gerekir, buz çatlakları ve mayınlar sonar işaretlemesini önemli kılar. Bölüm üsse varıp buzu kırarak yüzeye çıkınca biter.
+
+⬜ **Arıza zamanlaması en son yapılır (kullanıcı kararı 2026-12-08):** bütün odalar ve istasyonlar hem model hem mekanik olarak bitince arızaların ne sıklıkla, hangi odada çıkacağı için bir hesap ve tablo hazırlanır. O zamana kadar her mekanik kendi deneme süresiyle çalışır.
+
+🟡 **Modelleme ve kod paylaşımı (kullanıcı kararı 2026-12-08):** gemi önce baştan sona jam görünüşünde modellenir (bütün odalar, jam istasyonlarının hepsi, jam'de olmayan yeni istasyonlar; yerleşim kaba olabilir) ve ekip için ayrı bir branch'e gönderilir. Modeller burada yazılı mekaniklere göre yapılır; burada yazılı olan bir mekanik yeniden tasarlanmaz, yazılımcı bu bölümü esas alır. Ekibin iş listesi: `production/submarine-v2/EKIP_YAPILACAKLAR.md`. Jam istasyonları yeni gemiye yalnız model olarak taşınır, kodlarını ekip bağlar; parça adları jam'dekiyle aynı tutulur. Sonra oda oda, kaptan odasından başlayarak modeller birlikte gözden geçirilir.
 
 ⬜ **Zarar vermeyen eğlence:** oyuncu arkadaşını itip işi kendisi yapabilir.
 
@@ -725,3 +750,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-02 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Steam kapsamı: 3. operasyon Buz Altı kullanıcı onayıyla eklendi.
 - 2026-12-07 07:24 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: yeni denizaltı sıfırdan, 4 oyunculuk, tek kat, hep açık alçak eşikli oval kapaklar, periskop ve pusula kaptan odasında, 1985 Amerikan gemisi + kenarı kalkmış Rusça etiketler, iç ve dış birlikte; jam haritası demo ve test haritası, her operasyona yeni harita.
 - 2026-12-07 23:33 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: baş camı 8 panelli kaburgalı cam kubbe; dümen tek kişilik (3 oyuncu öteki 5 odaya bakar; bulmaca artırma fikri açık); jam istasyonları yeni gemiye aynen taşınır, ekip düğmeleri ve ses çarkları yatakhanede.
+- 2026-12-08 10:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: her odada bir konuşma borusu istasyonu (bakınca oda listesi, tekerlekle seçim, E basılı tut konuş, lamba; açık sorular listelendi); yangın istasyonlarda çıkar, her odada dolan yangın tüpü istasyonu; su alma: gövdede çatlak, İngiliz anahtarıyla basılı tutarak tamir, kıçta E basılı 10 sn yavaşlayan tahliye pompası; gürültü göstergesi ekranda + kaptan odasında ses ölçer kadranı; arıza zamanlaması en son; gemi önce baştan sona jam görünüşünde modellenip ekibe gönderilir, ekip iş listesi.

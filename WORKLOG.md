@@ -2519,3 +2519,10 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `SubV2_WalkCheck.cs` (archive): the stern rows z −18.9…−20 (shaft gland, drain pump) are reported as info only; the aft pump's front is measured with the other stations.
 - Checked: walk check — stern reached (z −20.2), narrowest walkway 1.40 m (z −16.6, starboard of the diesel), no tight hatch, every station ≥ 1.25 m clear in front (port pump 1.25 m, the tightest). Shots `05_Ekran_Goruntuleri/motor_v2_1.png` (fore, looking aft), `motor_v2_2.png` (stern, looking fore), `motor_v2_3.png` (drain pump).
 - Status: committed
+
+## 2026-12-08 13:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.34-mby_openToWork — Phase A closed: docs
+- **Asked (user):** finish Phase A, write the mechanics the models were built for into MAIN_GDD, push the branch for the team.
+- Helpers: `project-docs-update` rules (followed inline); no agent.
+- `MAIN_GDD.md`: *Son güncelleme* 2026-12-08 12:59; Steam scope lines for motor stop, battery, torpedo + radar, radar room, Elektrik, Yatakhane, diesel heating and autopilot ⬜ → 🟡 with a "model ready, mechanic not written" note and where the parts stand; silence rule and drain pump got model notes; Elektrik line records the user decision that the helm wire cabinet sits in the oval helm desk's centre bay; *Değişiklik geçmişi* line added.
+- `CURRENT_STATE.md`: new section "SubmarineV2 Phase A finished". `PROGRESS_TREE.md`: rooms 1–6 → 🟨 Faz A with their contents; ship-wide line. `production/submarine-v2/JAM_ISTASYON_ESLEME.md`: diesel, three hand pumps and the drain pump rows (parts the code looks for).
+- No Unity asset changed. Status: committed

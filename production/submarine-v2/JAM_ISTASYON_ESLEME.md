@@ -96,5 +96,6 @@ kadranlar, kâğıt etiket ve yarısı kalkmış Rusça bant). Mekaniği MAIN_GD
 | Motor · `ST15_FuelLine` | yakıt hattı paneli | `ST15_FuelLine_Screen` (boru mini oyunu ekranı), `ST15_FuelLine_Valve_Pivot`, `ST15_FuelLine_Pressure_Needle_Pivot` |
 | Motor · `ST16_Battery` | akü paneli | `ST16_Battery_Btn_Blue/Yellow/Red/Orange_Button`, `ST16_Battery_Seq_*_Lens`, `ST16_Battery_Volts_Needle_Pivot` |
 | Her oda · `FireStation` (PF_SubV2_FireStation) | yangın istasyonu | `FireStation_Extinguisher` (taşınır), `FireStation_Wrench` (taşınır), `FireStation_Refill_Lamp_Lens`; `COL_Extinguisher`, `COL_Wrench` |
-
-Dizel bloğu, üç el pompası ve kıçtaki tahliye pompası motor adımında yapılır.
+| Motor · `ST17_Diesel` | dizel bloğu (3 kişilik ısınma) | ısı ibreleri `ST17_Diesel_Heat_Aft/Fore/Port_Needle_Pivot` (üçü aynı değeri gösterir), ritim lambası `ST17_Diesel_Rhythm_Lamp_Lens`, kızaran parçalar `ST17_Diesel_Head0…5`, `ST17_Diesel_Manifold`, `ST17_Diesel_Exhaust`, buhar noktaları `ST17_Diesel_Steam0…5` (boş nesne) |
+| Motor · `ST17_PumpL`, `ST17_PumpAft`, `ST17_PumpFwd` | üç el pompası (iskele, kıç, baş) | `*_Lever_Pivot` (X ekseni; dinlenmede −15°, basınca yaklaşık +10°), `*_Rod` (piston, kolla aşağı iner) |
+| Motor · `ST19_DrainPump` | kıç duvarda tahliye pompası (E basılı) | `ST19_DrainPump_Wheel_Pivot` (yerel Y ekseninde döner, 10 sn'de yavaşlar), `ST19_DrainPump_Flow_Needle_Pivot`, `ST19_DrainPump_Run_Lens` |

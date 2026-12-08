@@ -23,16 +23,18 @@ Sahip sütunu: o an kimin üzerinde çalıştığı (aynı anda tek kişi).
 
 | # | Oda | Oda modeli | İstasyonlar (sunumdaki numara) | Mekanik durumu |
 |---|---|---|---|---|
-| 1 | Kaptan | 🟫 yeniden yapım: jam dümeni kubbede, jam periskop (2026-12-08); kabuk sırada | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
-| 2 | Radar | 🟩 2. geçiş (iç tasarım) | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
-| 3 | Yatakhane | 🟩 2. geçiş (iç tasarım) | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
-| 4 | Elektrik | 🟩 2. geçiş (iç tasarım) | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
-| 5 | Torpido | 🟩 2. geçiş (iç tasarım) | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
-| 6 | Motor · Akü | 🟩 2. geçiş (iç tasarım) | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
+| 1 | Kaptan | 🟨 Faz A (2026-12-08): jam kabuğu, oval dümen masası (kablo dolabı ortasında), periskop, otopilot, harita masası, arıza panosu, ses ölçer, konuşma borusu, yangın istasyonu; B incelemesi bekliyor | 1 dümen + ön cam · 2 3D harita · 3 arıza panosu · 4 otopilot · 5 konuşma boruları · periskop · pusula | dümen, periskop, pusula jam'de var; diğerleri ⬜ |
+| 2 | Radar | 🟨 Faz A: jam dinleme konsolu, ABD sonarı, mayın sonarı, yangın istasyonu | 6 radar (jam: frekans + Mors) · 7 mayın işaretleme (sonar) | 6 jam'de var; 7 ⬜ |
+| 3 | Yatakhane | 🟨 Faz A: jam oksijen, el kitabı masası, ranza, telsiz, ses çarkları, iki fan + şalter, yangın istasyonu | 8 oksijen (2 kişi) · 9 fanlar · 10 ranzalar + el kitabı | 8, 10 jam'de var; 9 ⬜ |
+| 4 | Elektrik | 🟨 Faz A: jam sigorta kutusu, jam dolapları, yangın istasyonu (kablo dolabı kaptan masasında) | 11 sigorta kutusu · 12 dümen kabloları | ikisi de jam'de var |
+| 5 | Torpido | 🟨 Faz A: jam joystick, raf + 2 torpido, enine vinç, kızak, kıç tüpü, nişangâh, yangın istasyonu | 13 torpido ateşleme (vinç, kızak, tüp, ızgara) · 14 karşı torpido (joystick) | 14 jam'de var; 13'ün yeni hali ⬜ |
+| 6 | Motor · Akü | 🟨 Faz A: dizel + 3 el pompası, yakıt paneli, akü paneli, kıçta tahliye pompası, şaft salmastrası, yangın istasyonu | 15 yakıt hattı · 16 akü renk sırası · 17 dizel ısınması (3 kişi) | hepsi ⬜ |
 
 Odaların 2. geçişi (iç tasarım, 2026-12-07): her odaya dekor eklendi (`production/submarine-v2/IC_TASARIM_PLANI.md`, 61 öğe; ekip eşyaları, Rusça notlu ABD kâğıtları, boru künyeleri), mekanik yok. Odaların 1. geçiş modeli: istasyonlar yerinde ve oyuncunun dokunduğu parçalarıyla (kol, düğme, kadran, pompa) modellendi; mekanik yazılırken ölçü değişirse 3D İSTEKLERİ'ne satır eklenir. Jam istasyon modelleri oda prefab'larında kapalı `Jam_*` kopya olarak duruyor; kodlarının bağlanması ⬜: hangi jam istasyonunun hangi yeni köke gideceği ve modelde eksik pivotlar `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
-Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — ⬜, odası beklenmez.
+Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — mekanik ⬜, odası beklenmez; modeller (ses ölçer, yangın istasyonları, İngiliz anahtarı, tahliye pompası) 🟨 Faz A.
+
+Faz A (2026-12-08, `v0.34-mby_openToWork`): gemi baştan kıça jam görünüşünde; 🟨 = jam görünüşünde model var, gerçek oda incelemesi (Faz B, kaptandan başlayarak) ve kod bekliyor. Kodun arayacağı parça adları `production/submarine-v2/JAM_ISTASYON_ESLEME.md`'de.
 
 ## Haritalar
 

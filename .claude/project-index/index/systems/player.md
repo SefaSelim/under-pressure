@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `51fd0c4eca` (2026-12-08).
+Index of commit `874761367c` (2026-12-08).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 

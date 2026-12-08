@@ -1,6 +1,6 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `51fd0c4eca` (2026-12-08).
+Index of commit `874761367c` (2026-12-08).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
@@ -115,6 +115,7 @@ Under Pressure/Setup/Lobby Network (MAIN_GDD › Steam sürümü › Lobi ve ba�
 - menu: Under Pressure/Setup/Lobby Network
 - docs: SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### MainMenuSetup — `Assets/Scripts/Editor/MainMenuSetup.cs` (166 l, ~2220 tok, rank 0.8)
 Under Pressure/Setup/Main Menu (MAIN_GDD › Ana menü): makes the menu's dynamic TMP fonts (Black Ops One, Barlow Semi Condensed SemiBold / Bold / Medium;
@@ -122,13 +123,14 @@ Under Pressure/Setup/Main Menu (MAIN_GDD › Ana menü): makes the menu's dynami
 - menu: Under Pressure/Setup/Main Menu
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### OperationProgressMenu — `Assets/Scripts/Editor/OperationProgressMenu.cs` (38 l, ~313 tok, rank 0.8)
 Dev commands for this computer's operation progress (PlayerPrefs) while operations cannot be won yet. In the lobby the host's locks update at once; a client's own save changes too but its lobby shows the host's.
 - types: OperationProgressMenu · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### OutroSetup — `Assets/Scripts/Editor/OutroSetup.cs` (285 l, ~3526 tok, rank 0.8)
 Repeatable setup for the victory finale "Güvenli sular" (MAIN_GDD › Zafer finali): the sea, sky, spray, strap and buckle materials, the config asset with its links and radio lines, and the scene object Outro with OutroDirector.

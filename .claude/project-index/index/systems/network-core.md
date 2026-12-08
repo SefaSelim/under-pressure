@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `51fd0c4eca` (2026-12-08).
+Index of commit `874761367c` (2026-12-08).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -25,6 +25,7 @@ One entry of the lobby roster as the server sends it to every client.
 - used by: LobbyPanel, UPNetworkManager
 - docs: SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby | SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### SteamBootstrap — `Assets/Scripts/Multiplayer/SteamBootstrap.cs` (192 l, ~1921 tok, rank 3.7)
 Starts Steam when the game starts, runs its callbacks every frame and shuts it down at the end. Without a Steam client (or with useSteam off, or the -nosteam switch) it stays off and the game hosts and joins over IP (KCP).
@@ -42,7 +43,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - used by: CrewPanel, GameFlow, InviteOverlay, LobbyPanel, MainMenuController, SteamBootstrap, UPNetworkManager
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 26.0)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
@@ -60,4 +61,4 @@ The game's Mirror manager: a lobby of up to four players on the main menu, then 
 - placed: prefabs UPNetwork; SampleScene x1 (Network); MainMenu via UPNetwork; SubmarineV2_Test via UPNetwork
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:299 2026-11-28 — Opening intro ("PROJECT SILENT")
 - worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08

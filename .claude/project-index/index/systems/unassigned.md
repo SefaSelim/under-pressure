@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `51fd0c4eca` (2026-12-08).
+Index of commit `874761367c` (2026-12-08).
 
 Add a pattern for these in systems.json.
 
-156 scripts, 9 networked, 39498 lines.
+156 scripts, 9 networked, 39510 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.8)
 (no summary comment; read the file header)
@@ -28,7 +28,7 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - used by: OutroStage · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
+- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
 ### FishSchool — `Assets/Environment/Scripts/FishSchool.cs` (134 l, ~1536 tok, rank 1.0)
@@ -38,17 +38,17 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - used by: OutroStage · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
+- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
-### FollowTarget — `Assets/Environment/Scripts/FollowTarget.cs` (28 l, ~281 tok, rank 0.9)
+### FollowTarget — `Assets/Environment/Scripts/FollowTarget.cs` (31 l, ~339 tok, rank 0.9)
 (no summary comment; read the file header)
 - types: FollowTarget (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil
 - used by: - · tools/tests: 1
 - placed: prefabs Env_SubExterior; SampleScene via Env_SubExterior; SubmarineV2_Test via Env_SubExterior
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only)
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e
+- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
 ### GlowPulse — `Assets/Environment/Scripts/GlowPulse.cs` (38 l, ~376 tok, rank 5.7)
@@ -68,7 +68,7 @@ A soft living glow for the small lights among the glowing vines (MAIN_GDD: Kabin
 - used by: OutroStage · tools/tests: 2
 - placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
-- worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra
+- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
 ### ScatterField — `Assets/Environment/Scripts/ScatterField.cs` (78 l, ~1018 tok, rank 1.1)
@@ -82,14 +82,14 @@ Draws many copies of a few small meshes (seagrass blades, corals) with GPU insta
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
 - last commit: 2026-11-29
 
-### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (100 l, ~1284 tok, rank 6.7)
+### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (109 l, ~1412 tok, rank 6.7)
 Set by the cabin's window culler (UnderPressure.SubmarineSystems.WindowCulling) while it runs: true when a sphere (centre, radius) cannot be seen through the bow glass. Null otherwise (everything is drawn).
 - types: SeaLifeUtil · ns UnderPressure.Sea
 - authority: presentation
 - uses: Step
 - used by: FishCruisers, FishSchool, FollowTarget, HelmGauges, HelmLever, HelmWheel, JellyfishField, ScatterField, SubmarineDrive, WindowCulling
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:711 2026-11-29: window culling | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
-- worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
+- worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
 ### SeabedAtmosphere — `Assets/Environment/Scripts/SeabedAtmosphere.cs` (66 l, ~758 tok, rank 6.0)
@@ -333,7 +333,7 @@ The defeat ending's set (MAIN_GDD › Kötü son): the cabin losing its lamps un
 - uses: DefeatConfig, Spot
 - used by: DefeatDirector
 - docs: SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik"
-- worklog: WORKLOG.md:1956 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- worklog: WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
 ### DefeatTrackScreen — `Assets/Scripts/Intro/DefeatTrackScreen.cs` (283 l, ~3266 tok, rank 0.9)
@@ -474,7 +474,7 @@ The cabin's crew terminal (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29
 - uses: Cue, Friend, JoinableFriend, Line, MainMenuConfig, MenuAudio, MenuColors, MenuFocusable, MenuUI, Node, Page, Screen +3
 - used by: CrewButton, GameSettings, InviteOverlay, MainMenuController, SettingsMathTests, TutorialPresenter · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:658 2026-12-07: new submarine (SubmarineV2), first 3D pass — test scene only
-- worklog: WORKLOG.md:2028 2026-11-29 11:29 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Merge v0.30-window-culling into v0. | WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- worklog: WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
 ### GameFlow — `Assets/Scripts/Menu/GameFlow.cs` (225 l, ~2468 tok, rank 3.4)
@@ -484,7 +484,7 @@ Why the game sent the player back to the main menu (shown as a short line on the
 - used by: DefeatDirector, ExitHandwheel, MainMenuController, OutroDirector, OxygenStation, SteamLobby, TorpedoStation, UPNetworkManager
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27 | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### GameSettings — `Assets/Scripts/Menu/GameSettings.cs` (196 l, ~2221 tok, rank 3.7)
 The player's settings from the main menu (MAIN_GDD › Ana menü › Ayarlar), saved on this computer (PlayerPrefs) and read by the systems they change: master volume (the listener), display (window mode, resolution, vsync, frame cap,…
@@ -502,6 +502,7 @@ The lobby's operation dossier (Docs/MainMenu/LOBBY_SPEC.md §13 rules, §14 look
 - used by: CrewPanel, LobbyPanel, MainMenuController, MenuAudio
 - docs: SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
+- last commit: 2026-12-08
 
 ### LobbyPanel — `Assets/Scripts/Menu/LobbyPanel.cs` (1657 l, ~19518 tok, rank 0.8)
 What the lobby page asks of the menu that owns it (the shared selection, dialogs, the other pages, the dive).
@@ -510,6 +511,7 @@ What the lobby page asks of the menu that owns it (the shared selection, dialogs
 - used by: MainMenuController
 - docs: SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### OperationCatalog — `Assets/Scripts/Menu/Logic/OperationCatalog.cs` (93 l, ~1447 tok, rank 3.1)
 One operation (stage) the crew can pick in the lobby.
@@ -518,6 +520,7 @@ One operation (stage) the crew can pick in the lobby.
 - used by: LobbyOperationFolder, OperationCatalogTests, OperationProgress, UPNetworkManager · tools/tests: 1
 - docs: SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
+- last commit: 2026-12-08
 
 ### SettingsMath — `Assets/Scripts/Menu/Logic/SettingsMath.cs` (93 l, ~1090 tok, rank 3.7)
 Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges and defaults, frame caps, the screen resolutions offered (one per size, the highest refresh rate kept), brightness as exposure, slider stepping.
@@ -525,7 +528,7 @@ Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges a
 - uses: Step
 - used by: CrewButton, GameSettings, InviteOverlay, MainMenuController, MenuWidgets, SettingsMathTests, TutorialPresenter · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:658 2026-12-07: new submarine (SubmarineV2), first 3D pass — test scene only
-- worklog: WORKLOG.md:2028 2026-11-29 11:29 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Merge v0.30-window-culling into v0. | WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- worklog: WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
 ### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (77 l, ~1005 tok, rank 22.9)
@@ -534,7 +537,7 @@ Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and fille
 - used by: CrewButton, CrewPanel, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuAudio, MenuBackdrop, MenuWidgets · tools/tests: 2
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker | CURRENT_STATE.md:633 2026-11-29 10:31 (UTC+3) — Main menu music | CURRENT_STATE.md:686 2026-12-08: lobby operation picker (branch v0.35-turan_dortOyuncuLobi)
 - worklog: WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### MainMenuController — `Assets/Scripts/Menu/MainMenuController.cs` (1455 l, ~17182 tok, rank 0.9)
 The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ, the settings tabs, the credits dossier and the confirm dialogs, all built in code on a 1920×1080 frame and animated with…
@@ -544,7 +547,7 @@ The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AY
 - placed: MainMenu x1 (MainMenu)
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
 - worklog: WORKLOG.md:1981 2026-11-29 11:05 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu: settings tabs and hint keys c | WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (382 l, ~4290 tok, rank 1.8)
 Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are made in code like the torpedo's (bakelite relay ticks, toggle clacks, a teletype bell, a rubber stamp, sonar pings) and play on the Effects channel;
@@ -553,7 +556,7 @@ Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are mad
 - used by: CrewPanel, DefeatDirector, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter, TorpedoPresenter, WireCabinetPresenter
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:633 2026-11-29 10:31 (UTC+3) — Main menu music
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### MenuBackdrop — `Assets/Scripts/Menu/MenuBackdrop.cs` (579 l, ~6648 tok, rank 0.8)
 The living key art behind the main menu (MAIN_GDD › Ana menü): the painting drifts slowly (Ken Burns) and leans with the mouse or stick (parallax); the sail windows and the lamp glow warm and flicker like old bulbs;
@@ -562,7 +565,7 @@ The living key art behind the main menu (MAIN_GDD › Ana menü): the painting d
 - used by: LobbyPanel, MainMenuController
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
-- last commit: 2026-11-29
+- last commit: 2026-12-08
 
 ### MenuWidgets — `Assets/Scripts/Menu/MenuWidgets.cs` (644 l, ~7259 tok, rank 1.4)
 Layout and drawing helpers of the main menu (1920×1080 reference, origin top-left like the UX spec).
@@ -580,6 +583,7 @@ This player's operation progress on this computer (PlayerPrefs): how many operat
 - used by: UPNetworkManager · tools/tests: 1
 - docs: SYSTEM_MAP.md:730 2026-12-08 — Lobby operation picker
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### OxygenPressure — `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (277 l, ~2722 tok, rank 4.0)
 What a Step call changed. One value per step (None when nothing notable happened).
@@ -1042,7 +1046,7 @@ Keeps the submarine's hull out of the rocks and the sea floor, and inside the ca
 - types: SubmarineCollision, Result (struct) · ns UnderPressure.SubmarineSystems
 - used by: SubmarineDrive
 - docs: SYSTEM_MAP.md:114 2026-11-28 — Hull collision and impact feel | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | CURRENT_STATE.md:133 2026-11-28 — Nose travel, hull collision, impact sound and shake | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil
-- worklog: WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1160 2026-11-28 20:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Pull v0.15-periscope; push the final | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- worklog: WORKLOG.md:1160 2026-11-28 20:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Pull v0.15-periscope; push the final | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-28
 
 ### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (767 l, ~9827 tok, rank 4.2)
@@ -1178,8 +1182,8 @@ The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side.
 - uses: FuseCode, FuseLetter, MandatoryEventDirector, OxygenEventKind, OxygenStation, PowerEventKind, PowerFuseStation, Puzzle, RadioModuleState, RadioSonarStation, Step, SubmarineDrive +6
 - used by: CaptureHandbook, CrewButton, DangerMarkersHUD, TutorialPresenter · tools/tests: 1
 - placed: SampleScene x1 (Tutorial)
-- docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:351 2026-11-28: Submarine held still during the tutorial
-- worklog: WORKLOG.md:1956 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
 ### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (459 l, ~5149 tok, rank 0.9)
@@ -1303,6 +1307,7 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 - types: OperationCatalogTests · ns UnderPressure.Menu.Tests
 - uses: OperationCatalog
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- last commit: 2026-12-08
 
 ### SettingsMathTests — `Assets/Tests/EditMode/Menu/SettingsMathTests.cs` (83 l, ~908 tok, rank 0.8)
 (no summary comment; read the file header)

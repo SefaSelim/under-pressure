@@ -18,7 +18,7 @@ Kod (MonoBehaviour), çarpışma ve ses bileşenleri taşınmaz; kodu ekip bağl
 | Oxygen_Station | Oksijen basınç istasyonu | Yatakhane | ✅ |
 | Manual_and_Orders_Station | El kitabı masası, emir kartı, dolap | Yatakhane sancak | ✅ |
 | Station_Fuse_Box | Sigorta kutusu | Elektrik | ✅ |
-| Helm_Wire_Cabinet (+ Helm_Wire_Glass_Cover) | Dümen kablo dolabı | Elektrik (önce dümen masasında denenecek) | ✅ |
+| Helm_Wire_Cabinet (+ Helm_Wire_Glass_Cover) | Dümen kablo dolabı | Kaptan, oval dümen masasının ortası (camlı kapağı, yer kapağı ve kural kâğıdıyla) | ✅ |
 | Interior_Architecture | Kabin kabuğu: halka kaburgalar, kaplama, döşeme, tavan boru hatları, floresanlar, lambalar, kıç kapağı, geçit, el telefonu, muayene kapakları | Bütün odaların kabuğu | 🎨 |
 | Exterior_Hull | Dış gövde: sac plakalar, kule, pervane, dalış dümenleri, projektörler, ızgaralar, yazılar | Dış gövde | 🎨 |
 

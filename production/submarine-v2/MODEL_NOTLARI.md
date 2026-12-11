@@ -1,0 +1,112 @@
+# SubmarineV2 — Yazılımcılar için model notları
+
+Şimdilik oda 1 (Kaptan), yatakhane afişi ve dış gövde yazıldı; diğer odalar kendi Faz B turlarında eklenir.
+
+Her model için bir dipnot: **süs mü, mekanik parçası mı**, ne için yapıldı, nerede kullanılacak, hangi parçası
+döner, yanar ya da yazı gösterir. Kurallar (süreler, sayılar) burada karara bağlanmaz: `MAIN_GDD.md`'ye bakın.
+Mekanikleri ekip yazar; modelciler yalnız paneli ve hareketli parçaları hazırlar.
+
+Etiketler: **MEKANİK** = oyuncu dokunur ya da kod oynatır · **GÖSTERGE** = kod yakar, döndürür ya da yazı basar, oyuncu
+dokunmaz · **SÜS** = hiçbir kod bağlanmaz.
+
+Adlar Unity'deki adlardır: `PF_SubV2_Room01_Kaptan.prefab` › `SM_SubV2_01_Kaptan` altında. Pivot adı `_Pivot` ile biter;
+ibreler ve kollar kendi pivotlarında (yerel X ya da Z ekseninde) döndürülür.
+Hareketsiz parçalar performans için `MERGED_<prefab>` altında malzemeye göre birleştirilir (asıl parçanın renderer'ı kapalıdır);
+adında Button, Knob, Lever, Lamp, Lens, Needle, Display, Screen, Glass, Mine, Marker, Wheel vb. geçen parçalar ve `_Pivot` altı
+birleştirilmez, kod bunlara doğrudan erişir.
+
+## Oda 1 — Kaptan (Faz B, 2026-12-11)
+
+### Dümen masası — `JS_HelmDesk_*` (gövde) + `Jam_Station_Helm` (jam aletleri) — MEKANİK
+- Keskin U: düz ön (z 21.40–21.87) ve iki düz kanat (x ±1.53–2.00). Gövde, kapaklar, plinth, lastik kenar ve tutamak
+  **SÜS**tür. Çarpışma: `COL_HelmDesk` › `_Front`, `_WingPort`, `_WingStbd` (basit kutular).
+- Jam aletleri jam'deki gibi çalışır, yalnız düz yüzeye oturtuldu: `Helm_Wheel_Pivot` (direksiyon),
+  `Helm_Depth_Lever_Pivot`, ibreler `Helm_Heading/Depth/Rudder_Needle_Pivot`, `Helm_Fault_Reset_Selector_Pivot`,
+  `Jam_Helm_Levers` (SKOR / DIFF), `Jam_Helm_Sonar_Screen`.
+- **Asıl rota haritası dümendeki sonar ekranıdır** (`Jam_Helm_Sonar_Screen`), harita masası değil.
+- `JS_HelmDesk_DeckBridge`: masa altındaki boşluğu kapatan zemin plakası (SÜS, yürünür).
+
+### Otopilot paneli — `ST04_Autopilot` — MEKANİK (yalnız panel hazır)
+- Yer: sancak kanadının üstü, dümenciye bakar. Kural: GDD › *Otopilot*.
+- `ST04_Autopilot_Engage_Lever_Pivot`: devreye alma kolu (oyuncu çevirir).
+- `ST04_Autopilot_Counter_Display_Digits`: **geri sayım** yazısı (TMP değil, mesh "20"; kod bunu
+  gizleyip yerine TMP basabilir ya da mesh'i değiştirebilir). Arka plan `_Counter_Display` (UP_screen), cam
+  `_Counter_Glass` (renderer kapalı: rakamı örtüyordu), etiket SECONDS. Rakam malzemesi `UP_led_counter`
+  (parlayan yeşil; ortak `UP_led_green` değiştirilmedi). Sayaç **otopilotun 20 saniyelik çalışma süresini** 20'den geriye sayar (kullanıcı kararı 2026-12-11; GDD › *Otopilot*). Mesh rakam "20". HOT lambası kırmızı kalır.
+- `ST04_Autopilot_Heat_Needle_Pivot`: ısı ibresi (GÖSTERGE).
+- `ST04_Autopilot_Lamp_Engaged` (ON) ve `ST04_Autopilot_Lamp_Overheat` (HOT): GÖSTERGE lambaları.
+- Çarpışma `COL_ST04_Autopilot`. Yazılar AUTOPILOT MK 2, bant АВТОПИЛОТ: SÜS.
+
+### Mayın masası (eski adıyla harita masası) — `ST02_MapTable` — GÖSTERGE
+- Odanın ortasında (merkez x 0, z 17.61), 1.0 × 1.4 m, yükseklik 0.88. Etrafında dolaşılır; kıç kenarı periskopun dönüş
+  çemberinin (eksen z 16.05, oyuncuyla 0.80 m) dışında kalır.
+- `ST02_MapTable_Relief`: kabartmalı deniz tabanı (sabit). `ST02_MapTable_Mine_00..06`: kırmızı mayınlar,
+  `ST02_MapTable_SubMarker`: pirinç denizaltı işareti; ikisini de kod taşıyabilir/gösterip gizleyebilir
+  (sonarcı mayın işaretleyince, GDD › *Radar odası*). Cam `ST02_MapTable_GlassTop`.
+- Masa alanı: x −0.43…0.43, z 16.98…18.24 (dünya, metre). Kapaklar, yan paneller, MINEFIELD PLOT ve МИНЫ: SÜS.
+
+### Arıza panosu — `ST03_FaultBoard` — GÖSTERGE (+ bir MEKANİK düğme)
+- İskele duvarı, z 18.12; genişlik 1.40 (duvara sığdı).
+- `ST03_FaultBoard_Lamp0..5`: altı oda lambası (her birinde `_Lens` yanar). `ST03_FaultBoard_Buzzer`: zil.
+- `ST03_FaultBoard_Ack`: susturma/onay düğmesi (oyuncu basar).
+
+### Ses ölçer — `ST18_NoiseMeter` — GÖSTERGE
+- Dümen masası önü üstünde, iskele tarafı (x −0.75). `ST18_NoiseMeter_Dial_Needle_Pivot`: ibre (0–100).
+
+### Periskop — `Jam_Station_Periscope` — MEKANİK (jam'deki gibi)
+- Kapaktan ~2 m önde, tavanın ortasında (x 0, z 16.05), alt ucu 1.94 m: girişte başa çarpmaz.
+- `Periscope_Lift_Pivot` (iniş/çıkış), `Periscope_Train_Pivot` (360° dönüş). Kural: GDD › *Periskop*.
+- Tavandaki boru ve flanş (`JM_Periscope_*` yerine `periscope_tube`) SÜS.
+
+### Konuşma borusu — `TalkTube` (PF_SubV2_TalkTube) — MEKANİK (model hazır)
+- Sancak duvarı, z 19.92, dümene yakın. Kural: GDD › *Konuşma borusu istasyonu*.
+
+### Süsler — `DEC_K_*` — SÜS (kod bağlanmaz)
+| Ad | Ne | Yer |
+|---|---|---|
+| `DEC_K_SpareToggles` | 5 korumalı yedek şalter (SPARE, НЕ ТРОГАТЬ); kollar `_Lever_Pivot` var ama süs | iskele kanadı üstü |
+| `DEC_K_Binders` | lastik bantlı iki klasör | iskele kanadı köşesi |
+| `DEC_K_BuilderPlate` | pirinç tersane plakası (BUILT 1983 GROTON) | sancak kanadı yanı |
+| `DEC_K_HookRail` | askılık: kaptan şapkası 3. kancada (bandı kancaya geçmiş), dürbün 1. kancada askısıyla | iskele duvarı, dümen yanı |
+| `DEC_K_RegShelf` | kitap rafı (sözlük, kılavuz, УСТАВ) | iskele duvarı |
+| `DEC_K_PhotoFrame` | 1985 devir teslim ekibi fotoğrafı | iskele duvarı |
+| `DEC_K_WatchBill` | nöbet çizelgesi (ABD adları çizili, Rusça adlar kırmızı) | sancak duvarı |
+| `DEC_K_Plaque` | IN COMMISSION levhası, ВМФ flaması | sancak duvarı, z 16.17 (kıç perdedeki RIG FOR QUIET afişiyle çakışıyordu) |
+| `DEC_K_Portrait` | portre | kıç perde |
+| `DEC_K_ChartHome*`, `DEC_K_FiddleRail`, `DEC_K_Thermos`, `DEC_K_DeckLog`, `DEC_K_TeaGlass`, `DEC_K_Ashtray`, `DEC_K_NoSmoking` | harita dolabı üstü ve çevresi | kıç iskele köşe |
+| `PR01_ChartLocker` | harita dolabı (çekmeceler açılmaz) | kıç iskele köşe |
+
+### Duvar giydirmesi — `DEC_K_W_*` — SÜS (kod bağlanmaz; 2026-12-11, jam yoğunluğuna çıkmak için)
+| Ad | Ne | Yer |
+|---|---|---|
+| `DEC_K_W_LockerP`, `DEC_K_W_LockerS` | alçak çift kapılı yedek parça / batarya dolabı (asma kilitli, açılmaz) | iki duvar, periskop hizası (z 15.8–16.8); kutu çarpıştırıcısı var |
+| `DEC_K_W_DCLocker`, `DEC_K_W_JacketLocker` | uzun tek kapılı hasar kontrol / can yeleği dolabı (açılmaz) | iki duvar, dümen önü (z 19.1–19.7); kutu çarpıştırıcısı var |
+| `DEC_K_W_JBoxP_01`, `DEC_K_W_JBoxS_02` | buat kutusu (DANGER 440 V / 115 V), kapak açılmaz | iki duvar, harita masası hizası, diz boyu |
+| `DEC_K_W_TrayP`, `DEC_K_W_TrayS` | kablo kanalı, içinde 3 kablo | iki duvar, z 0.98 (masanın yanında duvardan en çok 10 cm) |
+| `DEC_K_W_SkirtP`, `DEC_K_W_SkirtS` | süpürgelik boyunca 2 boru (conduit), uçları duvara girer | iki duvar, z 0.48 |
+| `DEC_K_W_ValveP`, `DEC_K_W_ValveS` | dikey hidrolik / deniz suyu hattı + kırmızı volanlı vana (HYD 3, SW 2). **Dönmez** — ileride bir vana mekaniği olursa volan `_HW_Rim` + `_HW_Spokes` | iskele dümen önü, sancak kıç köşe; kutu çarpıştırıcısı var |
+| `DEC_K_W_LanternP` | savaş feneri (ışık yok, süs) | iskele kıç, harita dolabının üstü |
+| `DEC_K_W_Depth`, `DEC_K_W_Clino` | derinlik saati (FEET) ve yatma göstergesi (LIST). **İbre oynamaz**; derinlik mekaniği gelirse `DEC_K_W_Depth_Dial_Needle_Pivot` döndürülebilir | sancak duvarı, harita masası hizası |
+| `DEC_K_W_Grime*` | pas akıntısı, yer kiri, su lekesi, el izi çıkartmaları (`UP_k_grime_decal`, saydam, gölge yok) | iki duvar ve kıç perde |
+
+## Oda 3 — Yatakhane
+
+### Kontrol afişi — `Jam_Decor_ControlsPoster` — SÜS (oyuncuya kontrolleri gösterir)
+- Oyunun başladığı odada: sancak duvarı ön köşe (z 6.88–7.36), ilk yardım kutusunun yanı. Ön perde değil: açık
+  kapak kanadı onu örtüyor.
+
+## Dış gövde — `PF_SubV2_Exterior` — SÜS
+- Kule (z 14.15 merkez), kule ve pruva dümenleri, direkler, güverte örtüsü, kıç kanatları, pervane, numaralar.
+  Pervane göbeği/kanatları (`SM_PropHub`, `SM_PropBlade`) kodla döndürülebilir (GDD › *Periskop*: hızla döner).
+  Periskop direği kulenin içinden iç periskopun tam üstüne (z 16.05) iner.
+- 2026-12-11 mikro tur: kule gerçek kalınlıkta (1.9 m; önceden ince kart gibiydi), kule ve kıç dümenleri kalın kanat
+  kesitli. Kıç dümenleri tek kesitten bölündü: sabit kanat `SM_SternFin_{Up,Dn,L,R}` + arkasında hareketli yüzey
+  `SM_SternFin_*_Surface` (menteşe çizgisi %66 veterde; kod isterse bu yüzeyi döndürebilir, şimdilik SÜS).
+- Güverte örtüsü alçak (gövdenin 0.16 m üstü) ve kubbe tabanında biter. Kapaklar (`SM_Ext_Hatch_*`) güverteye
+  gömülü, çevresinde `SM_Ext_HatchRing_*`.
+- Yeni SÜS: kaynak dikişi halkaları `SM_Ext_Seam_*` (3 m arayla), çinko anotlar `SM_Ext_Anode_*`, kule seyir
+  fenerleri `SM_Ext_SailLight_-1` (kırmızı, iskele) / `_1` (yeşil, sancak) ve `SM_Ext_MastheadLight`, kule üstü köprü
+  kapağı `SM_Ext_BridgeHatch`, sancak pruvada çapa yuvası `SM_Ext_Anchor*`, kıçta çekme gözü `SM_Ext_TowPadEye`.
+  Fenerler ışık vermez (yalnız renk); ışık istenirse ekip ekler.
+- Gövde dokusu `T_Hull_Exterior.png` yeniden yapıldı: eski keskin dikey akıntılar barkod gibi görünüyordu, yerine
+  yumuşak lekeler ve hafif aşınma (512 px = 1 m, döşenir).

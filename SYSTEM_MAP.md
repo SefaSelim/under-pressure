@@ -756,3 +756,22 @@ Network note: the server owns the pick (`ServerSelectOperation`, host only, vali
 | `Scripts/Settings/AudioLevels.cs` | + `MasterGroup` |
 
 Network note: voice is the only unreliable traffic; ~25 packets/s per speaker while talking (Steam ~2–4 KB/s, ADPCM ~8 KB/s, server cap 16 KB/s), nothing in silence. Proximity is done by the listener's 3D audio; the server sends to all.
+
+## 2026-12-13 — Fire extinguisher
+
+| Script | What it does |
+|---|---|
+| `Scripts/Fire/Logic/ExtinguisherCharge.cs` (asmdef `UnderPressure.Fire.Logic`, no Unity refs) | places, charge over time, coughing flow at the end |
+| `Scripts/Fire/FireExtinguisherSystem.cs` | networked scene object: SyncList of bottles, the four Commands, finds `FireStation` by name (bow to stern), lost carriers; `TryGetSpray` is the one read point for the fire (#9) |
+| `Scripts/Fire/FireExtinguisherPresenter.cs` | per peer: where each bottle is drawn, input (left button, G), lever, hose, lamps, bar; sets `PlayerMotor.handsFull` |
+| `Scripts/Fire/FireExtinguisherTarget.cs`, `Scripts/Interaction/IHandsFullTarget.cs` | crosshair target of a bottle or an empty bracket; usable with full hands |
+| `Scripts/Fire/FireExtinguisherFx.cs`, `FoamBlobs.cs` | foam jet (≤ 142 particles per bottle); sticking lumps (pool 420, instanced, no colliders) |
+| `Scripts/Fire/FoamSurface.cs`, `FoamSurfaceData.cs` | what foam lands on: the visible boat as triangles in a separate physics scene, asked only by the foam |
+| `Scripts/Editor/FoamSurfaceBake.cs` | copies the visible meshes for it, by itself, before every build and at the first Play |
+| `Scripts/Fire/FireExtinguisherAudio.cs` | gas and foam loops, handling sounds |
+| `Scripts/Fire/HeldItemMotion.cs`, `SecondOrderDynamics.cs`, `ExtinguisherHose.cs` | weight in the hands, spring, hose tube |
+| `Scripts/Player/PlayerCarryPose.cs` | two-hand IK, added by `PlayerAvatar` |
+| `Scripts/Fire/FireExtinguisherConfig.cs` | every tunable value; asset `Settings/Gameplay/FireExtinguisherConfig.asset` |
+| `Scripts/Editor/FireExtinguisherSetup.cs` | menu *Under Pressure/Setup/Fire Extinguishers*, prints PASS/FAIL per station |
+
+Network note: the server owns everything; peers compute the charge from its stamp, so data is sent only on a change. Foam, sound and pose are local pictures of that state.

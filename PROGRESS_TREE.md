@@ -38,6 +38,7 @@ Odaların 2. geçişi (iç tasarım, 2026-12-07): her odaya dekor eklendi (`prod
 |---|---|---|---|
 | 4 oyunculu ağ + ana menü lobisi (isim, ms, hazır, sohbet, davet), oyun içi katılım | 🟫 yazılıyor | turan | `v0.35-turan_dortOyuncuLobi`; `SubmarineV2_Test`'e yalnız ağ nesnesi ve yatakhanede 4 doğma noktası eklenir (sahne mby'de, haber verildi) |
 | Yakın sesli sohbet (bas-konuş V / açık mikrofon, uzaklık, çelik yankı, konuşan göstergesi, ayarlarda mikrofon) | 🟫 yazılıyor | turan | `v0.36-turan_yakinSesliSohbet`; derleniyor, iki kişilik test ve Steam testi bekliyor; sahne/prefab değişikliği yok |
+| Yangın tüpü (taşıma, köpük sıkma, yere bırakma, istasyonda dolma) | 🟫 yazılıyor | turan | `v0.39-turan_yanginTupu`; oyunda ve iki oyuncuyla yerel ağda çalışıyor; ses ve his denemesi bekliyor. Dokunduğu dosyalar: `PF_SubV2_FireStation`, `PF_SubV2_Room03_Yatakhane` (yalnız yangın istasyonu), `SM_PF_SubV2_Room03_Yatakhane_Merged` (içindeki ikinci istasyon çıkarıldı), `SubmarineV2_Test` (+1 ağ nesnesi). **mby'ye:** `SubV2_Perf.cs`'in birleştirme dışı listesine `Extinguisher` ve `Wrench` eklenmeli |
 
 Gemi geneli: 18 sessizlik (4 kişi, gürültü göstergesi) · 19 yangın / su alma — mekanik ⬜, odası beklenmez; modeller (ses ölçer, yangın istasyonları, İngiliz anahtarı, tahliye pompası) 🟨 Faz A.
 
@@ -59,6 +60,7 @@ hareketli parçalar · kaç kişi kullanır · referans görsel.
 
 | Tarih | İsteyen | Oda | Parça | Ayrıntı | Durum |
 |---|---|---|---|---|---|
+| 2026-12-13 | turan | hepsi | Yangın tüpü hortumu (taşırken) | Modeldeki hortum tüpün yanına sabit; taşırken kod aynı çapta (yarıçap 1,15 cm) eğri bir boru çiziyor. İstenirse: kemikli ya da ayrı parça hortum, uçları tüp başı ve ağızlık; hareketli parça hortum + ağızlık; bir oyuncu kullanır | ⬜ |
 
 ## SATIN ALINACAKLAR
 

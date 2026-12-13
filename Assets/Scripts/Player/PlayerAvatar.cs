@@ -61,6 +61,9 @@ namespace UnderPressure.Player
             // Periscope pose (eyes on the eyepiece, hands on the grips), driven by the periscope on every peer.
             if (animator != null && animator.GetComponent<PlayerPeriscopePose>() == null)
                 animator.gameObject.AddComponent<PlayerPeriscopePose>();
+            // Both hands on a carried fire extinguisher, driven by its presenter on every peer.
+            if (animator != null && animator.GetComponent<PlayerCarryPose>() == null)
+                animator.gameObject.AddComponent<PlayerCarryPose>().motor = motor;
             // Boots on the deck (every peer: own steps flat, the other player's from their feet).
             if (GetComponent<UnderPressure.Audio.PlayerFootsteps>() == null)
                 gameObject.AddComponent<UnderPressure.Audio.PlayerFootsteps>().motor = motor;

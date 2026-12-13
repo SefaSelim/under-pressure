@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0556fdab1d93e44aa436f6de3ae2f99, type: 3}
+  m_Name: FireExtinguisherConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.Fire.FireExtinguisherConfig
+  drainSeconds: 8
+  fillSeconds: 20
+  reachMeters: 2.2
+  serverRangeMeters: 3.5
+  dropDistance: 0.55
+  viewHandle: {x: 0.3, y: -0.13, z: 0.62}
+  viewEuler: {x: 9, y: 200, z: -5}
+  viewNozzle: {x: 0.09, y: -0.17, z: 0.56}
+  aimDistance: 3
+  bodyHandle: {x: 0.2, y: 1, z: 0.3}
+  bodyEuler: {x: 6, y: 0, z: 0}
+  bodyNozzle: {x: -0.12, y: 1.14, z: 0.44}
+  springHz: {x: 1.7, y: 3}
+  springDamping: 0.55
+  swayPerDegree: 0.00035
+  swayMax: 0.07
+  walkBob: 0.011
+  recoilKick: 0.42
+  recoilHold: 0.018
+  shiver: 0.0022
+  viewKick: -9
+  takeSeconds: 0.35
+  putBackSeconds: 0.32
+  dropSeconds: 0.26
+  moveArc: 0.08
+  leverDegrees: 15
+  sprayMaterial: {fileID: 2100000, guid: 2649864892b0b9a4b86e8a35d4f0fae1, type: 2}
+  foamColor: {r: 0.93, g: 0.92, b: 0.86, a: 1}
+  jetSpeed: 9.5
+  jetDrag: 2.1
+  jetAngle: 5.5
+  jetRate: 150
+  dropletRate: 26
+  mistRate: 12
+  blobMaterial: {fileID: 2100000, guid: b15ee162710ca924f86bb7eb7d57062a, type: 2}
+  blobMax: 420
+  blobRate: 64
+  blobRadius: {x: 0.016, y: 0.042}
+  blobRadiusMax: 0.05
+  blobSeconds: {x: 10, y: 12}
+  blobSag: 0.018
+  hoseMaterial: {fileID: 2100000, guid: 2b88a88d33336ce499c528939385d6bc, type: 2}
+  hoseRadius: 0.0115
+  lampMaterial: {fileID: 2100000, guid: 40035f7929ff5bb4aacb80408fa1ce78, type: 2}
+  lampFilling: {r: 1, g: 0.55, b: 0.1, a: 1}
+  lampFull: {r: 0.25, g: 1, b: 0.35, a: 1}
+  lampEmission: 2.2
+  drip: {fileID: 8300000, guid: 3fb13b21a0babab45ad1a8f4d0472bec, type: 3}
+  audioMinDistance: 1.2
+  audioMaxDistance: 16
+  hissVolume: 0.5
+  wetVolume: 0.42
+  splatVolume: 0.3
+  handlingVolume: 0.7
+  fillVolume: 0.09

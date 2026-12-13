@@ -56,7 +56,7 @@ namespace UnderPressure.Player
             Camera cam = Camera.main;
             Mouse mouse = Mouse.current;
             // At the periscope the main camera is outside the hull: no helm controls (MAIN_GDD › Periskop).
-            bool blocked = motor.InputIsBlocked || motor.stationLocked || cam == null || mouse == null;
+            bool blocked = motor.InputIsBlocked || motor.stationLocked || motor.handsFull || cam == null || mouse == null;
             Ray ray = cam != null ? new Ray(cam.transform.position, cam.transform.forward) : default;
 
             if (held != null)

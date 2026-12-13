@@ -145,3 +145,7 @@ production/kraken/tools/__pycache__/
 /Claude outputs/
 /production/*.pdf
 /production/jam-sunum/media/
+
+# Made before a build and deleted after it (FoamSurfaceBake)
+/[Aa]ssets/FoamSurfaceBuild/
+/[Aa]ssets/FoamSurfaceBuild.meta

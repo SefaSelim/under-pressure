@@ -83,6 +83,13 @@ namespace UnderPressure.Player
         /// </summary>
         [System.NonSerialized] public bool stationLocked;
 
+        /// <summary>
+        /// Set while the player carries something with both hands (a fire extinguisher, MAIN_GDD › Yangın söndürme):
+        /// walking, running, crouching and talking stay; nothing else can be used except an
+        /// <see cref="Interaction.IHandsFullTarget"/>.
+        /// </summary>
+        [System.NonSerialized] public bool handsFull;
+
         /// <summary>A station used Esc this frame (stepping away from the periscope): it does not free the cursor too.</summary>
         [System.NonSerialized] public int escapeConsumedFrame = -1;
 

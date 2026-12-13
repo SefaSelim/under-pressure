@@ -159,6 +159,8 @@ namespace UnderPressure.Radio
                 var control = h.collider.GetComponent<StationControl>();
                 if (control != null)
                 {
+                    if (motor.handsFull)
+                        return null;
                     if (control.Station != null && control.Station.config != null)
                         reach = control.Station.config.reachMeters;
                     return h.distance <= reach ? control : null;
@@ -168,6 +170,8 @@ namespace UnderPressure.Radio
                 {
                     if (!target.CanAim)
                         continue; // e.g. a fuse behind the closed door: look on to the door
+                    if (motor.handsFull && !(target is IHandsFullTarget))
+                        return null; // both hands carry a fire extinguisher (MAIN_GDD › Yangın söndürme)
                     if (h.distance <= target.Reach)
                         other = target;
                     return null;

@@ -1,10 +1,10 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `ae0d428ba9` (2026-12-08).
+Index of commit `ab4a1cadd5` (2026-12-12).
 
 Add a pattern for these in systems.json.
 
-167 scripts, 9 networked, 41826 lines.
+182 scripts, 10 networked, 44489 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.7)
 (no summary comment; read the file header)
@@ -13,7 +13,7 @@ Add a pattern for these in systems.json.
 - worklog: WORKLOG.md:301 2026-11-28 04:45 (UTC+3) — SefaSelim (Claude Code) — branch v0.6-submariner-character — Codex's unfinished Sub
 - last commit: 2026-11-28
 
-### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 34.9)
+### CanyonMapData — `Assets/Environment/Scripts/CanyonMapData.cs` (182 l, ~2025 tok, rank 32.4)
 The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with a half width), clearings, junctions, dead-end bulbs and the station.
 - types: CanyonMapData (ScriptableObject), NodeKind (enum), Node, Edge · ns UnderPressure.Sea
 - used by: CanyonLane, CanyonMinimap, CrewPanel, HelmAutopilot, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, SettingsRows, SonarMapScreen, SubmarineDrive · tools/tests: 5
@@ -26,17 +26,17 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - types: FishCruisers (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: OutroStage · tools/tests: 2
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
 - worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
-### FishSchool — `Assets/Environment/Scripts/FishSchool.cs` (134 l, ~1536 tok, rank 1.0)
+### FishSchool — `Assets/Environment/Scripts/FishSchool.cs` (134 l, ~1536 tok, rank 0.9)
 (no summary comment; read the file header)
 - types: FishSchool (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: OutroStage · tools/tests: 2
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
 - worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
@@ -51,38 +51,38 @@ The canyon network as data (MAIN_GDD: Kanyon ağı): passages (centre lines with
 - worklog: WORKLOG.md:117 2026-11-28 01:35 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Living underwater surroundings (e | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-12-08
 
-### GlowPulse — `Assets/Environment/Scripts/GlowPulse.cs` (38 l, ~376 tok, rank 5.4)
+### GlowPulse — `Assets/Environment/Scripts/GlowPulse.cs` (38 l, ~376 tok, rank 5.0)
 A soft living glow for the small lights among the glowing vines (MAIN_GDD: Kabin ve görüş › Deniz dibi): the light breathes and now and then blinks brighter, like an underwater firefly. Visual only, every peer on its own.
 - types: GlowPulse (MonoBehaviour) · ns UnderPressure.Sea
 - authority: presentation
 - used by: - · tools/tests: 1
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map)
 - worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### JellyfishField — `Assets/Environment/Scripts/JellyfishField.cs` (105 l, ~1251 tok, rank 1.0)
+### JellyfishField — `Assets/Environment/Scripts/JellyfishField.cs` (105 l, ~1251 tok, rank 0.9)
 (no summary comment; read the file header)
 - types: JellyfishField (MonoBehaviour) · ns UnderPressure.Sea
 - uses: SeaLifeUtil, Step
 - used by: OutroStage · tools/tests: 2
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | CURRENT_STATE.md:374 2026-11-28: White fist icon; start-area sea life travels with the submarine
 - worklog: WORKLOG.md:331 2026-11-28 06:07 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Helm drive, no first-person limb | WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
-### ScatterField — `Assets/Environment/Scripts/ScatterField.cs` (78 l, ~1018 tok, rank 1.0)
+### ScatterField — `Assets/Environment/Scripts/ScatterField.cs` (78 l, ~1018 tok, rank 0.9)
 Draws many copies of a few small meshes (seagrass blades, corals) with GPU instancing (MAIN_GDD: Kabin ve görüş › Deniz dibi).
 - types: ScatterField (MonoBehaviour) · ns UnderPressure.Sea
 - authority: presentation
 - uses: SeaLifeUtil
 - used by: OutroStage · tools/tests: 1
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | SYSTEM_MAP.md:711 2026-11-29: window culling
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
 - last commit: 2026-11-29
 
-### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (109 l, ~1412 tok, rank 6.3)
+### SeaLifeUtil — `Assets/Environment/Scripts/SeaLifeUtil.cs` (109 l, ~1412 tok, rank 5.9)
 Set by the cabin's window culler (UnderPressure.SubmarineSystems.WindowCulling) while it runs: true when a sphere (centre, radius) cannot be seen through the bow glass. Null otherwise (everything is drawn).
 - types: SeaLifeUtil · ns UnderPressure.Sea
 - authority: presentation
@@ -92,26 +92,26 @@ Set by the cabin's window culler (UnderPressure.SubmarineSystems.WindowCulling) 
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-12-08
 
-### SeabedAtmosphere — `Assets/Environment/Scripts/SeabedAtmosphere.cs` (66 l, ~758 tok, rank 5.7)
+### SeabedAtmosphere — `Assets/Environment/Scripts/SeabedAtmosphere.cs` (66 l, ~758 tok, rank 5.2)
 On Env_SeabedAtmosphere: follows the moving underwater world's pose; fades each particle emitter by distance from the camera (22-60 m). Visual only, local on every peer.
 - types: SeabedAtmosphere (MonoBehaviour) · ns UnderPressure.Sea
 - authority: presentation
 - used by: - · tools/tests: 1
-- placed: prefabs Env_SeabedAtmosphere; SampleScene via Env_SeabedAtmosphere; SubmarineV2_Test via Env_SeabedAtmosphere
+- placed: prefabs Env_SeabedAtmosphere; SampleScene via Env_SeabedAtmosphere
 - docs: SYSTEM_MAP.md:401 2026-11-28: Seabed atmosphere | CURRENT_STATE.md:368 2026-11-28: Clearer view ahead; seabed atmosphere
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterFog — `Assets/Environment/Scripts/UnderwaterFog.cs` (48 l, ~591 tok, rank 5.6)
+### UnderwaterFog — `Assets/Environment/Scripts/UnderwaterFog.cs` (48 l, ~591 tok, rank 5.1)
 Hands the underwater sky's colours to the environment shader (Lit_Env_Underwater) as globals, so distant rock, seabed and fish fade into exactly the water colour behind them (lighter above the horizon, darker below) instead of one…
 - types: UnderwaterFog (MonoBehaviour) · ns UnderPressure.Sea
 - used by: - · tools/tests: 1
-- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld; SubmarineV2_Test via Env_UnderwaterWorld
+- placed: prefabs Env_UnderwaterWorld; SampleScene via Env_UnderwaterWorld
 - docs: SYSTEM_MAP.md:145 2026-11-28 — Underwater fog colours | CURRENT_STATE.md:163 2026-11-28 — Soft distant rocks, wider passages
 - worklog: WORKLOG.md:436 2026-11-28 10:29 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Soft distant rocks, wider passag
 - last commit: 2026-11-28
 
-### BuildCrewManual — `Assets/Models/CrewManual/Source~/BuildCrewManual.cs` (240 l, ~3734 tok, rank 0.8)
+### BuildCrewManual — `Assets/Models/CrewManual/Source~/BuildCrewManual.cs` (240 l, ~3734 tok, rank 0.7)
 (no summary comment; read the file header)
 - types: BuildCrewManual, F (enum), Part
 - uses: CrewHandbook, CrewHandbookConfig, Page
@@ -120,11 +120,11 @@ Hands the underwater sky's colours to the environment shader (Lit_Env_Underwater
 - worklog: WORKLOG.md:1358 2026-11-29 00:52 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Crew handbook with an il | WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1687 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio
 - last commit: 2026-11-29
 
-### CaptureHandbook — `Assets/Models/CrewManual/Source~/CaptureHandbook.cs` (542 l, ~6686 tok, rank 2.1)
+### CaptureHandbook — `Assets/Models/CrewManual/Source~/CaptureHandbook.cs` (542 l, ~6686 tok, rank 2.6)
 Play Mode shot list: drives the stations and renders one animation per page into Temp/handbook_capture
 - types: CaptureHandbook, Shot
 - uses: AudioLevels, CabinHandwheel, ContactKind, ExitHandwheel, FuseCode, HelmControlId, MandatoryEventDirector, OxygenStation, PeriscopePresenter, PeriscopeStation, PowerFuseStation, RadioDirection +9
-- used by: DefeatDirector, IntroDirector, IntroTimeline, IntroTimelineTests, OutroDirector
+- used by: DefeatDirector, FireExtinguisherAudio, IntroDirector, IntroTimeline, IntroTimelineTests, OutroDirector
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | CURRENT_STATE.md:452 2026-11-28 22:23 (UTC+3) — Opening medal and Atlantic chart | CURRENT_STATE.md:620 2026-11-29 06:11 (UTC+3) — Finale: water on the lens
 - worklog: WORKLOG.md:1687 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-11-29
@@ -137,7 +137,7 @@ Play Mode shot list: drives the stations and renders one animation per page into
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o
 - last commit: 2026-11-29
 
-### CabinAmbience — `Assets/Scripts/Audio/CabinAmbience.cs` (467 l, ~4865 tok, rank 1.1)
+### CabinAmbience — `Assets/Scripts/Audio/CabinAmbience.cs` (467 l, ~4865 tok, rank 1.0)
 One hull stress sound the server picked, played the same way by every peer (sent by RpcHullSound).
 - types: HullSoundMessage (struct), CabinAmbience (MonoBehaviour), Queued (struct) · ns UnderPressure.Audio
 - uses: CabinSoundConfig, HullAnchor, HullSound, MandatoryEventDirector, OxygenStation, PackClips, RadioAudio, ShipPower, SubmarineDrive, TorpedoStation
@@ -146,15 +146,15 @@ One hull stress sound the server picked, played the same way by every peer (sent
 - worklog: WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut
 - last commit: 2026-11-29
 
-### CabinSoundConfig — `Assets/Scripts/Audio/CabinSoundConfig.cs` (205 l, ~2640 tok, rank 22.4)
+### CabinSoundConfig — `Assets/Scripts/Audio/CabinSoundConfig.cs` (205 l, ~2640 tok, rank 36.6)
 Where in the cabin a hull sound comes from (points in the submarine's local space).
 - types: HullAnchor (enum), HullSound, CabinSoundConfig (ScriptableObject) · ns UnderPressure.Audio
-- used by: CabinAmbience, HullFeelAudio, OxygenAudio, PlayerFootsteps, PowerAudio · tools/tests: 1
+- used by: CabinAmbience, FireExtinguisherAudio, HullFeelAudio, OxygenAudio, PlayerFootsteps, PowerAudio · tools/tests: 1
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:555 2026-11-29 03:07 (UTC+3) — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:1510 2026-11-29 03:47 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps +20 % | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### GameMusic — `Assets/Scripts/Audio/GameMusic.cs` (96 l, ~944 tok, rank 0.8)
+### GameMusic — `Assets/Scripts/Audio/GameMusic.cs` (96 l, ~944 tok, rank 0.7)
 The calm background music under the whole run (MAIN_GDD › Ses ve ortam), on the Music channel.
 - types: GameMusic (MonoBehaviour) · ns UnderPressure.Audio
 - authority: local
@@ -164,7 +164,7 @@ The calm background music under the whole run (MAIN_GDD › Ses ve ortam), on th
 - worklog: WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut
 - last commit: 2026-11-29
 
-### GameMusicConfig — `Assets/Scripts/Audio/GameMusicConfig.cs` (30 l, ~361 tok, rank 5.9)
+### GameMusicConfig — `Assets/Scripts/Audio/GameMusicConfig.cs` (30 l, ~361 tok, rank 5.4)
 The in-game background music (MAIN_GDD › Ses ve ortam): the track's head, played once, and its loop body, cut on the beat so the seam cannot be heard (the body's last beat is crossfaded into the beat before the loop start).
 - types: GameMusicConfig (ScriptableObject) · ns UnderPressure.Audio
 - used by: GameMusic
@@ -172,7 +172,7 @@ The in-game background music (MAIN_GDD › Ses ve ortam): the track's head, play
 - worklog: WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut
 - last commit: 2026-11-29
 
-### HullFeelAudio — `Assets/Scripts/Audio/HullFeelAudio.cs` (192 l, ~1927 tok, rank 1.3)
+### HullFeelAudio — `Assets/Scripts/Audio/HullFeelAudio.cs` (192 l, ~1927 tok, rank 1.2)
 The recorded hull sounds on the events that cause them (MAIN_GDD › Sürüş — çarpma, Karşı torpido, Ses ve ortam): a rock hit: light ones strain the steel and knock the pipes, hard ones land a deep thud, the steel strains after it a…
 - types: HullFeelAudio (MonoBehaviour), Pending (struct) · ns UnderPressure.Audio
 - uses: CabinSoundConfig, HullSound, PackClips
@@ -181,15 +181,15 @@ The recorded hull sounds on the events that cause them (MAIN_GDD › Sürüş �
 - worklog: WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### PackClips — `Assets/Scripts/Audio/PackClips.cs` (87 l, ~938 tok, rank 12.7)
+### PackClips — `Assets/Scripts/Audio/PackClips.cs` (87 l, ~938 tok, rank 23.0)
 Evens out the recorded PS1 pack (MAIN_GDD › Ses ve ortam): the clips came at very different levels (the steps peak at −24 dBFS, the thermal ticks at −0.4), so every one-shot is brought to the same perceived loudness once, when it…
 - types: PackClips · ns UnderPressure.Audio
-- used by: CabinAmbience, DefeatAudio, HullFeelAudio, OxygenAudio, PlayerFootsteps, PowerAudio
+- used by: CabinAmbience, DefeatAudio, FireExtinguisherAudio, HullFeelAudio, OxygenAudio, PlayerFootsteps, PowerAudio
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | CURRENT_STATE.md:563 2026-11-29 03:33 (UTC+3) — Pack levelled, fuse door creak
 - worklog: WORKLOG.md:1488 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### PlayerFootsteps — `Assets/Scripts/Audio/PlayerFootsteps.cs` (120 l, ~1184 tok, rank 0.9)
+### PlayerFootsteps — `Assets/Scripts/Audio/PlayerFootsteps.cs` (120 l, ~1184 tok, rank 0.8)
 Boots on the metal deck (MAIN_GDD › Ses ve ortam): a step every stride of distance walked, softer and slower when crouched, a little louder and brighter when running, alternating left/right pitch so the same recording never sounds…
 - types: PlayerFootsteps (MonoBehaviour) · ns UnderPressure.Audio
 - uses: CabinSoundConfig, PackClips, PlayerMotor, Step
@@ -198,7 +198,7 @@ Boots on the metal deck (MAIN_GDD › Ses ve ortam): a step every stride of dist
 - worklog: WORKLOG.md:1468 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1480 2026-11-29 03:23 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Footsteps were inaudible: step recording | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### MandatoryEventGate — `Assets/Scripts/Events/Logic/MandatoryEventGate.cs` (128 l, ~1342 tok, rank 21.5)
+### MandatoryEventGate — `Assets/Scripts/Events/Logic/MandatoryEventGate.cs` (128 l, ~1342 tok, rank 20.4)
 Spacing rule for mandatory events (zorunlu event; MAIN_GDD › Zorunlu eventler): after one starts, no other may start for at least MinGapSeconds;
 - types: MandatoryEventGate · ns UnderPressure.Events.Logic
 - used by: MandatoryEventDirector, MandatoryEventGateTests
@@ -206,7 +206,7 @@ Spacing rule for mandatory events (zorunlu event; MAIN_GDD › Zorunlu eventler)
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
 - last commit: 2026-11-29
 
-### MandatoryEventDevKeys — `Assets/Scripts/Events/MandatoryEventDevKeys.cs` (128 l, ~1562 tok, rank 0.8)
+### MandatoryEventDevKeys — `Assets/Scripts/Events/MandatoryEventDevKeys.cs` (128 l, ~1562 tok, rank 0.7)
 Developer keys for testing mandatory events (Editor and development builds, host only;
 - types: MandatoryEventDevKeys (MonoBehaviour) · ns UnderPressure.Events
 - uses: OxygenStation, PlayerMotor, PowerFuseStation, RadioSonarStation, SubmarineDrive, TorpedoStation, WireCabinetStation
@@ -226,7 +226,110 @@ Keeps mandatory events apart (MAIN_GDD › Zorunlu eventler): after one mandator
 - worklog: WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f | WORKLOG.md:2009 2026-11-29 11:19 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Calm after an event: about 45 s | WORKLOG.md:2028 2026-11-29 11:29 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Merge v0.30-window-culling into v0.
 - last commit: 2026-11-29
 
-### CrewHandbook — `Assets/Scripts/Handbook/CrewHandbook.cs` (243 l, ~2522 tok, rank 1.2)
+### ExtinguisherHose — `Assets/Scripts/Fire/ExtinguisherHose.cs` (102 l, ~1107 tok, rank 4.6)
+The hose while a bottle is off its rest: a low-poly rubber tube along a curve from the head of the bottle to the nozzle in the hand, rebuilt every frame. The model's own hose is stiff and is hidden meanwhile.
+- types: ExtinguisherHose · ns UnderPressure.Fire
+- used by: FireExtinguisherPresenter
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherAudio — `Assets/Scripts/Fire/FireExtinguisherAudio.cs` (265 l, ~3036 tok, rank 13.6)
+The sounds of the fire extinguishers: recorded gas from the sound pack under wet foam, knocks and clicks made in code like the other stations (OxygenAudio).
+- types: FireExtinguisherAudio (MonoBehaviour), Cue (enum), Voice · ns UnderPressure.Fire
+- uses: AudioChannel, AudioLevels, Blast, CabinSoundConfig, FireExtinguisherConfig, PackClips, Shot, Source, Step
+- used by: AudioLevels, CrewPanel, DefeatDirector, FireExtinguisherPresenter, GameSettings, InGameSettings, IntroDirector, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, MicTestMeter +18 · tools/tests: 1
+- docs: SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat | SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:518 2026-11-29 01:44 (UTC+3) — v0.21-merge: torpedo + ocean map/handbook merged; wheels and vo
+- worklog: WORKLOG.md:1916 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victo | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherConfig — `Assets/Scripts/Fire/FireExtinguisherConfig.cs` (114 l, ~1481 tok, rank 28.4)
+Every tunable value of the fire extinguishers (MAIN_GDD › Yangın söndürme). View offsets are in metres in the space of the eyes (x right, y up, z forward); body offsets are in the space of the player's feet.
+- types: FireExtinguisherConfig (ScriptableObject) · ns UnderPressure.Fire
+- used by: FireExtinguisherAudio, FireExtinguisherFx, FireExtinguisherPresenter, FireExtinguisherSystem, FoamBlobs, HeldItemMotion · tools/tests: 1
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherFx — `Assets/Scripts/Fire/FireExtinguisherFx.cs` (326 l, ~3857 tok, rank 0.7)
+The foam of one bottle (MAIN_GDD › Yangın söndürme): a fat first blast, a narrow wet jet that slows and swells in the air, droplets, a little mist, and the landings that leave FoamBlobs.
+- types: FireExtinguisherFx · ns UnderPressure.Fire
+- uses: Blast, FireExtinguisherConfig, FoamBlobs, FoamSurface, Step
+- used by: FireExtinguisherPresenter
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherPresenter — `Assets/Scripts/Fire/FireExtinguisherPresenter.cs` (608 l, ~6960 tok, rank 1.1)
+The picture, sound and input of the fire extinguishers (MAIN_GDD › Yangın söndürme): puts every bottle where the state says (bracket, deck, in front of the carrier's eyes, in another player's hands), moves it there smoothly, drive…
+- types: FireExtinguisherPresenter (MonoBehaviour), Bottle, Lamp · ns UnderPressure.Fire
+- uses: Blast, Cue, EndingRun, ExtinguisherCharge, ExtinguisherHose, ExtinguisherPlace, ExtinguisherState, FireExtinguisherAudio, FireExtinguisherConfig, FireExtinguisherFx, FireExtinguisherSystem, FireExtinguisherTarget +11
+- used by: FireExtinguisherTarget · tools/tests: 1
+- placed: SubmarineV2_Test x1 (FireExtinguishers)
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
+- worklog: WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherSystem — `Assets/Scripts/Fire/FireExtinguisherSystem.cs` (404 l, ~4294 tok, rank 1.3)
+One extinguisher as every peer knows it. The charge is the one at stamp.
+- types: ExtinguisherState (struct), FireStationParts, FireExtinguisherSystem (NetworkBehaviour) · ns UnderPressure.Fire
+- authority: server
+- net: Cmd CmdTake, CmdPutBack, CmdSetDown, CmdSpray · Sync* bottles · [Server]x4
+- uses: ExtinguisherCharge, ExtinguisherPlace, FireExtinguisherConfig, PlayerMotor
+- used by: FireExtinguisherPresenter · tools/tests: 2
+- placed: SubmarineV2_Test x1 (FireExtinguishers)
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FireExtinguisherTarget — `Assets/Scripts/Fire/FireExtinguisherTarget.cs` (48 l, ~409 tok, rank 0.7)
+What the crosshair can click on (MAIN_GDD › Yangın söndürme): a bottle (hanging or on the deck) or the empty bracket of a fire station. Sits on the collider; added at runtime by FireExtinguisherPresenter.
+- types: FireExtinguisherTarget (MonoBehaviour) · ns UnderPressure.Fire
+- uses: FireExtinguisherPresenter, IHandsFullTarget
+- used by: FireExtinguisherPresenter
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FoamBlobs — `Assets/Scripts/Fire/FoamBlobs.cs` (334 l, ~3892 tok, rank 0.9)
+The foam that sticks where the jet lands (MAIN_GDD › Yangın söndürme): small round lumps that puff up, pile on one another, slide down walls, spread on the deck and shrink away after some seconds.
+- types: FoamBlobs, Blob (struct), Pending (struct) · ns UnderPressure.Fire
+- uses: FireExtinguisherConfig, FoamSurface
+- used by: DefeatDirector, FireExtinguisherFx, FireExtinguisherPresenter, GameMusic, OutroDirector
+- docs: SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FoamSurface — `Assets/Scripts/Fire/FoamSurface.cs` (112 l, ~1161 tok, rank 1.5)
+What the foam sticks to (MAIN_GDD › Yangın söndürme): the boat as it is seen, triangle by triangle, in a physics world of its own.
+- types: FoamSurface (MonoBehaviour), Cook (struct, IJobParallelFor) · ns UnderPressure.Fire
+- uses: FoamSurfaceData
+- used by: FireExtinguisherFx, FireExtinguisherPresenter, FoamBlobs · tools/tests: 1
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FoamSurfaceData — `Assets/Scripts/Fire/FoamSurfaceData.cs` (14 l, ~112 tok, rank 13.8)
+The visible boat as plain meshes, for FoamSurface. Exists only while a build is made.
+- types: FoamSurfaceData (ScriptableObject) · ns UnderPressure.Fire
+- used by: FoamSurface · tools/tests: 1
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### HeldItemMotion — `Assets/Scripts/Fire/HeldItemMotion.cs` (79 l, ~968 tok, rank 0.7)
+The weight of a thing in the player's hands: it trails behind a turning view and settles on a spring, swings with the steps, is pushed back by the foam and shivers while it sprays.
+- types: HeldItemMotion · ns UnderPressure.Fire
+- uses: FireExtinguisherConfig, SecondOrderDynamics3, Step
+- used by: FireExtinguisherPresenter
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### ExtinguisherCharge — `Assets/Scripts/Fire/Logic/ExtinguisherCharge.cs` (59 l, ~674 tok, rank 12.6)
+Where a fire extinguisher is (MAIN_GDD › Yangın söndürme).
+- types: ExtinguisherPlace (enum, byte), ExtinguisherCharge · ns UnderPressure.Fire.Logic
+- used by: ExtinguisherChargeTests, FireExtinguisherPresenter, FireExtinguisherSystem
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### SecondOrderDynamics — `Assets/Scripts/Fire/SecondOrderDynamics.cs` (98 l, ~747 tok, rank 6.6)
+A spring with designer-friendly values: frequency (Hz), damping (1 = no overshoot), first response.
+- types: SecondOrderDynamics, SecondOrderDynamics3 · ns UnderPressure.Fire
+- used by: HeldItemMotion
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### CrewHandbook — `Assets/Scripts/Handbook/CrewHandbook.cs` (243 l, ~2522 tok, rank 1.1)
 The crew handbook on the manual desk's shelf (MAIN_GDD: Mürettebat el kitabı). Crosshair on the book and E: the cover swings open onto two pages; E again closes it.
 - types: CrewHandbook (MonoBehaviour) · ns UnderPressure.Handbook
 - authority: local
@@ -237,7 +340,7 @@ The crew handbook on the manual desk's shelf (MAIN_GDD: Mürettebat el kitabı).
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29
 
-### CrewHandbookConfig — `Assets/Scripts/Handbook/CrewHandbookConfig.cs` (56 l, ~604 tok, rank 23.7)
+### CrewHandbookConfig — `Assets/Scripts/Handbook/CrewHandbookConfig.cs` (56 l, ~604 tok, rank 21.9)
 Tuning and pages of the crew handbook (MAIN_GDD: Mürettebat el kitabı). The pages are filled from Source~/pages.json by BuildCrewManual (running it again overwrites the page list, not the tuning).
 - types: CrewHandbookConfig (ScriptableObject), Page (struct) · ns UnderPressure.Handbook
 - used by: BuildCrewManual, CrewHandbook, CrewPanel, HandbookLogic, HandbookSheet, InGameSettings, LobbyOperationFolder, MainMenuController, MenuAudio
@@ -245,7 +348,7 @@ Tuning and pages of the crew handbook (MAIN_GDD: Mürettebat el kitabı). The pa
 - worklog: WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm | WORKLOG.md:1687 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
-### HandbookArrow — `Assets/Scripts/Handbook/HandbookArrow.cs` (101 l, ~1028 tok, rank 0.9)
+### HandbookArrow — `Assets/Scripts/Handbook/HandbookArrow.cs` (101 l, ~1028 tok, rank 0.8)
 A faded red page arrow lying in a page's outer margin (MAIN_GDD: Mürettebat el kitabı): aimed with the crosshair it brightens, a left click turns the page. Built and shown by CrewHandbook.
 - types: HandbookArrow (MonoBehaviour) · ns UnderPressure.Handbook
 - uses: AimTriggerBox, CrewHandbook, IAimTarget
@@ -254,7 +357,7 @@ A faded red page arrow lying in a page's outer margin (MAIN_GDD: Mürettebat el 
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm
 - last commit: 2026-11-29
 
-### HandbookSheet — `Assets/Scripts/Handbook/HandbookSheet.cs` (230 l, ~2410 tok, rank 1.0)
+### HandbookSheet — `Assets/Scripts/Handbook/HandbookSheet.cs` (230 l, ~2410 tok, rank 0.9)
 The shape of one sheet of paper hinged at the book's gutter: a grid of points in the book's local space (x out from the gutter to the right, y up, z toward the far edge), flat or bent by PageCurl.
 - types: HandbookSheet, HandbookFace · ns UnderPressure.Handbook
 - uses: CrewHandbookConfig, Flipbook, Page, PageCurl
@@ -263,7 +366,7 @@ The shape of one sheet of paper hinged at the book's gutter: a grid of points in
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm
 - last commit: 2026-11-29
 
-### HandbookLogic — `Assets/Scripts/Handbook/Logic/HandbookLogic.cs` (65 l, ~794 tok, rank 2.1)
+### HandbookLogic — `Assets/Scripts/Handbook/Logic/HandbookLogic.cs` (65 l, ~794 tok, rank 2.0)
 Which pages lie open (MAIN_GDD: Mürettebat el kitabı). Pages are listed in order, two per spread: page 2·s on the left and 2·s + 1 on the right. An odd page count leaves the last right side empty.
 - types: HandbookSpreads, PageCurl, Flipbook · ns UnderPressure.Handbook.Logic
 - uses: Page
@@ -272,7 +375,7 @@ Which pages lie open (MAIN_GDD: Mürettebat el kitabı). Pages are listed in ord
 - worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o
 - last commit: 2026-11-29
 
-### AimTriggerBox — `Assets/Scripts/Interaction/AimTriggerBox.cs` (56 l, ~573 tok, rank 13.3)
+### AimTriggerBox — `Assets/Scripts/Interaction/AimTriggerBox.cs` (56 l, ~573 tok, rank 12.4)
 Fits a runtime trigger BoxCollider on a host transform around a set of meshes, so clickable model parts need no saved colliders in the FBX or the prefab.
 - types: AimTriggerBox · ns UnderPressure.Interaction
 - used by: CabinHandwheel, CrewButton, CrewHandbook, HandbookArrow, OxygenPresenter, PeriscopePresenter, PowerFusePresenter, StationControl, TorpedoFireButton, TorpedoJoystick, WireCabinetPresenter
@@ -280,7 +383,7 @@ Fits a runtime trigger BoxCollider on a host transform around a set of meshes, s
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
 - last commit: 2026-11-28
 
-### IAimDragTarget — `Assets/Scripts/Interaction/IAimDragTarget.cs` (26 l, ~277 tok, rank 1.5)
+### IAimDragTarget — `Assets/Scripts/Interaction/IAimDragTarget.cs` (26 l, ~277 tok, rank 1.4)
 An IAimTarget that is held and dragged with the left mouse button instead of clicked (the helm wire cabinet's plugs).
 - types: IAimDragTarget (interface, IAimTarget) · ns UnderPressure.Interaction
 - uses: IAimTarget
@@ -289,15 +392,23 @@ An IAimTarget that is held and dragged with the left mouse button instead of cli
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t
 - last commit: 2026-11-28
 
-### IAimTarget — `Assets/Scripts/Interaction/IAimTarget.cs` (28 l, ~256 tok, rank 21.7)
+### IAimTarget — `Assets/Scripts/Interaction/IAimTarget.cs` (28 l, ~256 tok, rank 25.5)
 Something the local player's centre crosshair can aim at and left-click (the fuse panel's door and fuses).
 - types: IAimTarget (interface) · ns UnderPressure.Interaction
-- used by: CabinHandwheel, CrewButton, CrewHandbook, FuseControl, HandbookArrow, IAimDragTarget, PeriscopeControl, StationInteractor, TorpedoFireButton
+- used by: CabinHandwheel, CrewButton, CrewHandbook, FuseControl, HandbookArrow, IAimDragTarget, IHandsFullTarget, PeriscopeControl, StationInteractor, TorpedoFireButton
 - docs: SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:591 2026-11-29 — Crew handbook (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only  | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
 - last commit: 2026-11-28
 
-### DefeatAudio — `Assets/Scripts/Intro/DefeatAudio.cs` (177 l, ~2000 tok, rank 0.8)
+### IHandsFullTarget — `Assets/Scripts/Interaction/IHandsFullTarget.cs` (11 l, ~92 tok, rank 0.9)
+An IAimTarget that can still be used while the player carries something with both hands (the empty bracket of a fire station). Everything else is off then (handsFull).
+- types: IHandsFullTarget (interface, IAimTarget) · ns UnderPressure.Interaction
+- uses: IAimTarget
+- used by: FireExtinguisherTarget, StationInteractor
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### DefeatAudio — `Assets/Scripts/Intro/DefeatAudio.cs` (177 l, ~2000 tok, rank 0.7)
 Sound of the defeat ending (MAIN_GDD › Kötü son): the PS1 pack's hull sounds for the dying boat (groans, steel strain, rivets, a distant boom, the metal screech, the steam hiss), a muffled alarm, a deep pressure rumble, the sonar'…
 - types: DefeatAudio (MonoBehaviour) · ns UnderPressure.Intro
 - uses: AudioChannel, AudioLevels, DefeatConfig, PackClips, Source
@@ -306,7 +417,7 @@ Sound of the defeat ending (MAIN_GDD › Kötü son): the PS1 pack's hull sounds
 - worklog: WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not 
 - last commit: 2026-11-29
 
-### DefeatConfig — `Assets/Scripts/Intro/DefeatConfig.cs` (49 l, ~598 tok, rank 2.2)
+### DefeatConfig — `Assets/Scripts/Intro/DefeatConfig.cs` (49 l, ~598 tok, rank 2.1)
 Tuning for the defeat ending "Sessizlik" (MAIN_GDD › Kötü son): five shots after the oxygen cylinders burst or the boat is torpedoed, then the black PROJECT SILENT card, which stays.
 - types: DefeatConfig (ScriptableObject) · ns UnderPressure.Intro
 - uses: IntroConfig, VoiceLine
@@ -319,21 +430,21 @@ Tuning for the defeat ending "Sessizlik" (MAIN_GDD › Kötü son): five shots a
 The defeat ending "Sessizlik" (MAIN_GDD › Kötü son), played on every peer when the run is lost: the oxygen cylinders burst (OxygenStation.Exploded) or the boat is torpedoed and sinks (TorpedoStation.Sunk).
 - types: DefeatDirector (MonoBehaviour), ShotId (enum) · ns UnderPressure.Intro
 - authority: presentation
-- uses: AudioChannel, AudioLevels, Cause, Cue, DefeatAudio, DefeatConfig, DefeatStage, DefeatTrackScreen, EndingRun, GameFlow, IntroConfig, IntroTimeline +11
+- uses: AudioChannel, AudioLevels, Cause, Cue, DefeatAudio, DefeatConfig, DefeatStage, DefeatTrackScreen, EndingRun, GameFlow, IntroConfig, IntroTimeline +12
 - used by: GameMusic, OutroDirector · tools/tests: 1
 - placed: SampleScene x1 (Defeat)
 - docs: SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | CURRENT_STATE.md:637 2026-11-29 10:44 (UTC+3) — In-game music
 - worklog: WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1825 2026-11-29 08:19 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" finished a | WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27
 - last commit: 2026-11-29
 
-### DefeatStage — `Assets/Scripts/Intro/DefeatStage.cs` (398 l, ~4684 tok, rank 0.8)
+### DefeatStage — `Assets/Scripts/Intro/DefeatStage.cs` (398 l, ~4684 tok, rank 0.7)
 The defeat ending's set (MAIN_GDD › Kötü son): the cabin losing its lamps under a turning red alarm light, the cause in the cabin (oxygen: steam and sparks at the cylinders;
 - types: DefeatStage (MonoBehaviour), Cause (enum) · ns UnderPressure.Intro
 - authority: local
 - uses: DefeatConfig, Spot
 - used by: DefeatDirector
 - docs: SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik"
-- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
 ### DefeatTrackScreen — `Assets/Scripts/Intro/DefeatTrackScreen.cs` (283 l, ~3266 tok, rank 0.8)
@@ -345,16 +456,16 @@ Shot 3 of the defeat ending (MAIN_GDD › Kötü son): the U.S. Navy's green pho
 - worklog: WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1825 2026-11-29 08:19 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" finished a
 - last commit: 2026-11-29
 
-### EndingRun — `Assets/Scripts/Intro/EndingRun.cs` (176 l, ~2072 tok, rank 1.2)
+### EndingRun — `Assets/Scripts/Intro/EndingRun.cs` (177 l, ~2095 tok, rank 1.7)
 What both endings do to the running game (MAIN_GDD › Zafer finali, Kötü son): the server ends the run (forced events held, the oxygen and torpedo stations stopped, so nothing restarts the scene) and this peer puts the game away (c…
 - types: EndingRun · ns UnderPressure.Intro
-- uses: AudioLevels, CharacterShadowLight, InviteOverlay, MandatoryEventDirector, OutroConfig, OutroLookAt, OxygenPresenter, OxygenStation, PeriscopePresenter, PlayerInteractor, PlayerMotor, TorpedoPresenter +2
-- used by: DefeatDirector, GameMusic, OutroDirector, WindowCulling
+- uses: AudioLevels, CharacterShadowLight, InGameSettings, InviteOverlay, MandatoryEventDirector, OutroConfig, OutroLookAt, OxygenPresenter, OxygenStation, PeriscopePresenter, PlayerInteractor, PlayerMotor +3
+- used by: DefeatDirector, FireExtinguisherPresenter, GameMusic, OutroDirector, PlayerMotor, WindowCulling
 - docs: SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | CURRENT_STATE.md:623 2026-11-29 08:19 (UTC+3) — Defeat ending "Sessizlik" | CURRENT_STATE.md:637 2026-11-29 10:44 (UTC+3) — In-game music
-- worklog: WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1825 2026-11-29 08:19 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" finished a | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
-- last commit: 2026-11-29
+- worklog: WORKLOG.md:1825 2026-11-29 08:19 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" finished a | WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### IntroAudio — `Assets/Scripts/Intro/IntroAudio.cs` (141 l, ~1636 tok, rank 0.9)
+### IntroAudio — `Assets/Scripts/Intro/IntroAudio.cs` (141 l, ~1636 tok, rank 0.8)
 Synthesised sounds of the opening intro, made like the radio's (no audio files): a low drone, the medal's metal swell and ping, terminal ticks, the CRT power-on whine, sonar pings and the title hit. 2D, local only.
 - types: IntroAudio (MonoBehaviour) · ns UnderPressure.Intro
 - authority: local
@@ -364,7 +475,7 @@ Synthesised sounds of the opening intro, made like the radio's (no audio files):
 - worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe
 - last commit: 2026-11-29
 
-### IntroConfig — `Assets/Scripts/Intro/IntroConfig.cs` (99 l, ~1150 tok, rank 39.1)
+### IntroConfig — `Assets/Scripts/Intro/IntroConfig.cs` (99 l, ~1150 tok, rank 37.1)
 Tuning and asset links for the opening intro (MAIN_GDD › Açılış introsu). Built by Under Pressure/Setup/Intro; every value can be changed in the asset.
 - types: IntroConfig (ScriptableObject), VoiceLine · ns UnderPressure.Intro
 - used by: DefeatConfig, DefeatDirector, IntroDirector, IntroScreens, OutroConfig, OutroDirector · tools/tests: 2
@@ -372,11 +483,11 @@ Tuning and asset links for the opening intro (MAIN_GDD › Açılış introsu). 
 - worklog: WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27 | WORKLOG.md:1861 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Danger marker more transparent | WORKLOG.md:1893 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — No top status line; intro and tutori
 - last commit: 2026-11-29
 
-### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (739 l, ~8233 tok, rank 1.5)
+### IntroDirector — `Assets/Scripts/Intro/IntroDirector.cs` (739 l, ~8233 tok, rank 1.4)
 The opening intro (MAIN_GDD › Açılış introsu), played once per launch before the game hosts: 0 medal on black, 1 dossier screen, 2 map screen, 3 the submarine outside, 4 the two agents in the cabin, 5 the sonar booting, 6 the game…
 - types: IntroDirector (MonoBehaviour), ShotId (enum) · ns UnderPressure.Intro
 - authority: local
-- uses: AudioChannel, AudioLevels, CharacterShadowLight, IntroAudio, IntroConfig, IntroScreens, IntroTimeline, Shot, Spot, VoiceLine
+- uses: AudioChannel, AudioLevels, CharacterShadowLight, IntroAudio, IntroConfig, IntroScreens, IntroTimeline, Shot, Spot, Voice, VoiceLine
 - used by: GameFlow, GameMusic, UPNetworkManager · tools/tests: 1
 - placed: SampleScene x1 (Intro)
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:395 2026-11-28: Character shadow from one light | CURRENT_STATE.md:306 2026-11-28 — Merge v0.14-intro into v0.13-merge | CURRENT_STATE.md:637 2026-11-29 10:44 (UTC+3) — In-game music
@@ -392,7 +503,7 @@ The intro's screen-space overlay (MAIN_GDD › Açılış introsu): the medal ti
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1893 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — No top status line; intro and tutori
 - last commit: 2026-11-29
 
-### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 1.5)
+### IntroTimeline — `Assets/Scripts/Intro/Logic/IntroTimeline.cs` (120 l, ~1036 tok, rank 1.4)
 Pure timing of the opening intro (MAIN_GDD › Açılış introsu): a row of shots with lengths, the current shot and its local time, skipping, and a single "finished" moment. No Unity references, so it is unit tested.
 - types: IntroTimeline · ns UnderPressure.Intro.Logic
 - uses: Shot
@@ -401,7 +512,7 @@ Pure timing of the opening intro (MAIN_GDD › Açılış introsu): a row of sho
 - worklog: WORKLOG.md:842 2026-11-28 14:25 (UTC+3) — Turan (Claude Code) — branch v0.14-intro — Opening intro "PROJECT SILENT" | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular"
 - last commit: 2026-11-28
 
-### OutroAudio — `Assets/Scripts/Intro/OutroAudio.cs` (351 l, ~3497 tok, rank 0.8)
+### OutroAudio — `Assets/Scripts/Intro/OutroAudio.cs` (351 l, ~3497 tok, rank 0.7)
 Synthesised sound of the victory finale (MAIN_GDD › Zafer finali), made like the opening's (no audio files except the strap creak from the PS1 pack): three beds (open-air wind, near water, the engine) and the cues the shot plan na…
 - types: OutroAudio (MonoBehaviour) · ns UnderPressure.Intro
 - uses: AudioChannel, AudioLevels, Source
@@ -419,18 +530,18 @@ Tuning and asset links for the victory finale "Güvenli sular" (MAIN_GDD › Zaf
 - worklog: WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of | WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1916 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victo
 - last commit: 2026-11-29
 
-### OutroDirector — `Assets/Scripts/Intro/OutroDirector.cs` (548 l, ~6483 tok, rank 0.9)
+### OutroDirector — `Assets/Scripts/Intro/OutroDirector.cs` (548 l, ~6483 tok, rank 1.4)
 The victory finale "Güvenli sular" (MAIN_GDD › Zafer finali), played on every peer the moment the submarine breaks the surface in safe Soviet waters (SubmarineDrive.surfaced): 0 the water line (sail awash, the water runs off), 1 t…
 - types: OutroDirector (MonoBehaviour), ShotId (enum) · ns UnderPressure.Intro
 - authority: presentation
-- uses: AudioChannel, AudioLevels, DefeatDirector, EndingRun, GameFlow, IntroConfig, IntroTimeline, OutroAudio, OutroConfig, OutroLookAt, OutroScreens, OutroStage +7
-- used by: DefeatDirector, GameMusic · tools/tests: 1
+- uses: AudioChannel, AudioLevels, DefeatDirector, EndingRun, GameFlow, IntroConfig, IntroTimeline, OutroAudio, OutroConfig, OutroLookAt, OutroScreens, OutroStage +8
+- used by: DefeatDirector, FireExtinguisherPresenter, GameMusic, PlayerMotor · tools/tests: 1
 - placed: SampleScene x1 (Outro)
 - docs: SYSTEM_MAP.md:679 2026-11-29 — Victory finale "Güvenli sular" | SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik" | CURRENT_STATE.md:614 2026-11-29 05:08 (UTC+3) — Victory finale "Güvenli sular" | CURRENT_STATE.md:637 2026-11-29 10:44 (UTC+3) — In-game music
-- worklog: WORKLOG.md:1818 2026-11-29 07:00 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Defeat ending "Sessizlik" (WIP, not  | WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27 | WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut
+- worklog: WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27 | WORKLOG.md:1948 2026-11-29 10:44 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — In-game background music with a beat-cut | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### OutroLookAt — `Assets/Scripts/Intro/OutroLookAt.cs` (31 l, ~271 tok, rank 6.0)
+### OutroLookAt — `Assets/Scripts/Intro/OutroLookAt.cs` (31 l, ~271 tok, rank 5.9)
 Turns a finale stand-in's head toward a point through the Humanoid look-at IK (shot 3 of the victory finale: the sonar man lifts his head and the two comrades look at each other). Sits next to the Animator;
 - types: OutroLookAt (MonoBehaviour) · ns UnderPressure.Intro
 - used by: DefeatDirector, EndingRun, OutroDirector
@@ -447,7 +558,7 @@ Screen-space overlay of the victory finale (MAIN_GDD › Zafer finali): cinema b
 - worklog: WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of
 - last commit: 2026-11-29
 
-### OutroStage — `Assets/Scripts/Intro/OutroStage.cs` (582 l, ~7164 tok, rank 0.8)
+### OutroStage — `Assets/Scripts/Intro/OutroStage.cs` (582 l, ~7164 tok, rank 0.7)
 The victory finale's set (MAIN_GDD › Zafer finali): the open sea at a leaden dawn built around the fixed submarine (a radial wave mesh, the dawn sky, a low sun), the water running off the sail, the webbing strap and buckle on the…
 - types: OutroStage (MonoBehaviour) · ns UnderPressure.Intro
 - authority: local
@@ -468,16 +579,16 @@ The crew push button on the aft door, under the volume wheels (MAIN_GDD › Oyun
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the  | WORKLOG.md:1902 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: last lesson points at the 
 - last commit: 2026-11-29
 
-### CrewPanel — `Assets/Scripts/Menu/CrewPanel.cs` (781 l, ~9569 tok, rank 2.4)
+### CrewPanel — `Assets/Scripts/Menu/CrewPanel.cs` (781 l, ~9569 tok, rank 2.2)
 The cabin's crew terminal (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): opened by the two push buttons on the aft door (or F2), styled like an old Soviet field terminal / PDA (the user's reference): a dark metal bezel with…
 - types: CrewPanel (MonoBehaviour), Mode (enum), PdaTab (MenuFocusable), PdaButton (MenuFocusable), FriendRow (MenuFocusable) · ns UnderPressure.Menu
 - uses: Cue, Friend, JoinableFriend, Line, MainMenuConfig, MenuAudio, MenuColors, MenuFocusable, MenuUI, Node, Page, Screen +3
 - used by: CrewButton, GameSettings, InviteOverlay, LobbyPanel, MainMenuController, SettingsMathTests, SettingsRows, TutorialPresenter, VoiceChatSettings, VoiceInput · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:658 2026-12-07: new submarine (SubmarineV2), first 3D pass — test scene only
-- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### GameFlow — `Assets/Scripts/Menu/GameFlow.cs` (225 l, ~2468 tok, rank 3.2)
+### GameFlow — `Assets/Scripts/Menu/GameFlow.cs` (225 l, ~2468 tok, rank 3.0)
 Why the game sent the player back to the main menu (shown as a short line on the menu).
 - types: ReturnReason (enum, byte), GameFlow, EndGameMessage (struct, NetworkMessage), EndGameDelay (MonoBehaviour) · ns UnderPressure.Menu
 - uses: AudioLevels, GameSettings, IntroDirector, SteamLobby, UPNetworkManager
@@ -486,22 +597,23 @@ Why the game sent the player back to the main menu (shown as a short line on the
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1840 2026-11-29 09:35 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Merge v0.26-handbook-sunum and v0.27 | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-12-08
 
-### GameSettings — `Assets/Scripts/Menu/GameSettings.cs` (196 l, ~2221 tok, rank 3.6)
+### GameSettings — `Assets/Scripts/Menu/GameSettings.cs` (202 l, ~2331 tok, rank 3.4)
 The player's settings from the main menu (MAIN_GDD › Ana menü › Ayarlar), saved on this computer (PlayerPrefs) and read by the systems they change: master volume (the listener), display (window mode, resolution, vsync, frame cap,…
 - types: GameSettings · ns UnderPressure.Menu
-- uses: AudioChannel, AudioLevels, Mode, Screen, SettingsMath
-- used by: DangerMarkersHUD, GameFlow, HullImpactFeel, InGameSettings, IntroScreens, LobbyPanel, MainMenuController, MenuBackdrop, MenuWidgets, PlayerAvatar, PlayerMotor, SettingsRows +1
+- uses: AudioChannel, AudioLevels, MicMode, Mode, Screen, SettingsMath, Voice, VoiceChatSettings
+- used by: DangerMarkersHUD, FireExtinguisherPresenter, GameFlow, HullImpactFeel, InGameSettings, IntroScreens, LobbyPanel, MainMenuController, MenuBackdrop, MenuWidgets, PlayerAvatar, PlayerMotor +2
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
-- last commit: 2026-11-29
+- worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
 ### InGameSettings — `Assets/Scripts/Menu/InGameSettings.cs` (397 l, ~4502 tok, rank 1.5)
 The settings window in the game (MAIN_GDD › Ayarlar: Esc in the dive). The same rows as the main menu's AYARLAR (SettingsRows), on a dossier card over a dimmed view; the game does not pause (the crew keeps diving).
 - types: InGameSettings (MonoBehaviour) · ns UnderPressure.Menu
 - uses: Cue, GameSettings, MainMenuConfig, MenuAudio, MenuButton, MenuColors, MenuFocusable, MenuUI, Node, Page, SettingRow, SettingsRows +2
-- used by: InviteOverlay, MainMenuController, PlayerMotor
+- used by: EndingRun, InviteOverlay, MainMenuController, PlayerAvatar, PlayerMotor
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
 ### LobbyOperationFolder — `Assets/Scripts/Menu/LobbyOperationFolder.cs` (1141 l, ~13547 tok, rank 0.8)
 The lobby's operation dossier (Docs/MainMenu/LOBBY_SPEC.md §13 rules, §14 look;
@@ -512,16 +624,16 @@ The lobby's operation dossier (Docs/MainMenu/LOBBY_SPEC.md §13 rules, §14 look
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-12-08
 
-### LobbyPanel — `Assets/Scripts/Menu/LobbyPanel.cs` (1782 l, ~21194 tok, rank 0.8)
+### LobbyPanel — `Assets/Scripts/Menu/LobbyPanel.cs` (1782 l, ~21194 tok, rank 0.7)
 What the lobby page asks of the menu that owns it (the shared selection, dialogs, the other pages, the dive).
 - types: ILobbyHost (interface), LobbyPanel (IOwner), Row, ChatEntry, LobbyButton (MenuFocusable), ChatField (MenuFocusable) · ns UnderPressure.Menu
-- uses: ChatLineMessage, CrewPanel, Cue, GameSettings, IOwner, LobbyMember, LobbyOperationFolder, MainMenuConfig, MenuAudio, MenuBackdrop, MenuColors, MenuFocusable +9
+- uses: ChatLineMessage, CrewPanel, Cue, GameSettings, IOwner, LobbyMember, LobbyOperationFolder, MainMenuConfig, MenuAudio, MenuBackdrop, MenuColors, MenuFocusable +10
 - used by: MainMenuController
 - docs: SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
-- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-08
 
-### OperationCatalog — `Assets/Scripts/Menu/Logic/OperationCatalog.cs` (93 l, ~1447 tok, rank 2.9)
+### OperationCatalog — `Assets/Scripts/Menu/Logic/OperationCatalog.cs` (93 l, ~1447 tok, rank 2.7)
 One operation (stage) the crew can pick in the lobby.
 - types: OperationInfo (struct), OperationCatalog · ns UnderPressure.Menu.Logic
 - uses: Note
@@ -530,16 +642,16 @@ One operation (stage) the crew can pick in the lobby.
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-12-08
 
-### SettingsMath — `Assets/Scripts/Menu/Logic/SettingsMath.cs` (93 l, ~1090 tok, rank 4.3)
+### SettingsMath — `Assets/Scripts/Menu/Logic/SettingsMath.cs` (93 l, ~1090 tok, rank 3.6)
 Pure rules of the settings screen (MAIN_GDD › Ana menü › Ayarlar): ranges and defaults, frame caps, the screen resolutions offered (one per size, the highest refresh rate kept), brightness as exposure, slider stepping.
 - types: SettingsMath, Mode (struct) · ns UnderPressure.Menu.Logic
 - uses: Step
 - used by: CrewButton, GameSettings, InviteOverlay, LobbyPanel, MainMenuController, MenuWidgets, SettingsMathTests, SettingsRows, TutorialPresenter, VoiceChatSettings, VoiceInput · tools/tests: 1
 - docs: SYSTEM_MAP.md:365 2026-11-28 — Opening intro | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:26 2026-11-28 — Underwater view through the forward glass | CURRENT_STATE.md:658 2026-12-07: new submarine (SubmarineV2), first 3D pass — test scene only
-- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (77 l, ~1005 tok, rank 29.2)
+### MainMenuConfig — `Assets/Scripts/Menu/MainMenuConfig.cs` (77 l, ~1005 tok, rank 28.3)
 Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and filled by the setup menu (Under Pressure/Setup/Main Menu); the menu builds everything else in code.
 - types: MainMenuConfig (ScriptableObject), MenuColors · ns UnderPressure.Menu
 - used by: CrewButton, CrewPanel, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuAudio, MenuBackdrop, MenuWidgets, MicTestMeter, SettingsRows · tools/tests: 2
@@ -547,21 +659,21 @@ Look, fonts and sounds of the main menu (MAIN_GDD › Ana menü). Made and fille
 - worklog: WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-12-08
 
-### MainMenuController — `Assets/Scripts/Menu/MainMenuController.cs` (1407 l, ~16154 tok, rank 0.9)
+### MainMenuController — `Assets/Scripts/Menu/MainMenuController.cs` (1407 l, ~16154 tok, rank 0.8)
 The main menu (MAIN_GDD › Ana menü): the living key art, the title, OYNA / AYARLAR / EMEĞİ GEÇENLER / ÇIKIŞ, the settings tabs, the credits dossier and the confirm dialogs, all built in code on a 1920×1080 frame and animated with…
 - types: MainMenuController (MonoBehaviour), ScreenId (enum), ListExt · ns UnderPressure.Menu
-- uses: AudioLevels, CrewPanel, Cue, GameFlow, GameSettings, ILobbyHost, InGameSettings, LobbyPanel, MainItem, MainMenuConfig, MenuAudio, MenuBackdrop +18
+- uses: AudioLevels, CrewPanel, Cue, GameFlow, GameSettings, ILobbyHost, InGameSettings, LobbyPanel, MainItem, MainMenuConfig, MenuAudio, MenuBackdrop +19
 - used by: - · tools/tests: 1
 - placed: MainMenu x1 (MainMenu)
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:718 2026-12-08 — 4-player network and main-menu lobby
-- worklog: WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2036 2026-11-29 11:48 (UTC+3) — Turan (Claude Code) — branch v0.31-credits — Credits: full names, Serhat Can Bakır, | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-08
 
-### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (382 l, ~4290 tok, rank 2.1)
+### MenuAudio — `Assets/Scripts/Menu/MenuAudio.cs` (382 l, ~4290 tok, rank 1.9)
 Sounds of the main menu (MAIN_GDD › Ana menü; UX spec §9). UI sounds are made in code like the torpedo's (bakelite relay ticks, toggle clacks, a teletype bell, a rubber stamp, sonar pings) and play on the Effects channel;
 - types: MenuAudio (MonoBehaviour), Cue (enum) · ns UnderPressure.Menu
 - uses: AudioChannel, AudioLevels, MainMenuConfig, Page, Tab
-- used by: CrewPanel, DefeatDirector, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter, TorpedoPresenter +1
+- used by: CrewPanel, DefeatDirector, FireExtinguisherPresenter, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter +2
 - docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:633 2026-11-29 10:31 (UTC+3) — Main menu music
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1938 2026-11-29 10:31 (UTC+3) — Turan (Claude Code) — branch v0.28-merge — Main menu music | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-12-08
@@ -587,12 +699,13 @@ Layout and drawing helpers of the main menu (1920×1080 reference, origin top-le
 ### MicTestMeter — `Assets/Scripts/Menu/MicTestMeter.cs` (51 l, ~476 tok, rank 0.7)
 The settings' microphone test (MAIN_GDD › Ses iletişimi — yakın ses): a level bar for the player's own mic, with a mark at the open-mic threshold; the bar turns green above it.
 - types: MicTestMeter (MonoBehaviour) · ns UnderPressure.Menu
-- uses: MenuColors, MenuUI, VoiceChatSettings, VoiceInput
+- uses: MenuColors, MenuUI, Voice, VoiceChatSettings, VoiceInput
 - used by: SettingsRows
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### OperationProgress — `Assets/Scripts/Menu/OperationProgress.cs` (38 l, ~384 tok, rank 1.2)
+### OperationProgress — `Assets/Scripts/Menu/OperationProgress.cs` (38 l, ~384 tok, rank 1.1)
 This player's operation progress on this computer (PlayerPrefs): how many operations from the first are finished. The host's number decides what the lobby can pick;
 - types: OperationProgress · ns UnderPressure.Menu
 - uses: Key, OperationCatalog
@@ -601,15 +714,16 @@ This player's operation progress on this computer (PlayerPrefs): how many operat
 - worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-12-08
 
-### SettingsRows — `Assets/Scripts/Menu/SettingsRows.cs` (133 l, ~2239 tok, rank 1.0)
+### SettingsRows — `Assets/Scripts/Menu/SettingsRows.cs` (133 l, ~2239 tok, rank 0.9)
 The settings rows both settings pages draw: the main menu's AYARLAR and the in-game window (Esc). One list, so a setting added here shows up in both.
 - types: SettingsRows · ns UnderPressure.Menu
-- uses: AudioChannel, AudioLevels, GameSettings, MainMenuConfig, MenuColors, MenuUI, MicMode, MicTestMeter, Mode, Node, SettingRow, SettingsMath +5
+- uses: AudioChannel, AudioLevels, GameSettings, MainMenuConfig, MenuColors, MenuUI, MicMode, MicTestMeter, Mode, Node, SettingRow, SettingsMath +6
 - used by: InGameSettings, MainMenuController
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### OxygenPressure — `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (277 l, ~2722 tok, rank 3.8)
+### OxygenPressure — `Assets/Scripts/Oxygen/Logic/OxygenPressure.cs` (277 l, ~2722 tok, rank 3.6)
 What a Step call changed. One value per step (None when nothing notable happened).
 - types: OxygenStep (enum), OxygenRules, OxygenPressure · ns UnderPressure.Oxygen.Logic
 - uses: Step
@@ -618,16 +732,16 @@ What a Step call changed. One value per step (None when nothing notable happened
 - worklog: WORKLOG.md:785 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code
 - last commit: 2026-11-28
 
-### OxygenAudio — `Assets/Scripts/Oxygen/OxygenAudio.cs` (545 l, ~6571 tok, rank 1.1)
+### OxygenAudio — `Assets/Scripts/Oxygen/OxygenAudio.cs` (545 l, ~6571 tok, rank 0.9)
 Procedural sound of the oxygen station (MAIN_GDD › Oksijen basınç istasyonu), no audio files, like PowerAudio: loops: the siren (a slow wail from 75 %, a fast harsh wail from 90 %, cross-faded), the "psss" of each valve while vent…
 - types: OxygenAudio (MonoBehaviour), Cue (enum), Pending (struct) · ns UnderPressure.Oxygen
 - uses: Blast, CabinSoundConfig, OxygenConfig, PackClips, Source
-- used by: CrewPanel, DefeatDirector, GameMusic, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OutroDirector, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter +3
+- used by: CrewPanel, DefeatDirector, FireExtinguisherPresenter, GameMusic, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OutroDirector, OxygenPresenter, PowerFusePresenter +4
 - docs: SYSTEM_MAP.md:334 2026-11-28 — Oxygen pressure station (code) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:696 2026-11-29 — Defeat ending "Sessizlik"
 - worklog: WORKLOG.md:1488 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
 
-### OxygenConfig — `Assets/Scripts/Oxygen/OxygenConfig.cs` (82 l, ~1009 tok, rank 1.8)
+### OxygenConfig — `Assets/Scripts/Oxygen/OxygenConfig.cs` (82 l, ~1009 tok, rank 1.7)
 Every tunable value of the oxygen pressure station (MAIN_GDD › Oksijen basınç istasyonu). The pressure rules themselves (fill curve, vent duration) are fed into OxygenRules. Asset: Assets/Settings/Gameplay/OxygenConfig.asset.
 - types: OxygenConfig (ScriptableObject) · ns UnderPressure.Oxygen
 - uses: OxygenRules
@@ -636,7 +750,7 @@ Every tunable value of the oxygen pressure station (MAIN_GDD › Oksijen basın�
 - worklog: WORKLOG.md:785 2026-11-28 13:33 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Oxygen pressure station works (code | WORKLOG.md:803 2026-11-28 13:43 (UTC+3) — Turan (Claude Code) — branch v0.12-oxygen-station — Oxygen station set up in the sc | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
 
-### OxygenPresenter — `Assets/Scripts/Oxygen/OxygenPresenter.cs` (934 l, ~10871 tok, rank 1.2)
+### OxygenPresenter — `Assets/Scripts/Oxygen/OxygenPresenter.cs` (934 l, ~10871 tok, rank 1.1)
 Everything the players see and hear of the oxygen station (MAIN_GDD › Oksijen basınç istasyonu), on every peer, from the synced state of OxygenStation: gauge needle (sprung, trembling in the danger zone), the 20-segment bar (green…
 - types: OxygenPresenter (MonoBehaviour) · ns UnderPressure.Oxygen
 - uses: AimTriggerBox, Blast, Cue, OxygenAudio, OxygenConfig, OxygenEventKind, OxygenPumpControl, OxygenStation, Screen, StationInteractor, ViewKick
@@ -646,7 +760,7 @@ Everything the players see and hear of the oxygen station (MAIN_GDD › Oksijen 
 - worklog: WORKLOG.md:1468 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### OxygenPumpControl — `Assets/Scripts/Oxygen/OxygenPumpControl.cs` (47 l, ~403 tok, rank 0.8)
+### OxygenPumpControl — `Assets/Scripts/Oxygen/OxygenPumpControl.cs` (47 l, ~403 tok, rank 0.7)
 One pump handle of the oxygen station (MAIN_GDD › Oksijen basınç istasyonu): aimed at with the crosshair and held with the left button (IAimDragTarget: press = take hold, release = let go). Its trigger box sits on the pump pivot.
 - types: OxygenPumpControl (MonoBehaviour) · ns UnderPressure.Oxygen
 - uses: IAimDragTarget, OxygenPresenter, OxygenStation
@@ -667,7 +781,7 @@ The oxygen pressure station (MAIN_GDD › Oksijen basınç istasyonu): one share
 - worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular"
 - last commit: 2026-11-29
 
-### PeriscopeSeat — `Assets/Scripts/Periscope/Logic/PeriscopeSeat.cs` (97 l, ~965 tok, rank 14.4)
+### PeriscopeSeat — `Assets/Scripts/Periscope/Logic/PeriscopeSeat.cs` (97 l, ~965 tok, rank 13.4)
 Why a request to look through the periscope was turned down (or that it was accepted).
 - types: PeriscopeUseResult (enum), PeriscopeSeat · ns UnderPressure.Periscope.Logic
 - used by: PeriscopePresenter, PeriscopeSeatTests, PeriscopeStation
@@ -675,7 +789,7 @@ Why a request to look through the periscope was turned down (or that it was acce
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PeriscopeConfig — `Assets/Scripts/Periscope/PeriscopeConfig.cs` (61 l, ~932 tok, rank 9.6)
+### PeriscopeConfig — `Assets/Scripts/Periscope/PeriscopeConfig.cs` (61 l, ~932 tok, rank 8.9)
 Every tunable value of the periscope (MAIN_GDD › Periskop). Model part names and travel limits come from SYSTEM_MAP › Periscope hookup. Asset: Assets/Settings/Gameplay/PeriscopeConfig.asset.
 - types: PeriscopeConfig (ScriptableObject) · ns UnderPressure.Periscope
 - used by: PeriscopePresenter, PeriscopeStation · tools/tests: 1
@@ -683,7 +797,7 @@ Every tunable value of the periscope (MAIN_GDD › Periskop). Model part names a
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PeriscopeControl — `Assets/Scripts/Periscope/PeriscopeControl.cs` (36 l, ~346 tok, rank 0.8)
+### PeriscopeControl — `Assets/Scripts/Periscope/PeriscopeControl.cs` (36 l, ~346 tok, rank 0.7)
 The periscope body as a crosshair target (MAIN_GDD › Periskop): aimed at, the periscope slides down a little and asks for E; while the other player looks through it the label says DOLU.
 - types: PeriscopeControl (MonoBehaviour) · ns UnderPressure.Periscope
 - uses: IAimTarget, PeriscopePresenter
@@ -692,7 +806,7 @@ The periscope body as a crosshair target (MAIN_GDD › Periskop): aimed at, the 
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v
 - last commit: 2026-11-28
 
-### PeriscopePresenter — `Assets/Scripts/Periscope/PeriscopePresenter.cs` (472 l, ~5186 tok, rank 1.4)
+### PeriscopePresenter — `Assets/Scripts/Periscope/PeriscopePresenter.cs` (472 l, ~5186 tok, rank 1.3)
 Everything the players see and do at the periscope (MAIN_GDD › Periskop), on every peer: Lift: at rest above head height; aimed at by the local player it slides down 10 cm and asks for E;
 - types: PeriscopePresenter (MonoBehaviour) · ns UnderPressure.Periscope
 - uses: AimTriggerBox, InviteOverlay, PeriscopeConfig, PeriscopeControl, PeriscopeSeat, PeriscopeStation, PlayerAvatar, PlayerMotor, PlayerPeriscopePose, Screen, SteamBootstrap, SubmarineDrive
@@ -702,7 +816,7 @@ Everything the players see and do at the periscope (MAIN_GDD › Periskop), on e
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1183 2026-11-28 15:38 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope in a power cut: no special
 - last commit: 2026-11-28
 
-### PeriscopeStation — `Assets/Scripts/Periscope/PeriscopeStation.cs` (188 l, ~1798 tok, rank 1.1)
+### PeriscopeStation — `Assets/Scripts/Periscope/PeriscopeStation.cs` (188 l, ~1798 tok, rank 1.0)
 The periscope (MAIN_GDD › Periskop): one player at a time looks through it and turns it 360° with the mouse; the other player is refused while it is in use ("dolu", user decision 2026-11-28).
 - types: PeriscopeStation (NetworkBehaviour) · ns UnderPressure.Periscope
 - authority: server
@@ -714,7 +828,7 @@ The periscope (MAIN_GDD › Periskop): one player at a time looks through it and
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### FuseControl — `Assets/Scripts/Power/FuseControl.cs` (59 l, ~458 tok, rank 0.8)
+### FuseControl — `Assets/Scripts/Power/FuseControl.cs` (59 l, ~458 tok, rank 0.7)
 One clickable part of the fuse panel: the door, or one fuse (its trigger box sits on the fuse's fixed body, so the moving lever never moves the target). Added at runtime by PowerFusePresenter.
 - types: FuseControl (MonoBehaviour) · ns UnderPressure.Power
 - uses: FuseCode, IAimTarget, PowerFusePresenter
@@ -723,7 +837,7 @@ One clickable part of the fuse panel: the door, or one fuse (its trigger box sit
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### FuseCode — `Assets/Scripts/Power/Logic/FuseCode.cs` (92 l, ~860 tok, rank 29.5)
+### FuseCode — `Assets/Scripts/Power/Logic/FuseCode.cs` (92 l, ~860 tok, rank 27.7)
 Fuse letter, from the lamp colour: Green = Z, Blue = S, Orange = A, Purple = F. MAIN_GDD › Elektrik kesintisi.
 - types: FuseLetter (enum, byte), FuseCode (struct, IEquatable) · ns UnderPressure.Power.Logic
 - used by: CaptureHandbook, FuseCodeTests, FuseControl, FusePuzzle, FusePuzzleTests, PowerFusePresenter, PowerFuseStation, TutorialDirector
@@ -731,7 +845,7 @@ Fuse letter, from the lamp colour: Green = Z, Blue = S, Orange = A, Purple = F. 
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### FusePuzzle — `Assets/Scripts/Power/Logic/FusePuzzle.cs` (135 l, ~1255 tok, rank 1.8)
+### FusePuzzle — `Assets/Scripts/Power/Logic/FusePuzzle.cs` (135 l, ~1255 tok, rank 1.7)
 Nothing happened: power is on, the index is out of range, or that lever is already latched.
 - types: FlipResult (enum, byte), FusePuzzle · ns UnderPressure.Power.Logic
 - uses: FuseCode
@@ -740,7 +854,7 @@ Nothing happened: power is on, the index is out of range, or that lever is alrea
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### OutageSchedule — `Assets/Scripts/Power/Logic/OutageSchedule.cs` (49 l, ~525 tok, rank 12.1)
+### OutageSchedule — `Assets/Scripts/Power/Logic/OutageSchedule.cs` (49 l, ~525 tok, rank 11.2)
 When the next power outage is due: interval plus a uniform jitter, counted from the moment power returned. MAIN_GDD › Elektrik kesintisi.
 - types: OutageSchedule · ns UnderPressure.Power.Logic
 - used by: OutageScheduleTests, PowerFuseStation, WireCabinetStation
@@ -748,17 +862,17 @@ When the next power outage is due: interval plus a uniform jitter, counted from 
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### PowerAudio — `Assets/Scripts/Power/PowerAudio.cs` (323 l, ~3856 tok, rank 1.4)
+### PowerAudio — `Assets/Scripts/Power/PowerAudio.cs` (323 l, ~3856 tok, rank 1.1)
 Procedural sound of the ship's electricity and the fuse panel (MAIN_GDD › Sigorta kutusu).
 - types: PowerAudio (MonoBehaviour), Cue (enum) · ns UnderPressure.Power
 - uses: CabinSoundConfig, PackClips, PowerFuseConfig, ShipPower
-- used by: CrewPanel, DefeatDirector, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter, TorpedoPresenter +1 · tools/tests: 2
+- used by: CrewPanel, DefeatDirector, FireExtinguisherPresenter, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter +2 · tools/tests: 2
 - placed: SampleScene x1 (PowerFuseStation)
 - docs: SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:253 2026-11-28 — Helm wire fault (working cable puzzle) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:189 2026-11-28 — Power-cut event and working fuse panel; mandatory-event gap
 - worklog: WORKLOG.md:684 2026-11-28 10:34 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes (started on v0.10-oxygen- | WORKLOG.md:1488 2026-11-29 03:33 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack levelled and remixed, fuse door cre | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### PowerFuseConfig — `Assets/Scripts/Power/PowerFuseConfig.cs` (78 l, ~1032 tok, rank 18.9)
+### PowerFuseConfig — `Assets/Scripts/Power/PowerFuseConfig.cs` (78 l, ~1032 tok, rank 17.3)
 Every tunable value of the power-cut event and the fuse panel (MAIN_GDD › Sigorta kutusu, Zorunlu eventler). Asset: Assets/Settings/Gameplay/PowerFuseConfig.asset.
 - types: PowerFuseConfig (ScriptableObject) · ns UnderPressure.Power
 - used by: PowerAudio, PowerFusePresenter, PowerFuseStation, ShipPower · tools/tests: 1
@@ -766,7 +880,7 @@ Every tunable value of the power-cut event and the fuse panel (MAIN_GDD › Sigo
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel | WORKLOG.md:621 2026-11-28 09:50 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Outage dims the sea light and darke | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
 - last commit: 2026-11-29
 
-### PowerFusePresenter — `Assets/Scripts/Power/PowerFusePresenter.cs` (585 l, ~6217 tok, rank 1.1)
+### PowerFusePresenter — `Assets/Scripts/Power/PowerFusePresenter.cs` (585 l, ~6217 tok, rank 1.0)
 Everything the players see and hear of the fuse panel and the power cut (MAIN_GDD › Sigorta kutusu): the door swinging on a spring, levers snapping down and flung back up, the five lamps lighting one after another, the ship lights…
 - types: PowerFusePresenter (MonoBehaviour), LampPlan (struct) · ns UnderPressure.Power
 - uses: AimTriggerBox, Cue, FuseCode, FuseControl, FuseLetter, PowerAudio, PowerEventKind, PowerFuseConfig, PowerFuseStation, ShipPower, ViewKick
@@ -776,7 +890,7 @@ Everything the players see and hear of the fuse panel and the power cut (MAIN_GD
 - worklog: WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### PowerFuseStation — `Assets/Scripts/Power/PowerFuseStation.cs` (268 l, ~2827 tok, rank 2.7)
+### PowerFuseStation — `Assets/Scripts/Power/PowerFuseStation.cs` (268 l, ~2827 tok, rank 2.5)
 The power-cut event and the fuse panel (MAIN_GDD › Sigorta kutusu): about every four minutes the ship's power cuts; the panel's five lamps light in one colour at random positions;
 - types: PowerEventKind (enum, byte), PowerFuseStation (NetworkBehaviour) · ns UnderPressure.Power
 - authority: server
@@ -788,31 +902,32 @@ The power-cut event and the fuse panel (MAIN_GDD › Sigorta kutusu): about ever
 - worklog: WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
 - last commit: 2026-11-29
 
-### ShipPower — `Assets/Scripts/Power/ShipPower.cs` (401 l, ~4484 tok, rank 1.6)
+### ShipPower — `Assets/Scripts/Power/ShipPower.cs` (401 l, ~4484 tok, rank 1.5)
 The submarine's interior electric light (MAIN_GDD › Sigorta kutusu): one 0–1 power level drives the cabin lamps, the glowing fixture diffusers and the ambient light.
 - types: ShipPower (MonoBehaviour), Seq (enum), Key (struct) · ns UnderPressure.Power
 - authority: presentation
 - uses: PowerFuseConfig
-- used by: CabinAmbience, DefeatDirector, OperationProgress, OutroDirector, PowerAudio, PowerFusePresenter, RadioAudio, RadioSonarPresenter, StationControl, StationInteractor, TorpedoPresenter, TutorialPresenter +1 · tools/tests: 3
+- used by: CabinAmbience, DefeatDirector, OperationProgress, OutroDirector, PowerAudio, PowerFusePresenter, RadioAudio, RadioSonarPresenter, StationControl, StationInteractor, TorpedoPresenter, TutorialPresenter +1 · tools/tests: 4
 - placed: SampleScene x1 (PowerFuseStation)
 - docs: SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:228 2026-11-28 — Outage darkens the sea light and the scene texts | CURRENT_STATE.md:410 2026-11-28 — Cabin dressing and warning lamps (design only)
 - worklog: WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i
 - last commit: 2026-11-29
 
-### MorseCode — `Assets/Scripts/Radio/Logic/MorseCode.cs` (155 l, ~1388 tok, rank 25.9)
+### MorseCode — `Assets/Scripts/Radio/Logic/MorseCode.cs` (155 l, ~1388 tok, rank 23.5)
 Morse timing in units. MAIN_GDD › Radyo ve sonar: letters are clearly apart.
 - types: MorseTiming (struct), MorseMark (struct), MorseTimeline, MorseCode · ns UnderPressure.Radio.Logic
 - used by: MorseCodeTests, RadioAudio, RadioSonarConfig, RadioSonarPresenter, RadioSonarStation, WordRotation
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module
 - last commit: 2026-11-28
 
-### RadioDirection — `Assets/Scripts/Radio/Logic/RadioDirection.cs` (42 l, ~324 tok, rank 38.8)
+### RadioDirection — `Assets/Scripts/Radio/Logic/RadioDirection.cs` (42 l, ~324 tok, rank 35.8)
 The four radio direction buttons (K, D, G, B). MAIN_GDD › Radyo ve sonar.
 - types: RadioDirection (enum, byte), RadioDirectionText · ns UnderPressure.Radio.Logic
 - used by: CaptureHandbook, RadioModule, RadioModuleTests, RadioSonarPresenter, RadioSonarStation, RadioStationParts, RadioTarget, RadioTargetTests, StationControl, StationInteractor
+- worklog: WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
-### RadioModule — `Assets/Scripts/Radio/Logic/RadioModule.cs` (220 l, ~2068 tok, rank 3.0)
+### RadioModule — `Assets/Scripts/Radio/Logic/RadioModule.cs` (220 l, ~2068 tok, rank 2.8)
 States of the radio and sonar module. MAIN_GDD › Radyo ve sonar.
 - types: RadioModuleState (enum, byte), SubmitResult (enum, byte), RadioModuleSettings (struct), RadioModule · ns UnderPressure.Radio.Logic
 - uses: RadioDirection, RadioRanges, RadioTarget, Typed, WordRotation
@@ -821,7 +936,7 @@ States of the radio and sonar module. MAIN_GDD › Radyo ve sonar.
 - worklog: WORKLOG.md:445 2026-11-28 04:32 (UTC+3) — Turan (Claude Code, gameplay-programmer subagent) — branch v0.5-merge — EditMode te | WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### RadioTarget — `Assets/Scripts/Radio/Logic/RadioTarget.cs` (91 l, ~1029 tok, rank 3.0)
+### RadioTarget — `Assets/Scripts/Radio/Logic/RadioTarget.cs` (91 l, ~1029 tok, rank 2.8)
 Knob limits and how far a new target must be from the old one. Values come from RadioSonarConfig.
 - types: RadioRanges (struct), RadioTarget (struct, IEquatable) · ns UnderPressure.Radio.Logic
 - uses: RadioDirection, RadioDirectionText
@@ -830,7 +945,7 @@ Knob limits and how far a new target must be from the old one. Values come from 
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module
 - last commit: 2026-11-28
 
-### WordRotation — `Assets/Scripts/Radio/Logic/WordRotation.cs` (56 l, ~505 tok, rank 1.8)
+### WordRotation — `Assets/Scripts/Radio/Logic/WordRotation.cs` (56 l, ~505 tok, rank 1.7)
 The code words the American system sends. MAIN_GDD › Radyo ve sonar: the first word is always the first in the list (DAL; it was SOLARK before the words became three letters);
 - types: WordRotation · ns UnderPressure.Radio.Logic
 - uses: MorseCode
@@ -839,36 +954,36 @@ The code words the American system sends. MAIN_GDD › Radyo ve sonar: the first
 - worklog: WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th
 - last commit: 2026-11-29
 
-### RadioAudio — `Assets/Scripts/Radio/RadioAudio.cs` (347 l, ~3974 tok, rank 1.2)
+### RadioAudio — `Assets/Scripts/Radio/RadioAudio.cs` (347 l, ~3974 tok, rank 0.9)
 Procedural sound of the radio and sonar station (MAIN_GDD › Radyo ve sonar): the Morse tone, radio static and the clicks, beeps and buzzers of the controls. No audio files: everything is synthesised so it needs no assets.
 - types: RadioAudio (MonoBehaviour), Cue (enum) · ns UnderPressure.Radio
 - uses: Key, MorseTimeline, RadioModuleState, RadioSonarConfig
-- used by: CabinAmbience, CrewPanel, DefeatDirector, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter +2 · tools/tests: 1
+- used by: CabinAmbience, CrewPanel, DefeatDirector, FireExtinguisherPresenter, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter +3 · tools/tests: 1
 - placed: SampleScene x1 (RadioSonarStation)
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:684 2026-11-28 10:34 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.9-power-notes (started on v0.10-oxygen- | WORKLOG.md:1468 2026-11-29 03:07 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — PS1 sound pack: cabin ambience, hull str | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound
 - last commit: 2026-11-29
 
-### RadioSonarConfig — `Assets/Scripts/Radio/RadioSonarConfig.cs` (106 l, ~1421 tok, rank 1.3)
+### RadioSonarConfig — `Assets/Scripts/Radio/RadioSonarConfig.cs` (106 l, ~1421 tok, rank 1.2)
 Every tunable value of the radio and sonar module (MAIN_GDD › Radyo ve sonar). Nothing gameplay-related is hard-coded in the station, the presenter or the audio.
 - types: RadioSonarConfig (ScriptableObject) · ns UnderPressure.Radio
 - uses: MorseTiming, RadioModuleSettings, RadioRanges
 - used by: RadioAudio, RadioSonarPresenter, RadioSonarStation, StationInteractor · tools/tests: 1
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module
-- worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
+- worklog: WORKLOG.md:1525 2026-11-29 04:10 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Morse code words cut to th | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
-### RadioSonarPresenter — `Assets/Scripts/Radio/RadioSonarPresenter.cs` (917 l, ~10354 tok, rank 1.0)
+### RadioSonarPresenter — `Assets/Scripts/Radio/RadioSonarPresenter.cs` (917 l, ~10354 tok, rank 0.9)
 Everything the players see and hear of the radio and sonar module (MAIN_GDD › Radyo ve sonar): the three phosphor screens, the scrolling Morse strip, the knobs turning, the buttons and keys moving, the lock lamp, the sonar contact…
 - types: RadioSonarPresenter (MonoBehaviour), Screen · ns UnderPressure.Radio
 - uses: Cue, Key, MorseMark, MorseTimeline, RadioAudio, RadioDirection, RadioDirectionText, RadioModuleState, RadioSonarConfig, RadioSonarStation, RadioStationParts, RadioTarget +3
 - used by: CrewPanel, DangerMarkersHUD, GameSettings, InviteOverlay, MainMenuController, MenuBackdrop, OutroDirector, OxygenPresenter, PeriscopePresenter, TorpedoPresenter · tools/tests: 1
 - placed: SampleScene x1 (RadioSonarStation)
-- docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer)
-- worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:607 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power  | WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of
+- docs: SYSTEM_MAP.md:41 2026-11-28 — Radio and sonar station parts (for gameplay scripts) | SYSTEM_MAP.md:408 2026-11-28 — Torpedo joystick hookup (for the programmer) and wire cabinet glass cover | SYSTEM_MAP.md:439 2026-11-28 — Two-way radio hookup (for the programmer) | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
+- worklog: WORKLOG.md:1807 2026-11-29 06:11 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Finale: water on the lens instead of | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-28
 
-### RadioSonarStation — `Assets/Scripts/Radio/RadioSonarStation.cs` (477 l, ~4888 tok, rank 2.0)
+### RadioSonarStation — `Assets/Scripts/Radio/RadioSonarStation.cs` (477 l, ~4888 tok, rank 1.9)
 The radio and sonar module (MAIN_GDD › Radyo ve sonar): the sonar screen asks for a frequency and direction, the player tunes the two knobs, presses the direction, decodes the Morse word on the radio and types it on the sonar keyb…
 - types: RadioSonarStation (NetworkBehaviour) · ns UnderPressure.Radio
 - authority: server
@@ -880,7 +995,7 @@ The radio and sonar module (MAIN_GDD › Radyo ve sonar): the sonar screen asks 
 - worklog: WORKLOG.md:607 2026-11-28 09:42 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Radio and sonar die with the power  | WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-28
 
-### RadioStationParts — `Assets/Scripts/Radio/RadioStationParts.cs` (89 l, ~1047 tok, rank 0.9)
+### RadioStationParts — `Assets/Scripts/Radio/RadioStationParts.cs` (89 l, ~1047 tok, rank 0.8)
 Finds the radio and sonar parts of the submarine model by name (SYSTEM_MAP › Radio and sonar station parts). Everything sits under Station_Soviet_Listening in the submarine FBX.
 - types: RadioStationParts · ns UnderPressure.Radio
 - uses: RadioDirection
@@ -889,7 +1004,7 @@ Finds the radio and sonar parts of the submarine model by name (SYSTEM_MAP › R
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module
 - last commit: 2026-11-28
 
-### StationControl — `Assets/Scripts/Radio/StationControl.cs` (125 l, ~1180 tok, rank 1.1)
+### StationControl — `Assets/Scripts/Radio/StationControl.cs` (125 l, ~1180 tok, rank 1.0)
 One clickable part of the radio and sonar station (a knob, a direction button or a key). Added at runtime by RadioSonarPresenter; builds its own trigger box from the part's meshes so the FBX and the prefab get no colliders.
 - types: StationControlKind (enum, byte), StationControl (MonoBehaviour) · ns UnderPressure.Radio
 - uses: AimTriggerBox, Key, RadioDirection, RadioSonarStation
@@ -898,26 +1013,27 @@ One clickable part of the radio and sonar station (a knob, a direction button or
 - worklog: WORKLOG.md:453 2026-11-28 05:38 (UTC+3) — Turan (Claude Code) — branch v0.5-merge — Radio, Morse and sonar code module | WORKLOG.md:539 2026-11-28 07:10 (UTC+3) — Turan (Claude Code) — branch v0.7-radio-morse — Power-cut event, working fuse panel
 - last commit: 2026-11-28
 
-### StationInteractor — `Assets/Scripts/Radio/StationInteractor.cs` (354 l, ~3461 tok, rank 0.9)
+### StationInteractor — `Assets/Scripts/Radio/StationInteractor.cs` (358 l, ~3527 tok, rank 0.9)
 Local player's hands on the radio and sonar station (MAIN_GDD › Radyo ve sonar): a centre crosshair aims at a StationControl; the wheel or a left-drag turns a knob and a click presses a button or a key of the sonar keyboard.
 - types: StationInteractor (MonoBehaviour) · ns UnderPressure.Radio
-- uses: CrosshairHUD, IAimDragTarget, IAimTarget, InviteOverlay, Key, PlayerAvatar, PlayerMotor, RadioDirectionText, RadioSonarConfig, RadioSonarStation, StationControl, StationControlKind +1
+- uses: CrosshairHUD, IAimDragTarget, IAimTarget, IHandsFullTarget, InviteOverlay, Key, PlayerAvatar, PlayerMotor, RadioDirectionText, RadioSonarConfig, RadioSonarStation, StationControl +2
 - used by: OxygenPresenter, TorpedoPresenter, WireCabinetPresenter · tools/tests: 1
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | SYSTEM_MAP.md:567 2026-11-29 — v0.21-merge notes | SYSTEM_MAP.md:591 2026-11-29 — Crew handbook (code) | CURRENT_STATE.md:280 2026-11-28 — Merge v0.8-helm-drive + v0.12-oxygen-station (branch v0.13-merge) | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
-- worklog: WORKLOG.md:1435 2026-11-29 03:13 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.21-merge — Handbook opens, pages fold o | WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
+- worklog: WORKLOG.md:1459 2026-11-29 04:00 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge mby-merge_birleştirm | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (183 l, ~1662 tok, rank 50.8)
+### AudioLevels — `Assets/Scripts/Settings/AudioLevels.cs` (183 l, ~1662 tok, rank 10.5)
 The three volume channels the cabin's small handwheels turn (MAIN_GDD: Ayarlar — ses çarkları).
 - types: AudioChannel (enum), AudioLevels, AudioRouter (MonoBehaviour) · ns UnderPressure.Settings
 - authority: local
-- used by: CabinHandwheel, CaptureHandbook, DefeatAudio, DefeatDirector, EndingRun, ExitHandwheel, GameFlow, GameMusic, GameSettings, IntroAudio, IntroDirector, MainMenuController +7 · tools/tests: 1
+- uses: Voice
+- used by: CabinHandwheel, CaptureHandbook, DefeatAudio, DefeatDirector, EndingRun, ExitHandwheel, FireExtinguisherAudio, GameFlow, GameMusic, GameSettings, IntroAudio, IntroDirector +8 · tools/tests: 1
 - docs: SYSTEM_MAP.md:515 2026-11-29 — Cabin settings (exit and volume wheels) | SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
-- last commit: 2026-11-29
+- worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### CabinHandwheel — `Assets/Scripts/Settings/CabinHandwheel.cs` (152 l, ~1536 tok, rank 1.1)
+### CabinHandwheel — `Assets/Scripts/Settings/CabinHandwheel.cs` (152 l, ~1536 tok, rank 1.0)
 Shared part of the cabin's steel handwheels (the aft hatch's wheel and the three small volume wheels;
 - types: CabinHandwheel (MonoBehaviour) · ns UnderPressure.Settings
 - authority: local
@@ -927,7 +1043,7 @@ Shared part of the cabin's steel handwheels (the aft hatch's wheel and the three
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe
 - last commit: 2026-11-29
 
-### ExitHandwheel — `Assets/Scripts/Settings/ExitHandwheel.cs` (99 l, ~919 tok, rank 1.0)
+### ExitHandwheel — `Assets/Scripts/Settings/ExitHandwheel.cs` (99 l, ~919 tok, rank 0.9)
 The aft hatch's handwheel is the way out of the game (MAIN_GDD: Ayarlar — çıkış çarkı;
 - types: ExitHandwheel (CabinHandwheel) · ns UnderPressure.Settings
 - uses: AudioLevels, CabinHandwheel, CrosshairHUD, GameFlow, IAimDragTarget, ReturnReason
@@ -937,7 +1053,7 @@ The aft hatch's handwheel is the way out of the game (MAIN_GDD: Ayarlar — çı
 - worklog: WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1367 2026-11-29 01:44 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Merge v0.19 + v0.20; wheels around t | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### VolumeHandwheel — `Assets/Scripts/Settings/VolumeHandwheel.cs` (97 l, ~903 tok, rank 1.0)
+### VolumeHandwheel — `Assets/Scripts/Settings/VolumeHandwheel.cs` (97 l, ~903 tok, rank 0.9)
 A small steel handwheel by the aft hatch that sets one volume (MAIN_GDD: Ayarlar — ses çarkları): effects, music or speech. Used like the helm wheel: hold the left mouse button on it and turn it with the view;
 - types: VolumeHandwheel (CabinHandwheel) · ns UnderPressure.Settings
 - authority: local
@@ -967,7 +1083,7 @@ The minimap of the canyon network (MAIN_GDD: Kanyon ağı — minimap): a top-do
 - worklog: WORKLOG.md:418 2026-11-28 10:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.8-helm-drive — Canyon maze with station and hid | WORKLOG.md:1110 2026-11-28 20:05 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Helm sonar map screen (visua | WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0.
 - last commit: 2026-11-28
 
-### DetectionAlert — `Assets/Scripts/Submarine/DetectionAlert.cs` (113 l, ~1236 tok, rank 0.8)
+### DetectionAlert — `Assets/Scripts/Submarine/DetectionAlert.cs` (113 l, ~1236 tok, rank 0.7)
 Detection height (MAIN_GDD: Sürüş › Tespit yüksekliği, user decision 2026-11-28): above detectionDepth the boat can be heard from the surface, and staying there is punished harder and harder to force the crew back down: stage 1 (a…
 - types: DetectionAlert (NetworkBehaviour) · ns UnderPressure.SubmarineSystems
 - authority: server
@@ -979,7 +1095,7 @@ Detection height (MAIN_GDD: Sürüş › Tespit yüksekliği, user decision 2026
 - worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
 
-### HelmAutopilot — `Assets/Scripts/Submarine/HelmAutopilot.cs` (128 l, ~1511 tok, rank 0.9)
+### HelmAutopilot — `Assets/Scripts/Submarine/HelmAutopilot.cs` (128 l, ~1511 tok, rank 0.8)
 Steering help while a mandatory event runs (MAIN_GDD: Sürüş — event sırasında otopilot;
 - types: HelmAutopilot · ns UnderPressure.SubmarineSystems
 - uses: CanyonMapData, SubmarineDriveSettings
@@ -988,17 +1104,17 @@ Steering help while a mandatory event runs (MAIN_GDD: Sürüş — event sıras�
 - worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel;
 - last commit: 2026-11-29
 
-### HelmGauges — `Assets/Scripts/Submarine/HelmGauges.cs` (192 l, ~2327 tok, rank 2.0)
+### HelmGauges — `Assets/Scripts/Submarine/HelmGauges.cs` (192 l, ~2327 tok, rank 2.1)
 The helm console's dials come alive (MAIN_GDD: Sürüş): each needle follows the value it shows (KURS = heading, METR = depth, RUL = wheel angle, the far-left dial = speed) with a slight, constant tremble, and lags and settles like…
 - types: HelmGauges (MonoBehaviour), Source (enum), Gauge · ns UnderPressure.SubmarineSystems
 - uses: SeaLifeUtil, SubmarineDrive
-- used by: DefeatAudio, GameMusic, OutroAudio, OxygenAudio, TorpedoSound, TutorialRadio · tools/tests: 1
+- used by: DefeatAudio, FireExtinguisherAudio, GameMusic, OutroAudio, OxygenAudio, TorpedoSound, TutorialRadio · tools/tests: 1
 - placed: SampleScene x1 (SubmarineDrive)
 - docs: SYSTEM_MAP.md:7 2026-11-27 — Submarine art assembly | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:7 2026-11-27 — Modular submarine | CURRENT_STATE.md:541 2026-11-29 03:13 — Crew handbook opens and turns pages (branch v0.21-merge, uncommitted)
-- worklog: WORKLOG.md:1902 2026-11-29 10:13 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: last lesson points at the  | WORKLOG.md:1916 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victo | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
+- worklog: WORKLOG.md:1916 2026-11-29 10:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Ending radio lines: WIN_00–01 (victo | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-28
 
-### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (161 l, ~1702 tok, rank 0.9)
+### HelmLever — `Assets/Scripts/Submarine/HelmLever.cs` (161 l, ~1702 tok, rank 0.8)
 A helm lever on the console right of the wheel (MAIN_GDD: Sürüş): SKOR is the notched speed lever (Stop / Slow / Half / Full), DIFF the nose lever (forward = nose down, back = nose up).
 - types: HelmLever (MonoBehaviour) · ns UnderPressure.SubmarineSystems
 - uses: HelmControlId, IHelmControl, SeaLifeUtil, SubmarineDrive, SubmarineDriveSettings
@@ -1014,10 +1130,10 @@ The small green LCD windows on the helm levers (MAIN_GDD: Sürüş › Kollar): 
 - uses: HelmControlId, PowerFuseStation, SubmarineDrive
 - placed: SampleScene x1
 - docs: SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:507 2026-11-29 — Surfacing, detection height, retro levers, solid walls, glow vines (branch v0
-- worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
+- worklog: WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
-### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (296 l, ~3793 tok, rank 1.0)
+### HelmWheel — `Assets/Scripts/Submarine/HelmWheel.cs` (296 l, ~3793 tok, rank 0.9)
 Turns the helm wheel model by VisualWheel and answers where a view ray meets the wheel (MAIN_GDD: Sürüş — the wheel is grabbed anywhere with the left mouse button and dragged; no seat, no hands are drawn).
 - types: HelmWheel (MonoBehaviour), Part (struct) · ns UnderPressure.SubmarineSystems
 - authority: presentation
@@ -1038,7 +1154,7 @@ What every player in the cabin feels when the hull hits rock (MAIN_GDD: Sürüş
 - worklog: WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### IHelmControl — `Assets/Scripts/Submarine/IHelmControl.cs` (39 l, ~433 tok, rank 3.2)
+### IHelmControl — `Assets/Scripts/Submarine/IHelmControl.cs` (39 l, ~433 tok, rank 3.1)
 The helm's grabbable controls (MAIN_GDD: Sürüş). The id is what travels in the drive's commands.
 - types: HelmControlId (enum, byte), IHelmControl (interface) · ns UnderPressure.SubmarineSystems
 - uses: SubmarineDriveSettings
@@ -1052,8 +1168,8 @@ The four small compass lamps on the helm sonar screen's frame (MAIN_GDD: Sonar m
 - types: SonarCompass (MonoBehaviour), Lamp (enum) · ns UnderPressure.SubmarineSystems
 - uses: PowerFuseStation, SubmarineDrive
 - placed: SampleScene x1
-- docs: SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:498 2026-11-28 — New ocean map, compass lamps, sea floor life (branch v0.19-ocean-map, uncommi
-- worklog: WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l
+- docs: SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:498 2026-11-28 — New ocean map, compass lamps, sea floor life (branch v0.19-ocean-map, uncommi | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
+- worklog: WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
 ### SonarMapScreen — `Assets/Scripts/Submarine/SonarMapScreen.cs` (508 l, ~6445 tok, rank 0.7)
@@ -1065,15 +1181,15 @@ The helm's sonar map screen (MAIN_GDD: Sonar minimap ekranı): a 3D, phosphor-gr
 - worklog: WORKLOG.md:1134 2026-11-28 20:36 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.13-merge — Sonar map drawn by the ping, | WORKLOG.md:1150 2026-11-28 20:47 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.17-sonar-map-decor onto v0. | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l
 - last commit: 2026-11-29
 
-### SubmarineCollision — `Assets/Scripts/Submarine/SubmarineCollision.cs` (332 l, ~4054 tok, rank 7.1)
+### SubmarineCollision — `Assets/Scripts/Submarine/SubmarineCollision.cs` (332 l, ~4054 tok, rank 6.7)
 Keeps the submarine's hull out of the rocks and the sea floor, and inside the canyon (MAIN_GDD: Sürüş — kayalar denizaltıyı durdurur, kanyonun dışına çıkılamaz).
 - types: SubmarineCollision, Result (struct) · ns UnderPressure.SubmarineSystems
 - used by: SubmarineDrive
 - docs: SYSTEM_MAP.md:114 2026-11-28 — Hull collision and impact feel | SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | CURRENT_STATE.md:133 2026-11-28 — Nose travel, hull collision, impact sound and shake | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil
-- worklog: WORKLOG.md:1160 2026-11-28 20:49 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Pull v0.15-periscope; push the final | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-28
 
-### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (767 l, ~9827 tok, rank 4.0)
+### SubmarineDrive — `Assets/Scripts/Submarine/SubmarineDrive.cs` (767 l, ~9827 tok, rank 3.8)
 The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the speed, the wheel turns the heading, the nose lever tilts the bow up or down so the submarine climbs or dives (between depth limits).
 - types: SubmarineDrive (NetworkBehaviour) · ns UnderPressure.SubmarineSystems
 - authority: presentation, server
@@ -1085,15 +1201,15 @@ The submarine's movement (MAIN_GDD: Sürüş): the notched speed lever sets the 
 - worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:1800 2026-11-29 05:25 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — F4 dev key: jump to the exit
 - last commit: 2026-11-29
 
-### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (185 l, ~2494 tok, rank 30.3)
+### SubmarineDriveSettings — `Assets/Scripts/Submarine/SubmarineDriveSettings.cs` (185 l, ~2494 tok, rank 28.6)
 Tuning for the submarine drive and the helm controls (MAIN_GDD: Sürüş — the wheel steers left/right, the notched speed lever sets the speed, the nose lever tilts the bow up/down to change depth;
 - types: SubmarineDriveSettings (ScriptableObject) · ns UnderPressure.SubmarineSystems
 - used by: DetectionAlert, HelmAutopilot, HelmLever, HelmWheel, IHelmControl, PlayerInteractor, SubmarineDrive
 - docs: SYSTEM_MAP.md:72 2026-11-28 — Helm drive and crosshair | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon | CURRENT_STATE.md:498 2026-11-28 — New ocean map, compass lamps, sea floor life (branch v0.19-ocean-map, uncommi
-- worklog: WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice  | WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel; | WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp
+- worklog: WORKLOG.md:1407 2026-11-29 03:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Autopilot turns the wheel; | WORKLOG.md:1500 2026-11-29 03:45 (UTC+3) — Turan (Claude Code) — branch v0.21-merge — Pack sounds on rock hits, grinding, torp | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
 
-### WindowCulling — `Assets/Scripts/Submarine/WindowCulling.cs` (187 l, ~2066 tok, rank 1.3)
+### WindowCulling — `Assets/Scripts/Submarine/WindowCulling.cs` (187 l, ~2066 tok, rank 1.2)
 Window (portal) culling for the cabin view: from inside the cabin the outside world can only be seen through the bow glass, so outside objects that no line from the eye through the glass can reach are not drawn (user, 2026-11-29:…
 - types: WindowCulling (MonoBehaviour) · ns UnderPressure.SubmarineSystems
 - authority: local
@@ -1104,7 +1220,7 @@ Window (portal) culling for the cabin view: from inside the cabin the outside wo
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for | WORKLOG.md:2028 2026-11-29 11:29 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Merge v0.30-window-culling into v0.
 - last commit: 2026-11-29
 
-### TorpedoBattle — `Assets/Scripts/Torpedo/Logic/TorpedoBattle.cs` (508 l, ~5492 tok, rank 29.2)
+### TorpedoBattle — `Assets/Scripts/Torpedo/Logic/TorpedoBattle.cs` (508 l, ~5492 tok, rank 28.4)
 A 2D point or direction on the sea plane (x = east, y = north, i.e. world x / world z), metres.
 - types: Vec2 (struct), ContactKind (enum, byte), Contact, BattleEventKind (enum, byte), BattleEvent (struct), TorpedoSettings, TorpedoBattle, PendingSpawn (struct), +1 more · ns UnderPressure.Torpedo.Logic
 - used by: CaptureHandbook, DangerMarkersHUD, RopeSimTests, SonarScopePresenter, TorpedoBattleTests, TorpedoConfig, TorpedoPresenter, TorpedoStation
@@ -1112,11 +1228,11 @@ A 2D point or direction on the sea plane (x = east, y = north, i.e. world x / wo
 - worklog: WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1540 2026-11-29 05:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Tutorial: torpedo, h | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han
 - last commit: 2026-11-29
 
-### SonarScopePresenter — `Assets/Scripts/Torpedo/SonarScopePresenter.cs` (364 l, ~4602 tok, rank 0.9)
+### SonarScopePresenter — `Assets/Scripts/Torpedo/SonarScopePresenter.cs` (364 l, ~4602 tok, rank 1.1)
 Draws the counter-torpedo battle on the American sonar's contact CRT (MAIN_GDD › Karşı torpido), on every peer: a bow-up 360° scope whose sweep makes the American submarines and torpedoes glow, the large crosshair the helm's joyst…
 - types: SonarScopePresenter (MonoBehaviour), Blast (struct) · ns UnderPressure.Torpedo
 - uses: ContactKind, Cue, TorpedoConfig, TorpedoContactNet, TorpedoFx, TorpedoSettings, TorpedoSound, TorpedoStation
-- used by: OxygenAudio, OxygenPresenter, TorpedoPresenter · tools/tests: 1
+- used by: FireExtinguisherAudio, FireExtinguisherFx, FireExtinguisherPresenter, OxygenAudio, OxygenPresenter, TorpedoPresenter · tools/tests: 1
 - placed: SampleScene x1 (TorpedoStation)
 - docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick)
 - worklog: WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only 
@@ -1141,7 +1257,7 @@ The red fire button to the right of the TORPEDA joystick (MAIN_GDD › Karşı t
 - worklog: WORKLOG.md:1294 2026-11-28 22:54 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: torpedoes only  | WORKLOG.md:1307 2026-11-28 23:33 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Bigger fire button, slower Ameri | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
-### TorpedoJoystick — `Assets/Scripts/Torpedo/TorpedoJoystick.cs` (113 l, ~1139 tok, rank 1.0)
+### TorpedoJoystick — `Assets/Scripts/Torpedo/TorpedoJoystick.cs` (113 l, ~1139 tok, rank 0.9)
 The TORPEDA joystick on the helm console (MAIN_GDD › Karşı torpido), drawn on every peer: the stick tilts with the holder's hand (the local holder sees their own tilt at once, the others the synced tilt), springs back to the centr…
 - types: TorpedoJoystick (MonoBehaviour) · ns UnderPressure.Torpedo
 - uses: AimTriggerBox, TorpedoConfig, TorpedoFx, TorpedoJoystickControl, TorpedoStation
@@ -1151,7 +1267,7 @@ The TORPEDA joystick on the helm console (MAIN_GDD › Karşı torpido), drawn o
 - worklog: WORKLOG.md:1274 2026-11-28 22:14 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Counter-torpedo: sonar crosshair | WORKLOG.md:1395 2026-11-29 02:39 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Hidden event autopilot; intro voice 
 - last commit: 2026-11-29
 
-### TorpedoJoystickControl — `Assets/Scripts/Torpedo/TorpedoJoystickControl.cs` (162 l, ~1585 tok, rank 0.9)
+### TorpedoJoystickControl — `Assets/Scripts/Torpedo/TorpedoJoystickControl.cs` (162 l, ~1585 tok, rank 0.8)
 The joystick's aim target for the local player's crosshair (StationInteractor): hold the left mouse button on the grip to take the stick.
 - types: TorpedoJoystickControl (MonoBehaviour) · ns UnderPressure.Torpedo
 - uses: IAimDragTarget, TorpedoConfig, TorpedoJoystick, TorpedoStation, ViewKick
@@ -1170,11 +1286,11 @@ Everything the counter-torpedo battle shows and plays outside the sonar scope (M
 - worklog: WORKLOG.md:1516 2026-11-29 04:09 (UTC+3) — SefaSelim (Claude Code) — branch v0.22-autopilot-wheel — Merge v0.23-ps1-sound | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex
 - last commit: 2026-11-29
 
-### TorpedoSound — `Assets/Scripts/Torpedo/TorpedoSound.cs` (367 l, ~4214 tok, rank 1.1)
+### TorpedoSound — `Assets/Scripts/Torpedo/TorpedoSound.cs` (367 l, ~4214 tok, rank 0.9)
 Procedural sounds of the counter-torpedo battle (MAIN_GDD › Karşı torpido), no audio files, like OxygenAudio: the launch (a deep tube thump, compressed air, the tube door), the dry click of an empty tube, the button's click, the s…
 - types: TorpedoSound (MonoBehaviour), Cue (enum) · ns UnderPressure.Torpedo
 - uses: Source
-- used by: CrewPanel, DefeatDirector, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter, TorpedoPresenter +1
+- used by: CrewPanel, DefeatDirector, FireExtinguisherPresenter, InGameSettings, LobbyOperationFolder, LobbyPanel, MainMenuController, MenuWidgets, OxygenPresenter, PowerFusePresenter, RadioSonarPresenter, SonarScopePresenter +2
 - docs: SYSTEM_MAP.md:527 2026-11-28 — Counter-torpedo (sonar scope + helm joystick) | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
 - worklog: WORKLOG.md:1315 2026-11-28 23:47 (UTC+3) — Turan (Claude Code) — branch v0.19-sonar-torpedo — Our torpedo runs visibly from th | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
@@ -1191,15 +1307,15 @@ What a peer should show or play for one moment of the battle (sent with RpcFx).
 - worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular"
 - last commit: 2026-11-29
 
-### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (202 l, ~2535 tok, rank 111.4)
+### TutorialConfig — `Assets/Scripts/Tutorial/TutorialConfig.cs` (202 l, ~2535 tok, rank 103.2)
 Tuning and lines for the start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi): the radio voice teaches each puzzle once, in order, in a darkened cabin with a spotlight on the puzzle;
 - types: TutorialConfig (ScriptableObject), Puzzle (enum), Spot, Line, Step, DarkLight · ns UnderPressure.Tutorial
-- used by: CaptureSteering, CharacterShadowLight, CrewButton, CrewPanel, DangerMarkersHUD, DefeatStage, DefeatTrackScreen, DetectionAlert, FishCruisers, FishSchool, IntroDirector, IntroScreens +16 · tools/tests: 5
+- used by: CaptureSteering, CharacterShadowLight, CrewButton, CrewPanel, DangerMarkersHUD, DefeatStage, DefeatTrackScreen, DetectionAlert, FireExtinguisherAudio, FireExtinguisherFx, FireExtinguisherPresenter, FishCruisers +20 · tools/tests: 6
 - docs: SYSTEM_MAP.md:124 2026-11-28 — Canyon lane and route | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:140 2026-11-28 — Canyon bounds, hull never inside rock, recoil | CURRENT_STATE.md:356 2026-11-28: Tutorial opening without a spotlight; fuse panel lamps dark too
 - worklog: WORKLOG.md:1956 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-11-29
 
-### TutorialDirector — `Assets/Scripts/Tutorial/TutorialDirector.cs` (391 l, ~4398 tok, rank 1.3)
+### TutorialDirector — `Assets/Scripts/Tutorial/TutorialDirector.cs` (391 l, ~4398 tok, rank 1.2)
 The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side.
 - types: TutorialDirector (NetworkBehaviour), Phase (enum) · ns UnderPressure.Tutorial
 - net: Cmd CmdSkip · Rpc RpcSay, RpcEnd · SyncVar active, crewAboard, finished, hint, step · [Server]x1
@@ -1207,10 +1323,10 @@ The start-of-game tutorial (MAIN_GDD › Başlangıç eğitimi), server side.
 - used by: CaptureHandbook, CrewButton, DangerMarkersHUD, TutorialPresenter · tools/tests: 1
 - placed: SampleScene x1 (Tutorial)
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:498 2026-11-28 23:14 — Crosshair label, tutorial outlines and skip | SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial) | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
-- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (459 l, ~5149 tok, rank 0.9)
+### TutorialPresenter — `Assets/Scripts/Tutorial/TutorialPresenter.cs` (459 l, ~5149 tok, rank 0.8)
 What every player sees and hears of the tutorial (MAIN_GDD › Başlangıç eğitimi): the cabin lights go down (the power-cut look of ShipPower, dark but not black) while it runs, a warm spotlight from the ceiling falls on the puzzle b…
 - types: TutorialPresenter (MonoBehaviour) · ns UnderPressure.Tutorial
 - uses: DarkLight, GameSettings, InviteOverlay, Line, Mode, PowerFuseStation, Puzzle, ShipPower, Spot, Step, TutorialConfig, TutorialDirector +2
@@ -1223,14 +1339,14 @@ What every player sees and hears of the tutorial (MAIN_GDD › Başlangıç eği
 ### TutorialRadio — `Assets/Scripts/Tutorial/TutorialRadio.cs` (247 l, ~2622 tok, rank 0.9)
 The R-48 radio the tutorial voice speaks from (MAIN_GDD › Eğitim telsizi).
 - types: TutorialRadio (MonoBehaviour) · ns UnderPressure.Tutorial
-- uses: AudioChannel, AudioLevels, Source
+- uses: AudioChannel, AudioLevels, Source, Voice
 - used by: CaptureHandbook, TutorialPresenter · tools/tests: 1
 - placed: SampleScene x1
 - docs: SYSTEM_MAP.md:381 2026-11-28 — Tutorial | SYSTEM_MAP.md:669 2026-11-29 — Talking radio and handbook page authoring | CURRENT_STATE.md:320 2026-11-28 — Start-of-game tutorial (branch v0.15-tutorial)
 - worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial | WORKLOG.md:1260 2026-11-29 00:12 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Exit handwheel, three volume handwhe | WORKLOG.md:1687 2026-11-29 06:37 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.22-autopilot-wheel — Talking R-48 radio
 - last commit: 2026-11-29
 
-### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (429 l, ~4749 tok, rank 1.1)
+### CrosshairHUD — `Assets/Scripts/UI/CrosshairHUD.cs` (429 l, ~4749 tok, rank 1.0)
 Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip-marker crosshair in the centre that turns yellow while it is on something that can be used, faded yellow when someone else holds it;
 - types: CrosshairHUD (MonoBehaviour) · ns UnderPressure.UI
 - uses: DangerMarkersHUD
@@ -1239,78 +1355,89 @@ Local player's screen overlay (MAIN_GDD: no first-person limbs; a large felt-tip
 - worklog: WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American | WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
 
-### DangerMarkersHUD — `Assets/Scripts/UI/DangerMarkersHUD.cs` (294 l, ~3856 tok, rank 1.7)
+### DangerMarkersHUD — `Assets/Scripts/UI/DangerMarkersHUD.cs` (294 l, ~3856 tok, rank 1.5)
 Small "!" markers on the local player's screen over the part that needs the crew right now (MAIN_GDD › Arayüz › Tehlike işaretleri, user 2026-11-29): the torpedo controls during a torpedo attack (yellow while the American torpedoe…
 - types: DangerMarkersHUD (MonoBehaviour), Want (struct), Marker · ns UnderPressure.UI
 - uses: ContactKind, GameSettings, OxygenStation, PowerFuseStation, RadioModuleState, RadioSonarStation, Screen, Spot, Step, TorpedoContactNet, TorpedoStation, TutorialConfig +2
 - used by: CrosshairHUD
-- docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack)
-- worklog: WORKLOG.md:1599 2026-11-29 08:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Danger marker: dotted LED exclam | WORKLOG.md:1861 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Danger marker more transparent | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
+- docs: SYSTEM_MAP.md:605 2026-11-29 — Recorded cabin sound (PS1 pack) | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
+- worklog: WORKLOG.md:1861 2026-11-29 09:38 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Danger marker more transparent | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-11-29
 
-### VoiceChatConfig — `Assets/Scripts/Voice/VoiceChatConfig.cs` (90 l, ~1111 tok, rank 8.1)
+### VoiceChatConfig — `Assets/Scripts/Voice/VoiceChatConfig.cs` (90 l, ~1111 tok, rank 1.1)
 Tuning for the proximity voice chat (MAIN_GDD › Ses iletişimi — yakın ses). Lives at Resources/Audio/UP_VoiceChat.asset; when the asset is missing the defaults below are used.
 - types: VoiceChatConfig (ScriptableObject) · ns UnderPressure.Voice
+- uses: Voice
 - used by: VoiceChatRuntime, VoiceInput, VoicePlayback, VoiceRelay
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
 ### VoiceChatRuntime — `Assets/Scripts/Voice/VoiceChatRuntime.cs` (307 l, ~3203 tok, rank 0.8)
 Voice chat for as long as this computer is connected to a room (MAIN_GDD › Ses iletişimi — yakın ses): made by the network manager when the client starts, gone when it stops.
 - types: VoiceChatRuntime (MonoBehaviour) · ns UnderPressure.Voice
-- uses: Key, Line, LobbyMember, UPNetworkManager, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId, VoiceDownMessage, VoiceInput, VoicePlayback, VoiceRelay +1
+- uses: Key, Line, LobbyMember, UPNetworkManager, Voice, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId, VoiceDownMessage, VoiceInput, VoicePlayback +2
 - used by: LobbyPanel, UPNetworkManager
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoiceChatSettings — `Assets/Scripts/Voice/VoiceChatSettings.cs` (84 l, ~945 tok, rank 1.4)
+### VoiceChatSettings — `Assets/Scripts/Voice/VoiceChatSettings.cs` (84 l, ~945 tok, rank 1.8)
 How the microphone opens (MAIN_GDD › Ses iletişimi — yakın ses).
 - types: MicMode (enum), VoiceChatSettings · ns UnderPressure.Voice
-- uses: Mode
-- used by: LobbyPanel, MicTestMeter, SettingsRows, VoiceChatRuntime, VoiceInput, VoicePlayback
+- uses: Mode, Voice
+- used by: GameSettings, LobbyPanel, MicTestMeter, SettingsRows, VoiceChatRuntime, VoiceInput, VoicePlayback
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoiceCodec — `Assets/Scripts/Voice/VoiceCodec.cs` (158 l, ~1770 tok, rank 10.3)
+### VoiceCodec — `Assets/Scripts/Voice/VoiceCodec.cs` (158 l, ~1770 tok, rank 1.4)
 Which codec a voice chunk was made with.
 - types: VoiceCodecId (enum, byte), VoiceCodec · ns UnderPressure.Voice
+- uses: Voice
 - used by: VoiceChatRuntime, VoiceInput, VoicePlayback, VoiceRelay
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoiceInput — `Assets/Scripts/Voice/VoiceInput.cs` (388 l, ~4049 tok, rank 1.1)
+### VoiceInput — `Assets/Scripts/Voice/VoiceInput.cs` (388 l, ~4049 tok, rank 1.0)
 The player's microphone (MAIN_GDD › Ses iletişimi — yakın ses). One per launch. Steam running: Steam voice (Steam picks the microphone, Opus inside).
 - types: VoiceInput (MonoBehaviour) · ns UnderPressure.Voice
-- uses: MicMode, Mode, SteamBootstrap, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId
+- uses: MicMode, Mode, SteamBootstrap, Voice, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId
 - used by: LobbyPanel, MicTestMeter, SettingsRows, VoiceChatRuntime
-- docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat | CURRENT_STATE.md:701 2026-12-08: proximity voice chat (branch v0.36-turan_yakinSesliSohbet)
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat | CURRENT_STATE.md:704 2026-12-08: proximity voice chat (branch v0.36-turan_yakinSesliSohbet)
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoiceMessages — `Assets/Scripts/Voice/VoiceMessages.cs` (37 l, ~369 tok, rank 8.6)
+### VoiceMessages — `Assets/Scripts/Voice/VoiceMessages.cs` (37 l, ~369 tok, rank 1.2)
 A speaker's voice, client → server, on Unreliable about every 40 ms while they talk. data is a run of chunks (WriteChunk). The server never trusts who the speaker is: it takes that from the connection.
 - types: VoiceUpMessage (struct, NetworkMessage), VoiceDownMessage (struct, NetworkMessage) · ns UnderPressure.Voice
+- uses: Voice
 - used by: VoiceChatRuntime, VoiceRelay
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoicePlayback — `Assets/Scripts/Voice/VoicePlayback.cs` (425 l, ~4341 tok, rank 0.8)
+### VoicePlayback — `Assets/Scripts/Voice/VoicePlayback.cs` (425 l, ~4341 tok, rank 0.7)
 Another player's voice, heard from their mouth (MAIN_GDD › Ses iletişimi — yakın ses): it fades with distance (custom rolloff, 🧪 full to 1.5 m, silent at 18 m) and echoes like a steel compartment (reverb).
 - types: VoicePlayback (MonoBehaviour) · ns UnderPressure.Voice
 - authority: local
-- uses: AudioLevels, PlayerMotor, SteamBootstrap, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId
+- uses: AudioLevels, PlayerMotor, SteamBootstrap, Voice, VoiceChatConfig, VoiceChatSettings, VoiceCodec, VoiceCodecId
 - used by: VoiceChatRuntime
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### VoiceRelay — `Assets/Scripts/Voice/VoiceRelay.cs` (152 l, ~1603 tok, rank 1.0)
+### VoiceRelay — `Assets/Scripts/Voice/VoiceRelay.cs` (152 l, ~1603 tok, rank 0.9)
 Carries proximity voice over Mirror (MAIN_GDD › Ses iletişimi — yakın ses). The server checks each packet (a spawned player, a known codec, size, a bytes-per-second cap) and passes it to every other ready player;
 - types: VoiceRelay, Bucket · ns UnderPressure.Voice
-- uses: VoiceChatConfig, VoiceCodecId, VoiceDownMessage, VoiceUpMessage
+- uses: Voice, VoiceChatConfig, VoiceCodecId, VoiceDownMessage, VoiceUpMessage
 - used by: UPNetworkManager, VoiceChatRuntime
 - docs: SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat
-- worklog: WORKLOG.md:2689 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-08
 
-### RopeSim — `Assets/Scripts/Wire/Logic/RopeSim.cs` (505 l, ~6220 tok, rank 1.1)
+### RopeSim — `Assets/Scripts/Wire/Logic/RopeSim.cs` (505 l, ~6220 tok, rank 1.0)
 One cable: a chain of joints kept Spacing apart.
 - types: Rope, RopeBox (struct), RopeSim · ns UnderPressure.Wire.Logic
 - uses: Step
@@ -1319,7 +1446,7 @@ One cable: a chain of joints kept Spacing apart.
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
 
-### WirePuzzle — `Assets/Scripts/Wire/Logic/WirePuzzle.cs` (201 l, ~2050 tok, rank 1.3)
+### WirePuzzle — `Assets/Scripts/Wire/Logic/WirePuzzle.cs` (201 l, ~2050 tok, rank 1.2)
 Nothing happened: no fault, waiting for a reset, cable already plugged, socket taken, or bad value.
 - types: InsertResult (enum, byte), WirePuzzle · ns UnderPressure.Wire.Logic
 - uses: WireCable, WireLed, WireSocket, WireSolution
@@ -1328,7 +1455,7 @@ Nothing happened: no fault, waiting for a reset, cable already plugged, socket t
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
 
-### WireSolution — `Assets/Scripts/Wire/Logic/WireSolution.cs` (126 l, ~1158 tok, rank 25.9)
+### WireSolution — `Assets/Scripts/Wire/Logic/WireSolution.cs` (126 l, ~1158 tok, rank 24.1)
 The four cables hanging in the helm wire cabinet.
 - types: WireCable (enum, byte), WireSocket (enum, byte), WireLed (enum, byte), WireSolution · ns UnderPressure.Wire.Logic
 - used by: TutorialDirector, WireCabinetPresenter, WireCabinetStation, WirePlugControl, WirePuzzle, WirePuzzleTests, WireSolutionTests
@@ -1336,7 +1463,7 @@ The four cables hanging in the helm wire cabinet.
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
 
-### WireCabinetConfig — `Assets/Scripts/Wire/WireCabinetConfig.cs` (70 l, ~948 tok, rank 7.5)
+### WireCabinetConfig — `Assets/Scripts/Wire/WireCabinetConfig.cs` (70 l, ~948 tok, rank 7.0)
 Every tunable value of the helm wire fault and the wire cabinet (MAIN_GDD › Dümen elektriği). Asset: Assets/Settings/Gameplay/WireCabinetConfig.asset.
 - types: WireCabinetConfig (ScriptableObject) · ns UnderPressure.Wire
 - used by: WireCabinetPresenter, WireCabinetStation · tools/tests: 1
@@ -1344,7 +1471,7 @@ Every tunable value of the helm wire fault and the wire cabinet (MAIN_GDD › D�
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic | WORKLOG.md:777 2026-11-28 13:12 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Brighter helm status lamp
 - last commit: 2026-11-28
 
-### WireCabinetPresenter — `Assets/Scripts/Wire/WireCabinetPresenter.cs` (762 l, ~7977 tok, rank 1.1)
+### WireCabinetPresenter — `Assets/Scripts/Wire/WireCabinetPresenter.cs` (762 l, ~7977 tok, rank 1.0)
 Everything the players see and hear of the helm wire cabinet (MAIN_GDD › Dümen elektriği): the status lamp behind the wheel (green = steering powered, red = fault, dark without ship power), the lit state LED, the badge of a wrong…
 - types: WireCabinetPresenter (MonoBehaviour), Cable · ns UnderPressure.Wire
 - uses: AimTriggerBox, Cue, PowerAudio, Rope, RopeBox, RopeSim, StationInteractor, Step, ViewKick, WireCabinetConfig, WireCabinetStation, WireEventKind +4
@@ -1354,7 +1481,7 @@ Everything the players see and hear of the helm wire cabinet (MAIN_GDD › Düme
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic | WORKLOG.md:777 2026-11-28 13:12 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Brighter helm status lamp | WORKLOG.md:952 2026-11-28 18:36 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Orange hand icon; cabinet lamp an
 - last commit: 2026-11-28
 
-### WireCabinetStation — `Assets/Scripts/Wire/WireCabinetStation.cs` (424 l, ~4780 tok, rank 1.9)
+### WireCabinetStation — `Assets/Scripts/Wire/WireCabinetStation.cs` (424 l, ~4780 tok, rank 1.8)
 The helm wire fault (MAIN_GDD › Dümen elektriği): about two minutes into the game, and about six minutes after every repair, the steering power fails: the status lamp behind the wheel turns red and one of the cabinet's four LEDs l…
 - types: WireEventKind (enum, byte), WireCabinetStation (NetworkBehaviour) · ns UnderPressure.Wire
 - authority: server
@@ -1366,7 +1493,7 @@ The helm wire fault (MAIN_GDD › Dümen elektriği): about two minutes into the
 - worklog: WORKLOG.md:911 2026-11-28 13:30 (UTC+3) — SefaSelim (Claude Code) — branch v0.15-tutorial — Start-of-game tutorial | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei | WORKLOG.md:1383 2026-11-29 02:21 (UTC+3) — SefaSelim (Claude Code) — branch v0.21-merge — Events spaced apart; slower American
 - last commit: 2026-11-29
 
-### WirePlugControl — `Assets/Scripts/Wire/WirePlugControl.cs` (65 l, ~567 tok, rank 0.8)
+### WirePlugControl — `Assets/Scripts/Wire/WirePlugControl.cs` (65 l, ~567 tok, rank 0.7)
 One plug of the helm wire cabinet: aimed at with the crosshair, held with the left button and dragged to a badge socket (MAIN_GDD › Dümen elektriği). Its trigger box sits on the plug pivot, so it moves with the plug.
 - types: WirePlugControl (MonoBehaviour) · ns UnderPressure.Wire
 - uses: IAimDragTarget, WireCabinetPresenter, WireCabinetStation, WireCable, WireSolution
@@ -1374,6 +1501,11 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 - docs: SYSTEM_MAP.md:253 2026-11-28 — Helm wire fault (working cable puzzle)
 - worklog: WORKLOG.md:663 2026-11-28 12:11 (UTC+3) — Turan (Claude Code) — branch v0.10-helm-wires — Helm wire puzzle mechanic
 - last commit: 2026-11-28
+
+### ExtinguisherChargeTests — `Assets/Tests/EditMode/Fire/ExtinguisherChargeTests.cs` (78 l, ~751 tok, rank 0.7)
+(no summary comment; read the file header)
+- types: ExtinguisherChargeTests · ns UnderPressure.Fire.Tests
+- uses: ExtinguisherCharge, ExtinguisherPlace
 
 ### HandbookTests — `Assets/Tests/EditMode/Handbook/HandbookTests.cs` (70 l, ~691 tok, rank 0.7)
 (no summary comment; read the file header)
@@ -1495,7 +1627,7 @@ WordRotation. MAIN_GDD › Radyo ve sonar: first word SOLARK, then never the sam
 - worklog: WORKLOG.md:445 2026-11-28 04:32 (UTC+3) — Turan (Claude Code, gameplay-programmer subagent) — branch v0.5-merge — EditMode te
 - last commit: 2026-11-28
 
-### Readme — `Assets/TutorialInfo/Readme.cs` (21 l, ~108 tok, rank 8.8)
+### Readme — `Assets/TutorialInfo/Readme.cs` (21 l, ~108 tok, rank 8.1)
 (no summary comment; read the file header)
 - types: Readme (ScriptableObject), Section
 - used by: - · tools/tests: 1

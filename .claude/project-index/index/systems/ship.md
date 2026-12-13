@@ -1,6 +1,6 @@
 # Ships: buoyancy, motion, helm, sails, anchor, hull (`ship`)
 
-Index of commit `ae0d428ba9` (2026-12-08).
+Index of commit `ab4a1cadd5` (2026-12-12).
 
 Server-simulated ship physics (ServerShipPhysics, Buoyancy, ShipMotion with playback on clients), helm, sails and wind drive, anchor/capstan, deck grip for players standing on a moving ship, hull water and breaches, ShipLayers (ShipHull layer: placed objects exclude it).
 

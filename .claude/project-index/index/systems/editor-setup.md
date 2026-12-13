@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `ae0d428ba9` (2026-12-08).
+Index of commit `ab4a1cadd5` (2026-12-12).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-29 scripts, 0 networked, 7279 lines.
+31 scripts, 0 networked, 7900 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.7)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -16,7 +16,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 4.8)
+### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 4.4)
 (no summary comment; read the file header)
 - types: UnderwaterWindowBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater Window
@@ -24,14 +24,14 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:93 2026-11-28 00:46 (UTC+3) — SefaSelim (Claude Code) — branch cabin-lighting — Forward glass without reflection, | WORKLOG.md:130 2026-11-28 01:55 (UTC+3) — SefaSelim (Claude Code) — branch underwater-environment — Darker water in the Game 
 - last commit: 2026-11-28
 
-### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 0.8)
+### UnderwaterWorldBuilder.Features — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Features.cs` (95 l, ~1323 tok, rank 0.7)
 Resolves the feature spots on the built passages (call after the map data is built).
 - types: UnderwaterWorldBuilder (partial), FeatureSpot (struct), PlacedFeature (struct) · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder.Flora — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Flora.cs` (446 l, ~6799 tok, rank 0.9)
+### UnderwaterWorldBuilder.Flora — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.Flora.cs` (446 l, ~6799 tok, rank 0.8)
 One flat-shaded triangle (own vertices, facet normal).
 - types: UnderwaterWorldBuilder (partial), MeshBits · ns UnderPressure.EditorTools
 - docs: SYSTEM_MAP.md:16 2026-11-28 — Underwater surroundings | SYSTEM_MAP.md:133 2026-11-28 — Canyon maze and minimap | SYSTEM_MAP.md:546 Ocean map rebuild (2026-11-28, branch v0.19-ocean-map) | CURRENT_STATE.md:33 2026-11-28 — Living underwater surroundings (environment only) | CURRENT_STATE.md:86 2026-11-28 — Helm drive, no first-person limbs, marker crosshair, 1.3 km canyon
@@ -54,7 +54,7 @@ A small faceted berry (octahedron), fully glowing (alpha 1).
 - worklog: WORKLOG.md:991 2026-11-28 20:11 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — White fist icon; sea life tra | WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:1347 2026-11-29 00:04 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — Surfacing, detection hei
 - last commit: 2026-11-29
 
-### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (756 l, ~11703 tok, rank 0.8)
+### UnderwaterWorldBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWorldBuilder.cs` (756 l, ~11703 tok, rank 0.7)
 Water ambient strength of rock, sand and plants (was 2).
 - types: UnderwaterWorldBuilder (partial), Kind (enum), Piece (struct), PackedVertex (struct) · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater World
@@ -86,14 +86,27 @@ Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 20
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
-### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 4.8)
+### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 4.4)
 Under Pressure/Setup/English Labels (user, 2026-11-29: the boat is American, so its own panels read English; the two Soviet radios on the desk keep their Russian).
 - types: EnglishLabelsSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/English Labels
 - worklog: WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En
 - last commit: 2026-11-29
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 21.4)
+### FireExtinguisherSetup — `Assets/Scripts/Editor/FireExtinguisherSetup.cs` (414 l, ~5006 tok, rank 0.7)
+Repeatable setup of the fire extinguishers (MAIN_GDD › Yangın söndürme) in SubmarineV2_Test: takes the bottle out of the station's merged mesh so it can be carried, makes the foam materials and the config, and puts the one network…
+- types: FireExtinguisherSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/Fire Extinguishers
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### FoamSurfaceBake — `Assets/Scripts/Editor/FoamSurfaceBake.cs` (207 l, ~2382 tok, rank 0.7)
+Copies the visible boat into plain meshes for FoamSurface: one per room, positions only. Runs by itself, before every build and at the first Play after the boat has changed, so nobody has to bake anything after editing a room.
+- types: FoamSurfaceBake (IPreprocessBuildWithReport) · ns UnderPressure.EditorTools
+- docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 19.8)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
@@ -109,7 +122,7 @@ Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem
 - worklog: WORKLOG.md:862 2026-11-28 11:54 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro agents use the current charact | WORKLOG.md:886 2026-11-28 12:25 (UTC+3) — SefaSelim (Claude Code) — branch v0.13-merge — Intro voice-over playback and Turkis | WORKLOG.md:1211 2026-11-28 23:14 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Project Silent name, yellow crosshai
 - last commit: 2026-11-28
 
-### LobbyNetworkSetup — `Assets/Scripts/Editor/LobbyNetworkSetup.cs` (192 l, ~2367 tok, rank 0.9)
+### LobbyNetworkSetup — `Assets/Scripts/Editor/LobbyNetworkSetup.cs` (192 l, ~2367 tok, rank 0.8)
 Under Pressure/Setup/Lobby Network (MAIN_GDD › Steam sürümü › Lobi ve bağlantı): makes the network prefab (UPNetworkManager + KCP, 4 players, players made on request after the lobby), puts one copy in the main menu (where the lobb…
 - types: LobbyNetworkSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Lobby Network
@@ -195,7 +208,7 @@ When each subtitle page after the first should appear, seconds from the start of
 - worklog: WORKLOG.md:1927 2026-11-29 10:28 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial: Morse chart spotlight cent | WORKLOG.md:1956 2026-11-29 10:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — Tutorial starts alone; invite lesson | WORKLOG.md:1995 2026-11-29 11:17 (UTC+3) — Turan (Claude Code) — branch v0.29-menu-music — Morse lesson "!" and light on the f
 - last commit: 2026-11-29
 
-### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 0.9)
+### UnderPressureSetup — `Assets/Scripts/Editor/UnderPressureSetup.cs` (479 l, ~5888 tok, rank 0.8)
 Repeatable setup for the two-player FPS base: character import, arms-only mesh, Animator controller, Player prefab, network objects in the cabin scene and Steam settings.
 - types: UnderPressureSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Run All, Under Pressure/Setup/1 Import Character, Under Pressure/Setup/2 Bake Arms Mesh, Under Pressure/Setup/3 Build Animator Controller, Under Pressure/Setup/4 Build Player Prefab, Under Pressure/Setup/5 Wire Scene
@@ -211,7 +224,7 @@ Under Pressure/Setup/Window Culling: makes (or updates) the scene root Render_Wi
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
 - last commit: 2026-11-29
 
-### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 4.8)
+### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 4.4)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.
 - types: WireCabinetIconsSetup, Icon (enum), Kind (enum), Op · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Military Icons

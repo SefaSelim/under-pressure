@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-11 22:16 (UTC+3)
+**Son güncelleme:** 2026-12-13 22:04 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -566,9 +566,13 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ⬜ **Yangın ve su alma:** gemi torpidoyla vurulunca herhangi bir odada yangın çıkabilir ya da cıvatalar patlayıp su sızabilir. Sorunlu oda büyük bir ünlemle gösterilir, ekip önce orayı düzeltir. Su yavaş yavaş dolar, yangın yayılarak ilerler. **Herhangi bir oda tamamen suyla dolarsa ya da tamamen yanarsa gemi batar.** Kaptan odası hiçbir zaman su almaz ve yanmaz.
 
-🟡 **Yangın söndürme (kullanıcı kararı 2026-12-08; istasyon modelleri yapılıyor, mekanik yazılmadı):** yangın **istasyonlarda** çıkar; bu yüzden yangın mekaniği istasyonlar bittikten sonra bağlanır. Her odada duvarda bir **yangın söndürme istasyonu** vardır ve üstünde bir yangın tüpü asılıdır.
+🟡 **Yangın söndürme (kullanıcı kararı 2026-12-08; yangın tüpü oyunda çalışır, iki oyuncuyla yerel ağda denendi, sesi ve hissi oyuncu tarafından henüz denenmedi; yangının kendisi yazılmadı):** yangın **istasyonlarda** çıkar; bu yüzden yangın mekaniği istasyonlar bittikten sonra bağlanır. Her odada duvarda bir **yangın söndürme istasyonu** vardır ve üstünde bir yangın tüpü asılıdır.
 - Tüp elde taşınır, başka odaya da götürülebilir. Sıkıldıkça içi azalır; boşalınca sıkmaz.
-- Tüp istasyonuna geri takılınca yavaş yavaş dolar.
+- **Alma ve takma:** tüpe bakıp **sol tık** alır. Taşırken boş bir yangın istasyonuna bakıp **sol tık** takar; takılınca yavaş yavaş dolar. Tüp kendi istasyonuna bağlı değildir: **boş olan her istasyonda** dolar (kullanıcı kararı 2026-12-13). Dolmadan alınırsa o ana kadar dolan miktarda kalır.
+- **Sıkma:** taşırken **sol tık basılı** tutulunca **köpük** fışkırır (kullanıcı kararı 2026-12-13). Köpük görünen yüzeye yapışır (borulara ve tüplere de; havada kalmaz), duvarda ağır ağır sarkar, 10–12 saniyede söner; yürümeyi engellemez, oyunculara yapışmaz. Tüpün son beşte birinde köpük öksürür gibi kesilip gelir. Boş tüp yalnız kuru bir "tık" yapar.
+- **Bırakma:** **G** tüpü yere, oyuncunun önüne bırakır. Tüp dik durur, herkes alabilir, yerde dolmaz (kullanıcı kararı 2026-12-13). Taşıyan oyundan ayrılırsa tüp onun durduğu yerde kalır.
+- **İki el dolu:** tüp taşıyan oyuncu başka hiçbir şeyi kullanamaz (dümen, periskop, bulmacalar, düğmeler, el kitabı). Yürüme, koşma, çömelme ve konuşma serbesttir (kullanıcı kararı 2026-12-13).
+- 🧪 Claude önerisi, denenecek: tüpün adının yanında yüzdesi yazar; taşırken nişangâhın altındaki çubuk kalan miktarı gösterir; istasyon lambası dolarken amber yanıp söner, dolunca yeşil yanar, tüp yokken sönüktür.
 - Yanan istasyon, yangın sönene kadar kullanılamaz.
 - Sayılar Claude önerisidir, zamanlama tablosunda ayarlanır: dolu tüp yaklaşık 8 saniye sıkar, boştan dolması yaklaşık 20 saniye sürer.
 
@@ -804,3 +808,6 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-11 20:14 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararları: otopilot sayacı çalışma süresini sayar (açık soru kapandı); HOT lambası kırmızı kalır; kaptan odasındaki süs telefonu kaldırıldı (telsiz ve radyo yeterli). Oynanış kuralları değişmedi.
 - 2026-12-11 20:34 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararı: otopilot 20 saniye çalışır ve sayaç 20'den geriye sayar (paneldeki ekran 20 gösterir).
 - 2026-12-11 22:16 (UTC+3) — Mahmut Berk Yaman (Claude Code) — Kullanıcı kararı: otopilot paneli sancak kanadında kalır (dümenci sayaca bakmak için başını sağa çevirir; dümen masasının önüne taşınmadı).
+- 2026-12-13 17:01 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: yangın tüpü köpük sıkar; G ile yere bırakılır ve yerde dolmaz; boş olan her istasyonda dolar; taşıyanın iki eli doludur. Yüzde yazısı, çubuk ve lamba renkleri 🧪 öneri olarak eklendi. Kod yazıldı, oyunda denenmedi.
+- 2026-12-13 19:30 (UTC+3) — Turan (Claude Code) — Yangın tüpü oyunda ve iki oyuncuyla yerel ağda denendi; durum yazısı güncellendi, kural değişmedi.
+- 2026-12-13 22:04 (UTC+3) — Turan (Claude Code) — Yangın tüpü köpüğü artık nesnelerin görünen yüzeyine yapışır, havada kalmaz (kullanıcı geri bildirimi).

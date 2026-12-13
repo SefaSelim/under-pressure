@@ -1,6 +1,6 @@
 # Localization (`localization`)
 
-Index of commit `ab4a1cadd5` (2026-12-12).
+Index of commit `a5e1ca932a` (2026-12-13).
 
 Loc.T string lookup over per-language json files (12 languages), font fallbacks.
 

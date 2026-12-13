@@ -1,3 +1,5 @@
+using UnderPressure.Interaction;
+using UnderPressure.Interaction.Logic;
 using UnderPressure.Power;
 using UnityEngine;
 
@@ -24,6 +26,9 @@ namespace UnderPressure.SubmarineSystems
         public PowerFuseStation power;
         [Tooltip("Lamp renderers in the order K, D, G, B.")]
         public Renderer[] lamps = new Renderer[4];
+        [Tooltip("Found by lampNames under this submarine when set (SubmarineV2); empty: the lamps above.")]
+        public string submarineName = "";
+        public string[] lampNames = { "Compass_Lamp_K", "Compass_Lamp_D", "Compass_Lamp_G", "Compass_Lamp_B" };
 
         [Header("Zones (degrees off north)")]
         [Tooltip("Up to this far off north the K lamp is green.")]
@@ -43,12 +48,15 @@ namespace UnderPressure.SubmarineSystems
         [Range(0.1f, 0.9f)] public float duty = 0.6f;
         [Tooltip("Base colour of an unlit lamp: dark coloured glass.")]
         [Range(0f, 1f)] public float unlitGlass = 0.18f;
+        [Tooltip("Seconds the filament takes to warm up and to fade (0 = at once).")]
+        public float lampRise, lampFall;
 
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
 
         Lamp current = Lamp.K;
         MaterialPropertyBlock block;
+        readonly float[] glow = new float[4];
 
         /// <summary>The lamp that is lit now (None while the power is out).</summary>
         public Lamp Current => Powered ? current : Lamp.None;
@@ -59,6 +67,14 @@ namespace UnderPressure.SubmarineSystems
             if (drive == null) drive = FindAnyObjectByType<SubmarineDrive>();
             if (power == null) power = FindAnyObjectByType<PowerFuseStation>();
             block = new MaterialPropertyBlock();
+            if (!string.IsNullOrEmpty(submarineName))
+            {
+                Transform sub = Sea.SeaLifeUtil.FindRoot(submarineName);
+                lamps = new Renderer[lampNames.Length];
+                for (int i = 0; i < lamps.Length; i++)
+                    if ((lamps[i] = ModelPart.Find<Renderer>(sub, lampNames[i])) == null)
+                        Debug.LogWarning("SonarCompass: no lamp " + lampNames[i] + " under " + submarineName, this);
+            }
             if (drive == null)
             {
                 Debug.LogWarning("SonarCompass: no SubmarineDrive; lamps stay dark.", this);
@@ -102,10 +118,10 @@ namespace UnderPressure.SubmarineSystems
                 var l = (Lamp)i;
                 Color c = ColourOf(l);
                 Color glass = new Color(Mathf.Clamp01(c.r * 0.5f), Mathf.Clamp01(c.g * 0.5f), Mathf.Clamp01(c.b * 0.5f)) * unlitGlass;
-                bool burning = on && l == lit;
+                float k = glow[i] = LampGlow.Step(glow[i], on && l == lit, lampRise, lampFall, Time.deltaTime);
                 r.GetPropertyBlock(block);
-                block.SetColor(BaseColorId, burning ? new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b)) : glass);
-                block.SetColor(EmissionId, burning ? c * 2.2f : Color.black);
+                block.SetColor(BaseColorId, Color.Lerp(glass, new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b)), k));
+                block.SetColor(EmissionId, c * (2.2f * k * k));
                 r.SetPropertyBlock(block);
             }
         }

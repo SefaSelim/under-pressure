@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-13 22:04 (UTC+3)
+**Son güncelleme:** 2026-12-13 22:49 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -536,6 +536,10 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 🟡 **Baş camı ve dümen (kullanıcı kararları 2026-12-07 akşamı):** Burun, çelik kaburgalı ve cıvatalı **8 panelli bir cam kubbedir**; dümen camın hemen arkasındadır; dümenci önü, iki yanı ve aşağıyı görür. Dümen **tek kişiliktir** (tek kişilik dümen yeri; oturma yoktur, kontrol kuralları aynı kalır): dört oyuncudan biri dümendedir, diğer üçü öteki beş odaya aktif bakar. İleride iş yükü için bulmaca sayısının artırılması düşünülebilir (❓ AÇIK, karar verilmedi). Yeni gemi, jam kabininin görünüşüne göre baştan yapılır: jam'deki istasyonlar (periskop, dinleme konsolu, mors tahtası, oksijen, sigorta kutusu, dümen kablo dolabı, torpido kolu ve ateş düğmesi) yeni gemiye aynen taşınır; ekip düğmeleri ve ses çarkları yatakhaneye gelir.
 
+🟡 **Yeni gemide dümen (2026-12-13):** dümen, hız ve derinlik kolları, dört kadran, kolların ekranları ve pusula lambaları yeni kaptan odasında çalışır; kurallar ve sayılar jam'dekiyle aynıdır. Kol ekranları İngilizcedir: STOP / SLOW / HALF / FULL ve DIVE / RISE / LEVEL. Harita tasarımına kadar dışarıda yalnız su vardır: çarpacak bir şey, sonar haritası ve tespit derinliği uyarısı yoktur.
+
+🟡 **Kontrollerin hissi (kullanıcı kararı 2026-12-13):** kaptan odasının mekanikleri oyun hissi güçlü, cilalı ve oyunun temasına uygun yapılır. 🧪 Claude önerisi (dümen için yazıldı, oynanarak onaylanacak): kontroller ağır, yorgun çelik gibi hissettirir; cila hiçbir kuralı, hızı ya da süreyi değiştirmez. Dümen elin biraz arkasından gelir, dönerken dişlisi tıkırdar, sonuna dayanınca tok bir darbeyle geri yaylanır (tutan oyuncunun görüntüsü hafif sarsılır; menüdeki kamera sarsıntısı ayarına uyar). Hız kolu kademelerine yapışır ve bir sonrakine tıkırdayarak atlar. Derinlik kolu ortada hafifçe tıklar. Kadran ibreleri değeri biraz geçip geri döner. Motorun uğultusu hızla birlikte yükselir ve bütün gemide, en çok motor odasında duyulur.
+
 ⬜ **Haritalar ve operasyonlar (kullanıcı kararı 2026-12-07):** jam haritası demo haritası ve test odası olarak kalır, oyun testleriyle düzenlenir. Her operasyon kendi yeni haritasıyla gelir; ikinci operasyonla birlikte açılış sinematiği ve ana menüde operasyon seçimi eklenir. Haritalar bölüm, bulmacalar bomba modülü gibidir (Keep Talking mantığı).
 
 ⬜ **Roller ve renkleri:** kaptan kırmızı, sonarcı turkuaz, torpidocu sarı, makinist yeşil.
@@ -811,3 +815,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-13 17:01 (UTC+3) — Turan (Claude Code) — Kullanıcı kararları: yangın tüpü köpük sıkar; G ile yere bırakılır ve yerde dolmaz; boş olan her istasyonda dolar; taşıyanın iki eli doludur. Yüzde yazısı, çubuk ve lamba renkleri 🧪 öneri olarak eklendi. Kod yazıldı, oyunda denenmedi.
 - 2026-12-13 19:30 (UTC+3) — Turan (Claude Code) — Yangın tüpü oyunda ve iki oyuncuyla yerel ağda denendi; durum yazısı güncellendi, kural değişmedi.
 - 2026-12-13 22:04 (UTC+3) — Turan (Claude Code) — Yangın tüpü köpüğü artık nesnelerin görünen yüzeyine yapışır, havada kalmaz (kullanıcı geri bildirimi).
+- 2026-12-13 22:38 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: kaptan odası mekanikleri oyun hissi güçlü, cilalı ve temaya uygun yapılır. Dümen, kollar, kadranlar ve pusula yeni gemide çalışıyor; his denemesi bekliyor.

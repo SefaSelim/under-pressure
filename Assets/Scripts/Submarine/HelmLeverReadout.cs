@@ -1,4 +1,6 @@
+using System.Globalization;
 using TMPro;
+using UnderPressure.Interaction;
 using UnderPressure.Power;
 using UnityEngine;
 
@@ -17,6 +19,13 @@ namespace UnderPressure.SubmarineSystems
         public PowerFuseStation power;
         public TMP_Text speedText;
         public TMP_Text depthText;
+        [Tooltip("Found by these names under the submarine when the texts above are empty (SubmarineV2).")]
+        public string submarineName = "";
+        public string speedTextName = "Readout_SKOR", depthTextName = "Readout_DIFF";
+        [Tooltip("DIFF window words: bow down, bow up, level.")]
+        public string diveWord = "DAL", riseWord = "ÇIK", levelWord = "DÜZ";
+        [Tooltip("Always 2.8, never 2,8, whatever the computer's language (the new boat's instruments are American).")]
+        public bool decimalPoint;
         [Tooltip("Below this nose lever value either way the DIFF window reads DÜZ.")]
         public float levelBand = 0.12f;
 
@@ -24,6 +33,13 @@ namespace UnderPressure.SubmarineSystems
         {
             if (drive == null) drive = FindAnyObjectByType<SubmarineDrive>();
             if (power == null) power = FindAnyObjectByType<PowerFuseStation>();
+            if (string.IsNullOrEmpty(submarineName))
+                return;
+            Transform sub = Sea.SeaLifeUtil.FindRoot(submarineName);
+            if (speedText == null) speedText = ModelPart.Find<TMP_Text>(sub, speedTextName);
+            if (depthText == null) depthText = ModelPart.Find<TMP_Text>(sub, depthTextName);
+            if (speedText == null || depthText == null)
+                Debug.LogWarning("[Readout] lever windows not found under " + submarineName, this);
         }
 
         void LateUpdate()
@@ -39,7 +55,7 @@ namespace UnderPressure.SubmarineSystems
                     string[] names = drive.settings.notchNames;
                     int notch = Mathf.Clamp(Mathf.RoundToInt(drive.VisualValue(HelmControlId.Speed)), 0, Mathf.Max(0, drive.settings.NotchCount - 1));
                     string n = names != null && notch < names.Length ? names[notch] : notch.ToString();
-                    Set(speedText, n + " " + drive.SimSpeed.ToString("0.0"));
+                    Set(speedText, n + " " + Number(drive.SimSpeed));
                 }
             }
             if (depthText != null)
@@ -48,12 +64,15 @@ namespace UnderPressure.SubmarineSystems
                 if (on)
                 {
                     float lever = drive.VisualValue(HelmControlId.Nose);
-                    string way = lever > levelBand ? "DAL" : lever < -levelBand ? "ÇIK" : "DÜZ";
+                    string way = lever > levelBand ? diveWord : lever < -levelBand ? riseWord : levelWord;
                     float d = drive.SimDepth;
-                    Set(depthText, way + " " + (d >= 0f ? "+" : "") + d.ToString("0.0") + "M");
+                    Set(depthText, way + " " + (d >= 0f ? "+" : "") + Number(d) + "M");
                 }
             }
         }
+
+        string Number(float v) =>
+            v.ToString("0.0", decimalPoint ? CultureInfo.InvariantCulture : CultureInfo.CurrentCulture);
 
         static void Set(TMP_Text t, string s)
         {

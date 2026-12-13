@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbb659131ba28b14b93bec628f7a58f2, type: 3}
+  m_Name: HelmFeelConfig
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmFeelConfig
+  wheelSpring: {x: 3.6, y: 0.85, z: 0.45}
+  speedLeverSpring: {x: 8, y: 0.5, z: 0.3}
+  noseLeverSpring: {x: 5, y: 0.8, z: 0.4}
+  notchStrength: 2.4
+  notchKick: 2.5
+  wheelRebound: 120
+  wheelHardSpeed: 320
+  stopTrauma: 0.22
+  gearStep: 11.25
+  gearLoudSpeed: 160
+  gearTick: {fileID: 8300000, guid: bed42a274ec0a154c8ddcde3819afee3, type: 3}
+  gearTurn: {fileID: 8300000, guid: 53957615eeee3004e8f02ec89dbf4e36, type: 3}
+  endStop: {fileID: 8300000, guid: 1150248070e8c76418d2f2fa872d50b3, type: 3}
+  gearTickVolume: 0.35
+  gearTurnVolume: 0.3
+  endStopVolume: 0.7
+  notchVolume: 0.6
+  leverSlideVolume: 0.16
+  controlRange: {x: 0.9, y: 11}
+  engineVolume: 0.2
+  enginePitch: {x: 0.72, y: 1.28}
+  engineFollow: 1.1
+  engineRoom: PF_SubV2_Room06_Motor_Aku
+  engineRange: {x: 6, y: 70}

@@ -46,8 +46,10 @@ namespace UnderPressure.SubmarineSystems
         public SubmarineDrive drive;
         public string submarineName = "UnderPressure_Submarine";
 
-        [Tooltip("How quickly needles follow, 1/s (critically damped).")]
+        [Tooltip("How quickly needles follow, 1/s.")]
         public float needleResponse = 6f;
+        [Tooltip("1 = settles without overshoot; lower = the needle swings past the value and back, like a worn one.")]
+        [Range(0.2f, 1f)] public float needleDamping = 1f;
         [Tooltip("Tremble speed: slow wander and fast flutter, Hz.")]
         public float wanderHz = 1.3f, flutterHz = 9f;
         [Tooltip("Extra tremble at full speed, as a multiple.")]
@@ -106,7 +108,7 @@ namespace UnderPressure.SubmarineSystems
             ready = true;
         }
 
-        static Transform FindPath(Transform[] all, string suffix)
+        public static Transform FindPath(Transform[] all, string suffix)
         {
             if (string.IsNullOrEmpty(suffix))
                 return null;
@@ -177,9 +179,9 @@ namespace UnderPressure.SubmarineSystems
                 float flutter = (Mathf.PerlinNoise(g.seed + 5.1f, t * flutterHz) - 0.5f) * 2f;
                 target += (wander * g.jitter + flutter * g.jitter * flutterShare) * shake * jitterScale;
 
-                // Critically damped follow.
+                // Damped follow (critical at 1).
                 float k = needleResponse;
-                g.velocity += ((target - g.angle) * k * k - 2f * k * g.velocity) * dt;
+                g.velocity += ((target - g.angle) * k * k - 2f * k * needleDamping * g.velocity) * dt;
                 g.angle += g.velocity * dt;
 
                 // Angles are measured about the face normal (same sense as the rest angle); turn from the rest pose.

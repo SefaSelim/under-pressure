@@ -1,6 +1,6 @@
 # Stations, crafting, cooking, gathering, NPCs, trading (`stations`)
 
-Index of commit `ab4a1cadd5` (2026-12-12).
+Index of commit `a5e1ca932a` (2026-12-13).
 
 Interactable ship and harbour stations (cannon, helm, sails, capstan, ladders, cooking pot, cutting board, workbench, craft stations, storage rack), gather nodes and harvest spots, NPC dialogue/shop/anvil stations.
 

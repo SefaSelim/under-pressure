@@ -49,8 +49,12 @@ namespace UnderPressure.SubmarineSystems
         public string cabinCollidersName = "Interior_Collision";
         [Tooltip("Extra margin around the cabin volume, metres.")]
         public float cabinKillMargin = 0.05f;
+        [Tooltip("The volume itself, when the scene has one (SubmarineV2: a capsule around the pressure hull and the bow dome). Empty: a box is made from the cabin colliders.")]
+        public Collider cabinKillVolume;
 
         [Header("Hull collision")]
+        [Tooltip("Off where there is nothing to hit yet (SubmarineV2: open water until the first map is made).")]
+        public bool hullCollision = true;
         [Tooltip("Groups under the environment root that get no collision (fish, volumes, seagrass, kelp and corals).")]
         public string[] collisionSkipGroups = { "Life", "Env_Underwater_Volume", "Flora" };
         [Tooltip("The canyon network (passages, clearings, station): the submarine may not leave it. Written by the world builder.")]
@@ -239,7 +243,7 @@ namespace UnderPressure.SubmarineSystems
             MoveParticlesIntoWorldSpace();
             if (impactFeel == null)
                 impactFeel = GetComponent<HullImpactFeel>();
-            if (worldRoot != null && settings != null)
+            if (hullCollision && worldRoot != null && settings != null)
             {
                 collision.Build(worldRoot, SeaLifeUtil.FindRoot(submarineName), collisionSkipGroups, collisionFloorGroups, settings.hullMargin,
                     settings.maxBank + settings.swayRoll * 1.5f, settings.swayPitch);
@@ -264,7 +268,7 @@ namespace UnderPressure.SubmarineSystems
         {
             if (worldRoot == null)
                 return;
-            BoxCollider cabinKill = BuildCabinKillVolume();
+            Collider cabinKill = cabinKillVolume != null ? cabinKillVolume : BuildCabinKillVolume();
             foreach (string rootName in streamingParticleRoots)
             {
                 Transform t = FindAnywhere(rootName);

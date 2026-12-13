@@ -775,3 +775,16 @@ Network note: voice is the only unreliable traffic; ~25 packets/s per speaker wh
 | `Scripts/Editor/FireExtinguisherSetup.cs` | menu *Under Pressure/Setup/Fire Extinguishers*, prints PASS/FAIL per station |
 
 Network note: the server owns everything; peers compute the charge from its stamp, so data is sent only on a change. Foam, sound and pose are local pictures of that state.
+
+## 2026-12-13 — Captain's room of the new boat (helm)
+
+| File | What it does |
+|---|---|
+| `Scripts/Interaction/Logic/` (asmdef `UnderPressure.Interaction.Logic`, no Unity refs) | `Detent` (lever notches), `EndStop` (one knock per arrival), `LampGlow` (filament warm-up and fade); shared by the room mechanics |
+| `Scripts/Interaction/MechanicalSpring.cs`, `ModelPart.cs` | weight of a control, same at any frame rate; finding a model part by name |
+| `Scripts/Submarine/HelmFeel.cs` | per peer: what the wheel and levers show (`Shown`), clicks and stops |
+| `Scripts/Submarine/HelmAudio.cs` | gear, notch, stop, lever and engine sounds (partly made in code, 22 kHz) |
+| `Scripts/Submarine/HelmFeelConfig.cs` | every feel value; asset `Settings/Gameplay/HelmFeelConfig.asset` |
+| `Scripts/Editor/CaptainRoomSetup.cs` | menu *Under Pressure/Setup/Captain Room (SubmarineV2)*, prints PASS/FAIL; later captain's room mechanics are added here |
+
+`SubmarineDrive`, `HelmWheel`, `HelmLever`, `HelmGauges`, `HelmLeverReadout` and `SonarCompass` serve both boats: their new fields default to the jam boat's behaviour, the setup menu writes the new boat's values. Tests: `Assets/Tests/EditMode/Interaction/`.

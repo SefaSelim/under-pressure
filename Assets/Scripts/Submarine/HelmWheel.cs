@@ -18,6 +18,8 @@ namespace UnderPressure.SubmarineSystems
     public sealed class HelmWheel : MonoBehaviour, IHelmControl
     {
         public SubmarineDrive drive;
+        [Tooltip("Weight, clicks and stops of the controls. Empty: the wheel follows the value exactly (jam boat).")]
+        public HelmFeel feel;
 
         [Tooltip("Name of the submarine root in the scene.")]
         public string submarineName = "UnderPressure_Submarine";
@@ -284,7 +286,7 @@ namespace UnderPressure.SubmarineSystems
         {
             if (!Ready || drive == null)
                 return;
-            Quaternion turn = Quaternion.AngleAxis(-drive.VisualWheel, Axis);   // positive wheel = clockwise
+            Quaternion turn = Quaternion.AngleAxis(-(feel != null ? feel.Shown(ControlId) : drive.VisualWheel), Axis);   // positive wheel = clockwise
             foreach (Part p in parts)
             {
                 if (p.t == null) continue;

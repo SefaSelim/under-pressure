@@ -30,6 +30,7 @@
   <Project Path="UnderPressure.Events.Logic.csproj" />
   <Project Path="UnderPressure.Power.Tests.csproj" />
   <Project Path="UnderPressure.Oxygen.Tests.csproj" />
+  <Project Path="UnderPressure.Interaction.Logic.csproj" />
   <Project Path="UnderPressure.Wire.Tests.csproj" />
   <Project Path="UnderPressure.Oxygen.Logic.csproj" />
   <Project Path="UnderPressure.Menu.Logic.csproj" />
@@ -39,6 +40,7 @@
   <Project Path="UnderPressure.Menu.Tests.csproj" />
   <Project Path="UnderPressure.Handbook.Logic.csproj" />
   <Project Path="UnderPressure.Fire.Logic.csproj" />
+  <Project Path="UnderPressure.Interaction.Tests.csproj" />
   <Project Path="UnderPressure.Intro.Tests.csproj" />
   <Project Path="UnderPressure.Fire.Tests.csproj" />
   <Project Path="UnderPressure.Periscope.Tests.csproj" />

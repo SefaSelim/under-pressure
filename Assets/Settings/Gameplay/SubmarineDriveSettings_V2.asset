@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16ec0d035095013469bdc38dc5b752e5, type: 3}
+  m_Name: SubmarineDriveSettings_V2
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.SubmarineDriveSettings
+  speedNotches:
+  - 0
+  - 1.5
+  - 3
+  - 5
+  startNotch: 2
+  speedChangeRate: 0.6
+  referenceSpeed: 3
+  maxTurnRate: 10
+  autopilotDuringEvents: 1
+  autopilotGain: 2.5
+  autopilotMaxWheel: 70
+  autopilotWheelRate: 30
+  autopilotLookAhead: 22
+  maxNoseAngle: 10
+  noseChangeRate: 4
+  minDepth: -3.6
+  maxDepth: 5
+  hullMargin: 0.15
+  impactMinSpeed: 0.35
+  impactCooldown: 0.8
+  impactRearm: 1.5
+  recoilMinSpeed: 1
+  recoilBase: 0.8
+  recoilPerSpeed: 0.6
+  recoilYaw: 14
+  recoilDamping: 1.6
+  wedgeBackSpeed: 0.8
+  maxBank: 6
+  bankResponse: 1.5
+  swayRoll: 0.8
+  swayPitch: 0.3
+  swayAtRest: 0.25
+  cameraLean: 0.6
+  cameraPitchLean: 0
+  wheelMax: 135
+  steerSendInterval: 0.05
+  interactDistance: 2.2
+  grabReach: 1.25
+  minGrabRadius: 0.03
+  leverGrabRadius: 0.06
+  leverDragGain: 1
+  releaseDistance: 3
+  detectionDepth: 1000
+  detectionWarning: "TESP\u0130T Y\xDCKSEKL\u0130\u011E\u0130! Y\xFCzeydeki gemiler bizi duyabilir \u2014 DALIN (DIFF ileri)"
+  detectionEscalateEvery: 10
+  detectionFirstVolley: {x: 4, y: 5}
+  detectionLaterVolley: {x: 7, y: 8}
+  detectionModuleWarning: "TESP\u0130T ED\u0130LD\u0130K! Bir mod\xFCl ar\u0131zaland\u0131 \u2014 HEMEN DALIN (DIFF ileri)"
+  detectionTorpedoWarning: "TORP\u0130DO ATE\u015ELEND\u0130! \u2014 HEMEN DALIN"
+  surfaceTriggerPastRim: 12
+  surfaceRiseSpeed: 3.5
+  surfaceRampTime: 2
+  surfaceForwardSpeed: 1.5
+  surfaceHeight: 34
+  wheelHint: "D\xDCMEN \xB7 tut ve \xE7evir: sa\u011Fa / sola d\xF6ner"
+  speedLeverHint: "HIZ (SKOR) \xB7 ileri it: h\u0131zlan \xB7 geri \xE7ek: yava\u015Fla (DUR, YAVA\u015E, YARIM, TAM)"
+  noseLeverHint: "DER\u0130NL\u0130K (DIFF) \xB7 ileri it: burun a\u015Fa\u011F\u0131, dalar \xB7 geri \xE7ek: burun yukar\u0131, y\xFCkselir"
+  notchNames:
+  - STOP
+  - SLOW
+  - HALF
+  - FULL
+  correctionRate: 3

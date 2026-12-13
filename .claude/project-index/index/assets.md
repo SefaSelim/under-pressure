@@ -1,6 +1,6 @@
 # Prefabs and scenes → project scripts
 
-Index of commit `ab4a1cadd5` (2026-12-12).
+Index of commit `a5e1ca932a` (2026-12-13).
 
 - `Assets/Environment/Underwater/World/Env_SeabedAtmosphere.prefab`: SeabedAtmosphere
 - `Assets/Environment/Underwater/World/Env_SubExterior.prefab`: FollowTarget
@@ -10,4 +10,4 @@ Index of commit `ab4a1cadd5` (2026-12-12).
 - `Assets/Prefabs/Player.prefab`: PlayerAvatar, PlayerInteractor, PlayerLookIK, PlayerMotor, StationInteractor
 - `Assets/Scenes/MainMenu.unity`: MainMenuController
 - `Assets/Scenes/SampleScene.unity`: CanyonMinimap, CrewButton, DefeatDirector, DetectionAlert, ExitHandwheel, HelmGauges, HelmLever, HelmLeverReadout, HelmWheel, HullImpactFeel, IntroDirector, InviteOverlay, MandatoryEventDevKeys, MandatoryEventDirector, OutroDirector, OxygenPresenter, OxygenStation, PeriscopePresenter, PeriscopeStation, PowerAudio, PowerFusePresenter, PowerFuseStation, RadioAudio, RadioSonarPresenter, RadioSonarStation, ShipPower, SonarCompass, SonarMapScreen, SonarScopePresenter, SubmarineDrive +12
-- `Assets/Scenes/SubmarineV2_Test.unity`: FireExtinguisherPresenter, FireExtinguisherSystem
+- `Assets/Scenes/SubmarineV2_Test.unity`: FireExtinguisherPresenter, FireExtinguisherSystem, HelmFeel, HelmGauges, HelmLever, HelmLeverReadout, HelmWheel, HullImpactFeel, SonarCompass, SubmarineDrive

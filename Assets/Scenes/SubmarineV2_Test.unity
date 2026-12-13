@@ -6903,6 +6903,501 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &634283311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 634283312}
+  m_Layer: 0
+  m_Name: Env_UnderwaterWorld
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &634283312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 634283311}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1315960088
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1315960090}
+  - component: {fileID: 1315960089}
+  m_Layer: 2
+  m_Name: Cabin_ParticleKill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!136 &1315960089
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315960088}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2.8
+  m_Height: 45.8
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1315960090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315960088}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 1.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1352699988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1352699979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1352699988}
+  - component: {fileID: 1352699987}
+  - component: {fileID: 1352699986}
+  - component: {fileID: 1352699985}
+  - component: {fileID: 1352699984}
+  - component: {fileID: 1352699983}
+  - component: {fileID: 1352699982}
+  - component: {fileID: 1352699981}
+  - component: {fileID: 1352699980}
+  m_Layer: 0
+  m_Name: HelmSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1352699980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ed986e691ca9274faf799e4a25ea175, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmFeel
+  drive: {fileID: 1352699986}
+  config: {fileID: 11400000, guid: ca47cf16aea09514790e35c2d97207ba, type: 2}
+--- !u!114 &1352699981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb81546bf1edb234aae30d4c0bf5fce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HullImpactFeel
+  impactClip: {fileID: 8300000, guid: 8175c1e982f8e5c40a8be7e5a109fc5a, type: 3}
+  volume: 0.9
+  pitchRange: {x: 0.82, y: 1.05}
+  maxShake: {x: 2.2, y: 1.6, z: 3.2}
+  shakeFrequency: 14
+  traumaDecay: 1.1
+  shakeScale: 1
+  scrapeTrauma: 0.55
+  scrapeBumpInterval: {x: 0.22, y: 0.7}
+--- !u!114 &1352699982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a538ceee635d544bf2ddf20d93c973, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.SonarCompass
+  drive: {fileID: 1352699986}
+  power: {fileID: 0}
+  lamps:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  submarineName: SubmarineV2
+  lampNames:
+  - Compass_Lamp_K
+  - Compass_Lamp_D
+  - Compass_Lamp_G
+  - Compass_Lamp_B
+  northHalfAngle: 35
+  southHalfAngle: 120
+  hysteresis: 5
+  green: {r: 0.25, g: 1.6, b: 0.45, a: 1}
+  yellow: {r: 1.7, g: 1.15, b: 0.15, a: 1}
+  red: {r: 1.9, g: 0.12, b: 0.08, a: 1}
+  blinkPeriod: {x: 1.2, y: 0.8, z: 0.45}
+  duty: 0.6
+  unlitGlass: 0.18
+  lampRise: 0.07
+  lampFall: 0.22
+--- !u!114 &1352699983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 537fcd5737231a14a8cb736f9f1a014e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmLeverReadout
+  drive: {fileID: 1352699986}
+  power: {fileID: 0}
+  speedText: {fileID: 0}
+  depthText: {fileID: 0}
+  submarineName: SubmarineV2
+  speedTextName: Readout_SKOR
+  depthTextName: Readout_DIFF
+  diveWord: DIVE
+  riseWord: RISE
+  levelWord: LEVEL
+  decimalPoint: 1
+  levelBand: 0.12
+--- !u!114 &1352699984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ad910a5927fbe740bcbdfc9a65a6cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmGauges
+  drive: {fileID: 1352699986}
+  submarineName: SubmarineV2
+  needleResponse: 7
+  needleDamping: 0.5
+  wanderHz: 1.3
+  flutterHz: 9
+  jitterAtFullSpeed: 1.6
+  jitterScale: 2.2
+  flutterShare: 0.8
+  gauges:
+  - label: KURS
+    needle: Helm_Heading_Needle_Pivot/Helm_Heading_Needle
+    centre: Helm_Heading/Helm_Heading_Spindle
+    dial: Helm_Heading/Helm_Heading_Ivory_Dial
+    source: 0
+    min: -180
+    max: 180
+    sweep: 360
+    jitter: 1.2
+  - label: METR
+    needle: Helm_Depth_Needle_Pivot/Helm_Depth_Needle
+    centre: Helm_Depth/Helm_Depth_Spindle
+    dial: Helm_Depth/Helm_Depth_Ivory_Dial
+    source: 1
+    min: 3
+    max: -8
+    sweep: 240
+    jitter: 1.2
+  - label: RUL
+    needle: Helm_Rudder_Needle_Pivot/Helm_Rudder_Needle
+    centre: Helm_Rudder/Helm_Rudder_Spindle
+    dial: Helm_Rudder/Helm_Rudder_Ivory_Dial
+    source: 2
+    min: -135
+    max: 135
+    sweep: 240
+    jitter: 1.2
+  - label: SKOR (left RUL dial)
+    needle: Helm_Rudder/Helm_Rudder_Needle
+    centre: Helm_Rudder/Helm_Rudder_Spindle (1)
+    dial: Helm_Rudder/Helm_Rudder_Ivory_Dial (1)
+    source: 3
+    min: 0
+    max: 5
+    sweep: 240
+    jitter: 1.2
+--- !u!114 &1352699985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 317a27dae04b4b344af373a4e4b9d244, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmWheel
+  drive: {fileID: 1352699986}
+  feel: {fileID: 1352699980}
+  submarineName: SubmarineV2
+  rimName: Helm_Bakelite_Wheel_Rim
+  hubName: Helm_Wheel_Hub_Cap
+  markDot: 0.022
+  markRing: 0.036
+  markDotMaterial: UP_paper
+  markRingMaterial: UP_ink
+  gripModel: {fileID: 919132149155446097, guid: 1a19766c762599f4184228143f70330e, type: 3}
+  gripTopMaterial: {fileID: 2100000, guid: 3b995ebd6cc63484992be28f7dfd63ef, type: 2}
+  gripSideMaterial: {fileID: 2100000, guid: 19b2f37cb2cde624eb99ee3bcd9e8483, type: 2}
+  gripAngles:
+  - 0
+  - 120
+  - -120
+  gripRimRadius: 0.234
+  label: "D\xDCMEN"
+  partNames:
+  - Helm_Bakelite_Wheel_Rim
+  - Helm_Wheel_Boss
+  - Helm_Wheel_Hub_Cap
+  - Helm_Wheel_Spoke_0
+  - Helm_Wheel_Spoke_1
+  - Helm_Wheel_Spoke_2
+  - Helm_Wheel_Spoke_3
+  - Helm_Wheel_Spinner
+--- !u!114 &1352699986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2c54a52f34f44740904e29f7fa461a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.SubmarineDrive
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  settings: {fileID: 11400000, guid: d52727aa198942c45bb521759a237926, type: 2}
+  worldRoot: {fileID: 634283312}
+  worldRootName: Env_UnderwaterWorld
+  streamingParticleRoots:
+  - Outside_Water
+  - Env_SubExterior
+  speedLever: {fileID: 1907921308}
+  noseLever: {fileID: 1828247398}
+  submarineName: SubmarineV2
+  cabinCollidersName: Interior_Collision
+  cabinKillMargin: 0.05
+  cabinKillVolume: {fileID: 1315960089}
+  hullCollision: 0
+  collisionSkipGroups:
+  - Life
+  - Env_Underwater_Volume
+  - Flora
+  canyonMap: {fileID: 0}
+  collisionFloorGroups:
+  - Seabed
+  impactFeel: {fileID: 1352699981}
+  heading: 0
+  position: {x: 0, y: 0}
+  depth: 0
+  speed: 0
+  nose: 0
+  wheel: 0
+  speedNotch: -1
+  noseTarget: 0
+  helmOwner: 0
+  speedOwner: 0
+  noseOwner: 0
+  scrape: 0
+  engineHeld: 0
+  eventAssist: 0
+  surfacing: 0
+  surfaced: 0
+--- !u!114 &1352699987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 378110822
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!4 &1352699988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352699979}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1315960090}
+  - {fileID: 1907921309}
+  - {fileID: 1828247399}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1828247397
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1828247399}
+  - component: {fileID: 1828247398}
+  m_Layer: 0
+  m_Name: Lever_Nose
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1828247398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828247397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2704243740e6c3d4c98d0425494df593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmLever
+  drive: {fileID: 1352699986}
+  controlId: 2
+  feel: {fileID: 1352699980}
+  maxAngle: 35
+  armSuffix: _Arm
+  armName: Lever_DIFF_Arm
+  knobRadius: 0.022
+  submarineName: SubmarineV2
+  label: 
+--- !u!4 &1828247399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828247397}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1352699988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1907921307
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1907921309}
+  - component: {fileID: 1907921308}
+  m_Layer: 0
+  m_Name: Lever_Speed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1907921308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907921307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2704243740e6c3d4c98d0425494df593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnderPressure.SubmarineSystems.HelmLever
+  drive: {fileID: 1352699986}
+  controlId: 1
+  feel: {fileID: 1352699980}
+  maxAngle: 35
+  armSuffix: _Arm
+  armName: Lever_SKOR_Arm
+  knobRadius: 0.022
+  submarineName: SubmarineV2
+  label: 
+--- !u!4 &1907921309
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907921307}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1352699988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6917,3 +7412,5 @@ SceneRoots:
   - {fileID: 1435626675}
   - {fileID: 1611512362}
   - {fileID: 1393904105}
+  - {fileID: 634283312}
+  - {fileID: 1352699988}

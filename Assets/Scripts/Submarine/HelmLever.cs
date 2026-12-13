@@ -1,3 +1,4 @@
+using UnderPressure.Interaction;
 using UnderPressure.Sea;
 using UnityEngine;
 
@@ -20,11 +21,17 @@ namespace UnderPressure.SubmarineSystems
         public SubmarineDrive drive;
         public HelmControlId controlId = HelmControlId.Speed;
 
+        [Tooltip("Weight, clicks and stops of the controls. Empty: the lever follows the value exactly (jam boat).")]
+        public HelmFeel feel;
+
         [Tooltip("Swing each way from upright, degrees.")]
         public float maxAngle = 35f;
 
         [Tooltip("Name suffix of the swinging arm child (origin at the pivot).")]
         public string armSuffix = "_Arm";
+
+        [Tooltip("Exact name of the arm anywhere under the submarine (SubmarineV2: the lever model sits in the room's prefab). Empty: the child with the suffix above.")]
+        public string armName = "";
 
         [Tooltip("Knob radius, metres (the grab point is the knob's centre).")]
         public float knobRadius = 0.022f;
@@ -59,12 +66,16 @@ namespace UnderPressure.SubmarineSystems
         {
             if (drive == null)
                 drive = FindAnyObjectByType<SubmarineDrive>();
-            foreach (Transform t in GetComponentsInChildren<Transform>(true))
-                if (t != transform && t.name.EndsWith(armSuffix))
-                    arm = t;
+            Transform sub = SeaLifeUtil.FindRoot(submarineName);
+            if (!string.IsNullOrEmpty(armName))
+                arm = ModelPart.Find(sub, armName);
+            else
+                foreach (Transform t in GetComponentsInChildren<Transform>(true))
+                    if (t != transform && t.name.EndsWith(armSuffix))
+                        arm = t;
             if (arm == null)
             {
-                Debug.LogWarning("[Lever] no arm (*" + armSuffix + ") under " + name);
+                Debug.LogWarning("[Lever] no arm (" + (string.IsNullOrEmpty(armName) ? "*" + armSuffix : armName) + ") for " + name);
                 return;
             }
             restLocal = arm.localRotation;
@@ -76,7 +87,6 @@ namespace UnderPressure.SubmarineSystems
             armLength = Mathf.Max(0.02f, Vector3.Distance(arm.TransformPoint(tipLocal), arm.position));
 
             // Positive angle = knob toward the bow.
-            Transform sub = SeaLifeUtil.FindRoot(submarineName);
             Vector3 bow = sub != null ? sub.forward : Vector3.forward;
             SetAngle(10f); Vector3 a = Knob;
             SetAngle(-10f); Vector3 b = Knob;
@@ -111,7 +121,7 @@ namespace UnderPressure.SubmarineSystems
         {
             if (!Ready || drive == null)
                 return;
-            SetAngle(AngleFor(drive.VisualValue(controlId)));
+            SetAngle(AngleFor(feel != null ? feel.Shown(controlId) : drive.VisualValue(controlId)));
         }
 
         // ------------------------------------------------------------------ IHelmControl

@@ -726,3 +726,11 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Works in `SubmarineV2_Test`: carrying, spraying, setting down (G) and refilling the six bottles; foam jet with lumps that stick, hose, lever, station lamps, held view with weight, two-hand pose for the other players. The setup menu has been run; the scene, the station prefab and the bunk room are saved. There is no fire yet (team list #9).
 - Checked: EditMode 286/286; solo host 12/12 with real input; a second peer over IP (requests, leaving while spraying, rejoining); lobby dive alone. NOT tested: sounds by ear, feel by a person, Steam, 3-4 players, two players grabbing one bottle at once.
 - Known limits: foam sticks to the visible boat as it stood when the game started (parts that move later are not followed); foam already on a wall is not seen by a late joiner; the body's avatar has no finger bones, so the hands do not close around the bottle.
+
+## 2026-12-13: Captain's room, helm (branch v0.40-turan_kaptanMekanikleri)
+
+- `SubmarineV2_Test` has a working helm: wheel, speed and nose levers, four gauges, lever windows (STOP/SLOW/HALF/FULL, DIVE/RISE/LEVEL) and compass lamps. Same rules and numbers as the jam boat, from its own asset `SubmarineDriveSettings_V2`.
+- New feel layer (`HelmFeel`, `HelmAudio`, `HelmFeelConfig`): weight, notches, end stops, needle overshoot, lamp glow, engine hum. Presentation only; nothing extra is sent over the network. The jam scene does not use it.
+- There is no map in that scene: no hull collision, no sonar map picture, no canyon, and the autopilot during events has nothing to follow. The water's particles stream past and die at the hull.
+- Checked: EditMode 293/293, host alone, a second peer over IP (grab, release, leave while holding, late join). NOT tested: feel by a person, another player's controls seen from your screen, Steam.
+- Still to do in this room (plan order): periscope, light switches, noise meter, fault board lamps; then autopilot and talk tubes, which wait for the user's decisions.

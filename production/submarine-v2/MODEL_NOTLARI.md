@@ -151,10 +151,19 @@ Pano 0,52 m'ye genişledi; tüpün sağında dikey CHARGE kadranı: `FireStation
 - Oksijen yerinde kaldı (kollar 1,42 m). `DEC_Y_Mat_Oxygen` paspası iki pompacının yeridir (çarpıştırıcısı yok).
 - `FireStation` z 3,98'de, 0,30 m yukarıda; alma ve geri asma Play Mode'da denendi.
 
+### Dolaplar — `ST_Y_Lockers` — MEKANİK (yazıldı: `CrewLockers`)
+- `ST_Y_Locker{1..4}_Door_Pivot`: kapak menteşesi (FBX'te yerel Z = yukarı); 1–2 üst, 3–4 alt sıra, 1 ve 3 solda. 92° açılır: 100°'de 2 numara ranza direğindeki kepe değer.
+- Kapağa bağlı her şey pivotun altındadır ve `SubV2_Perf.cs` birleştirmesinin dışında kalmalıdır. `ST_Y_Locker{n}_In_*` içindeki eşyalar SÜS'tür, alınmaz.
+- Çarpıştırıcı `COL_ST_Y_Lockers` (gövde); kapakların katı çarpıştırıcısı yoktur. Nişangâh kutuları oyun başlayınca kodla kurulur.
+- Yalnız numara kartı var, ad yok (kullanıcı kararı). Jam'in `Jam_Decor_Lockers` nesnesi bu odadan silindi.
+
+### Yatak altı botlar — `DEC_Y_Bunk{P,S}_Boot*` — SÜS
+- İskelede bağcıklı ABD botu, sancakta Sovyet çizmesi; deri dokusu `UP_y_boot_leather`.
+
 ### Süsler — `DEC_Y_*` — SÜS (kod bağlanmaz, asla hareket etmez)
 - `DEC_Y_BunkP`, `DEC_Y_BunkS`: iki ranza; kutu çarpıştırıcıları `COL_DEC_Y_BunkP/S`. Dört yatak, isim kartı + Rusça bant.
 - `DEC_Y_W_DuctP/S` (hava kanalları), `DEC_Y_W_EAB` (acil solunum hattı), `DEC_Y_W_NetP` (file raf), `DEC_Y_W_JacketHook`,
-  `DEC_Y_W_Tea`, `DEC_Y_W_Oxygen` (levhalar, КИСЛОРОД bandı), `DEC_Y_W_QuietTape`, `DEC_Y_W_LockerSoviet`, zemin ve duvar izleri.
+  `DEC_Y_W_Tea`, `DEC_Y_W_Oxygen` (levhalar, КИСЛОРОД bandı), `DEC_Y_W_QuietTape`, zemin ve duvar izleri.
 
 ## Dış gövde — `PF_SubV2_Exterior` — SÜS
 - Kule (z 14.15 merkez), kule ve pruva dümenleri, direkler, güverte örtüsü, kıç kanatları, pervane, numaralar.

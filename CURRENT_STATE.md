@@ -752,3 +752,10 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - `PF_SubV2_Room02_Radar`: listening desk sets, ACOUSTIC RECEIVER with the hydrophone, and the mine sonar are 0.30 m higher (screen centres about 1.42–1.52 m, worktops 1.07–1.12 m); low cabinets stand under the raised tables; posters moved up.
 - `PF_SubV2_Room01_Kaptan`: the helm's sonar screen is on a swivel monitor on the desk top (centre 1.39 m); a decor SONAR REPEATER panel fills its old place. Wheel, levers, gauges and the map table are unchanged.
 - The fire station is 0.30 m higher in these two rooms only. Rooms 3–6 still have the old heights (electric cable panel centre 0.47 m).
+
+## 2026-12-15: Yatakhane crew lockers open with E (branch v0.42-mby_yatakhanePhaseB)
+- `SubmarineV2_Test` only: the six jam lockers are replaced by four wide ones. E or a click on the door under the crosshair opens and closes it, also while looking inside; the label over the crosshair reads "[E]  DOLABI AÇ" / "[E]  DOLABI KAPAT". The host keeps which doors are open; the request is refused from more than 3.2 m away.
+- Every locker has its own modelled contents and its own photos on the inside of the door; outside only a number card and common stickers.
+- Door leaves have no solid collider (players walk through an open door). The contents cannot be picked up. The lower doors' handles are at about 0.51 m.
+- Boots under the bunks are remodelled; the pale squares on the floors (Captain's, Radar, Yatakhane) are gone.
+- Checked with the host alone. NOT tested: a second peer, a late joiner, sounds by ear.

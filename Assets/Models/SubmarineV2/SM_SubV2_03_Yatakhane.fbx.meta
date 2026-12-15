@@ -619,6 +619,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: UP_wire_white
     second: {fileID: 2100000, guid: f2cb97631868c114f8048865fa9cb09e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_y_boot_leather
+    second: {fileID: 2100000, guid: 06b0f03e0b47ffd44b2c8d0b158b6baf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_y_floor_grime
+    second: {fileID: 2100000, guid: d074c21ee6f51884f8b889f2630c3e2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_y_locker_cards
+    second: {fileID: 2100000, guid: 4e9433ebb41110342a4d6cb04bd72304, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

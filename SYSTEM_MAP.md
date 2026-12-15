@@ -802,3 +802,15 @@ Network note: the server owns everything; peers compute the charge from its stam
 | `Scripts/Editor/HydrophoneSetup.cs` | menu *Under Pressure/Setup/Hydrophone*, prints PASS/FAIL; trace material `Settings/Gameplay/M_HydrophoneTrace.mat` |
 
 Fire stations: `FireStationParts.gaugeSegments` (`FireStation_Gauge_Seg0..9`, CHARGE LED bar); `FireExtinguisherPresenter.StepGauge` lights them by the hung bottle's charge (own material copies). Hydrophone panel parts the presenter drives: `Hydro_CRT_Glass` (screen anchor), `Hydro_Range_Knob_Pivot`, `Hydro_Signal_Needle_Pivot`, `Hydro_RingLamp_0..4_Lens`, `Hydro_Power_Lens`; the jam receiver's own front parts are switched off in `PF_SubV2_Room02_Radar`. Model parts and colliders: `production/submarine-v2/MODEL_NOTLARI.md` › Oda 2. Tests: `Assets/Tests/EditMode/Hydrophone/`.
+
+## 2026-12-15 — Crew lockers (Yatakhane)
+
+| File | What it does |
+|---|---|
+| `Scripts/Interaction/Logic/DoorMask.cs` | which of up to eight doors are open, in one byte; ignores doors that are not there |
+| `Scripts/Lockers/CrewLockers.cs` | networked scene object `CrewLockers`: SyncVar byte of open doors; `CmdSet(door, opened)` from any player within 3.2 m (flat) of `ST_Y_Lockers` |
+| `Scripts/Lockers/CrewLockersPresenter.cs` | per peer: finds `ST_Y_Locker1..4_Door_Pivot`, swings them (`MechanicalSpring`, 92°), sounds, E key, the label with the key |
+| `Scripts/Lockers/LockerDoorTarget.cs` | crosshair target on the door leaf and on its doorway (runtime trigger boxes) |
+| `Scripts/Editor/CrewLockersSetup.cs` | menu *Under Pressure/Setup/Crew Lockers* for `SubmarineV2_Test`, prints PASS/FAIL |
+
+Authority: the server owns the open doors; a late joiner reads the SyncVar; nobody holds a door, so nothing is released on disconnect. Tests: `MechanicalLogicTests` (DoorMask).

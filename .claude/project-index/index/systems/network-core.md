@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `301c80de06` (2026-12-15).
+Index of commit `b05e4e8312` (2026-12-15).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 
@@ -19,7 +19,7 @@ The F2 friend invite list (fallback when the crew terminal cannot open); the old
 - worklog: WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:1893 2026-11-29 10:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — No top status line; intro and tutori | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-08
 
-### LobbyMessages — `Assets/Scripts/Multiplayer/LobbyMessages.cs` (84 l, ~906 tok, rank 13.4)
+### LobbyMessages — `Assets/Scripts/Multiplayer/LobbyMessages.cs` (84 l, ~906 tok, rank 13.1)
 One entry of the lobby roster as the server sends it to every client.
 - types: LobbyMember (struct), JoinLobbyMessage (struct, NetworkMessage), SetReadyMessage (struct, NetworkMessage), LobbyStateMessage (struct, NetworkMessage), OperationCompletedMessage (struct, NetworkMessage), LobbyCountdownMessage (struct, NetworkMessage), RequestSpawnMessage (struct, NetworkMessage), ChatSendMessage (struct, NetworkMessage), +1 more · ns UnderPressure.Multiplayer
 - used by: LobbyPanel, UPNetworkManager, VoiceChatRuntime
@@ -45,7 +45,7 @@ A room over Steam: the host opens a Steam lobby next to its Mirror host, a frien
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi
 - last commit: 2026-12-08
 
-### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 21.2)
+### SteamSettings — `Assets/Scripts/Multiplayer/SteamSettings.cs` (48 l, ~478 tok, rank 20.9)
 How the game talks to Steam (Assets/Resources/SteamSettings.asset; defaults when it is missing). Ported from the team's Solark-Pirate project.
 - types: SteamSettings (ScriptableObject) · ns UnderPressure.Multiplayer
 - used by: SteamBootstrap, SteamLobby · tools/tests: 2

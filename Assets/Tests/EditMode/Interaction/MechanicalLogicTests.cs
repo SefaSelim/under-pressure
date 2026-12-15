@@ -6,6 +6,27 @@ namespace UnderPressure.Interaction.Tests
     public sealed class MechanicalLogicTests
     {
         [Test]
+        public void DoorMask_OpensAndClosesOneDoor_AndLeavesTheOthers()
+        {
+            byte m = DoorMask.Set(0, 2, true, 4);
+            m = DoorMask.Set(m, 0, true, 4);
+            Assert.IsTrue(DoorMask.IsOpen(m, 0) && DoorMask.IsOpen(m, 2));
+            Assert.IsFalse(DoorMask.IsOpen(m, 1) || DoorMask.IsOpen(m, 3));
+            Assert.AreEqual(m, DoorMask.Set(m, 2, true, 4), "opening an open door changes nothing");
+            m = DoorMask.Set(m, 2, false, 4);
+            Assert.IsTrue(DoorMask.IsOpen(m, 0));
+            Assert.IsFalse(DoorMask.IsOpen(m, 2));
+        }
+
+        [TestCase(-1), TestCase(4), TestCase(8), TestCase(200)]
+        public void DoorMask_IgnoresDoorsThatAreNotThere(int door)
+        {
+            Assert.AreEqual(5, DoorMask.Set(5, door, true, 4));
+            Assert.AreEqual(5, DoorMask.Set(5, door, false, 4));
+            Assert.IsFalse(DoorMask.IsOpen(5, door));
+        }
+
+        [Test]
         public void Detent_RestsExactlyInItsNotches()
         {
             for (int n = 0; n <= 3; n++)

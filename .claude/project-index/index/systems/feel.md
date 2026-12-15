@@ -1,6 +1,6 @@
 # Game feel (camera kick, landing, shake) (`feel`)
 
-Index of commit `a0828304f5` (2026-12-14).
+Index of commit `c8e8727a0f` (2026-12-15).
 
 Local-only presentation feedback: camera shake and kick, landing dip, related settings. See the unity-vfx-game-feel skill.
 

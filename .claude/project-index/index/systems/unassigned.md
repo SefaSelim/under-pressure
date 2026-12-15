@@ -1,6 +1,6 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `a0828304f5` (2026-12-14).
+Index of commit `c8e8727a0f` (2026-12-15).
 
 Add a pattern for these in systems.json.
 
@@ -144,6 +144,7 @@ Muffles every sound of the game on this computer (MAIN_GDD › Hidrofon: while t
 - used by: HydrophonePresenter
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### CabinAmbience — `Assets/Scripts/Audio/CabinAmbience.cs` (467 l, ~4865 tok, rank 0.9)
 One hull stress sound the server picked, played the same way by every peer (sent by RpcHullSound).
@@ -276,7 +277,7 @@ The picture, sound and input of the fire extinguishers (MAIN_GDD › Yangın sö
 - placed: SubmarineV2_Test x1 (FireExtinguishers)
 - docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher | SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork)
 - worklog: WORKLOG.md:1330 2026-11-28 22:20 (UTC+3) — Mahmut Berk Yaman (Claude Code) — branch v0.19-ocean-map — New ocean map, compass l | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
-- last commit: 2026-12-13
+- last commit: 2026-12-15
 
 ### FireExtinguisherSystem — `Assets/Scripts/Fire/FireExtinguisherSystem.cs` (416 l, ~4439 tok, rank 1.2)
 One extinguisher as every peer knows it. The charge is the one at stamp.
@@ -288,7 +289,7 @@ One extinguisher as every peer knows it. The charge is the one at stamp.
 - placed: SubmarineV2_Test x1 (FireExtinguishers)
 - docs: SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher | SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
-- last commit: 2026-12-13
+- last commit: 2026-12-15
 
 ### FireExtinguisherTarget — `Assets/Scripts/Fire/FireExtinguisherTarget.cs` (48 l, ~409 tok, rank 0.7)
 What the crosshair can click on (MAIN_GDD › Yangın söndürme): a bottle (hanging or on the deck) or the empty bracket of a fire station. Sits on the collider; added at runtime by FireExtinguisherPresenter.
@@ -403,6 +404,7 @@ What the hydrophone's headset plays (MAIN_GDD › Hidrofon), made in code like R
 - used by: HydrophonePresenter
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### HydrophonePresenter — `Assets/Scripts/Hydrophone/HydrophonePresenter.cs` (403 l, ~4888 tok, rank 1.2)
 Everything the players see and hear of the hydrophone (MAIN_GDD › Hidrofon), on every peer: the headset leaves its hook while worn;
@@ -412,6 +414,7 @@ Everything the players see and hear of the hydrophone (MAIN_GDD › Hidrofon), o
 - placed: SubmarineV2_Test x1 (Hydrophone)
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### HydrophoneStation — `Assets/Scripts/Hydrophone/HydrophoneStation.cs` (190 l, ~2009 tok, rank 1.1)
 The radar room's hydrophone (MAIN_GDD › Hidrofon): one player puts the headset on, picks a range ring with the mouse wheel and listens;
@@ -423,6 +426,7 @@ The radar room's hydrophone (MAIN_GDD › Hidrofon): one player puts the headset
 - placed: SubmarineV2_Test x1 (Hydrophone)
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### HydrophoneTarget — `Assets/Scripts/Hydrophone/HydrophoneTarget.cs` (29 l, ~214 tok, rank 0.7)
 The hanging headset under the shared crosshair: "KULAKLIK"; a click or E puts it on.
@@ -431,6 +435,7 @@ The hanging headset under the shared crosshair: "KULAKLIK"; a click or E puts it
 - used by: HydrophonePresenter
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### HydrophoneRings — `Assets/Scripts/Hydrophone/Logic/HydrophoneRings.cs` (51 l, ~542 tok, rank 1.5)
 The hydrophone's range rings (MAIN_GDD › Hidrofon): 0–150, 150–250, 250–500, 500–750, 750–1000 m. The wearer picks one ring with the mouse wheel;
@@ -439,6 +444,7 @@ The hydrophone's range rings (MAIN_GDD › Hidrofon): 0–150, 150–250, 250–
 - used by: HydrophonePresenter, HydrophoneRingsTests, HydrophoneStation
 - docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### AimTriggerBox — `Assets/Scripts/Interaction/AimTriggerBox.cs` (56 l, ~573 tok, rank 11.5)
 Fits a runtime trigger BoxCollider on a host transform around a set of meshes, so clickable model parts need no saved colliders in the FBX or the prefab.
@@ -1659,6 +1665,7 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 (no summary comment; read the file header)
 - types: HydrophoneRingsTests · ns UnderPressure.Hydrophone.Tests
 - uses: HydrophoneRings, Step
+- last commit: 2026-12-15
 
 ### MechanicalLogicTests — `Assets/Tests/EditMode/Interaction/MechanicalLogicTests.cs` (76 l, ~658 tok, rank 0.6)
 (no summary comment; read the file header)

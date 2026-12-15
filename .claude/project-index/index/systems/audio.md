@@ -1,6 +1,6 @@
 # Audio and music (`audio`)
 
-Index of commit `a0828304f5` (2026-12-14).
+Index of commit `c8e8727a0f` (2026-12-15).
 
 SoundDirector and SoundCue events, per-feature sound components, footsteps and ground surfaces, hull flood loops, music director and settings.
 

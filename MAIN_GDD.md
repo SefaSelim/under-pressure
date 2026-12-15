@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-15 03:05 (UTC+3)
+**Son güncelleme:** 2026-12-15 12:06 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -289,6 +289,13 @@ Basınç yalnız **iki oyuncu bağlıyken** dolar. Basınç sürekli dolan bu si
 🟡 Pervane, denizaltının hızıyla döner (dururken durur); periskoptan kıça bakınca üst kanatlarının döndüğü görünür, göbeği üst dümenin arkasında kalır.
 
 ## Kabin ve görüş
+
+**İstasyon yüksekliği (yeni gemi, kullanıcı kararı 2026-12-15):** Oyuncu istasyonları ayakta kullanır; bakmak için başını iyice eğmesi ya da çömelmesi gerekmez. Göz hizası 1,62 m.
+- Ana ekranın ortası 1,40–1,55 m; düğme, kol ve tuşlar 1,05–1,30 m.
+- 0,90 m'nin altında kullanılan hiçbir şey yok; oraya dolap, boru ve süs gelir.
+- 1,70 m'nin üstünde yalnız bakılan göstergeler, lambalar ve süsler durur.
+- Dümen masası ayrı tutulur: cam görüşünü kapatmamak için alçak kalır; yalnız sonar ekranı masanın üstünde, göz hizasına yakın ayrı bir monitördedir.
+- Durum: ✅ Kaptan odası ve radar odası. ⬜ Öteki odalar sırası gelince.
 
 🟡 Kabin yıpranmış zeytin yeşili metal, krem rengi borular, analog ibreler ve fosfor yeşili ekranlarla kurulur. Kıçtaki Amerikan cihazı kayışla bir masaya sabitlenmiştir. Karşısında resimli kural kitabı, ileride yan yana dinleme (sonar) konsolu ve radyo, iki pompalı oksijen basınç istasyonu ve dümen vardır. Oyuncular orta geçitten birbirlerini görebilir. Dümenci dik kayalıkları doğrudan ön camdan, yaklaşan torpidoları ise mürettebat analog ekrandan takip eder.
 
@@ -841,3 +848,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-15 01:31 (UTC+3) — mby (Claude Code) — Kullanıcı kararı: hidrofon kulaklığı takılıyken oyunun bütün sesleri (konuşma, gemi, müzik) boğuk gelir.
 - 2026-12-15 02:23 (UTC+3) — mby (Claude Code) — Hidrofon ve yangın tüpü doluluk kadranı yazıldı; hidrofonun takma/çıkarma, kablo boyu ve ekran kuralları eklendi; halka uzaklıklarının torpido savaşıyla uyuşmaması açık soru olarak yazıldı.
 - 2026-12-15 03:05 (UTC+3) — mby (Claude Code) — Yangın istasyonu doluluk göstergesi 10 dilimli renkli ışık çubuğu oldu; hidrofonun yeni ön paneli (büyük ekran, halka lambaları, RANGE düğmesi, SIGNAL ibresi) ve boşta hareketleri; genel kural: mekanikli modeller kullanılmazken de hareket eder; açık sorular haritalara bırakıldı.
+- 2026-12-15 12:06 (UTC+3) — mby (Claude Code) — Kullanıcı kararı: istasyonlar ayakta kullanılacak yükseklikte olur (*Kabin ve görüş › İstasyon yüksekliği*); Kaptan ve radar odasına uygulandı, öteki odalar sırası gelince.

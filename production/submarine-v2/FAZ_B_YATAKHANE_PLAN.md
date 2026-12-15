@@ -15,6 +15,8 @@ süsten ayırsın), **GÖSTERGE** (bilgi verir), **SÜS** (statik; **asla kıpı
 
 ---
 
+> **Kullanıcı kararı 2026-12-15 — göz hizası:** bu odadaki her kullanılan parça baştan ayakta kullanım yüksekliğinde yapılır: ekran/gösterge ortası 1,40–1,55 m, düğme/kol 1,05–1,30 m, 0,90 m altında kullanılan parça yok. Odadaki iki yangın istasyonu da +0,30 m yükselir. Aşağıdaki sayılarla çelişirse bu kural geçerlidir.
+
 ## 1. Geçişler
 
 | Geçiş | Bu odada |

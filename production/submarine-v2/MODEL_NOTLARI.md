@@ -148,3 +148,10 @@ Pano 0,52 m'ye genişledi; tüpün sağında dikey CHARGE kadranı: `FireStation
 - **MEKANİK — `Hydro_Panel`** (jam alıcısının önüne takılı yeni ön panel; jam'in eski ekranı, HEAT ibresi, ayar düğmesi, soğutma lambası ve isim plakası prefab'da kapatıldı): `Hydro_CRT_Glass` (ekran yazıları ve ses izi bunun önüne çizilir), `Hydro_Range_Knob_Pivot` (RANGE düğmesi; panelin normali etrafında döner, halka başına 50°, -100..+100), `Hydro_RingLamp_0..4_Lens` (halka lambaları 150..1000), `Hydro_Signal_Needle_Pivot` (SIGNAL ibresi, -60..+60), `Hydro_Power_Lens` (PWR). Kod hepsini adıyla bulur.
 - **MEKANİK — yangın istasyonu `FireStation_Gauge_Seg0..9`**: CHARGE ışık çubuğu, alttan üste; kod dolulukla yakar. Eski `Gauge_Float` / `Gauge_Top` kalktı.
 - **SÜS:** kayıt cihazı kâğıt kılavuzu `PR02_RackAft_PaperGuide`; paspaslar 16 mm dolu taban + kaburga; ışık düğmesi kutusu uzadı (1,16–1,58 m).
+
+### Oda 1 ve 2 — göz hizası (2026-12-15)
+- **Kural:** ana ekran ortası 1,40–1,55 m, düğme/kol 1,05–1,30 m, 0,90 m altında kullanılan parça yok. Yeni istasyonlar buna göre yapılır.
+- **MEKANİK — `Jam_Helm_Sonar_Screen`:** artık dümen masasının üstündeki `DEC_K_SonarPod` monitöründe (yeri `DEC_K_SonarPod_Mount`). Parça adları (`Screen_Sonar`, `Sonar_Screen_Frame`) aynı.
+- **SÜS — `DEC_K_SonarPod`, `DEC_K_SonarPanel`** (SONAR REPEATER; BRIGHT/FOCUS düğmeleri ve lambaları bir şeye bağlı değil).
+- **SÜS — `DEC_R_W_LockerDeskA`, `DEC_R_W_LockerDeskB`, `DEC_R_W_LockerHydro`:** yükselen masaların altındaki dolaplar.
+- Dinleme konsolu, alıcı, `Hydro_*`, `ST07_Sonar` ve bu iki odadaki `FireStation` 0,30 m yukarıda; adlar değişmedi.

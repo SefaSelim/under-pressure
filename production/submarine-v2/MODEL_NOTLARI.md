@@ -165,6 +165,28 @@ Pano 0,52 m'ye genişledi; tüpün sağında dikey CHARGE kadranı: `FireStation
 - `DEC_Y_W_DuctP/S` (hava kanalları), `DEC_Y_W_EAB` (acil solunum hattı), `DEC_Y_W_NetP` (file raf), `DEC_Y_W_JacketHook`,
   `DEC_Y_W_Tea`, `DEC_Y_W_Oxygen` (levhalar, КИСЛОРОД bandı), `DEC_Y_W_QuietTape`, zemin ve duvar izleri.
 
+## Oda 4 — Elektrik (Faz B, 2026-12-15)
+
+### Sigorta kutusu — `Jam_Station_Fuse_Box` — MEKANİK (jam kodu, bu odada bağlı değil)
+- Jam'deki yeri, parçaları ve adları aynı (ortası 1,53 m). Kapak pivotu `Fuse_Door_Pivot`; kapağın açılma yolu boş bırakıldı (takım panosu ve fener yolun dışında).
+- Altındaki iki zırhlı kablo artık `DEC_E_Junction` buatına girer (SÜS).
+
+### Dümen kablo dolabı — `Jam_Helm_Wire_Cabinet`, `Jam_Helm_Wire_Glass_Cover`, `Jam_Wire_Cover_Closed_Pose` — MEKANİK (jam kodu, bu odada bağlı değil)
+- Hepsi birlikte **+0,80 m** yükseldi (y 0,465 → 1,265); yuvalar 1,03–1,42 m, lambalar 1,53 m. Parça adları ve aralarındaki ölçüler aynı. Dolabın çarpıştırıcısı onunla yükseldi.
+- `Jam_Wire_Cover_Pivot`: sökülmüş kapak, 2S tablosuna yaslı. Kapağı takan kod `Jam_Wire_Cover_Closed_Pose` yerini kullanabilir. `Wire_Cover_Screws` kapalı; vidalar tezgâhtaki tenekede (`DEC_E_Bench_ScrewTin`).
+- `Wire_Led_Letter_*`, `Wire_Note_*_Letter` ve dolabın Türkçe baskısı kapalı kalır (eski yazılar).
+- `DEC_E_WireStand`: altlık, gövde ve kâğıt kapağı — SÜS.
+
+### Yangın istasyonu, ışık şalteri, konuşma borusu — `FireStation` (+0,30 m), `LightSwitch`, `TalkTube` — MEKANİK
+
+### Ana tablolar — `ST_E_SwbdPort` (1S), `ST_E_SwbdStbd` (2S) — SÜS
+- Göstergeler, bıçak şalterler, kesiciler ve düğmeler oynamaz; yanan lamba yoktur. Bir mekanik bağlanacaksa parçalar ayrı adlıdır (`..._Meter0`, vb.) ama merge listesinden çıkarılmalıdır.
+
+### Süsler — `DEC_E_*` — SÜS (kod bağlanmaz, asla hareket etmez)
+- `TrayP/S` (kablo tavaları), `Drops` (tablolardan, sigorta kutusundan ve dolaptan tavaya çıkan kablolar), `Cond` (duvar boruları), `BandsP/S` (boru künyeleri).
+- `Bench` (tezgâh, Sovyet osiloskobu, takım kutusu, mengene, havya, çekiç, turşu kavanozları), `Board` (takım panosu), `Drum` (kablo makarası).
+- `AftBhd` (kurukafa levhası, eldivenler, kurtarma kancası, kasalar, `AftBhd_Samovar`), `ForeBhd` (yedek ampul dolabı, tablo defteri, tabure), `StbdWall` (tek hat şeması, ekibin kendi şeması, vana hattı), `Lantern`, `Mat*`, `FloorScuffs`, `GrimeP/S`.
+
 ## Dış gövde — `PF_SubV2_Exterior` — SÜS
 - Kule (z 14.15 merkez), kule ve pruva dümenleri, direkler, güverte örtüsü, kıç kanatları, pervane, numaralar.
   Pervane göbeği/kanatları (`SM_PropHub`, `SM_PropBlade`) kodla döndürülebilir (GDD › *Periskop*: hızla döner).

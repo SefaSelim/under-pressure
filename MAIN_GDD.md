@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-15 18:18 (UTC+3)
+**Son güncelleme:** 2026-12-15 18:53 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -629,6 +629,8 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 🟡 **Elektrik odası:** sigorta kutusu bütün sistemlere elektrik verir; giderse gemideki her şey durur. Sigorta kutusu ve dümen kabloları jam sürümündeki sistemlerin aynısıdır (bkz. *Sigorta kutusu*, *Dümen elektriği*). Sigorta kutusu elektrik odasına taşınır; **dümen kablo dolabı da elektrik odasındadır** (kullanıcı kararı 2026-12-08, sonraki karar; önceki "dümen masasının ortasında" kararının yerini alır). Kaptan odasındaki dümen masası duvardan duvara uzanır ve cam kubbeye geçişi kapatır. Masa **keskin bir U**'dur (Faz B, kullanıcı isteği 2026-12-11): düz ön ve iki yanda düz kanatlar; göstergeler düz yüzeylerde düz durur, masanın altında boşluk kalmaz, direksiyon dümencinin tam önündedir.
 
+🟡 **Elektrik odasının düzeni (Faz B, kullanıcı isteği 2026-12-15: oda baştan sona yeniden yapıldı):** iskelede sigorta kutusu, sancakta dümen kablo dolabı; iki iş de ayakta yapılır. Kablo dolabı artık yere yakın değildir: üç kapaklı paslı bir altlığın üstünde durur, ortası 1,27 m'dedir ve kablo eşleme kâğıdı dolabın yanındaki kapakta asılıdır. Dolabın eski sökülmüş kapağı yanındaki tabloya yaslıdır, vidaları tezgâhtaki tenekededir. Odada iki büyük ana tablo (MAIN SWITCHBOARD 1S ve 2S), tavanda iki yanda kablo tavası, çalışma tezgâhı ve takım panosu (çekicin yeri boş, "ГДЕ МОЛОТОК?"), kablo makarası, yedek ampul dolabı, emniyet levhaları, kurtarma kancası, lastik eldivenler ve kaçak prizden çalışan bir semaver vardır. Bunların **hepsi süstür**, hiçbiri oynamaz ve basılmaz; ana tablolarda yanan lamba yoktur ki sigorta kutusunun lambalarıyla karışmasın. *(Model hazır; sigorta ve kablo bulmacaları yeni denizaltıda henüz çalışmaz.)*
+
 🟡 **Oda ışıkları ve alarm lambaları (kullanıcı kararı 2026-12-08; modeller yapıldı, mekanik yazılmadı):**
 - Her odada duvarda bir **ışık şalteri** vardır; şalter o odanın ışıklarını açıp kapar (kol aşağı/yukarı, yanında küçük amber lamba, "LIGHTS / СВЕТ" etiketi).
 - Her odada tavanda **bir ana lamba** yanar. Küçük ek lambalar yalnız yerel ışık gereken yerlerde vardır (dümen, torpido kovanı, kıç duvarı).
@@ -857,3 +859,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-15 12:56 (UTC+3) — mby (Claude Code) — Yatakhane Faz B: iki yeni ABD ranzası, eğik el kitabı rafı, ekip düğmesi + ses çarkları panosu, döner fan şalteri ve fan şeritleri (model), hava kanalları, acil solunum hattı; istasyonlar ayakta kullanım yüksekliğinde. Kural değişmedi; açık sorularda planın önerilen varsayılanları uygulandı.
 - 2026-12-15 13:55 (UTC+3) — mby (Claude Code) — Yatakhane dolapları: dört geniş kapak, E ile açılır, “[E] DOLABI AÇ / KAPAT” yazısı, kapakta yalnız numara, kişisel eşyalar içeride (kullanıcı kararı); yatak altı botlar yeniden modellendi.
 - 2026-12-15 18:18 (UTC+3) — mby (Claude Code) — Dolap yazısı yalnız kapağa bakınca çıkar; dolabın içine bakarken yazı yok (kullanıcı kararı).
+- 2026-12-15 18:53 (UTC+3) — mby (Claude Code) — Elektrik odası Faz B: oda baştan yapıldı; dümen kablo dolabı ayakta kullanım yüksekliğine çıktı (ortası 1,27 m), iki ana tablo, kablo tavaları, tezgâh ve süsler eklendi.

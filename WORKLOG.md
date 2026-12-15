@@ -3039,3 +3039,18 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - `CrewLockersPresenter.cs`: the second trigger box in the doorway (`*_Opening`) is gone, only the leaf's box stays; `LockerDoorTarget.cs` comment. An open door is closed by aiming at the door leaf. No scene, prefab, ProjectSettings or package change.
 - Checks: Play Mode host, crosshair on the closed leaf → "[E]  DOLABI AÇ"; on the inside of the open locker → nothing; on the open leaf → "[E]  DOLABI KAPAT"; closed again → "AÇ"; console errors 0. NOT tested: second peer.
 - Left out of the commit: font SDF assets. Status: committed and pushed in this task.
+
+## 2026-12-15 18:53 (UTC+3) — mby (Claude Code) — branch v0.43-mby_elektrikPhaseB — Room 4 (Elektrik) Phase B, macro and micro pass
+- Asked (user): redo the electrical room start to end like the earlier rooms, look at every corner, fix the many floating things, lots of detail, spread decor props.
+- Helpers: skills `level-rules`, `prop-gameplay-check`, `unity-editor-mcp`, `project-docs-update`, `version-tags`.
+- Blender (archive, not in git): new `elektrik_fazB.py`, `run_fazB_elektrik.py` (overlap check, fuse door swing check, float probe), `make_elektrik_textures.py`, `unity/SubV2_FazB_Elektrik.cs`; backup `SubmarineV2_yedek_fazB_elektrik_oncesi.blend`. Re-exported `SM_SubV2_04_Elektrik.fbx` (room model 57,867 tris).
+- New assets: `T_E_Cards.png` (signs and papers), `UP_e_cards.mat`. Material remaps added in `SM_SubV2_04_Elektrik.fbx.meta`. No shared `UP_*` material edited.
+- `PF_SubV2_Room04_Elektrik`:
+  - `Jam_Helm_Wire_Cabinet`, `Jam_Helm_Wire_Glass_Cover` › Transform y 0.465 → 1.265; `Jam_Wire_Cover_Closed_Pose` 0.466 → 1.266; `Jam_EN_Wire_Cabinet_Junction_Print` 0.446 → 1.246.
+  - `Jam_Helm_Wire_Cabinet_Plinth` deleted (a modelled pedestal replaces it); `Jam_Wire_Cover_Pivot` leans on switchboard 2S; `Wire_Cover_Screws` active true → false; `FireStation` y 0 → 0.30.
+  - Colliders (BoxCollider, no Rigidbody): `COL_PR04_SwbdPort/Stbd` refitted; new `COL_DEC_E_WireStand`, `_Bench`, `_BenchTop`, `_Drum`, `_Crates`, `_Stool`, `_LampBox`, `_CoverPlate`, `_Riser`.
+  - Merge rebuilt: 95,144 tris, 1098 → 496 renderers. `DEC_E_*` and `ST_E_*` merge whatever their parts are called.
+- Checks: float probe 0; no unintended overlaps between separate parts; WalkCheck: stern reached, narrowest walkway still 1.10 m at z 16.7 (Captain's room), this room's hatches as before; Play Mode host: first-person pictures of the fuse box, wire cabinet and fire station at eye height, fire station found by its system; EditMode 309 passed, 0 failed; compared with the jam's fuse box and wire cabinet in `SampleScene` (opened for pictures, not saved).
+- Console: 68 "BatchDrawCommand … invalid Mesh ID" errors, all within one second when scenes were switched; none new in a second Play Mode run.
+- Scenes, code, ProjectSettings, packages: none. NOT tested: a second peer, frame rate. Known: the fuse and wire puzzles have no code in this room yet.
+- Left out of the commit: font SDF assets. Status: committed and pushed in this task.

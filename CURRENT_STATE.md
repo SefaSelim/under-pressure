@@ -759,3 +759,9 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - Door leaves have no solid collider (players walk through an open door). The contents cannot be picked up. The lower doors' handles are at about 0.51 m.
 - Boots under the bunks are remodelled; the pale squares on the floors (Captain's, Radar, Yatakhane) are gone.
 - Checked with the host alone. NOT tested: a second peer, a late joiner, sounds by ear.
+
+## 2026-12-15: Electrical room Phase B, macro and micro pass (branch v0.43-mby_elektrikPhaseB)
+- Prefab `PF_SubV2_Room04_Elektrik` only (seen in `SubmarineV2_Test`). Two main switchboards, overhead cable trays with the drops into them, workbench and tool board, junction box under the fuse box, cable drum, samovar, safety signs, spare lamp cabinet, mats. All of it is static decor.
+- The helm wire cabinet stands on a pedestal, 0.80 m higher (centre 1.265 m); its wiring key hangs on the card cabinet beside it. The fuse box did not move. The fire station is 0.30 m higher, as in rooms 1–3.
+- The fuse and wire puzzles do NOT run in this room yet (models only, no scripts in the prefab).
+- 95,144 triangles. Checked with the host alone. NOT tested: a second peer, frame rate.

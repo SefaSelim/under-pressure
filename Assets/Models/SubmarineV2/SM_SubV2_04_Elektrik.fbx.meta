@@ -262,6 +262,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_decor_blanket_blue
+    second: {fileID: 2100000, guid: 55b1e11ba75377346b095f95f37ecf78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_decor_blanket_grey
     second: {fileID: 2100000, guid: 3be147bb694322c44be9ca4ec5905c41, type: 2}
   - first:
@@ -319,6 +324,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: UP_dome_glass_out
     second: {fileID: 2100000, guid: a6ff46ccf79637446a31f2d7448fd428, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_e_cards
+    second: {fileID: 2100000, guid: d76483de58f0f3143b19cd83fc21127f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -609,6 +619,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: UP_wire_white
     second: {fileID: 2100000, guid: f2cb97631868c114f8048865fa9cb09e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_y_boot_leather
+    second: {fileID: 2100000, guid: 06b0f03e0b47ffd44b2c8d0b158b6baf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_y_floor_grime
+    second: {fileID: 2100000, guid: d074c21ee6f51884f8b889f2630c3e2d, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

@@ -1,6 +1,6 @@
 # Network manager, lobby, Steam, player scaling (`network-core`)
 
-Index of commit `cd8a4ef473` (2026-12-15).
+Index of commit `a7572c44fc` (2026-12-15).
 
 SolarkNetworkManager (Mirror NetworkManager subclass: scenes, capacity, late join, spawn), lobby messages, Steam lobby and FizzySteamworks transport, PlayerScaling (1-4 player multipliers, PlayerScaling.Players on the server), InteractionTarget base for all E-interactions, GameFocus.
 

@@ -19,5 +19,5 @@ Geminin kalbi: Amerikan ana tabloları düzenlidir; aralarına yerleşen Sovyet 
 - Sigorta kutusu ortası 1,53 m, kablo dolabı ortası 1,27 m (yuvalar 1,03–1,42, lambalar 1,53).
 - Kapak yolları |x| ≤ 0,8 boş; bu odada gemi yürüme ölçümünü düşüren yer yok.
 - Ana tablolarda yanan ya da renkli lamba yok (sigorta lambalarıyla karışmasın). Yeni Light yok.
-- Havada duran parça 0; ayrı parçalar arasında istenmeyen iç içe geçme 0 (rakor, kelepçe, duvar geçişi gibi bilinçli temaslar sayılmaz). 95.144 üçgen (sınır 100.000).
+- Havada duran parça 0; ayrı parçalar arasında istenmeyen iç içe geçme 0 (rakor, kelepçe, duvar geçişi gibi bilinçli temaslar sayılmaz). 95.152 üçgen (sınır 100.000).
 - Yapılmadı: sigorta ve kablo bulmacalarının yeni gemide çalışması (mekanik işi).

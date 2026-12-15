@@ -1,6 +1,6 @@
 # Faz B — Yatakhane (oda 3, КУБРИК) makro/mikro planı (TASLAK)
 
-Tarih: 2026-12-15 · Yazan: level-designer (Claude Code) · Dal: `v0.41-mby_radarPhaseB` · Durum: **taslak, kullanıcı onayı bekler**
+Tarih: 2026-12-15 · Yazan: level-designer (Claude Code) · Dal: `v0.41-mby_radarPhaseB` · Durum: **uygulandı (2026-12-15, `v0.42-mby_yatakhanePhaseB`), önerilen varsayılanlarla; kablo tavaları (C5) ve komşu oda plakası (B5) yapılmadı**
 Girdi: brief'teki Unity ölçüleri (2026-12-15), 8 resim `production/submarine-v2/oda3_onizleme/r3_*.png`, `FAZ_B_RADAR_YERLESIM.md`
 (biçim), `MODEL_NOTLARI.md`, `PROGRESS_TREE.md` satır 3, `gemi.html` (`oksijen`, `fan`, `elkitabi`), `MAIN_GDD.md` (oksijen, fan, dekor).
 

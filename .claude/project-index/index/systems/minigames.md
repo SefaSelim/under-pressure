@@ -1,6 +1,6 @@
 # Table minigames: 101 Okey, card games, showcase (`minigames`)
 
-Index of commit `c8e8727a0f` (2026-12-15).
+Index of commit `301c80de06` (2026-12-15).
 
 Board and card games on the meeting-room tables. Pure rules assemblies (noEngineReferences) per game, a Mirror table host (ITableGame/TableGameHost, [Command(requiresAuthority=false)], SyncVars, TargetRpc for hidden hands), bot seats, a showcase for picking sets.
 

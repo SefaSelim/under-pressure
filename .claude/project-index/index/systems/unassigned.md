@@ -1,6 +1,6 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `c8e8727a0f` (2026-12-15).
+Index of commit `301c80de06` (2026-12-15).
 
 Add a pattern for these in systems.json.
 

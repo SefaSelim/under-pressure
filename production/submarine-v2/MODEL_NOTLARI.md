@@ -128,6 +128,34 @@ Pano 0,52 m'ye genişledi; tüpün sağında dikey CHARGE kadranı: `FireStation
 - Oyunun başladığı odada: sancak duvarı ön köşe (z 6.88–7.36), ilk yardım kutusunun yanı. Ön perde değil: açık
   kapak kanadı onu örtüyor.
 
+### Fan şalteri — `ST09_FanSwitch` — MEKANİK (yazılmadı)
+- `ST09_FanSwitch_Lever_Pivot`: döner kol, 1,22 m; yukarı = ON, 90° sağa = OFF (panelin normali etrafında).
+- `ST09_FanSwitch_Pilot_Lens`: çalışma lambası. Çarpıştırıcı `COL_ST09_FanSwitch`.
+
+### Fanlar — `ST09_Fan0`, `ST09_Fan1` — MEKANİK (yazılmadı)
+- `ST09_Fan{0,1}_Rotor_Pivot`: pervane, dikey eksende döner.
+- `ST09_Fan{0,1}_Telltale_Pivot_{0,1}`: ızgaraya bağlı kâğıt şeritler; fan açıkken uçuşur, kapalıyken sarkar (gösterge).
+
+### Ekip düğmesi ve ses çarkları — `Jam_Cabin_Settings`, `Jam_Chalk_Invite` — MEKANİK (jam kodu, bu odada bağlı değil)
+- Baş perdedeki `DEC_Y_W_Settings` panosunda (pano SÜS): sol üst davet düğmesi, sağ üst `Volume_Wheel_Sfx`, sol alt `Volume_Wheel_Music`,
+  sağ alt `Volume_Wheel_Voice`. Merkezler 1,335 ve 1,045 m. Adlar jam ile aynı.
+
+### El kitabı — `Jam_Decor_CrewManual` — MEKANİK (jam kodu, bu odada bağlı değil)
+- Sancak ranzasının koridor yüzündeki eğik rafta (`DEC_Y_BunkS_Ledge`, 55°). Kod kitabı eline alınca aynı yere koymalı.
+- `Jam_Operating_Manual` kapalı (silinmedi): kullanılıp kullanılmayacağı açık.
+
+### Telsiz — `Jam_TwoWayRadio` — MEKANİK (jam kodu, bu odada bağlı değil)
+- Duvar rafında (`ST_Y_RadioShelf`, üst yüz 1,11 m), ön yüzü odaya bakar. Önceden duvara bakıyordu.
+
+### Oksijen ve yangın — `Jam_Oxygen_Station`, `FireStation` — MEKANİK
+- Oksijen yerinde kaldı (kollar 1,42 m). `DEC_Y_Mat_Oxygen` paspası iki pompacının yeridir (çarpıştırıcısı yok).
+- `FireStation` z 3,98'de, 0,30 m yukarıda; alma ve geri asma Play Mode'da denendi.
+
+### Süsler — `DEC_Y_*` — SÜS (kod bağlanmaz, asla hareket etmez)
+- `DEC_Y_BunkP`, `DEC_Y_BunkS`: iki ranza; kutu çarpıştırıcıları `COL_DEC_Y_BunkP/S`. Dört yatak, isim kartı + Rusça bant.
+- `DEC_Y_W_DuctP/S` (hava kanalları), `DEC_Y_W_EAB` (acil solunum hattı), `DEC_Y_W_NetP` (file raf), `DEC_Y_W_JacketHook`,
+  `DEC_Y_W_Tea`, `DEC_Y_W_Oxygen` (levhalar, КИСЛОРОД bandı), `DEC_Y_W_QuietTape`, `DEC_Y_W_LockerSoviet`, zemin ve duvar izleri.
+
 ## Dış gövde — `PF_SubV2_Exterior` — SÜS
 - Kule (z 14.15 merkez), kule ve pruva dümenleri, direkler, güverte örtüsü, kıç kanatları, pervane, numaralar.
   Pervane göbeği/kanatları (`SM_PropHub`, `SM_PropBlade`) kodla döndürülebilir (GDD › *Periskop*: hızla döner).

@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-13 22:49 (UTC+3)
+**Son güncelleme:** 2026-12-15 03:05 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -508,6 +508,10 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 
 ## Steam sürümü: geliştirme kapsamı (planlanan)
 
+✅ **Mekanikler sahnede belli olur (kullanıcı kararı 2026-12-15):** mekaniği olan her modelin, kullanılmazken de küçük hareketleri vardır (yanan ya da yanıp sönen lamba, titreyen ibre, ekranda boşta çizgisi); kullanılınca düğmeleri, sayaçları ve ibreleri oynar. Oyuncu neyin süs, neyin mekanik olduğunu bakınca anlar. Her yeni mekanik bunu taşır.
+
+✅ **Tasarım kararlarının zamanı (kullanıcı kararı 2026-12-15):** halka uzaklıkları ve dinleme süresi gibi açık sorular mekanikler, senaryolar ve haritalar yapılırken kararlaştırılır; şimdilik odalar modellenir, yerleşimi ve makro/mikro düzenlemeleri yapılır.
+
 ⬜ Jam sürümünün üstüne Steam için genişletme planlanıyor (yatırımcı görüşmesi, kullanıcı kararları 2026-12-01). Ayrıntılı plan ve açık sorular: `production/steam-scope/PLAN.md`. Bu bölümdeki her şey henüz yapılmadı.
 
 ⬜ **Oyuncu sayısı:** mürettebat 4 kişi olur.
@@ -576,7 +580,8 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - **Sıkma:** taşırken **sol tık basılı** tutulunca **köpük** fışkırır (kullanıcı kararı 2026-12-13). Köpük görünen yüzeye yapışır (borulara ve tüplere de; havada kalmaz), duvarda ağır ağır sarkar, 10–12 saniyede söner; yürümeyi engellemez, oyunculara yapışmaz. Tüpün son beşte birinde köpük öksürür gibi kesilip gelir. Boş tüp yalnız kuru bir "tık" yapar.
 - **Bırakma:** **G** tüpü yere, oyuncunun önüne bırakır. Tüp dik durur, herkes alabilir, yerde dolmaz (kullanıcı kararı 2026-12-13). Taşıyan oyundan ayrılırsa tüp onun durduğu yerde kalır.
 - **İki el dolu:** tüp taşıyan oyuncu başka hiçbir şeyi kullanamaz (dümen, periskop, bulmacalar, düğmeler, el kitabı). Yürüme, koşma, çömelme ve konuşma serbesttir (kullanıcı kararı 2026-12-13).
-- 🧪 Claude önerisi, denenecek: tüpün adının yanında yüzdesi yazar; taşırken nişangâhın altındaki çubuk kalan miktarı gösterir; istasyon lambası dolarken amber yanıp söner, dolunca yeşil yanar, tüp yokken sönüktür.
+- **Doluluk göstergesi (kullanıcı kararı 2026-12-15, aynı gece dijital ve renkli yapıldı):** her yangın istasyonunda tüpün sağında dikey, ışıklı bir **CHARGE** çubuğu vardır: 10 dilim, her dilim %10; alttan yukarı kırmızı (2), sarı (3), yeşil (5). Takılı tüpün doluluğu kadar dilim yanar, tüp dolarken en üstteki yanan dilim yanıp söner; tüp yokken çubuk söner. Tüpe bakınca yalnız adı yazar (“YANGIN TÜPÜ”).
+- 🧪 Claude önerisi, denenecek: taşırken nişangâhın altındaki çubuk kalan miktarı gösterir; istasyon lambası dolarken amber yanıp söner, dolunca yeşil yanar, tüp yokken sönüktür.
 - Yanan istasyon, yangın sönene kadar kullanılamaz.
 - Sayılar Claude önerisidir, zamanlama tablosunda ayarlanır: dolu tüp yaklaşık 8 saniye sıkar, boştan dolması yaklaşık 20 saniye sürer.
 
@@ -593,6 +598,22 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 🟡 **Torpido ve radar birlikte:** radar odası düşmanın yerini görür ama nişangâhı yoktur; torpido odasında A–D × 1–4 ızgaralı nişangâh vardır ama düşman görünmez. Radar kareyi söyler (ör. "B4"), torpidocu nişangâhı o kareye getirir. Torpidocu torpidoyu tavan vinciyle kızağa taşır, sürgüyü iter, kapağı kapatır, konumu girer ve **ateşler**. Hepsi fizikseldir. *(Model 2026-12-08: jam görünüşünde hazır, mekanik yazılmadı.)* Torpido odasında iki torpidolu raf, rafın yanında kol kumandalı tavan vinci (araba, zincir, kanca), hidrolik itme valfli (çarklı) kızak ve sancakta gövdeye eğik giren kovan; A–D × 1–4 lamba ızgaralı nişangâh paneli baş bölmesinin sancak yanında (sıra/sütun seçici, kapaklı ATEŞ şalteri). Akış: vinç rafın üstünden torpidoyu alır, kızağa indirir; valf çarkı torpidoyu kovana iter; kapak kapanır; nişangâh girilir; ateş. Jam'deki karşı torpido konsolunun üstünde karşı torpido gözetleme ekranı vardır. *(Model güncellemesi 2026-12-08.)*
 
 🟡 **Radar odası:** radar oyun için uydurulmuş, oynanışı kolaylaştıran ve bulmaca çözdüren bir sistemdir. Çalışması için önce jam sürümündeki radyo ve sonar şifresi çözülür (bkz. *Radyo ve sonar*: frekans ve yön ayarlanır, akan Mors kelimesi çözülüp girilir). Odada sonar da vardır: sonarcı yoldaki mayınları işaretler; yalnız işaretlenen mayınlar kaptan odasındaki 3D haritaya yansır ve sinyal açılıp kapandıkça haritanın dalgalarıyla birlikte denizde görünür. Harita masası camın altında kabartmalı gerçek bir deniz tabanı maketidir (kanyonlar, sırtlar); üstünde kırmızı mayınlar ve pirinç denizaltı işareti durur (kullanıcı kararı 2026-12-08; şimdilik sabit model, canlı bağlantıyı ekip yazar). **Bu masa mayın masasıdır (MINEFIELD PLOT): kaptan odasının ortasında durur ve eskisinden küçüktür (1,0 × 1,4 m); dört yanından etrafında dolaşılır. Asıl rota haritası dümendeki sonar ekranıdır (kullanıcı kararı 2026-12-11).** *(Model 2026-12-08: jam görünüşünde hazır, mekanik yazılmadı.)* Mayın sonarı: ekran, iz topu, MARK düğmesi, menzil ve kazanç düğmeleri; arıza panosu: altı oda lambası.
+
+🟡 **Hidrofon (dinleme cihazı; kullanıcı fikri ve kararı 2026-12-15; mekanik yazıldı 2026-12-15, tek oyunculu sunucuda denendi, sesler kulakla denenmedi):** radar odasındaki Amerikan dinleme cihazı (ACOUSTIC RECEIVER) pasif bir hidrofondur; sonarcı çevrede düşman denizaltısı olup olmadığını kulakla dinler. Tek kişiliktir.
+- Cihaza kablolu, kafa üstü bir kulaklık bağlıdır. Oyuncu masanın başına gelip kulaklığa bakar ve **E** ile takar; tekrar E ile çıkarır.
+- Ekranda menzil **halkaları** dikey bir çubuk gibi sıralıdır: 0–150, 150–250, 250–500, 500–750, 750–1000 m. Oyuncu **fare tekerleğiyle** bir halkaya gelir; o halka dinlenir. Halka halka ilerleyerek çevre taranır.
+- Seçilen halka 4–5 saniye dinlenir. Halkada denizaltı varsa ekranda ses dalgası oynar; yoksa çizgi düz akar ve dinleme bitince ekranda “TEMAS YOK” yazar.
+- Kulaklıkta yoğun bir su altı sesi ve aralıklı sonar sesleri duyulur; yakında denizaltı varsa arka planda öteki denizaltının cızırtılı konuşmaları da duyulur.
+- **Elektrik kesilince hidrofon da kapanır** (ekran söner, kulaklık susar), elektrik gelince yeniden açılır.
+- 🧪 Claude önerisi: hidrofon yalnız “o halkada denizaltı var mı” der, yönü ve kareyi söylemez (kareyi radar verir); böylece radar kilidi kaybolduğunda erken uyarı işi görür.
+- Kulaklığa bakınca “KULAKLIK” yazar; **E** takar, takılıyken **E** çıkarır. Ekran elektrik varken hep açıktır; kulaklık takılıyken parlak, değilken sönüktür. Duyduğu denizaltılar karşı torpido savaşının Amerikan denizaltılarıdır.
+- 🧪 Claude önerisi, yazıldı, onay bekliyor: kulaklık tıkla da takılır; kablo kısadır, masadan yaklaşık 1,6 m uzaklaşanın kulaklığı düşer; dinleme aynı halkada 4,5 saniyede bir kendini yeniler (halka izlenmeye devam eder); konuşmalar yalnız yakın halkalarda (0–250 m) duyulur; halkada denizaltı varsa iz hemen dalgalanır ve hemen “TEMAS VAR” yazar, yoksa dinleme bitince “TEMAS YOK”.
+- ❓ AÇIK — Dalga ve “TEMAS VAR” halka seçilir seçilmez göründüğü için oyuncu tekerleği hızla çevirip halkaları 4–5 saniye beklemeden tarayabilir. Karar gerekir: sonuç (dalga da) ancak dinleme bitince mi gösterilsin, yoksa böyle mi kalsın?
+- ❓ AÇIK — Halkalar ile savaş arasındaki uzaklık uymuyor: Amerikan denizaltıları şimdi yalnız dalga gelince ve 95–114 m'de belirir, yani hepsi ilk halkaya (0–150 m) düşer; öteki dört halka hep boştur ve dalgadan önce erken uyarı yoktur. Karar gerekir: (a) dalgadan önce denizaltılar uzaktan (1000 m'den) yaklaşıyormuş gibi duyulsun, (b) halkaların uzaklıkları savaşa göre küçültülsün, (c) şimdilik böyle kalsın.
+- Yeni geminin deneme sahnesinde henüz torpido savaşı ve sigorta panosu yoktur; orada hidrofon hep elektriklidir ve hiçbir şey duymaz.
+- **Kulaklık takılıyken oyunun bütün sesleri boğuk gelir** (kullanıcı kararı 2026-12-15): öteki oyuncuların konuşması, gemi sesleri, alarmlar ve müzik. Duyulan net ses yalnız kulaklıktakidir; konuşma borusundan seslenilince sonarcının kulaklığı çıkarması gerekir.
+- **Cihazın ön paneli (kullanıcı kararı 2026-12-15):** halka çubuğu ve ses izi için büyük bir yeşil ekran; altında beş halka lambası (150, 250, 500, 750, 1000), seçili halkanın lambası yanar; sağda **RANGE** döner düğmesi tekerlekle her halkada bir çentik döner; **SIGNAL** ibresi ve **PWR** lambası.
+- **Elektrik varken cihaz hiç durmaz (kullanıcı kararı 2026-12-15):** kimse dinlemezken de ekran sönük bir boşta çizgisi ve yanıp sönen “KULAKLIK” yazısı gösterir, ibre hafifçe titrer, seçili halkanın lambası yanar; kulaklık takılınca ekran parlaklaşır, ibre dinlemeye göre oynar (temas varken yükselir).
 
 🟡 **Elektrik odası:** sigorta kutusu bütün sistemlere elektrik verir; giderse gemideki her şey durur. Sigorta kutusu ve dümen kabloları jam sürümündeki sistemlerin aynısıdır (bkz. *Sigorta kutusu*, *Dümen elektriği*). Sigorta kutusu elektrik odasına taşınır; **dümen kablo dolabı da elektrik odasındadır** (kullanıcı kararı 2026-12-08, sonraki karar; önceki "dümen masasının ortasında" kararının yerini alır). Kaptan odasındaki dümen masası duvardan duvara uzanır ve cam kubbeye geçişi kapatır. Masa **keskin bir U**'dur (Faz B, kullanıcı isteği 2026-12-11): düz ön ve iki yanda düz kanatlar; göstergeler düz yüzeylerde düz durur, masanın altında boşluk kalmaz, direksiyon dümencinin tam önündedir.
 
@@ -816,3 +837,7 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-13 19:30 (UTC+3) — Turan (Claude Code) — Yangın tüpü oyunda ve iki oyuncuyla yerel ağda denendi; durum yazısı güncellendi, kural değişmedi.
 - 2026-12-13 22:04 (UTC+3) — Turan (Claude Code) — Yangın tüpü köpüğü artık nesnelerin görünen yüzeyine yapışır, havada kalmaz (kullanıcı geri bildirimi).
 - 2026-12-13 22:38 (UTC+3) — Turan (Claude Code) — Kullanıcı kararı: kaptan odası mekanikleri oyun hissi güçlü, cilalı ve temaya uygun yapılır. Dümen, kollar, kadranlar ve pusula yeni gemide çalışıyor; his denemesi bekliyor.
+- 2026-12-15 00:32 (UTC+3) — mby (Claude Code) — Kullanıcı kararları: radar odasında hidrofon (kulaklıkla dinleme, tekerlekle seçilen 5 menzil halkası, 4–5 sn dinleme, elektrik kesilince kapanır); yangın istasyonuna dikey doluluk kadranı, tüp yazısında yüzde yok.
+- 2026-12-15 01:31 (UTC+3) — mby (Claude Code) — Kullanıcı kararı: hidrofon kulaklığı takılıyken oyunun bütün sesleri (konuşma, gemi, müzik) boğuk gelir.
+- 2026-12-15 02:23 (UTC+3) — mby (Claude Code) — Hidrofon ve yangın tüpü doluluk kadranı yazıldı; hidrofonun takma/çıkarma, kablo boyu ve ekran kuralları eklendi; halka uzaklıklarının torpido savaşıyla uyuşmaması açık soru olarak yazıldı.
+- 2026-12-15 03:05 (UTC+3) — mby (Claude Code) — Yangın istasyonu doluluk göstergesi 10 dilimli renkli ışık çubuğu oldu; hidrofonun yeni ön paneli (büyük ekran, halka lambaları, RANGE düğmesi, SIGNAL ibresi) ve boşta hareketleri; genel kural: mekanikli modeller kullanılmazken de hareket eder; açık sorular haritalara bırakıldı.

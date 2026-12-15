@@ -788,3 +788,17 @@ Network note: the server owns everything; peers compute the charge from its stam
 | `Scripts/Editor/CaptainRoomSetup.cs` | menu *Under Pressure/Setup/Captain Room (SubmarineV2)*, prints PASS/FAIL; later captain's room mechanics are added here |
 
 `SubmarineDrive`, `HelmWheel`, `HelmLever`, `HelmGauges`, `HelmLeverReadout` and `SonarCompass` serve both boats: their new fields default to the jam boat's behaviour, the setup menu writes the new boat's values. Tests: `Assets/Tests/EditMode/Interaction/`.
+
+## 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
+
+| File | What it does |
+|---|---|
+| `Scripts/Hydrophone/Logic/HydrophoneRings.cs` (asmdef `UnderPressure.Hydrophone.Logic`, no Unity refs) | the five range rings, ring of a distance, wheel step, labels, listen length |
+| `Scripts/Hydrophone/HydrophoneStation.cs` | networked scene object `Hydrophone`: wearer, ring, listen start, contact, last result (SyncVars); Commands wear / remove / ring; cord range; reads `TorpedoStation.Contacts` (enemy subs) and `PowerFuseStation.Powered`, both optional |
+| `Scripts/Hydrophone/HydrophonePresenter.cs` | per peer: hides the hung headset while worn, builds the CRT (`Hydro_Screen`: TMP ring bar and status, LineRenderer trace) on `Sonar_US_Waveform_Phosphor_Glass`, input (E, wheel), headset sound and muffle for the local wearer |
+| `Scripts/Hydrophone/HydrophoneTarget.cs` | crosshair target on a runtime trigger round `Hydro_Headset` ("KULAKLIK") |
+| `Scripts/Hydrophone/HydrophoneAudio.cs` | headset sound made in code: sea bed, pings, screw, voices; flat, both ears |
+| `Scripts/Audio/AudioMuffle.cs` | local low-pass on every AudioSource except the given ones (the headset); used by the hydrophone |
+| `Scripts/Editor/HydrophoneSetup.cs` | menu *Under Pressure/Setup/Hydrophone*, prints PASS/FAIL; trace material `Settings/Gameplay/M_HydrophoneTrace.mat` |
+
+Fire stations: `FireStationParts.gaugeSegments` (`FireStation_Gauge_Seg0..9`, CHARGE LED bar); `FireExtinguisherPresenter.StepGauge` lights them by the hung bottle's charge (own material copies). Hydrophone panel parts the presenter drives: `Hydro_CRT_Glass` (screen anchor), `Hydro_Range_Knob_Pivot`, `Hydro_Signal_Needle_Pivot`, `Hydro_RingLamp_0..4_Lens`, `Hydro_Power_Lens`; the jam receiver's own front parts are switched off in `PF_SubV2_Room02_Radar`. Model parts and colliders: `production/submarine-v2/MODEL_NOTLARI.md` › Oda 2. Tests: `Assets/Tests/EditMode/Hydrophone/`.

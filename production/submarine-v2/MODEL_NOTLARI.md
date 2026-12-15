@@ -1,6 +1,6 @@
 # SubmarineV2 — Yazılımcılar için model notları
 
-Şimdilik oda 1 (Kaptan), yatakhane afişi ve dış gövde yazıldı; diğer odalar kendi Faz B turlarında eklenir.
+Şimdilik oda 1 (Kaptan), oda 2 (Radar), yatakhane afişi ve dış gövde yazıldı; diğer odalar kendi Faz B turlarında eklenir.
 
 Her model için bir dipnot: **süs mü, mekanik parçası mı**, ne için yapıldı, nerede kullanılacak, hangi parçası
 döner, yanar ya da yazı gösterir. Kurallar (süreler, sayılar) burada karara bağlanmaz: `MAIN_GDD.md`'ye bakın.
@@ -89,6 +89,39 @@ birleştirilmez, kod bunlara doğrudan erişir.
 | `DEC_K_W_Depth`, `DEC_K_W_Clino` | derinlik saati (FEET) ve yatma göstergesi (LIST). **İbre oynamaz**; derinlik mekaniği gelirse `DEC_K_W_Depth_Dial_Needle_Pivot` döndürülebilir | sancak duvarı, harita masası hizası |
 | `DEC_K_W_Grime*` | pas akıntısı, yer kiri, su lekesi, el izi çıkartmaları (`UP_k_grime_decal`, saydam, gölge yok) | iki duvar ve kıç perde |
 
+## Oda 2 — Radar (Faz B makro, 2026-12-15)
+
+`PF_SubV2_Room02_Radar.prefab` › `SM_SubV2_02_Radar` altında, jam aletleri oda kökünde (`Jam_*`).
+
+### Dinleme konsolu — `Jam_Station_Soviet_Listening` — MEKANİK (jam radyo/sonar kodu bekliyor)
+Jam'deki Sovyet dinleme masası, yerinde. Radyo ve sonar şifresi (frekans, yön, Mors) buraya bağlanır (GDD › *Radyo ve sonar*).
+
+### Hidrofon — `Jam_Station_US_Stolen_Sonar` + `Hydro_*` — MEKANİK (kod yazıldı: `Assets/Scripts/Hydrophone/`)
+Amerikan ACOUSTIC RECEIVER; ön yüzü koridora döndürüldü, masa sancak duvarında (x 1,26–1,99, z 10,94–12,10).
+- `Hydro_Headset` (pivot kancadaki temas noktası): kulaklık; takılıyken kod gizler. Tıklama kutusu çalışma anında eklenir.
+- `Hydro_Headset_Hook`: masa ön kenarının altındaki kanca; kablo boyu buradan ölçülür.
+- `Hydro_Jack` (PHONES kutusu), `Hydro_Headset_Cord`, `Hydro_Jack_Lead`: süs kablolar.
+- Ekran: `Sonar_US_Waveform_Phosphor_Glass` önüne kod `Hydro_Screen` kurar (halka çubuğu, ses izi, TEMAS yazısı).
+- Hiçbir `Hydro_*` parçası birleştirmeye girmez (`SubV2_Perf.cs` atlama listesinde).
+
+### Mayın sonarı — `ST07_Sonar` — MEKANİK (yazılmadı)
+Ekran, iz topu, MARK düğmesi, menzil/kazanç düğmeleri (GDD › *Radar odası*).
+
+### Raflar — `PR02_RackAft`, `PR02_RackFwd` — SÜS
+Kıçta sonar kayıt cihazı (kâğıt penceresi, mürekkep izleri, sepete akan kâğıt şerit, “SONAR RECORDER”, bant “САМОПИСЕЦ”);
+başta yedek lamba dolabı (“ELECTRON TUBES · SPARES”, bant “ЗИП”, üstünde 6AU6 kutuları). Kutu çarpıştırıcıları `Colliders` altında.
+
+### Süsler — `DEC_R_*` — SÜS (kod bağlanmaz)
+- `DEC_R_Pennant`: Sovyet ödül flaması “ЛУЧШИЙ АКУСТИК 1984” (yıldız, saçak, püsküller); eski boş kırmızı bez yerine.
+- `DEC_R_Mat_Radar` / `_Sonar` / `_Hydro`: nervürlü kauçuk paspaslar; döşeme muayene kapağının dışında.
+- `DEC_R_W_*`: sonar bant dolabı (iskele), iki buat, cihaz arkalarından duvara kablo demetleri, gövde geçiş rakoru,
+  iki vana, süpürgelik boruları, imza çizelgesi “ШУМЫ ЦЕЛЕЙ”, masa defteri, savaş feneri (kıç perde), QUIET levhası
+  (baş perde, bant “ТИШИНА!”), pas/kir izleri (gölge yapmaz).
+
+### Yangın istasyonu — `FireStation` (PF_SubV2_FireStation) — MEKANİK
+Pano 0,52 m'ye genişledi; tüpün sağında dikey CHARGE kadranı: `FireStation_Gauge_Float` (kırmızı şamandıra, %0'da durur)
+`FireStation_Gauge_Top` boş nesnesine (%100) doğru kodla kayar. Radar odasında kara tahtadan uzağa, kıç kapıya doğru kaydı.
+
 ## Oda 3 — Yatakhane
 
 ### Kontrol afişi — `Jam_Decor_ControlsPoster` — SÜS (oyuncuya kontrolleri gösterir)
@@ -110,3 +143,8 @@ birleştirilmez, kod bunlara doğrudan erişir.
   Fenerler ışık vermez (yalnız renk); ışık istenirse ekip ekler.
 - Gövde dokusu `T_Hull_Exterior.png` yeniden yapıldı: eski keskin dikey akıntılar barkod gibi görünüyordu, yerine
   yumuşak lekeler ve hafif aşınma (512 px = 1 m, döşenir).
+
+### Oda 2 — mikro tur (2026-12-15 gece)
+- **MEKANİK — `Hydro_Panel`** (jam alıcısının önüne takılı yeni ön panel; jam'in eski ekranı, HEAT ibresi, ayar düğmesi, soğutma lambası ve isim plakası prefab'da kapatıldı): `Hydro_CRT_Glass` (ekran yazıları ve ses izi bunun önüne çizilir), `Hydro_Range_Knob_Pivot` (RANGE düğmesi; panelin normali etrafında döner, halka başına 50°, -100..+100), `Hydro_RingLamp_0..4_Lens` (halka lambaları 150..1000), `Hydro_Signal_Needle_Pivot` (SIGNAL ibresi, -60..+60), `Hydro_Power_Lens` (PWR). Kod hepsini adıyla bulur.
+- **MEKANİK — yangın istasyonu `FireStation_Gauge_Seg0..9`**: CHARGE ışık çubuğu, alttan üste; kod dolulukla yakar. Eski `Gauge_Float` / `Gauge_Top` kalktı.
+- **SÜS:** kayıt cihazı kâğıt kılavuzu `PR02_RackAft_PaperGuide`; paspaslar 16 mm dolu taban + kaburga; ışık düğmesi kutusu uzadı (1,16–1,58 m).

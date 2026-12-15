@@ -734,3 +734,16 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - There is no map in that scene: no hull collision, no sonar map picture, no canyon, and the autopilot during events has nothing to follow. The water's particles stream past and die at the hull.
 - Checked: EditMode 293/293, host alone, a second peer over IP (grab, release, leave while holding, late join). NOT tested: feel by a person, another player's controls seen from your screen, Steam.
 - Still to do in this room (plan order): periscope, light switches, noise meter, fault board lamps; then autopilot and talk tubes, which wait for the user's decisions.
+
+## 2026-12-15: Radar room Phase B macro pass, hydrophone, fire station charge gauge (branch v0.41-mby_radarPhaseB, uncommitted)
+- Radar room (`PF_SubV2_Room02_Radar`, `SubmarineV2_Test` only): two new racks (sonar chart recorder aft, spare-tube locker fore), award pennant and three ribbed mats remade, wall dressing on both sides and both bulkheads, posters lifted above the listening sets, fire station moved off the chalkboard, the American receiver turned to face the walkway with a headset kit. Micro pass not done yet.
+- Fire stations (all six): wider board with a vertical CHARGE sight gauge; its red float shows the hung bottle's charge (0 with no bottle). The bottle's label now reads only "YANGIN TÜPÜ".
+- Hydrophone works in `SubmarineV2_Test` (host alone): E or a click on the headset puts it on, E takes it off; the mouse wheel picks one of five rings; the CRT shows the ring bar, a trace that waves with a contact, "TEMAS VAR" / "TEMAS YOK"; the wearer hears a procedural sea bed, pings, a screw and voices; every other sound of the game is muffled for the wearer; walking ~1.6 m away pulls the headset off; a power cut darkens it.
+- Contacts come from the counter-torpedo battle, which is not in this scene yet: here it is always powered and hears nothing. The battle's submarines sit at 95–114 m, so only the first ring can hear them (open question in MAIN_GDD › Hidrofon).
+- NOT tested: sounds by ear, a second peer, a real contact (only a forced one), Steam.
+
+### 2026-12-15 (later): radar room micro round
+- Fire stations: the CHARGE gauge is a 10-segment LED bar (red, yellow, green) lit by the hung bottle's charge; the top lit segment blinks while filling; dark with no bottle. The bracket strap now has arms back to its plate (it floated).
+- Light switch (every room): taller box so the LIGHTS plate and the СВЕТ tape sit on its face (they floated).
+- Radar room: chart recorder paper hangs from a guide lip into the basket; mats are 16 mm solid with ribs (the deck flickered through them); port cable passes inside frame 3's flange; aft wall paper seated on the bulkhead.
+- Hydrophone: the jam receiver's front parts are switched off; its own front panel (big CRT, five ring lamps, RANGE knob turning per ring, SIGNAL needle, PWR lamp) is in the room model. With power the panel always moves (dim idle line, "KULAKLIK", trembling needle, lit ring lamp); worn it brightens. The screen overlay is now square to the glass (it was turned 22° and hung off the screen).

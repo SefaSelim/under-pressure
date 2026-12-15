@@ -1,12 +1,12 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `a5e1ca932a` (2026-12-13).
+Index of commit `a0828304f5` (2026-12-14).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
 Docs: SYSTEM_MAP.md#existing-extension-points (anchor not found)
 
-32 scripts, 0 networked, 8202 lines.
+33 scripts, 0 networked, 8285 lines.
 
 ### SeabedAtmosphereBuilder — `Assets/Environment/Underwater/Editor/SeabedAtmosphereBuilder.cs` (307 l, ~3788 tok, rank 0.6)
 Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and plankton emitters along the canyon map, saves the prefab and places it in the scene.
@@ -16,7 +16,7 @@ Menu Tools/Under Pressure/Build Seabed Atmosphere: builds the seep, silt and pla
 - worklog: WORKLOG.md:982 2026-11-28 20:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.16-light-polish — Clearer view ahead; seabed at
 - last commit: 2026-11-28
 
-### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 4.2)
+### UnderwaterWindowBuilder — `Assets/Environment/Underwater/Editor/UnderwaterWindowBuilder.cs` (216 l, ~2769 tok, rank 4.1)
 (no summary comment; read the file header)
 - types: UnderwaterWindowBuilder · ns UnderPressure.EditorTools
 - menu: Tools/Under Pressure/Build Underwater Window
@@ -84,6 +84,7 @@ Repeatable setup of the captain's room mechanics in SubmarineV2_Test (MAIN_GDD �
 - menu: Under Pressure/Setup/Captain Room (SubmarineV2)
 - docs: SYSTEM_MAP.md:779 2026-12-13 — Captain's room of the new boat (helm)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-14
 
 ### CrewButtonsSetup — `Assets/Scripts/Editor/CrewButtonsSetup.cs` (193 l, ~2660 tok, rank 0.6)
 Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29): one push button on the aft door's lower panel, under the volume wheels, built from the torpedo fire button's own pieces (iron base, dark bezel,…
@@ -93,7 +94,7 @@ Under Pressure/Setup/Crew Buttons (MAIN_GDD › Oyuncular ve bağlantı, user 20
 - worklog: WORKLOG.md:1608 2026-11-29 09:01 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Dimmer full-power cabin light; i | WORKLOG.md:1627 2026-11-29 09:16 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — One crew button, built like the 
 - last commit: 2026-11-29
 
-### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 4.2)
+### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 4.1)
 Under Pressure/Setup/English Labels (user, 2026-11-29: the boat is American, so its own panels read English; the two Soviet radios on the desk keep their Russian).
 - types: EnglishLabelsSetup · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/English Labels
@@ -115,13 +116,20 @@ Copies the visible boat into plain meshes for FoamSurface: one per room, positio
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-13
 
-### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 19.0)
+### HandwrittenNotesSetup — `Assets/Scripts/Editor/HandwrittenNotesSetup.cs` (148 l, ~1811 tok, rank 18.4)
 Rewrites the handwritten notes of the submarine in Caveat Brush, the chalk Morse chart's font (user decision 2026-11-28): the fuse door sticky note, the sonar crew note and the helm wire cabinet's instruction paper.
 - types: HandwrittenNotesSetup, Note (struct) · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Handwritten Notes (Caveat Brush)
 - docs: SYSTEM_MAP.md:150 2026-11-28 — Radio, Morse and sonar code module | SYSTEM_MAP.md:169 2026-11-28 — Fuse panel hookup (for the programmer) | CURRENT_STATE.md:233 2026-11-28 — Handwritten notes in Caveat Brush; darker wire cabinet colours
 - worklog: WORKLOG.md:1882 2026-11-29 09:55 (UTC+3) — SefaSelim (Claude Code) — branch v0.28-merge — The American boat's own labels in En | WORKLOG.md:2045 2026-11-29 11:40 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window culling: top-down pi | WORKLOG.md:2563 2026-12-08 19:05 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — lobby operation picker be
 - last commit: 2026-11-29
+
+### HydrophoneSetup — `Assets/Scripts/Editor/HydrophoneSetup.cs` (83 l, ~987 tok, rank 0.6)
+Under Pressure › Setup › Hydrophone: puts the networked "Hydrophone" object (station + presenter) into the new boat's test scene and checks that the radar room's headset, hook and receiver CRT are found (MAIN_GDD › Hidrofon).
+- types: HydrophoneSetup · ns UnderPressure.EditorTools
+- menu: Under Pressure/Setup/Hydrophone
+- docs: SYSTEM_MAP.md:792 2026-12-15 — Radar room hydrophone, muffled sound, fire station gauge
+- worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 
 ### IntroSetup — `Assets/Scripts/Editor/IntroSetup.cs` (211 l, ~2617 tok, rank 0.6)
 Repeatable setup for the opening intro (MAIN_GDD › Açılış introsu): emblem texture import (the height map becomes a normal map), the medal's two materials, the config asset with its links, and the scene object Intro with IntroDire…
@@ -233,7 +241,7 @@ Under Pressure/Setup/Window Culling: makes (or updates) the scene root Render_Wi
 - worklog: WORKLOG.md:2016 2026-11-29 11:27 (UTC+3) — SefaSelim (Claude Code) — branch v0.30-window-culling — Window (portal) culling for
 - last commit: 2026-11-29
 
-### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 4.2)
+### WireCabinetIconsSetup — `Assets/Scripts/Editor/WireCabinetIconsSetup.cs` (739 l, ~9326 tok, rank 4.1)
 Replaces the helm wire cabinet's geometric shapes (triangle, square, star, pentagon) with four military icons (user decision 2026-11-28): dog tag on a ball chain, medal on a ribbon, star, combat boot.
 - types: WireCabinetIconsSetup, Icon (enum), Kind (enum), Op · ns UnderPressure.EditorTools
 - menu: Under Pressure/Setup/Wire Cabinet Military Icons

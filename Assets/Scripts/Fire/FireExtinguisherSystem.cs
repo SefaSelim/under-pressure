@@ -29,6 +29,8 @@ namespace UnderPressure.Fire
         public Renderer hose;
         public Renderer lampLens;
         public Collider bottleCollider;
+        /// <summary>The CHARGE LED bar right of the bottle, bottom (0 %) to top (empty on an old model).</summary>
+        public Renderer[] gaugeSegments;
     }
 
     /// <summary>
@@ -130,6 +132,16 @@ namespace UnderPressure.Fire
             p.lampLens = lens != null ? lens.GetComponent<Renderer>() : null;
             Transform col = Find(root, "COL_Extinguisher");
             p.bottleCollider = col != null ? col.GetComponent<Collider>() : null;
+            var segs = new System.Collections.Generic.List<Renderer>();
+            for (int i = 0; ; i++)
+            {
+                Transform seg = Find(root, "FireStation_Gauge_Seg" + i);
+                Renderer r = seg != null ? seg.GetComponent<Renderer>() : null;
+                if (r == null)
+                    break;
+                segs.Add(r);
+            }
+            p.gaugeSegments = segs.ToArray();
             return p.nozzle != null && p.bottleCollider != null ? p : null;
         }
 

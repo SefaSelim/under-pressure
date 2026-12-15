@@ -1,6 +1,6 @@
 # Player controller, movement, animation, characters (`player`)
 
-Index of commit `a5e1ca932a` (2026-12-13).
+Index of commit `a0828304f5` (2026-12-14).
 
 NetworkPlayerController (one NetworkBehaviour split over about 21 partial files: Combat, Health, Inventory, Weapons, Throw, Placement, Oxygen, Satiety...), local owner movement (PlayerMovement, HullClimb), PlayerInteraction (E targets), NetworkPlayerAnimation with an unreliable pose stream, character roster and hands.
 
@@ -55,7 +55,7 @@ Local player's hands-free use of the helm controls (MAIN_GDD: Sürüş): the whe
 - worklog: WORKLOG.md:1560 2026-11-29 06:52 (UTC+3) — SefaSelim (Claude Code) — branch v0.24-tutorial-torpedo-helm — Word gap, DÜMEN, han | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-13
 
-### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 2.7)
+### PlayerLookIK — `Assets/Scripts/Player/PlayerLookIK.cs` (67 l, ~700 tok, rank 2.6)
 Turns the character's head and upper body toward where the player looks (yaw from the body, pitch from pitch), through the Humanoid look-at IK. Sits on the Body (next to the Animator); the Animator layer needs IK Pass on.
 - types: PlayerLookIK (MonoBehaviour) · ns UnderPressure.Player
 - authority: presentation
@@ -71,13 +71,13 @@ First-person walking and looking for the local player: Move/Look from the projec
 - types: PlayerMotor (NetworkBehaviour) · ns UnderPressure.Player
 - net: SyncVar crouching, pitch
 - uses: EndingRun, GameSettings, InGameSettings, InviteOverlay, OutroDirector, SteamBootstrap
-- used by: CrewVerify, EndingRun, FireExtinguisherPresenter, FireExtinguisherSystem, MandatoryEventDevKeys, PeriscopePresenter, PlayerAvatar, PlayerCarryPose, PlayerCrouchPose, PlayerFootsteps, PlayerInteractor, PlayerLookIK +2 · tools/tests: 1
+- used by: CrewVerify, EndingRun, FireExtinguisherPresenter, FireExtinguisherSystem, HydrophonePresenter, MandatoryEventDevKeys, PeriscopePresenter, PlayerAvatar, PlayerCarryPose, PlayerCrouchPose, PlayerFootsteps, PlayerInteractor +3 · tools/tests: 1
 - placed: prefabs Player
 - docs: SYSTEM_MAP.md:22 2026-11-28 — Multiplayer and player | SYSTEM_MAP.md:741 2026-12-08 — Proximity voice chat | SYSTEM_MAP.md:760 2026-12-13 — Fire extinguisher | CURRENT_STATE.md:44 2026-11-28 — Two-player Mirror + Steam base, first-person walking | CURRENT_STATE.md:287 2026-11-28 — Coral, seaweed, searchlight beams; crouch, zoom; HUD and helm details
 - worklog: WORKLOG.md:1576 2026-11-29 08:23 (UTC+3) — SefaSelim (Claude Code) — branch v0.25-main-menu — Main menu, settings, credits; ex | WORKLOG.md:1789 2026-11-29 05:08 (UTC+3) — Turan (Claude Code) — branch v0.23-ps1-sound — Victory finale "Güvenli sular" | WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-13
 
-### PlayerPeriscopePose — `Assets/Scripts/Player/PlayerPeriscopePose.cs` (257 l, ~3159 tok, rank 2.2)
+### PlayerPeriscopePose — `Assets/Scripts/Player/PlayerPeriscopePose.cs` (257 l, ~3159 tok, rank 2.1)
 The body pose of a player using the periscope (MAIN_GDD: Periskop — the other players see the user with the eye against the eyecup and the hands on the handles), through the Humanoid IK pass: both hands on the grips, elbows out an…
 - types: PlayerPeriscopePose (MonoBehaviour) · ns UnderPressure.Player
 - uses: PlayerLookIK
@@ -86,7 +86,7 @@ The body pose of a player using the periscope (MAIN_GDD: Periskop — the other 
 - worklog: WORKLOG.md:1166 2026-11-28 15:18 (UTC+3) — Turan (Claude Code) — branch v0.15-periscope — Periscope mechanic: one user, 360° v | WORKLOG.md:1191 2026-11-28 21:03 (UTC+3) — SefaSelim (Claude Code) — branch v0.18-merge — Merge v0.15-periscope into v0.18-mer
 - last commit: 2026-11-28
 
-### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 8.3)
+### ViewKick — `Assets/Scripts/Player/ViewKick.cs` (67 l, ~700 tok, rank 8.0)
 Small, local-only camera kick (pitch / roll impulses on an under-damped spring) layered on top of the look direction. Purely visual: it never changes the player's look or what the crosshair aims at after it settles.
 - types: ViewKick · ns UnderPressure.Player
 - used by: FireExtinguisherPresenter, OxygenPresenter, PlayerAvatar, PowerFusePresenter, TorpedoFireButton, TorpedoJoystickControl, TorpedoPresenter, WireCabinetPresenter

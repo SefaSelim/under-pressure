@@ -322,6 +322,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_foam_blob
+    second: {fileID: 2100000, guid: b15ee162710ca924f86bb7eb7d57062a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_foam_spray
+    second: {fileID: 2100000, guid: 2649864892b0b9a4b86e8a35d4f0fae1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_glass
     second: {fileID: 2100000, guid: 6ac6eb9ada10a29468aa7884ea8bcc33, type: 2}
   - first:

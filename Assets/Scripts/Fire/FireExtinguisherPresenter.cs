@@ -63,8 +63,6 @@ namespace UnderPressure.Fire
             public bool spraying;
             public float squeeze, dryUntil, landedAt = -9f, lastCharge = 1f;
             public Vector2 pull;         // eased wall push-back (x = sideways, y = depth)
-            public int percent = -1;
-            public string label;
         }
 
         sealed class Lamp
@@ -72,6 +70,9 @@ namespace UnderPressure.Fire
             public Material material;
             public int bottle = -1;
             public float since = -9f;
+            public Material[] segments;             // CHARGE LED bar, bottom to top (own copies), empty on an old model
+            public Color[] segmentColors;           // each segment's lit colour (from its model material)
+            public int litShown = -1;
         }
 
         FireExtinguisherSystem system;
@@ -135,6 +136,16 @@ namespace UnderPressure.Fire
                 bottles[i] = b;
 
                 lamps[i] = new Lamp();
+                int segCount = s.gaugeSegments != null ? s.gaugeSegments.Length : 0;
+                lamps[i].segments = new Material[segCount];
+                lamps[i].segmentColors = new Color[segCount];
+                for (int g = 0; g < segCount; g++)
+                {
+                    Material m = lamps[i].segments[g] = new Material(s.gaugeSegments[g].sharedMaterial);
+                    s.gaugeSegments[g].sharedMaterial = m;
+                    // red, yellow, green by height (the model's materials are the unlit glass)
+                    lamps[i].segmentColors[g] = g < segCount * 0.2f ? new Color(1f, 0.12f, 0.08f) : g < segCount * 0.5f ? new Color(1f, 0.75f, 0.1f) : new Color(0.25f, 1f, 0.3f);
+                }
                 if (s.lampLens != null && cfg.lampMaterial != null)
                 {
                     lamps[i].material = new Material(cfg.lampMaterial);
@@ -168,19 +179,8 @@ namespace UnderPressure.Fire
 
         public bool CanPutBack(int station) => LocalCarries && system.OnStation(station) < 0;
 
-        public string BottleLabel(int i)
-        {
-            if (bottles == null || i < 0 || i >= bottles.Length)
-                return null;
-            Bottle b = bottles[i];
-            int p = Mathf.RoundToInt(system.Charge(i) * 100f);
-            if (p != b.percent)
-            {
-                b.percent = p;
-                b.label = "YANGIN TÜPÜ  ·  %" + p;
-            }
-            return b.label;
-        }
+        // The charge shows on the station's sight gauge, not in the label (user decision 2026-12-15).
+        public string BottleLabel(int i) => bottles != null && i >= 0 && i < bottles.Length ? "YANGIN TÜPÜ" : null;
 
         public void SetHovered(FireExtinguisherTarget t, bool on)
         {
@@ -568,6 +568,7 @@ namespace UnderPressure.Fire
                     l.bottle = bottle;
                     l.since = Time.time;
                 }
+                StepGauge(l, bottle);
                 if (l.material == null)
                     continue;
                 float light = 0f;
@@ -589,6 +590,30 @@ namespace UnderPressure.Fire
                 }
                 l.material.SetColor(BaseColorId, Color.Lerp(c * 0.16f, c * 0.6f, light));
                 l.material.SetColor(EmissionId, c * (cfg.lampEmission * light));
+            }
+        }
+
+        // CHARGE LED bar: one segment per 10 %, the top lit one blinks while the bottle fills; dark with no bottle.
+        void StepGauge(Lamp l, int bottle)
+        {
+            int n = l.segments.Length;
+            if (n == 0)
+                return;
+            float charge = bottle >= 0 ? system.Charge(bottle) : 0f;
+            int lit = bottle >= 0 ? Mathf.Clamp(Mathf.CeilToInt(charge * n - 0.001f), charge > 0f ? 1 : 0, n) : 0;
+            bool filling = bottle >= 0 && charge < 1f && !GameSettings.ReducedMotion;
+            bool blinkOff = filling && Mathf.Repeat(Time.time, 0.8f) > 0.5f;
+            int state = lit * 2 + (blinkOff ? 1 : 0);
+            if (state == l.litShown)
+                return;
+            l.litShown = state;
+            float glow = system.config.lampEmission;
+            for (int g = 0; g < n; g++)
+            {
+                bool on = g < lit && !(blinkOff && g == lit - 1);
+                Color c = l.segmentColors[g];
+                l.segments[g].SetColor(BaseColorId, on ? c : c * 0.12f);
+                l.segments[g].SetColor(EmissionId, on ? c * glow : Color.black);
             }
         }
 

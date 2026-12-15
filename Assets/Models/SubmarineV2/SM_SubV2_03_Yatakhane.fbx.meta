@@ -262,6 +262,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: UP_decor_blanket_blue
+    second: {fileID: 2100000, guid: 55b1e11ba75377346b095f95f37ecf78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: UP_decor_blanket_grey
     second: {fileID: 2100000, guid: 3be147bb694322c44be9ca4ec5905c41, type: 2}
   - first:
@@ -274,6 +279,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: UP_decor_cards
     second: {fileID: 2100000, guid: 28efb91821c41104780242d6c1f70167, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UP_decor_curtain_navy
+    second: {fileID: 2100000, guid: 79723c256f4d96c4fb1287a4acb3d268, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

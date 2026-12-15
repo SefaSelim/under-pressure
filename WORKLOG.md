@@ -2987,3 +2987,15 @@ Every change to this project goes here — from people and from AI tools. Git sh
 ## 2026-12-15 12:14 (UTC+3) — mby (Claude Code) — branch v0.41-mby_radarPhaseB — Standing-height changes committed
 - Asked (user): commit and push the uncommitted standing-height work of the Captain's and Radar rooms (entry 2026-12-15 12:06), without the font SDF assets. No new asset change here.
 - Left out: the eight `*SDF*.asset` font files (dynamic glyphs). Status: committed and pushed.
+
+## 2026-12-15 12:47 (UTC+3) — mby (Claude Code) — branch v0.42-mby_yatakhanePhaseB — Room 3 (Yatakhane) Phase B, macro pass
+- Asked (user): build room 3 start to finish from `FAZ_B_YATAKHANE_PLAN.md`, standing-height rule from the start, the plan's recommended defaults for its open questions, macro pass first, micro pass after.
+- Helpers: `version-tags`, `unity-editor-mcp`, `prop-gameplay-check` rules (through the archive's Blender `float_probe.py`), advisor.
+- Blender (archive, not in git; backups `SubmarineV2_yedek_fazB_yatakhane_oncesi.blend`, `new_stations.py.bak_y3`): new `yatakhane_fazB.py`, `run_fazB_yatakhane.py`; `new_stations.py` radio shelf top 0.85 → 1.11 m. New: two US racks (`DEC_Y_BunkP/S`, 4 berths, bedding, curtains, lamps, name cards, footlockers, boots), handbook ledge, `ST09_FanSwitch` rebuilt as a rotary switch (lever pivot 1.22 m, pilot lens), fan paper strips (`ST09_Fan{0,1}_Telltale_Pivot_{0,1}`), ceiling ducts, EAB line, net rack, jacket, settings panel with labels, oxygen mat, posters, Russian tapes, floor scuffs. Removed the old `DEC_Y_Bunk2*`, hook rail, jacket, towel. Dropped from the plan: cable trays (no free strip above the cream pipe).
+- Archive Unity script `unity/SubV2_FazB_Yatakhane.cs` (room only, idempotent) on `PF_SubV2_Room03_Yatakhane`:
+  - deleted `Jam_Decor_BunkBed`, `Jam_Decor_BunkBed_2`, `Jam_Decor_WallOxygen` (its posters are in the room model); `Jam_Operating_Manual` active true → false.
+  - moved: `Jam_Decor_CrewManual` onto the ledge (0.94, 1.24, 2.35); `Jam_Cabin_Settings` wheels and `Crew_Button` (+ `Jam_Chalk_Invite`) onto the panel (centres 1.335 and 1.045 m); `Jam_TwoWayRadio` bottom 0.85 → 1.11; `Jam_Decor_FirstAid` bottom → 1.48; `FireStation` → (y 0.30, z 3.98); `Jam_Decor_Lockers` z → 4.35.
+  - static BoxColliders rebuilt, no Rigidbody: `COL_ST09_FanSwitch`, `COL_ST_Y_RadioShelf`, `COL_DEC_Y_BunkP`, `COL_DEC_Y_BunkS`, `COL_DEC_Y_HandbookLedge`, `COL_DEC_Y_Settings`.
+  - merge rebuilt: renderers 729 → 456, 97,303 tris (limit 100k).
+- Assets: `SM_SubV2_03_Yatakhane.fbx` (+ remaps), new `UP_decor_blanket_blue`, `UP_decor_curtain_navy` (material + texture), `Merged/*Room03*`. No scene, code or ProjectSettings change.
+- Checks: Blender hit check clean, float probe 1 finding (fan conduit, fixed in the micro pass), WalkCheck: nothing narrow inside the room. Known for the micro pass: radio and the wall sign/chalkboard by the bunk face the wall (both older faults). Status: committed.

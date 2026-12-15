@@ -1,6 +1,6 @@
 # Not matched by any system pattern (`unassigned`)
 
-Index of commit `b05e4e8312` (2026-12-15).
+Index of commit `fc29d964fb` (2026-12-15).
 
 Add a pattern for these in systems.json.
 
@@ -494,6 +494,7 @@ Up to eight doors, open or closed, in one byte: bit n = door n (counted from 0) 
 - used by: CrewLockers, MechanicalLogicTests
 - docs: SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### EndStop — `Assets/Scripts/Interaction/Logic/EndStop.cs` (33 l, ~305 tok, rank 0.6)
 Tells when a control runs onto the end of its travel, once per arrival: it must come back by a margin before the stop counts again, so a hand pressing against it does not knock on and on.
@@ -700,6 +701,7 @@ The berthing room's four personal lockers (MAIN_GDD › Dolaplar): any player op
 - placed: SubmarineV2_Test x1 (CrewLockers)
 - docs: SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### CrewLockersPresenter — `Assets/Scripts/Lockers/CrewLockersPresenter.cs` (227 l, ~2429 tok, rank 1.1)
 What the players see, hear and press at the crew lockers (MAIN_GDD › Dolaplar), on every peer: E or a click opens and closes the door under the crosshair.
@@ -709,6 +711,7 @@ What the players see, hear and press at the crew lockers (MAIN_GDD › Dolaplar)
 - placed: SubmarineV2_Test x1 (CrewLockers)
 - docs: SYSTEM_MAP.md:169 2026-11-28 — Fuse panel hookup (for the programmer) | SYSTEM_MAP.md:227 2026-11-28 — Power cut, fuse panel and mandatory events | SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane) | CURRENT_STATE.md:692 2026-12-08: SubmarineV2 Phase A second pass (test scene only, branch v0.34-mby_openToWork) | CURRENT_STATE.md:756 2026-12-15: Yatakhane crew lockers open with E (branch v0.42-mby_yatakhanePhaseB)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### LockerDoorTarget — `Assets/Scripts/Lockers/LockerDoorTarget.cs` (29 l, ~234 tok, rank 0.8)
 A locker under the shared crosshair: its door leaf, or the opening the closed door covers.
@@ -717,6 +720,7 @@ A locker under the shared crosshair: its door leaf, or the opening the closed do
 - used by: CrewLockersPresenter
 - docs: SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### CrewButton — `Assets/Scripts/Menu/CrewButton.cs` (118 l, ~1252 tok, rank 0.8)
 The crew push button on the aft door, under the volume wheels (MAIN_GDD › Oyuncular ve bağlantı, user 2026-11-29: one button, built like the torpedo fire button in another colour): aim and left-click;
@@ -1708,7 +1712,7 @@ One plug of the helm wire cabinet: aimed at with the crosshair, held with the le
 - uses: Detent, DoorMask, EndStop, LampGlow, Step
 - docs: SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
-- last commit: 2026-12-14
+- last commit: 2026-12-15
 
 ### IntroTimelineTests — `Assets/Tests/EditMode/Intro/IntroTimelineTests.cs` (86 l, ~594 tok, rank 0.6)
 (no summary comment; read the file header)

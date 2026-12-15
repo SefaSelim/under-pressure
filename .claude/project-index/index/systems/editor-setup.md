@@ -1,6 +1,6 @@
 # Editor setup tools and builders (`editor-setup`)
 
-Index of commit `b05e4e8312` (2026-12-15).
+Index of commit `fc29d964fb` (2026-12-15).
 
 Solark/* menu items that build or rewire prefabs, scenes and assets (the *Setup classes), island builders (SkullCoveBuilder, WorldHarborSetup, WorldDemoSetup), animation import and tuning windows. They write scenes and prefabs: any change they make is a Scene/Prefab change to log in WORKLOG.md.
 
@@ -100,6 +100,7 @@ Under Pressure › Setup › Crew Lockers: puts the networked "CrewLockers" obje
 - menu: Under Pressure/Setup/Crew Lockers
 - docs: SYSTEM_MAP.md:806 2026-12-15 — Crew lockers (Yatakhane)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
+- last commit: 2026-12-15
 
 ### EnglishLabelsSetup — `Assets/Scripts/Editor/EnglishLabelsSetup.cs` (142 l, ~1804 tok, rank 4.0)
 Under Pressure/Setup/English Labels (user, 2026-11-29: the boat is American, so its own panels read English; the two Soviet radios on the desk keep their Russian).

@@ -1,6 +1,6 @@
 # Project Silent — Ana GDD
 
-**Son güncelleme:** 2026-12-15 13:55 (UTC+3)
+**Son güncelleme:** 2026-12-15 18:18 (UTC+3)
 
 Projenin tek ve yaşayan oyun tasarım belgesi. Yeni GDD dosyası açılmaz; bu dosya düzenlenir.
 Durum etiketleri: ✅ yapıldı · 🟡 kısmen · ⬜ yapılmadı · ❓ AÇIK (kullanıcı kararı bekliyor) · ⛔ iptal · 🧪 deneme
@@ -143,7 +143,7 @@ Bunlar dekordur; oyuncu hiçbirini tutamaz ya da açamaz. Tek istisna yeni deniz
 
 *(Jam haritası)* 🟡 Sancak tarafında, oksijen istasyonunun yanında iki sıra halinde altı askerî dolap durur (61–66). Dolaplara bantla asılmış eskimiş bir Amerikan bayrağı, mıknatısla tutturulmuş kız arkadaş fotoğrafları, kartpostal, el yazısı bir not, kalp, “U.S. NAVY” çıkartması, flama, mıknatıslar ve asılı künyeler vardır. Fotoğraflar çizimdir; gerçek kişi değildir.
 
-🟡 **Dolaplar (yeni denizaltı, Yatakhane; kullanıcı kararı 2026-12-15):** altı dar kapak yerine iki sıra halinde **dört geniş kapak**. Nişangâh kapağa gelince üstünde yeşil **“[E] DOLABI AÇ”** yazar; **E** (ya da sol tık) kapağı açar. Açıkken yazı “[E] DOLABI KAPAT” olur; içeriye bakarken de aynı tuş kapatır. En fazla 2,2 m uzaktan. Kapak hafif bir sac kapak gibi salınır, durağında bir kez titrer, kapanınca çerçeveye vurur. Hangi kapakların açık olduğunu bütün oyuncular aynı görür; kimse kapağı kilitleyemez, içinden eşya alınamaz.
+🟡 **Dolaplar (yeni denizaltı, Yatakhane; kullanıcı kararı 2026-12-15):** altı dar kapak yerine iki sıra halinde **dört geniş kapak**. Nişangâh kapağa gelince üstünde yeşil **“[E] DOLABI AÇ”** yazar; **E** (ya da sol tık) kapağı açar. Açıkken kapağın kendisine bakınca “[E] DOLABI KAPAT” yazar; dolabın içine bakarken yazı çıkmaz, içi rahat incelenir (kullanıcı kararı). En fazla 2,2 m uzaktan. Kapak hafif bir sac kapak gibi salınır, durağında bir kez titrer, kapanınca çerçeveye vurur. Hangi kapakların açık olduğunu bütün oyuncular aynı görür; kimse kapağı kilitleyemez, içinden eşya alınamaz.
 - Kapağın dışında yalnız numara (No. 1–4) ve herkese açık çıkartmalar vardır (SECURE FOR SEA, KEEP DOOR LATCHED, НЕ ХЛОПАТЬ!...). Sahibinin adı yazmaz, Amerikan bayrağı yoktur.
 - Kişisel şeyler içeridedir: fotoğraf, mektup, çocuk resmi, afiş, takvim kapağın iç yüzünde; her dolabın eşyası sahibine göredir: 1 subay ceketi, şapka, satranç; 2 telnyaşka, gaz maskesi çantası, takım çantası, futbol topu; 3 iş ceketi, balalayka, kasetler, transistörlü radyo; 4 kaput, kulaklı kalpak, keçe çizme, turşu ve reçel kavanozu.
 - Oynanışa etkisi yoktur (geminin hayatını anlatır).
@@ -856,3 +856,4 @@ Ana menü artık var (kullanıcı kararı 2026-11-29, bkz. Ana menü). 🟡 Ana 
 - 2026-12-15 12:06 (UTC+3) — mby (Claude Code) — Kullanıcı kararı: istasyonlar ayakta kullanılacak yükseklikte olur (*Kabin ve görüş › İstasyon yüksekliği*); Kaptan ve radar odasına uygulandı, öteki odalar sırası gelince.
 - 2026-12-15 12:56 (UTC+3) — mby (Claude Code) — Yatakhane Faz B: iki yeni ABD ranzası, eğik el kitabı rafı, ekip düğmesi + ses çarkları panosu, döner fan şalteri ve fan şeritleri (model), hava kanalları, acil solunum hattı; istasyonlar ayakta kullanım yüksekliğinde. Kural değişmedi; açık sorularda planın önerilen varsayılanları uygulandı.
 - 2026-12-15 13:55 (UTC+3) — mby (Claude Code) — Yatakhane dolapları: dört geniş kapak, E ile açılır, “[E] DOLABI AÇ / KAPAT” yazısı, kapakta yalnız numara, kişisel eşyalar içeride (kullanıcı kararı); yatak altı botlar yeniden modellendi.
+- 2026-12-15 18:18 (UTC+3) — mby (Claude Code) — Dolap yazısı yalnız kapağa bakınca çıkar; dolabın içine bakarken yazı yok (kullanıcı kararı).

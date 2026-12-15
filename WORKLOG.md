@@ -3033,3 +3033,9 @@ Every change to this project goes here — from people and from AI tools. Git sh
 - Checks: overlap between things in the lockers 0 besides parts that rest on or hang from each other; float probe 0; EditMode 309 passed, 0 failed; Play Mode host: the E key opened and closed doors 1–4 and the label changed with them (three runs: 8 of 8; after the label change 7 of 8, the first press found no door under the crosshair, cause not looked into; then 8 of 8 with a 28 s wait after Play starts; label seen in the Game view); requests from 12 m refused; no new console errors; door leaves 30–95° touch nothing in the room (at 100° the upper aft one touches the cap on the bunk post, so they open to 92°).
 - NOT tested: a second peer (client, late join), sounds by ear. Known: players walk through an open door; the lower doors' handles are at about 0.51 m, below the standing-height band.
 - Left out of the commit: font SDF assets. Status: committed and pushed in this task.
+
+## 2026-12-15 18:18 (UTC+3) — mby (Claude Code) — branch v0.42-mby_yatakhanePhaseB — Locker label only on the door itself
+- Asked (user): the big "[E] DOLABI KAPAT" stood over the things in the locker; show it only when the crosshair is on the door.
+- `CrewLockersPresenter.cs`: the second trigger box in the doorway (`*_Opening`) is gone, only the leaf's box stays; `LockerDoorTarget.cs` comment. An open door is closed by aiming at the door leaf. No scene, prefab, ProjectSettings or package change.
+- Checks: Play Mode host, crosshair on the closed leaf → "[E]  DOLABI AÇ"; on the inside of the open locker → nothing; on the open leaf → "[E]  DOLABI KAPAT"; closed again → "AÇ"; console errors 0. NOT tested: second peer.
+- Left out of the commit: font SDF assets. Status: committed and pushed in this task.

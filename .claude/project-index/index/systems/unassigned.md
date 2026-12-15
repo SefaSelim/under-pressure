@@ -4,7 +4,7 @@ Index of commit `fc29d964fb` (2026-12-15).
 
 Add a pattern for these in systems.json.
 
-202 scripts, 12 networked, 46633 lines.
+202 scripts, 12 networked, 46620 lines.
 
 ### CrewVerify — `Assets/Characters/Submariner/Source~/codex_up_crew_1128/CrewVerify.cs` (196 l, ~3552 tok, rank 0.6)
 (no summary comment; read the file header)
@@ -703,7 +703,7 @@ The berthing room's four personal lockers (MAIN_GDD › Dolaplar): any player op
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-15
 
-### CrewLockersPresenter — `Assets/Scripts/Lockers/CrewLockersPresenter.cs` (227 l, ~2429 tok, rank 1.1)
+### CrewLockersPresenter — `Assets/Scripts/Lockers/CrewLockersPresenter.cs` (214 l, ~2246 tok, rank 1.1)
 What the players see, hear and press at the crew lockers (MAIN_GDD › Dolaplar), on every peer: E or a click opens and closes the door under the crosshair.
 - types: CrewLockersPresenter (MonoBehaviour), Door · ns UnderPressure.Lockers
 - uses: AimTriggerBox, CabinSoundConfig, CrewLockers, EndStop, LockerDoorTarget, MechanicalSpring, ModelPart, PackClips, PlayerMotor, Step
@@ -713,8 +713,8 @@ What the players see, hear and press at the crew lockers (MAIN_GDD › Dolaplar)
 - worklog: WORKLOG.md:2723 2026-12-08 19:16 (UTC+3) — Turan (Claude Code) — branch v0.35-turan_dortOyuncuLobi — merge origin/v0.34-mby_op
 - last commit: 2026-12-15
 
-### LockerDoorTarget — `Assets/Scripts/Lockers/LockerDoorTarget.cs` (29 l, ~234 tok, rank 0.8)
-A locker under the shared crosshair: its door leaf, or the opening the closed door covers.
+### LockerDoorTarget — `Assets/Scripts/Lockers/LockerDoorTarget.cs` (29 l, ~228 tok, rank 0.8)
+A locker under the shared crosshair: its door leaf, open or closed.
 - types: LockerDoorTarget (MonoBehaviour) · ns UnderPressure.Lockers
 - uses: CrewLockersPresenter, IAimTarget
 - used by: CrewLockersPresenter

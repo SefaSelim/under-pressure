@@ -35,7 +35,6 @@ namespace UnderPressure.Lockers
             public EndStop frame;       // knocks once when the leaf arrives at its frame
             public bool shown;
             public AudioSource audio;
-            public GameObject opening;  // the crosshair box that stays in the doorway
         }
 
         // Runtime state only. [NonSerialized]: Enter Play Mode Options skip the scene reload here.
@@ -51,7 +50,8 @@ namespace UnderPressure.Lockers
 
         public string Label(int door) => lockers.IsOpen(door) ? "[E]  DOLABI KAPAT" : "[E]  DOLABI AÇ";
 
-        // The leaf and its doorway are two boxes of one door, and the crosshair leaves the old one after it enters the new.
+        // Only the leaf is a target: looking at what is inside shows no label (user, 2026-12-15). The crosshair leaves the old
+        // door after it enters the new one.
         public void SetHovered(LockerDoorTarget target, int door, bool on)
         {
             if (on)
@@ -112,7 +112,6 @@ namespace UnderPressure.Lockers
                 foreach (Door d in doors)
                 {
                     if (d.pivot != null) d.pivot.localRotation = d.rest;
-                    if (d.opening != null) Destroy(d.opening);
                     if (d.audio != null) Destroy(d.audio.gameObject);
                 }
             doors = null;
@@ -141,17 +140,6 @@ namespace UnderPressure.Lockers
             BoxCollider leaf = AimTriggerBox.Fit(pivot, pivot.GetComponentsInChildren<MeshFilter>(), 0.02f);
             Target(pivot.gameObject, i);
 
-            // Same box, left in the doorway: the door also closes while the player looks at what is inside.
-            var opening = new GameObject(pivot.name + "_Opening");
-            opening.transform.SetParent(pivot.parent, false);
-            opening.transform.SetLocalPositionAndRotation(pivot.localPosition, pivot.localRotation);
-            opening.transform.localScale = pivot.localScale;
-            var box = opening.AddComponent<BoxCollider>();
-            box.isTrigger = true;
-            box.center = leaf.center;
-            box.size = leaf.size;
-            Target(opening, i);
-
             Vector3 middle = pivot.TransformPoint(leaf.center);
             Vector3 toMiddle = middle - pivot.position, axis = pivot.forward;   // the model keeps Blender's axes: local Z is up
             Vector3 outward = -root.up;   // stations are modelled facing Blender -Y
@@ -173,8 +161,7 @@ namespace UnderPressure.Lockers
                 sign = Vector3.Dot(Vector3.Cross(axis, toMiddle), outward) >= 0f ? 1f : -1f,
                 swing = new MechanicalSpring(swingFrequency, swingDamping, 0f, start),
                 shown = lockers.IsOpen(i),
-                audio = sound,
-                opening = opening
+                audio = sound
             };
             d.frame.Reset(start, 0f, 360f);
             return d;

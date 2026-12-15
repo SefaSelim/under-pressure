@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace UnderPressure.Lockers
 {
-    /// <summary>A locker under the shared crosshair: its door leaf, or the opening the closed door covers.</summary>
+    /// <summary>A locker under the shared crosshair: its door leaf, open or closed.</summary>
     public sealed class LockerDoorTarget : MonoBehaviour, IAimTarget
     {
         CrewLockersPresenter presenter;

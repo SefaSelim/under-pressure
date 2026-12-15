@@ -810,7 +810,7 @@ Fire stations: `FireStationParts.gaugeSegments` (`FireStation_Gauge_Seg0..9`, CH
 | `Scripts/Interaction/Logic/DoorMask.cs` | which of up to eight doors are open, in one byte; ignores doors that are not there |
 | `Scripts/Lockers/CrewLockers.cs` | networked scene object `CrewLockers`: SyncVar byte of open doors; `CmdSet(door, opened)` from any player within 3.2 m (flat) of `ST_Y_Lockers` |
 | `Scripts/Lockers/CrewLockersPresenter.cs` | per peer: finds `ST_Y_Locker1..4_Door_Pivot`, swings them (`MechanicalSpring`, 92°), sounds, E key, the label with the key |
-| `Scripts/Lockers/LockerDoorTarget.cs` | crosshair target on the door leaf and on its doorway (runtime trigger boxes) |
+| `Scripts/Lockers/LockerDoorTarget.cs` | crosshair target on the door leaf (runtime trigger box) |
 | `Scripts/Editor/CrewLockersSetup.cs` | menu *Under Pressure/Setup/Crew Lockers* for `SubmarineV2_Test`, prints PASS/FAIL |
 
 Authority: the server owns the open doors; a late joiner reads the SyncVar; nobody holds a door, so nothing is released on disconnect. Tests: `MechanicalLogicTests` (DoorMask).

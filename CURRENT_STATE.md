@@ -754,7 +754,7 @@ The American sonar's code words are DAL (first), YOL, BOT, SIS, KUM, BUZ.
 - The fire station is 0.30 m higher in these two rooms only. Rooms 3–6 still have the old heights (electric cable panel centre 0.47 m).
 
 ## 2026-12-15: Yatakhane crew lockers open with E (branch v0.42-mby_yatakhanePhaseB)
-- `SubmarineV2_Test` only: the six jam lockers are replaced by four wide ones. E or a click on the door under the crosshair opens and closes it, also while looking inside; the label over the crosshair reads "[E]  DOLABI AÇ" / "[E]  DOLABI KAPAT". The host keeps which doors are open; the request is refused from more than 3.2 m away.
+- `SubmarineV2_Test` only: the six jam lockers are replaced by four wide ones. E or a click on the door under the crosshair opens and closes it; looking at the inside of an open locker shows no label; the label over the crosshair reads "[E]  DOLABI AÇ" / "[E]  DOLABI KAPAT". The host keeps which doors are open; the request is refused from more than 3.2 m away.
 - Every locker has its own modelled contents and its own photos on the inside of the door; outside only a number card and common stickers.
 - Door leaves have no solid collider (players walk through an open door). The contents cannot be picked up. The lower doors' handles are at about 0.51 m.
 - Boots under the bunks are remodelled; the pale squares on the floors (Captain's, Radar, Yatakhane) are gone.

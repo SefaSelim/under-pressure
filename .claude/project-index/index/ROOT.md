@@ -29,7 +29,7 @@ Code roots: Assets/Characters, Assets/Environment, Assets/Models, Assets/Scripts
 | [`world-map`](systems/world-map.md) Planet world, globe chart, voyage, quests, map | 0 | 0 | 0 | Sphere planet frame and sky, globe chart table with pins and routes, voyage stages and sea chart, quest board and followed quest, map level selection. |
 | [`localization`](systems/localization.md) Localization | 0 | 0 | 0 | Loc.T string lookup over per-language json files (12 languages), font fallbacks. |
 | [`trailer`](systems/trailer.md) Trailer capture | 0 | 0 | 0 | Scripted camera shots and capture for the trailer. |
-| [`unassigned`](systems/unassigned.md) Not matched by any system pattern | 202 | 12 | 46633 | Add a pattern for these in systems.json. |
+| [`unassigned`](systems/unassigned.md) Not matched by any system pattern | 202 | 12 | 46620 | Add a pattern for these in systems.json. |
 
 ## Hotspots (highest PageRank: the scripts most of the code depends on)
 
